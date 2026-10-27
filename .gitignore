@@ -1,0 +1,7 @@
+/target
+/dist
+/LapCheck Reports
+.gradle/
+.kotlin/
+.idea/
+*.iml

@@ -1,0 +1,144 @@
+[package]
+name = "windows-toolbox"
+version = "0.1.0"
+edition = "2024"
+description = "Laptop check, file tools and media player for Windows"
+
+[dependencies]
+bytemuck = "1.25"
+cpal = "0.18"
+eframe = { version = "0.38", default-features = false, features = ["wgpu", "default_fonts"] }
+png = "0.18"
+pollster = "1.0"
+# Finds words in long texts.
+memchr = "2"
+# Torrents.
+librqbit = { version = "9.1.0", default-features = false, features = ["default-tls"] }
+# The same ones librqbit uses.
+reqwest = { version = "0.13", default-features = false, features = ["socks"] }
+tokio = { version = "1", features = ["rt-multi-thread", "time", "io-util", "sync", "macros"] }
+# Watch Together: the encryption between the people of a room, and a socket that others may share.
+ring = "0.17"
+socket2 = "0.6"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+wmi = "0.18"
+# Keep on the version wmi/cpal/wgpu use, so only one copy is compiled in.
+windows = { version = "0.62.2", features = [
+    "Foundation",
+    "Foundation_Collections",
+    "ApplicationModel",
+    "Management_Deployment",
+    "Media",
+    "Media_Control",
+    "Storage",
+    "Storage_Streams",
+    "Win32_Devices_Bluetooth",
+    "Win32_Devices_DeviceAndDriverInstallation",
+    "Win32_Devices_Properties",
+    "Win32_Foundation",
+    "Win32_Globalization",
+    "Win32_Graphics_Dwm",
+    "Win32_Graphics_Gdi",
+    "Win32_Graphics_Imaging",
+    "Win32_Media_Audio",
+    "Win32_Media_Audio_Endpoints",
+    "Win32_Media_DxMediaObjects",
+    "Win32_Media_MediaFoundation",
+    "Win32_NetworkManagement_WiFi",
+    "Win32_Security",
+    "Win32_Security_Authorization",
+    "Win32_Security_Cryptography",
+    "Win32_Storage_Compression",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Com",
+    "Win32_System_Console",
+    "Win32_System_Com_StructuredStorage",
+    "Win32_System_DataExchange",
+    "Win32_System_Diagnostics_Debug",
+    "Win32_System_IO",
+    "Win32_System_Ioctl",
+    "Win32_System_JobObjects",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Memory",
+    "Win32_System_Ole",
+    "Win32_System_Performance",
+    "Win32_System_Pipes",
+    "Win32_System_Power",
+    "Win32_System_Registry",
+    "Win32_System_Services",
+    "Win32_System_Shutdown",
+    "Win32_System_StationsAndDesktops",
+    "Win32_System_SystemInformation",
+    "Win32_System_SystemServices",
+    "Win32_System_Threading",
+    "Win32_System_Time",
+    "Win32_System_Variant",
+    "Win32_System_WinRT",
+    "Win32_UI_Accessibility",
+    "Win32_UI_Controls",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell",
+    "Win32_UI_Shell_Common",
+    "Win32_UI_Shell_PropertiesSystem",
+    "Win32_UI_WindowsAndMessaging",
+] }
+# Reads and draws PDFs, for the Viewer.
+hayro = "0.10"
+# Texts, for the Viewer: which letters a file uses, the colours of code, and Markdown. The first two are the ones that librqbit brings.
+chardetng = "1.0"
+encoding_rs = "0.8"
+pulldown-cmark = { version = "0.13", default-features = false }
+syntect = { version = "5.3", default-features = false, features = ["parsing", "regex-fancy"] }
+two-face = { version = "0.5.3", default-features = false, features = ["syntect-fancy"] }
+# Office files, for the Viewer: tables, and what lies in the others. The second reads the parts, and comes with the drawings anyway.
+calamine = "0.41"
+quick-xml = "0.42"
+codepage = "0.1"
+roxmltree = "0.21"
+zip = { version = "9.1", default-features = false, features = ["deflate"] }
+# With letters and pictures inside of drawings, for the Viewer.
+resvg = { version = "0.51", default-features = false, features = ["text", "system-fonts", "memmap-fonts", "raster-images", "svgz"] }
+unicode-bidi = "0.3"
+# Mails of Outlook lie in the same container as old Office files. Addresses that count from another one, in web pages.
+cfb = "0.17"
+url = "2"
+# Fonts, for the Viewer: the first two are the ones that draw all letters of the window. Those of web pages are packed.
+skrifa = "0.50"
+harfrust = "0.16"
+woff2-patched = "0.4"
+flate2 = "1"
+# Archives: what 7-Zip's library cannot do. The versions stay until somebody looks at new ones.
+zstd = { version = "=0.13.6", default-features = false, features = ["zstdmt"] }
+lz4_flex = { version = "=0.14.2", default-features = false, features = ["std", "frame", "safe-encode", "safe-decode"] }
+brotli-decompressor = "=6.3.2"
+xxhash-rust = { version = "0.8.21", features = ["xxh3"] }
+windows-core = "0.62.2"
+windows-future = "0.3.2"
+
+[build-dependencies]
+winresource = "0.1"
+
+[dev-dependencies]
+# Paints PDFs, to compare ours with.
+windows = { version = "0.62.2", features = ["Data_Pdf", "Win32_Graphics_Dxgi", "Win32_System_ProcessStatus"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 4
+strip = true
+
+# For trying a change: as fast to run as a release, much faster to build.
+[profile.quick]
+inherits = "release"
+lto = false
+codegen-units = 16
+incremental = true
+strip = false
+
+# Stress tests and pattern fills are useless unoptimised, even in dev builds.
+[profile.dev]
+opt-level = 1
+[profile.dev.package."*"]
+opt-level = 2
