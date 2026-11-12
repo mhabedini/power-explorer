@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+<defs><linearGradient id="deep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B88D8"/><stop offset="1" stop-color="#0B4A8B"/></linearGradient><linearGradient id="slate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8A99A8"/><stop offset="1" stop-color="#55636F"/></linearGradient><linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9D3DC"/><stop offset="1" stop-color="#93A1AE"/></linearGradient><linearGradient id="mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F8FB"/><stop offset="1" stop-color="#D3DEE7"/></linearGradient></defs>
+<rect x="3" y="5" width="26" height="22" rx="3.2" fill="url(#slate)" />
+<rect x="5.2" y="7.2" width="21.6" height="13" rx="1.6" fill="url(#mist)" />
+<rect x="5.2" y="21.4" width="10.2" height="3.6" rx="1.1" fill="url(#steel)" />
+<rect x="16.6" y="21.4" width="10.2" height="3.6" rx="1.1" fill="url(#steel)" />
+<path d="M8.4 16.8 C11 10 14 18 17 12.6" fill="none" stroke="#4FB5F5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M16.6 10.4 L24.4 13.6 L21 14.9 L19.6 18.2 Z" fill="url(#deep)" />
+</svg>

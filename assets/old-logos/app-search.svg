@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+<defs><linearGradient id="blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4FB5F5"/><stop offset="1" stop-color="#0F6CBD"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD75E"/><stop offset="1" stop-color="#F2A100"/></linearGradient><linearGradient id="night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4B5A68"/><stop offset="1" stop-color="#2C3843"/></linearGradient></defs>
+<rect x="1" y="1" width="30" height="30" rx="7.4" fill="url(#night)" />
+<path d="M8.4 1 H23.6 A7.4 7.4 0 0 1 31 8.4 V12 C22 9.6 10 9.6 1 12 V8.4 A7.4 7.4 0 0 1 8.4 1 Z" fill="#FFFFFF" opacity="0.12"/>
+<path d="M19.8 19.8 L25 25" fill="none" stroke="url(#gold)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="14" cy="14" r="7.6" fill="url(#blue)" />
+<circle cx="14" cy="14" r="7.6" fill="none" stroke="#FFFFFF" stroke-width="2.6"/>
+<path d="M9.9 13.4 A4.3 4.3 0 0 1 13.6 9.7" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.8"/>
+</svg>

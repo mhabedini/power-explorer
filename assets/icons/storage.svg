@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+<defs><linearGradient id="blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4FB5F5"/><stop offset="1" stop-color="#0F6CBD"/></linearGradient><linearGradient id="leaf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C7F2A4"/><stop offset="1" stop-color="#7BD35A"/></linearGradient><linearGradient id="slate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8A99A8"/><stop offset="1" stop-color="#55636F"/></linearGradient><linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9D3DC"/><stop offset="1" stop-color="#93A1AE"/></linearGradient><linearGradient id="mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F8FB"/><stop offset="1" stop-color="#D3DEE7"/></linearGradient></defs>
+<rect x="4" y="4.5" width="24" height="23" rx="3" fill="url(#slate)" />
+<rect x="6.4" y="7" width="19.2" height="10.4" rx="1.6" fill="url(#mist)" />
+<rect x="8.6" y="9.2" width="8" height="1.8" rx="0.9" fill="url(#blue)" />
+<rect x="8.6" y="12.6" width="12" height="1.6" rx="0.8" fill="url(#steel)" />
+<path d="M7 22.4 H11 L12.8 19.8 L15.4 25 L17.2 22.4 H21" fill="none" stroke="#8DF06A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="24.2" cy="22.4" r="1.5" fill="url(#leaf)" />
+</svg>

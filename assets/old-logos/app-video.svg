@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+<defs><linearGradient id="violet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B79CFF"/><stop offset="1" stop-color="#6B45D6"/></linearGradient><linearGradient id="grape" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E6FF0"/><stop offset="1" stop-color="#4A2BB0"/></linearGradient></defs>
+<rect x="1" y="1" width="30" height="30" rx="7.4" fill="url(#grape)" />
+<path d="M8.4 1 H23.6 A7.4 7.4 0 0 1 31 8.4 V12 C22 9.6 10 9.6 1 12 V8.4 A7.4 7.4 0 0 1 8.4 1 Z" fill="#FFFFFF" opacity="0.12"/>
+<rect x="5" y="8" width="22" height="16" rx="3" fill="#FFFFFF" />
+<rect x="9.4" y="8" width="13.2" height="16" rx="0" fill="url(#violet)" />
+<rect x="6.2" y="10" width="2" height="2" rx="0.6" fill="url(#grape)" />
+<rect x="6.2" y="15" width="2" height="2" rx="0.6" fill="url(#grape)" />
+<rect x="6.2" y="20" width="2" height="2" rx="0.6" fill="url(#grape)" />
+<rect x="23.8" y="10" width="2" height="2" rx="0.6" fill="url(#grape)" />
+<rect x="23.8" y="15" width="2" height="2" rx="0.6" fill="url(#grape)" />
+<rect x="23.8" y="20" width="2" height="2" rx="0.6" fill="url(#grape)" />
+<path d="M14 12.4 L19.6 16 L14 19.6 Z" fill="#FFFFFF" />
+</svg>

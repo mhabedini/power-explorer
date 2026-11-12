@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+<defs><linearGradient id="blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4FB5F5"/><stop offset="1" stop-color="#0F6CBD"/></linearGradient><linearGradient id="slate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8A99A8"/><stop offset="1" stop-color="#55636F"/></linearGradient><linearGradient id="mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F8FB"/><stop offset="1" stop-color="#D3DEE7"/></linearGradient></defs>
+<path d="M14.1 2.8 h3.8 l0.8 3.5 a10 10 0 0 1 2.7 1.1 l3.1 -1.9 l2.7 2.7 l-1.9 3.1 a10 10 0 0 1 1.1 2.7 l3.5 0.8 v3.8 l-3.5 0.8 a10 10 0 0 1 -1.1 2.7 l1.9 3.1 l-2.7 2.7 l-3.1 -1.9 a10 10 0 0 1 -2.7 1.1 l-0.8 3.5 h-3.8 l-0.8 -3.5 a10 10 0 0 1 -2.7 -1.1 l-3.1 1.9 l-2.7 -2.7 l1.9 -3.1 a10 10 0 0 1 -1.1 -2.7 l-3.5 -0.8 v-3.8 l3.5 -0.8 a10 10 0 0 1 1.1 -2.7 l-1.9 -3.1 l2.7 -2.7 l3.1 1.9 a10 10 0 0 1 2.7 -1.1 Z" fill="url(#slate)" transform="translate(0 -0.7)"/>
+<circle cx="16" cy="16" r="5.4" fill="url(#mist)" />
+<circle cx="16" cy="16" r="2.6" fill="url(#blue)" />
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+<defs><linearGradient id="teal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4FD6C4"/><stop offset="1" stop-color="#0B8A84"/></linearGradient><linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9D3DC"/><stop offset="1" stop-color="#93A1AE"/></linearGradient></defs>
+<rect x="11.2" y="3" width="9.6" height="8" rx="1.4" fill="url(#steel)" />
+<rect x="13.2" y="5.4" width="2" height="2.6" rx="0.5" fill="#55636F" />
+<rect x="16.8" y="5.4" width="2" height="2.6" rx="0.5" fill="#55636F" />
+<path d="M9.4 10.4 H22.6 A1.6 1.6 0 0 1 24.2 12 V18 A6 6 0 0 1 18.2 24 H13.8 A6 6 0 0 1 7.8 18 V12 A1.6 1.6 0 0 1 9.4 10.4 Z" fill="url(#teal)" />
+<path d="M16 24.4 V29" fill="none" stroke="#55636F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M16 20.6 V13.8 M13.2 16 V17 L16 19 M18.8 14.8 V16 L16 18" fill="none" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="16" cy="13.6" r="1.1" fill="#FFFFFF" />
+</svg>

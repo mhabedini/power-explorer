@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+<defs><linearGradient id="blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4FB5F5"/><stop offset="1" stop-color="#0F6CBD"/></linearGradient><linearGradient id="green" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7ED957"/><stop offset="1" stop-color="#1E9E45"/></linearGradient><linearGradient id="red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8A80"/><stop offset="1" stop-color="#D13438"/></linearGradient><linearGradient id="slate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8A99A8"/><stop offset="1" stop-color="#55636F"/></linearGradient><linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9D3DC"/><stop offset="1" stop-color="#93A1AE"/></linearGradient><linearGradient id="night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4B5A68"/><stop offset="1" stop-color="#2C3843"/></linearGradient></defs>
+<rect x="12.5" y="22" width="7" height="5" rx="0.5" fill="url(#steel)" />
+<rect x="9" y="26" width="14" height="2.4" rx="1.2" fill="url(#slate)" />
+<rect x="2.8" y="4" width="26.4" height="19" rx="2.8" fill="url(#night)" />
+<path d="M4.8 7 A1.2 1.2 0 0 1 6 5.8 H12.4 V21.2 H6 A1.2 1.2 0 0 1 4.8 20 Z" fill="url(#red)" />
+<rect x="12.2" y="5.8" width="7.6" height="15.4" rx="0" fill="url(#green)" />
+<path d="M19.6 5.8 H26 A1.2 1.2 0 0 1 27.2 7 V20 A1.2 1.2 0 0 1 26 21.2 H19.6 Z" fill="url(#blue)" />
+<path d="M4.8 7 A1.2 1.2 0 0 1 6 5.8 H19 L9 21.2 H6 A1.2 1.2 0 0 1 4.8 20 Z" fill="#FFFFFF" opacity="0.18"/>
+</svg>

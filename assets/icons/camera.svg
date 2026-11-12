@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+<defs><linearGradient id="blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4FB5F5"/><stop offset="1" stop-color="#0F6CBD"/></linearGradient><linearGradient id="deep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B88D8"/><stop offset="1" stop-color="#0B4A8B"/></linearGradient><linearGradient id="red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8A80"/><stop offset="1" stop-color="#D13438"/></linearGradient><linearGradient id="slate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8A99A8"/><stop offset="1" stop-color="#55636F"/></linearGradient><linearGradient id="mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F8FB"/><stop offset="1" stop-color="#D3DEE7"/></linearGradient></defs>
+<path d="M11.4 5.8 H20.6 L22.8 9 H26.4 A2.8 2.8 0 0 1 29.2 11.8 V23.4 A2.8 2.8 0 0 1 26.4 26.2 H5.6 A2.8 2.8 0 0 1 2.8 23.4 V11.8 A2.8 2.8 0 0 1 5.6 9 H9.2 Z" fill="url(#slate)" />
+<circle cx="16" cy="17" r="7.2" fill="url(#mist)" />
+<circle cx="16" cy="17" r="5.4" fill="url(#deep)" />
+<circle cx="16" cy="17" r="3" fill="url(#blue)" />
+<circle cx="14.4" cy="15.4" r="1.3" fill="#FFFFFF" opacity="0.9"/>
+<circle cx="25.2" cy="12.8" r="1.3" fill="url(#red)" />
+</svg>

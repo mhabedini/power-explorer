@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+<defs><linearGradient id="deep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B88D8"/><stop offset="1" stop-color="#0B4A8B"/></linearGradient><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B9E3FF"/><stop offset="1" stop-color="#6CC0F5"/></linearGradient><linearGradient id="green" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7ED957"/><stop offset="1" stop-color="#1E9E45"/></linearGradient><linearGradient id="mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F8FB"/><stop offset="1" stop-color="#D3DEE7"/></linearGradient></defs>
+<rect x="1" y="1" width="30" height="30" rx="7.4" fill="url(#deep)" />
+<path d="M8.4 1 H23.6 A7.4 7.4 0 0 1 31 8.4 V12 C22 9.6 10 9.6 1 12 V8.4 A7.4 7.4 0 0 1 8.4 1 Z" fill="#FFFFFF" opacity="0.12"/>
+<rect x="7" y="8.2" width="18" height="12.2" rx="1.8" fill="#FFFFFF" />
+<rect x="8.8" y="10" width="14.4" height="8.6" rx="0.8" fill="url(#sky)" />
+<path d="M4.6 21.6 H27.4 L26 24.4 A1.6 1.6 0 0 1 24.6 25.2 H7.4 A1.6 1.6 0 0 1 6 24.4 Z" fill="url(#mist)" />
+<circle cx="22.6" cy="19.4" r="5.2" fill="url(#green)" stroke="#0B4A8B" stroke-width="1.2"/>
+<path d="M20.2 19.5 L22 21.3 L25 17.9" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

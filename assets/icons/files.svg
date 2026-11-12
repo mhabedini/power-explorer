@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+<defs><linearGradient id="blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4FB5F5"/><stop offset="1" stop-color="#0F6CBD"/></linearGradient><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B9E3FF"/><stop offset="1" stop-color="#6CC0F5"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD75E"/><stop offset="1" stop-color="#F2A100"/></linearGradient><linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9D3DC"/><stop offset="1" stop-color="#93A1AE"/></linearGradient><linearGradient id="mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F8FB"/><stop offset="1" stop-color="#D3DEE7"/></linearGradient></defs>
+<path d="M6.4 3 H15.4 L20.6 8.2 V21.6 A1.8 1.8 0 0 1 18.8 23.4 H6.4 A1.8 1.8 0 0 1 4.6 21.6 V4.8 A1.8 1.8 0 0 1 6.4 3 Z" fill="url(#steel)" />
+<path d="M12.4 7.4 H21.4 L26.6 12.6 V26.4 A1.8 1.8 0 0 1 24.8 28.2 H12.4 A1.8 1.8 0 0 1 10.6 26.4 V9.2 A1.8 1.8 0 0 1 12.4 7.4 Z" fill="url(#blue)" />
+<path d="M21.4 7.4 L26.6 12.6 H23 A1.6 1.6 0 0 1 21.4 11 Z" fill="url(#sky)" />
+<rect x="13.6" y="15" width="9.6" height="1.7" rx="0.85" fill="#FFFFFF" opacity="0.9"/>
+<rect x="13.6" y="18.4" width="6.4" height="1.7" rx="0.85" fill="#FFFFFF" opacity="0.7"/>
+<path d="M26.2 26.4 L29.4 29.6" fill="none" stroke="#4A2BB0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="23.4" cy="23.6" r="4.4" fill="url(#gold)" />
+<circle cx="23.4" cy="23.6" r="2.6" fill="url(#mist)" />
+</svg>
