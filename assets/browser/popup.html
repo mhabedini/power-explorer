@@ -1,0 +1,43 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  :root { color-scheme: light dark; --muted: #5d5d5d; }
+  @media (prefers-color-scheme: dark) { :root { --muted: #c5c5c5; } }
+  body { width: 300px; margin: 0; padding: 16px; font: 14px/1.5 "Segoe UI Variable Text", "Segoe UI", sans-serif; }
+  h1 { font-size: 15px; font-weight: 600; margin: 0 0 12px; display: flex; gap: 8px; align-items: center; }
+  label { display: flex; gap: 10px; align-items: center; min-height: 32px; cursor: pointer; }
+  input { width: 18px; height: 18px; margin: 0; accent-color: #0067c0; }
+  p { color: var(--muted); font-size: 12.5px; margin: 6px 0 12px; }
+  #state { margin: 0; }
+  button { width: 100%; min-height: 36px; margin: 0 0 12px; border: 0; border-radius: 5px; background: #0067c0; color: #fff; font: inherit; cursor: pointer; }
+  button:hover { background: #1975c5; }
+  #page.second { background: color-mix(in srgb, currentColor 7%, transparent); color: inherit; }
+  #page.second:hover { background: color-mix(in srgb, currentColor 13%, transparent); }
+  button:disabled { opacity: .6; cursor: default; }
+  button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+  h2 { font-size: 12.5px; font-weight: 600; margin: 0 0 6px; }
+  #list { list-style: none; margin: 0 0 12px; padding: 0; max-height: 200px; overflow: auto; }
+  #list button { margin: 0 0 4px; padding: 6px 10px; text-align: start; background: color-mix(in srgb, currentColor 7%, transparent); color: inherit; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #list button:hover { background: color-mix(in srgb, currentColor 13%, transparent); }
+  #list small { color: var(--muted); }
+  #last { overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<h1><img src="icon32.png" width="20" height="20" alt=""><span data-text="name"></span></h1>
+<button id="all" type="button" hidden data-text="scroll"></button>
+<button id="page" type="button" hidden data-text="page"></button>
+<p id="wait" role="status" hidden data-text="profileNote"></p>
+<section id="media" hidden><h2 data-text="found"></h2><ul id="list"></ul></section>
+<p id="none" hidden data-text="foundNone"></p>
+<label><input type="checkbox" id="on"><span data-text="catch"></span></label>
+<p data-text="catchNote"></p>
+<label><input type="checkbox" id="small"><span data-text="smallToo"></span></label>
+<p id="last" hidden></p>
+<p id="state" role="status" data-text="looking"></p>
+<script src="renew.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

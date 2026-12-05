@@ -1,0 +1,113 @@
+{
+  "name": {
+    "message": "Power Explorer Downloads"
+  },
+  "about": {
+    "message": "Hands downloads, magnet links and torrents to Power Explorer."
+  },
+  "menu": {
+    "message": "Download with Power Explorer"
+  },
+  "catch": {
+    "message": "Take over downloads"
+  },
+  "catchNote": {
+    "message": "Files the browser would download go to Power Explorer. Private windows stay with the browser."
+  },
+  "ready": {
+    "message": "Connected to Power Explorer"
+  },
+  "missing": {
+    "message": "Power Explorer does not answer. Open it, then Downloads, Settings, Browser."
+  },
+  "looking": {
+    "message": "Looking for Power Explorer…"
+  },
+  "smallToo": {
+    "message": "Small files too, under 1 MB"
+  },
+  "last": {
+    "message": "Last download:"
+  },
+  "taken": {
+    "message": "it went to Power Explorer."
+  },
+  "off": {
+    "message": "it stayed in the browser, as taking over is off."
+  },
+  "made": {
+    "message": "it stayed in the browser, as the page made the file itself and there is no link to it."
+  },
+  "other": {
+    "message": "it stayed in the browser, as another extension started it."
+  },
+  "silent": {
+    "message": "it stayed in the browser, as Power Explorer did not answer."
+  },
+  "small": {
+    "message": "it stayed in the browser, as it is small."
+  },
+  "page": {
+    "message": "Download from this page"
+  },
+  "foundNone": {
+    "message": "Nothing playable was found here yet. Play it for a moment, then open this again."
+  },
+  "found": {
+    "message": "Found on this page"
+  },
+  "stream": {
+    "message": "Film in pieces"
+  },
+  "film": {
+    "message": "Film"
+  },
+  "sound": {
+    "message": "Sound"
+  },
+  "nameless": {
+    "message": "A sound of this page"
+  },
+  "profile": {
+    "message": "Download only the posts seen so far ($1)"
+  },
+  "profileNote": {
+    "message": "The first button scrolls down to the end by itself, and downloads the posts bit by bit. If nothing is found, reload the page."
+  },
+  "scroll": {
+    "message": "Download all posts of this profile"
+  },
+  "reload": {
+    "message": "This page cannot be read. Reload it, then try again."
+  },
+  "scrollCount": {
+    "message": "$1 posts found"
+  },
+  "scrollGoes": {
+    "message": "Scrolling down. Keep this tab in front."
+  },
+  "scrollWaits": {
+    "message": "Waiting. It goes on when this tab is in front."
+  },
+  "scrollStop": {
+    "message": "Stop here"
+  },
+  "scrollClose": {
+    "message": "Close"
+  },
+  "scrollEnd": {
+    "message": "That was the end of the page. All of them went to Power Explorer."
+  },
+  "scrollStopped": {
+    "message": "Stopped. What was found went to Power Explorer."
+  },
+  "scrollRefused": {
+    "message": "Instagram does not want to show more now. What was found went to Power Explorer. Wait some hours before you go on."
+  },
+  "scrollLost": {
+    "message": "Stopped, as Power Explorer takes no more. Its window was closed, or it does not answer."
+  },
+  "scrollNone": {
+    "message": "No posts were found. Reload the page, then try again."
+  }
+}
