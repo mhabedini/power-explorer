@@ -1,0 +1,33 @@
+name: watch_together
+description: "Watch the same film with friends, each at home. For Android, iPhone, iPad and Mac."
+publish_to: 'none'
+version: 0.4.0+12
+
+environment:
+  sdk: ^3.9.0
+
+# Only what comes from the teams of Flutter and Dart. The player is in android/ (mpv, which brings all decoders),
+# ios/ and macos/, and the web view shows the one of YouTube.
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  crypto: ^3.0.6
+  webview_flutter: ^4.14.1
+  webview_flutter_android: ^4.14.1
+  webview_flutter_wkwebview: ^3.26.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - fonts/OFL.txt
+  fonts:
+    - family: Vazirmatn
+      fonts:
+        - asset: fonts/Vazirmatn.ttf
