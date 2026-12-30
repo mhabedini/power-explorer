@@ -27,7 +27,7 @@ pub(super) struct Tabs {
     kept: Vec<Place>,
 }
 
-/// All pages of the laptop check are one app.
+/// All pages of the PC check are one app.
 fn same_app(a: Nav, b: Nav) -> bool {
     a == b || a.in_check() && b.in_check()
 }
@@ -313,13 +313,12 @@ impl App {
             app(Nav::Music, playing(&self.music, "Songs and playlists"), self.music.playing()),
             app(Nav::Video, playing(&self.video, "Films and series"), self.video.playing()),
             app(Nav::Archives, Words::ours(work.unwrap_or("RAR, 7z, ZIP and more")), work.is_some()),
-            app(Nav::Viewer, Words::ours("Photos, PDFs, Office files and books"), false),
-            app(Nav::Overview, Words::ours(if checking { "Checking…" } else { "Before you buy one" }), checking),
-            app(Nav::BigFiles, Words::ours("What fills a drive"), self.big.running()),
-            app(Nav::Repeated, Words::ours("Extra copies"), self.copies.running()),
+            app(Nav::Viewer, Words::ours("Photos, PDFs, Office, books"), false),
+            app(Nav::Overview, Words::ours(if checking { "Checking…" } else { "How healthy it is" }), checking),
+            app(Nav::Space, Words::ours("Big and repeated files"), self.space.running()),
             app(Nav::Search, Words::ours("Files, apps and sums"), false),
             app(Nav::Wallpaper, Words::ours("Pictures and videos"), false),
-            app(Nav::Island, Words::ours("At the top of the screen"), false),
+            app(Nav::Island, Words::ours("Always in sight"), false),
             app(Nav::Settings, Words::ours("Language, colours, files"), false),
             app(Nav::Home, Words::ours("With all that goes on"), false),
         ]
@@ -411,7 +410,7 @@ impl App {
             let (name, icon) = self.explorer.face_of(ctx, id);
             return (Words::Name(name), icon);
         }
-        (Words::ours(if nav.in_check() { "Laptop check" } else { nav.name() }), None)
+        (Words::ours(nav.app_name()), None)
     }
 
     fn tab(&mut self, ui: &mut Ui, place: Rect, at: usize, first: usize, width: f32) -> Option<Ask> {
@@ -440,15 +439,21 @@ impl App {
             ui.painter().vline(place.left(), place.shrink(9.0).y_range(), Stroke::new(1.0, p.line));
         }
         let narrow = width < 90.0;
-        let mark = Rect::from_center_size(if narrow { rect.center() } else { pos2(rect.left() + 18.0, rect.center().y) }, Vec2::splat(16.0));
+        let pointed = response.hovered() && !response.dragged();
+        let (mark, cross) = if narrow {
+            small_tab(rect, ctx.animate_bool_with_time(Id::unique(("tab steps aside", id)), pointed, 0.1))
+        } else {
+            let at = |x: f32, side: f32| Rect::from_center_size(pos2(x, rect.center().y), Vec2::splat(side));
+            (at(rect.left() + 18.0, 16.0), at(rect.right() - 16.0, 22.0))
+        };
         match (icon, self.player_at(nav).map(|p| p.playing())) {
             (_, Some(true)) => fluent::beat(ui, mark.shrink(1.5), true, p.accent),
             (Some(icon), _) => fluent::picture(ui, mark, &icon, 0.0, Color32::WHITE),
             _ if nav == Nav::Files => icons::paint(ui, Icon::Home, mark),
-            _ => icons::paint(ui, if nav.in_check() { Icon::AppCheck } else { nav.icon() }, mark),
+            _ => icons::paint(ui, nav.app_icon(), mark),
         }
         let mut ask = None;
-        let closable = !narrow && (on || response.hovered());
+        let closable = pointed || on && !narrow;
         if !narrow {
             let end = if closable { 28.0 } else { 8.0 };
             let text = Rect::from_min_max(pos2(rect.left() + 33.0, rect.center().y - 9.5), pos2(rect.right() - end, rect.bottom()));
@@ -457,7 +462,6 @@ impl App {
             ui::draw_as_is(ui, Rect::from_min_size(text.min, laid.0.size()), laid);
         }
         if closable {
-            let cross = Rect::from_center_size(pos2(rect.right() - 16.0, rect.center().y), Vec2::splat(22.0));
             let close = ui.interact(cross, Id::unique(("close tab", id)), Sense::CLICK);
             close.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, i18n::tr("Close the tab")));
             if close.hovered() {
@@ -543,6 +547,17 @@ impl App {
     }
 }
 
+/// Where the picture and the cross stand in a tab that has no room for its name. The picture stands
+/// alone in the middle, and steps aside for the cross while the mouse is there.
+fn small_tab(rect: Rect, aside: f32) -> (Rect, Rect) {
+    const PICTURE: f32 = 16.0;
+    const CROSS: f32 = 18.0;
+    let edge = ((rect.width() - PICTURE - CROSS - 4.0) / 2.0).clamp(1.0, 8.0);
+    let at = |x: f32, side: f32| Rect::from_center_size(pos2(x, rect.center().y), Vec2::splat(side));
+    let left = rect.left() + edge + PICTURE / 2.0;
+    (at(egui::lerp(rect.center().x..=left, aside), PICTURE), at(rect.right() - edge - CROSS / 2.0, CROSS))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -558,6 +573,18 @@ mod tests {
         assert_eq!(tabs.place_of(Nav::Video), None);
         let ids: Vec<u64> = tabs.every().map(|t| t.id).collect();
         assert_eq!(ids, [1, 2, 3]);
+    }
+
+    #[test]
+    fn a_small_tab_has_room_for_its_cross() {
+        for width in [NARROWEST, 60.0, 89.0] {
+            let tab = Rect::from_min_size(pos2(300.0, 4.0), vec2(width, 33.0)).shrink2(vec2(2.0, 0.0));
+            // Nobody points at it: the picture is in the middle.
+            assert_eq!(small_tab(tab, 0.0).0.center(), tab.center());
+            let (mark, cross) = small_tab(tab, 1.0);
+            assert!(tab.contains_rect(mark) && tab.contains_rect(cross), "{width}");
+            assert!(mark.right() < cross.left(), "{width}: they touch");
+        }
     }
 
     #[test]

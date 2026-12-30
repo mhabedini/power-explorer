@@ -5,7 +5,7 @@ use super::make::Kind;
 use super::shell::{Act, start_apart};
 use super::unpack::own_name;
 use crate::i18n::{self, tr};
-use crate::prefs::{Language, Prefs};
+use crate::prefs::Prefs;
 use std::path::PathBuf;
 use std::sync::atomic::{AtomicU32, AtomicUsize, Ordering::Relaxed};
 use std::time::{Duration, Instant};
@@ -29,7 +29,7 @@ fn now() -> u32 {
 
 /// `--menu-server`.
 pub fn serve() {
-    i18n::set_farsi(Prefs::load().language == Language::Farsi);
+    i18n::set(Prefs::load().language);
     unsafe {
         if CoInitializeEx(None, COINIT_MULTITHREADED).is_err() {
             return;

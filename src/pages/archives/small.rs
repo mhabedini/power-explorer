@@ -119,7 +119,7 @@ pub fn run(act: Act, files: Vec<PathBuf>, word: Option<&str>) -> Result<(), Box<
 
 /// The pictures of it, with made-up work.
 pub fn tour(folder: &str, words: &[&str]) -> Result<(), Box<dyn std::error::Error>> {
-    let prefs = Prefs { language: if words.contains(&"fa") { Language::Farsi } else { Language::English }, theme: if words.contains(&"dark") { Theme::Dark } else { Theme::Light } };
+    let prefs = Prefs { language: Language::of_words(words), theme: if words.contains(&"dark") { Theme::Dark } else { Theme::Light } };
     let stage = Stage::Unpack(Box::new(Unpacking::new(vec!["C:\\Users\\Holiday photos.rar".into()], None, String::new(), None)));
     let pictures = Pictures { folder: folder.into(), at: 0, since: Instant::now(), asked: false, saved: Arc::default() };
     window(stage, Some((pictures, prefs)), |_| {})
@@ -140,7 +140,7 @@ fn window(stage: Stage, tour: Option<(Pictures, Prefs)>, begin: impl FnOnce(&egu
         crate::options(window),
         Box::new(move |cc| {
             let ctx = &cc.egui_ctx;
-            i18n::set_farsi(prefs.language == Language::Farsi);
+            i18n::set(prefs.language);
             let dark = prefs.theme.is_dark();
             ui::install(ctx, dark);
             ctx.send_viewport_cmd(ViewportCommand::SetTheme(if dark { egui::SystemTheme::Dark } else { egui::SystemTheme::Light }));

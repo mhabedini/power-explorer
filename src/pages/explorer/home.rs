@@ -46,13 +46,18 @@ impl Explorer {
     pub(super) fn home(&mut self, ui: &mut Ui, tab: u64, browse: &mut Browse) {
         let quick = self.quick.get().clone();
         let drives = self.drives.get().clone();
+        let devices = self.devices.get().clone();
         fluent::page(ui, "explorer home", 1160.0, |ui| {
             ui.spacing_mut().item_spacing.y = GAP;
             self.apps_part(ui);
             section(ui, "Folders");
             cards(ui, &quick.pins, 210.0, 64.0, |ui, rect, pin| self.pin_card(ui, rect, tab, browse, pin));
             section(ui, "Drives");
-            cards(ui, &drives, 260.0, 84.0, |ui, rect, drive| self.drive_card(ui, rect, tab, browse, drive));
+            let all: Vec<Result<&Drive, &Place>> = drives.iter().map(Ok).chain(devices.iter().map(Err)).collect();
+            cards(ui, &all, 260.0, 84.0, |ui, rect, one| match one {
+                Ok(drive) => self.drive_card(ui, rect, tab, browse, drive),
+                Err(device) => self.device_card(ui, rect, tab, browse, device),
+            });
             if !quick.recent.is_empty() {
                 section(ui, "Opened last");
                 ui.spacing_mut().item_spacing.y = 0.0;
@@ -145,6 +150,19 @@ impl Explorer {
             line(ui, text.with_min_y(rect.top() + 40.0), &Words::ours("Nothing is in it"), 12.0, false, p.muted);
         }
         self.clicked_place(&ctx, tab, browse, &place, None, &response);
+    }
+
+    /// A phone or a camera.
+    fn device_card(&mut self, ui: &mut Ui, rect: Rect, tab: u64, browse: &mut Browse, device: &Place) {
+        let ctx = ui.ctx().clone();
+        let name = device.name();
+        let response = card(ui, rect, Id::unique(("home device", device)), &name);
+        if let Some(icon) = self.icon_of(&ctx, device, 44.0) {
+            fluent::picture(ui, Rect::from_center_size(ui::part(rect, 14.0, 44.0).center(), Vec2::splat(44.0)), &icon, 0.0, Color32::WHITE);
+        }
+        let text = ui::part(rect, 72.0, rect.width() - 88.0);
+        line(ui, text.with_min_y(rect.center().y - 10.0), &Words::Name(name), 14.0, false, ui::c().ink);
+        self.clicked_place(&ctx, tab, browse, device, None, &response);
     }
 
     fn recent_row(&mut self, ui: &mut Ui, rect: Rect, tab: u64, browse: &Browse, entry: &Entry) {

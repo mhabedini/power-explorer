@@ -141,7 +141,7 @@ impl Popup {
             let start = from.unwrap_or(if down { n.wrapping_sub(1) } else { 0 });
             (1..=n).map(|d| if down { (start + d) % n } else { (start + n - d % n) % n }).find(|i| can(&rows[*i]))
         };
-        let (into, out) = if i18n::farsi() { (Key::ArrowLeft, Key::ArrowRight) } else { (Key::ArrowRight, Key::ArrowLeft) };
+        let (into, out) = if i18n::rtl() { (Key::ArrowLeft, Key::ArrowRight) } else { (Key::ArrowRight, Key::ArrowLeft) };
         if !rows.is_empty() && pressed(Key::ArrowDown) {
             self.marks[depth] = step(mark, true);
         } else if !rows.is_empty() && pressed(Key::ArrowUp) {
@@ -228,7 +228,7 @@ impl Popup {
                 let p = ui::c();
                 let size = vec2(self.width(ui, rows), rows.iter().map(Row::height).sum::<f32>() + 2.0 * PAD);
                 let size = vec2(size.x, size.y.min(room.height()));
-                let rect = place(anchor, size, room, depth == 0, i18n::farsi());
+                let rect = place(anchor, size, room, depth == 0, i18n::rtl());
                 fluent::shadow(ui, rect, fluent::ROUND);
                 ui.painter().rect(rect, fluent::ROUND, p.card, Stroke::new(1.0, fluent::edge(0.5)), StrokeKind::Inside);
                 // Nothing behind it is clicked through a gap.
@@ -322,7 +322,7 @@ impl Popup {
         }
         let mut end = 10.0;
         if !line.below.is_empty() {
-            ui::glyph(ui, ui::part(at, at.width() - 20.0, 12.0).center(), if i18n::farsi() { '\u{E76B}' } else { '\u{E76C}' }, 9.0, ink);
+            ui::glyph(ui, ui::part(at, at.width() - 20.0, 12.0).center(), if i18n::rtl() { '\u{E76B}' } else { '\u{E76C}' }, 9.0, ink);
             end = 28.0;
         }
         let words = ui::part(at, 36.0, at.width() - 36.0 - end);
@@ -347,10 +347,10 @@ impl Popup {
 
 /// Where a menu goes: from the mouse to the reading side, or beside the line that it belongs to, and
 /// always inside the window.
-fn place(anchor: Rect, size: Vec2, room: Rect, first: bool, farsi: bool) -> Rect {
+fn place(anchor: Rect, size: Vec2, room: Rect, first: bool, rtl: bool) -> Rect {
     let (left, right) = if first { (anchor.left() - size.x, anchor.left()) } else { (anchor.left() - size.x - 2.0, anchor.right() + 2.0) };
     let fits = |x: f32| x >= room.left() && x + size.x <= room.right();
-    let (one, other) = if farsi { (left, right) } else { (right, left) };
+    let (one, other) = if rtl { (left, right) } else { (right, left) };
     let x = if fits(one) || !fits(other) { one } else { other };
     let y = if first { anchor.top() } else { anchor.top() - PAD };
     // One that would go out below opens upwards from the mouse, when there is room.

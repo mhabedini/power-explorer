@@ -57,13 +57,13 @@ fn hours(ui: &mut Ui, hours: &mut Hours) {
             ui.spacing_mut().item_spacing.x = 6.0;
             const DAYS: [&str; 7] = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
             // The week begins as people are used to.
-            let first = if i18n::farsi() { 6 } else { 1 };
+            let first = if i18n::rtl() { 6 } else { 1 };
+            let short_names = i18n::short_days();
             for n in 0..7 {
                 let day = (first + n) % 7;
                 let on = hours.days[day];
                 let name = tr(DAYS[day]);
-                // Farsi days are told apart only by the whole word.
-                let short = if i18n::farsi() { name.clone() } else { name.chars().take(3).collect() };
+                let short = short_names[day].clone().unwrap_or_else(|| name.clone());
                 let laid = ui::as_is_galley(ui, &short, 13.0, false, if on { p.on_accent } else { p.ink }, f32::INFINITY);
                 let size = laid.0.size();
                 let (rect, response) = ui.allocate_exact_size(vec2(size.x + 18.0, 30.0), Sense::click());
@@ -135,7 +135,7 @@ impl SettingsPage {
         let before = self.draft.clone();
         fluent::page(ui, "download settings", 860.0, |ui| {
             ui.horizontal(|ui| {
-                let arrow = if i18n::farsi() { '\u{E72A}' } else { '\u{E72B}' };
+                let arrow = if i18n::rtl() { '\u{E72A}' } else { '\u{E72B}' };
                 close = fluent::icon_button(ui, arrow, "Back to the list", false).clicked();
                 ui::text(ui, "Settings of the downloads", 24.0, true, ui::c().ink);
             });
@@ -174,7 +174,7 @@ impl SettingsPage {
         }
         turn(ui, "Tell me when a download is finished", "", &mut s.notices);
         turn(ui, "Watch for copied links", "When you copy the link of a file in another program, it asks whether to download it.", &mut s.watch);
-        let note = "Windows opens its settings. Choose Power Downloads there for magnet links and torrent files.";
+        let note = "Windows opens its settings. Choose Power Download Manager there for magnet links and torrent files.";
         ui::setting(ui, None, "Open magnet links and torrent files with this program", note, 110.0, |ui| {
             if ui::secondary(ui, "Choose").clicked() {
                 let _ = win::shell_open("ms-settings:defaultapps?registeredAppMachine=Power%20Downloads");

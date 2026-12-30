@@ -1,10 +1,11 @@
-//! The Island: a small live pill at the top of the screen, see `ISLAND-PLAN.md`. It is a program of
+//! The Island: a small live pill at the top of the screen, or wherever it was pulled, see `ISLAND-PLAN.md`. It is a program of
 //! its own, so that it goes on when the window is closed, and so small that it may run all day.
 
 pub mod drop;
 mod face;
 pub mod media;
 mod paint;
+mod place;
 mod spotify;
 mod state;
 mod window;
@@ -27,10 +28,14 @@ pub struct Settings {
     pub on: bool,
     /// It opens only when it is clicked, not when it is pointed at.
     pub by_click: bool,
-    /// It stays in full over windows that reach the top of the screen.
+    /// It stays in full over windows that reach its edge of the screen.
     pub above: bool,
     /// How far it was pulled from the middle of the screen, in ten thousandths of its width.
     pub aside: i32,
+    /// How far it was pulled down, in ten thousandths: 0 hangs on the upper edge, 10,000 on the lower one.
+    pub down: i32,
+    /// The screen that it was pulled to, see `place::Screen`. 0 is the main one.
+    pub screen: u64,
 }
 
 const RUN: &str = r"Microsoft\Windows\CurrentVersion\Run";

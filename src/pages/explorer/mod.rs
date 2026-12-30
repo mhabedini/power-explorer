@@ -23,7 +23,7 @@ use crate::explorer::pins::{self, Drive, Quick};
 use crate::explorer::place::{self, Meant, Place};
 use crate::explorer::settings::{Face, How, face};
 use crate::explorer::work::{self, Deed};
-use crate::explorer::{What, clip, folder_of, hand, last_name};
+use crate::explorer::{What, clip, device, folder_of, hand, last_name};
 use crate::fluent::{Words, within};
 use crate::i18n::tr;
 use crate::icons::Icon;
@@ -137,6 +137,9 @@ pub struct Explorer {
     pub pictures: Pictures,
     quick: Later<Quick>,
     drives: Later<Vec<Drive>>,
+    /// Phones and cameras, which have no letter, and those that the tabs know of.
+    devices: Later<Vec<Place>>,
+    devices_before: Vec<Place>,
     looked: Option<Instant>,
     /// The folders that are open in the tree at the side, and what is in them.
     tree: BTreeMap<String, Later<Option<Vec<(String, String)>>>>,
@@ -294,6 +297,15 @@ impl Explorer {
             self.looked = Some(Instant::now());
             self.quick.look(ctx, pins::quick);
             self.drives.look(ctx, pins::drives);
+            self.devices.look(ctx, device::all);
+        }
+        let devices = self.devices.get();
+        if *devices != self.devices_before {
+            self.devices_before = devices.clone();
+            // One came or went, also when a phone was unlocked. Nothing else tells the tabs of it.
+            for browse in self.tabs.values_mut().filter(|b| b.place == Place::pc() || b.all.is_empty() && matches!(&b.place, Place::Shell(p, _) if device::is_inside(p))) {
+                browse.read(ctx);
+            }
         }
     }
 
@@ -388,7 +400,7 @@ impl Explorer {
                 let preview = ui::part(list, room - wide, wide);
                 list = ui::part(list, 0.0, room - wide);
                 handles.push((PREVIEW, preview, true, room, LIST));
-                let line = if crate::i18n::farsi() { preview.right() } else { preview.left() };
+                let line = if crate::i18n::rtl() { preview.right() } else { preview.left() };
                 ui.painter().vline(line, preview.y_range(), egui::Stroke::new(1.0, p.line));
                 self.preview(ui, preview.shrink(14.0), &mut browse);
             }
@@ -826,21 +838,17 @@ fn thing(path: &str) -> Of {
 }
 
 fn app_icon(nav: Nav) -> Icon {
-    if nav == Nav::Overview { Icon::AppCheck } else { nav.icon() }
+    nav.app_icon()
 }
 
 fn app_name(nav: Nav) -> &'static str {
-    match nav {
-        Nav::Overview => "Laptop check",
-        Nav::Home => "All apps",
-        nav => nav.name(),
-    }
+    nav.app_name()
 }
 
 // --- The picture tour ---
 
 impl Explorer {
-    /// Goes through what a tab can show, in the folder of `TOOLBOX_FILES`.
+    /// Goes through what a tab can show, in the folder of `TOOLBOX_FILES`, which can be one of a phone, too.
     pub fn tour_step(&mut self, ctx: &Context, tab: u64) {
         let Ok(folder) = std::env::var("TOOLBOX_FILES") else { return };
         let Some(mut browse) = self.tabs.remove(&tab) else { return };
@@ -851,7 +859,7 @@ impl Explorer {
         let middle = ctx.content_rect().center();
         let look = |how, group| crate::explorer::settings::View { how, by: By::Name, down: false, group };
         match step {
-            0 => browse.go(ctx, Place::Folder(folder.clone())),
+            0 => browse.go(ctx, Place::of(&folder, last_name(&folder))),
             1 => {
                 crate::explorer::settings::change(|s| s.preview = true);
                 browse.choose(browse.flat.len().saturating_sub(3), false, false);

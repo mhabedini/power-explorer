@@ -1,3 +1,16 @@
+// Power Explorer
+// Copyright (C) 2026 Mohammad Hosein Abedini
+//
+// This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public
+// License, version 3, as published by the Free Software Foundation. It is distributed in the hope that it will be
+// useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR
+// PURPOSE. See the file LICENSE for more details.
+//
+// Additional permission under GNU GPL version 3 section 7: If you modify this Program, or any covered work, by linking
+// or combining it with 7-Zip (or a modified version of it), containing parts covered by the terms of the GNU LGPL with
+// the unRAR license restriction, the licensors of this Program grant you additional permission to convey the resulting
+// work.
+
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod app;
@@ -16,9 +29,12 @@ mod guide;
 mod headless;
 mod i18n;
 mod icons;
+mod langs;
 mod install;
 mod island;
 mod job;
+#[cfg(test)]
+mod licences;
 mod media;
 mod model;
 mod pages;
@@ -37,6 +53,7 @@ mod together;
 mod tour;
 mod tray;
 mod ui;
+mod update;
 mod viewer;
 mod wallpaper;
 mod widths;
@@ -121,8 +138,14 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         ["--install", ..] | ["--remove"] => std::process::exit(install::run(&args)),
         ["--uninstall"] => return set_up(setup::What::Remove, None),
         ["--setup"] => return set_up(setup::What::Install, None),
+        // The setup of a new version, started by the old one.
+        [update::WORD] => return set_up(setup::What::Update, None),
         ["--setup-tour", folder, ref words @ ..] => {
-            let what = if words.contains(&"remove") { setup::What::Remove } else { setup::What::Install };
+            let what = match () {
+                _ if words.contains(&"remove") => setup::What::Remove,
+                _ if words.contains(&"update") => setup::What::Update,
+                _ => setup::What::Install,
+            };
             return set_up(what, Some((folder, words)));
         }
         [] if setup::is_named_so() => return set_up(setup::What::Install, None),
@@ -223,6 +246,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         std::thread::spawn(browser::refresh);
         std::thread::spawn(archives::shell::adopt);
         std::thread::spawn(search::bar::start);
+        update::start();
         std::thread::spawn(|| {
             wallpaper::start();
             island::start();

@@ -16,13 +16,15 @@ mod screen;
 pub mod search;
 mod sound;
 mod touch;
+pub mod contact;
+pub mod update;
 pub mod viewer;
 pub mod wallpaper;
 mod wireless;
 
 use crate::i18n::tr;
 use crate::icons::Icon;
-use crate::model::{Outcome, Results, Status, TestId};
+use crate::model::{Outcome, Purpose, Results, Status, TestId};
 use crate::prefs::Prefs;
 use crate::probe::Probe;
 use crate::ui;
@@ -43,9 +45,8 @@ pub enum Nav {
     Test(TestId),
     Report,
     Settings,
-    /// The apps beside the laptop check.
-    BigFiles,
-    Repeated,
+    /// The apps beside the check of the computer.
+    Space,
     Music,
     Video,
     Downloads,
@@ -65,8 +66,8 @@ impl Nav {
             "downloads" => Nav::Downloads,
             "archives" => Nav::Archives,
             "viewer" => Nav::Viewer,
-            "big" => Nav::BigFiles,
-            "copies" => Nav::Repeated,
+            // The last two are the apps it was made from.
+            "space" | "big" | "copies" => Nav::Space,
             "check" => Nav::Overview,
             "search" => Nav::Search,
             "island" => Nav::Island,
@@ -84,11 +85,10 @@ impl Nav {
             Nav::Prepare => "Get ready",
             Nav::Automatic => "Automatic checks",
             Nav::Test(id) => id.name(),
-            Nav::BigFiles => "Big files",
-            Nav::Repeated => "Repeated files",
+            Nav::Space => "Free up space",
             Nav::Music => "Music player",
             Nav::Video => "Video player",
-            Nav::Downloads => "Downloads",
+            Nav::Downloads => "Download manager",
             Nav::Archives => "Archives",
             Nav::Viewer => "Viewer",
             Nav::Search => "Search",
@@ -107,8 +107,7 @@ impl Nav {
             Nav::Prepare => Icon::Guide,
             Nav::Automatic => Icon::Automatic,
             Nav::Test(id) => id.icon(),
-            Nav::BigFiles => Icon::AppBig,
-            Nav::Repeated => Icon::AppCopies,
+            Nav::Space => Icon::AppSpace,
             Nav::Music => Icon::AppMusic,
             Nav::Video => Icon::AppVideo,
             Nav::Downloads => Icon::AppDownloads,
@@ -122,7 +121,17 @@ impl Nav {
         }
     }
 
-    /// A page of the laptop check, which has the list of checks at its side.
+    /// The icon of the app that the page belongs to, for its tab and for the search bar.
+    pub fn app_icon(self) -> Icon {
+        if self.in_check() { Icon::AppCheck } else { self.icon() }
+    }
+
+    /// The name of the app that the page belongs to.
+    pub fn app_name(self) -> &'static str {
+        if self.in_check() { "PC check" } else { self.name() }
+    }
+
+    /// A page of the PC check, which has the list of checks at its side.
     pub fn in_check(self) -> bool {
         matches!(self, Nav::Overview | Nav::Prepare | Nav::Automatic | Nav::Test(_) | Nav::Report)
     }
@@ -143,6 +152,8 @@ pub fn steps() -> Vec<Nav> {
 pub enum Command {
     Go(Nav),
     StartGuide,
+    /// What the computer is checked for. The page asks for it first.
+    Check(Purpose),
     LeaveGuide,
     CheckEverything,
     StopRun,
@@ -312,7 +323,7 @@ pub fn footer(ui: &mut Ui, id: TestId, evidence: Option<Evidence>, detour: Optio
                 cx.results.decide(id, finish(Status::Fail, text, e.details));
             }
             if ui::secondary(ui, "Skip").clicked() {
-                let text = "Not tested, or not on this laptop.".to_owned();
+                let text = "Not tested, or not on this computer.".to_owned();
                 cx.results.decide(id, finish(Status::Skipped, text, Vec::new()));
                 if let Some(next) = onward {
                     cx.commands.push(Command::Go(next));

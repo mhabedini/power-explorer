@@ -1,14 +1,14 @@
-//! Big files and Repeated files, two apps of the launcher made from one page: pick a drive, watch
-//! the search, choose what goes to the Recycle Bin.
+//! Free up space, an app of the launcher: pick a drive, watch the search for its biggest files and for files that are on
+//! it more than once, choose what goes to the Recycle Bin.
 //! Not a check: it has no result and is not in the report.
 
 use super::{Command, Cx, small};
 use crate::files::{self, BigFile, Check, Find, Found, Group, Live, Options, Stage, Volume, size_text};
-use crate::icons::Icon;
+use crate::icons::{self, Icon};
 use crate::job::Job;
 use crate::model::Status;
 use crate::{ui, win};
-use eframe::egui::{Ui, Vec2};
+use eframe::egui::{Color32, Sense, Ui, Vec2, vec2};
 use std::collections::{BTreeSet, HashMap, HashSet};
 use std::sync::Arc;
 use std::time::Duration;
@@ -100,8 +100,6 @@ pub struct Files {
     message: Option<(Status, String)>,
     shown_big: usize,
     shown_groups: usize,
-    /// The other file search is reading a drive, so this one waits: one drive search at a time.
-    held: bool,
 }
 
 impl Default for Files {
@@ -123,7 +121,6 @@ impl Default for Files {
             message: None,
             shown_big: PAGE,
             shown_groups: PAGE,
-            held: false,
         }
     }
 }
@@ -141,6 +138,35 @@ fn split(path: &str) -> (&str, &str) {
         Some(at) => (&path[at + 1..], if at <= 2 { &path[..at + 1] } else { &path[..at] }),
         None => (path, ""),
     }
+}
+
+/// A drive with how full it is, and the button that searches it. True when that was clicked.
+fn drive_card(ui: &mut Ui, v: &Volume, may: bool) -> bool {
+    let mut note = format!("{}, {} free of {}", v.file_system, size_text(v.free), size_text(v.total));
+    if v.windows {
+        note = format!("{note}. Windows runs from it.");
+    }
+    ui::panel(ui, |ui| {
+        ui.horizontal(|ui| {
+            ui.spacing_mut().item_spacing.x = 14.0;
+            let (rect, _) = ui.allocate_exact_size(Vec2::splat(32.0), Sense::hover());
+            icons::paint(ui, Icon::Storage, rect);
+            let room = vec2(ui.available_width() - 130.0, 52.0);
+            ui.allocate_ui_with_layout(room, ui::column(), |ui| {
+                ui.spacing_mut().item_spacing.y = 2.0;
+                ui::strong(ui, &drive_name(v));
+                small(ui, &note);
+                ui::bar(ui, v.full(), fullness_color(v));
+            });
+            ui.with_layout(ui::from_far(), |ui| ui.add_enabled_ui(may, |ui| ui::primary(ui, "Search").clicked()).inner).inner
+        })
+        .inner
+    })
+}
+
+/// Red when nearly full, as File Explorer shows it.
+pub fn fullness_color(v: &Volume) -> Color32 {
+    if v.full() > 0.9 { ui::c().fail } else { ui::c().accent }
 }
 
 /// 2968956 as "2,968,956".
@@ -161,44 +187,16 @@ fn files_word(n: usize) -> String {
 }
 
 fn duration(seconds: f32) -> String {
-    if seconds < 90.0 {
-        format!("{:.0} seconds", seconds.max(1.0))
+    if seconds < 1.5 {
+        "1 second".to_owned()
+    } else if seconds < 90.0 {
+        format!("{seconds:.0} seconds")
     } else {
         format!("{:.0} minutes", seconds / 60.0)
     }
 }
 
 impl Files {
-    /// The app that looks for `find`: the biggest files, or repeated ones.
-    pub fn new(find: Find) -> Self {
-        let find = FIND.iter().position(|(_, f)| *f == find).unwrap_or(0);
-        Self { find, view: (FIND[find].1 == Find::Repeated) as usize, ..Self::default() }
-    }
-
-    pub fn find(&self) -> Find {
-        FIND[self.find].1
-    }
-
-    pub fn name(&self) -> &'static str {
-        match self.find() {
-            Find::Big => "Big files",
-            Find::Repeated => "Repeated files",
-            Find::Both => "Big and repeated files",
-        }
-    }
-
-    pub fn icon(&self) -> Icon {
-        match self.find() {
-            Find::Repeated => Icon::AppCopies,
-            _ => Icon::AppBig,
-        }
-    }
-
-    /// Keeps this search from starting while the other one runs.
-    pub fn hold(&mut self, held: bool) {
-        self.held = held;
-    }
-
     /// A line for its tile in the launcher.
     pub fn status(&self) -> Option<String> {
         let search = self.search.as_ref()?;
@@ -223,7 +221,7 @@ impl Files {
         self.search.as_ref().is_some_and(|s| s.job.is_some())
     }
 
-    /// For the picture tour: search the Windows drive, and once it is done, choose the extra copies.
+    /// For the picture tour: search the Windows drive, and once it is done, show the copies and choose the extra ones.
     pub fn tour_step(&mut self) {
         if self.search.is_none() {
             if let Some(v) = self.volumes.iter().find(|v| v.windows).cloned() {
@@ -250,8 +248,8 @@ impl Files {
         };
         let first = if stepwise { vec![Check::Names] } else { plan.clone() };
         let job = files::start(volume.root(), options, first);
-        let (volumes, smallest, way, view) = (std::mem::take(&mut self.volumes), self.smallest, self.way, self.view);
-        *self = Self { volumes, smallest, find: self.find, way, view, ..Self::default() };
+        let (volumes, smallest, way) = (std::mem::take(&mut self.volumes), self.smallest, self.way);
+        *self = Self { volumes, smallest, find: self.find, way, ..Self::default() };
         let live = Live::default();
         self.search = Some(Search { volume, find, job: Some(job), live, found: None, plan, stepwise, settled: false });
     }
@@ -397,12 +395,9 @@ impl Files {
     pub fn show(&mut self, ui: &mut Ui, cx: &mut Cx) {
         ui::title_with(
             ui,
-            Some(self.icon()),
-            self.name(),
-            match self.find() {
-                Find::Repeated => "Finds files that are on a drive more than once. It only reads, and lets other programs go first.",
-                _ => "Finds the biggest files on a drive. It opens no file, and lets other programs go first.",
-            },
+            Some(Icon::AppSpace),
+            "Free up space",
+            "Finds the biggest files on a drive, and files that are on it more than once. It only reads, and lets other programs go first.",
         );
         if let Some((status, text)) = &self.message {
             ui::notice(ui, *status, text);
@@ -421,11 +416,30 @@ impl Files {
 
     fn choose(&mut self, ui: &mut Ui, cx: &mut Cx) {
         ui.spacing_mut().item_spacing.y = 4.0;
-        if self.held {
-            ui::notice(ui, Status::Warn, "The other file search is reading a drive. This one can start when it is done, so the drive is read by one search at a time.");
+        ui::section(ui, "Choose a drive");
+        if self.volumes.is_empty() {
+            small(ui, "No drive with files was found.");
         }
-        if FIND[self.find].1 == Find::Big {
-            small(ui, "Lists every file and shows the biggest. No file is opened, so it takes seconds to a few minutes.");
+        let mut start = None;
+        for v in &self.volumes {
+            if drive_card(ui, v, cx.busy.is_none()) {
+                start = Some(v.clone());
+            }
+        }
+        if let Some(other) = cx.busy {
+            small(ui, &format!("Waiting for {} to finish.", other.name()));
+        }
+        ui.add_space(4.0);
+        small(ui, "Nothing is written to the drive. A file is only deleted when you choose it, and then it goes to the Recycle Bin.");
+
+        ui::section(ui, "What to look for");
+        let kinds: Vec<&str> = FIND.iter().map(|(n, _)| *n).collect();
+        ui::choice(ui, &kinds, &mut self.find);
+        ui.add_space(2.0);
+        match FIND[self.find].1 {
+            Find::Big => small(ui, "Lists every file and shows the biggest. No file is opened, so it takes seconds to a few minutes."),
+            Find::Both => small(ui, "The biggest files show as soon as every file is listed. Repeated files take longer, as much as the way chosen below needs."),
+            Find::Repeated => {}
         }
         if FIND[self.find].1 != Find::Big {
             ui::section(ui, "How to find repeated files");
@@ -446,31 +460,9 @@ impl Files {
                 |ui| ui::choice(ui, &names, &mut self.smallest),
             );
         }
-        ui::section(ui, "Choose a drive");
-        if self.volumes.is_empty() {
-            small(ui, "No drive with files was found.");
-        }
-        let mut start = None;
-        for v in &self.volumes {
-            let mut note = format!("{}, {} free of {}", v.file_system, size_text(v.free), size_text(v.total));
-            if v.windows {
-                note = format!("{note}. Windows runs from it.");
-            }
-            let go = ui::setting(ui, Some(Icon::Storage), &drive_name(v), &note, 110.0, |ui| {
-                ui.add_enabled_ui(cx.busy.is_none() && !self.held, |ui| ui::primary(ui, "Search").clicked()).inner
-            });
-            if go {
-                start = Some(v.clone());
-            }
-        }
         if let Some(v) = start {
             self.start(v);
         }
-        if let Some(other) = cx.busy {
-            small(ui, &format!("Waiting for {} to finish.", other.name()));
-        }
-        ui.add_space(4.0);
-        small(ui, "Nothing is written to the drive. A file is only deleted when you choose it, and then it goes to the Recycle Bin.");
     }
 
     fn progress(&mut self, ui: &mut Ui) {
@@ -622,6 +614,12 @@ impl Files {
 
     fn results(&mut self, ui: &mut Ui) {
         ui.add_space(8.0);
+        if let Some(search) = &self.search {
+            let v = &search.volume;
+            ui::label(ui, &format!("{} free of {}", size_text(v.free), size_text(v.total)));
+            ui::bar(ui, v.full(), fullness_color(v));
+            ui.add_space(4.0);
+        }
         let big = self.big();
         let groups: Vec<usize> = (0..self.groups.len()).filter(|&g| self.left_of(&self.groups[g]).len() > 1).collect();
         let big_name = format!("Biggest files ({})", big.len());
@@ -770,7 +768,7 @@ impl Files {
                 });
                 return;
             }
-            let (rect, _) = ui.allocate_exact_size(Vec2::splat(20.0), eframe::egui::Sense::hover());
+            let (rect, _) = ui.allocate_exact_size(Vec2::splat(20.0), Sense::hover());
             ui::badge(ui, rect.center(), 18.0, Status::Pass);
             ui::label(ui, &format!("{} chosen, {}", files_word(n), size_text(total)));
             if ui::quiet(ui, None, "Clear", "").clicked() {

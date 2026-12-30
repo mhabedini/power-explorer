@@ -97,7 +97,7 @@ pub fn run(tour: Option<(&str, &[&str])>) -> Result<(), Box<dyn std::error::Erro
     };
     let window = egui::ViewportBuilder::default().with_title("Power Explorer").with_inner_size(SIZE).with_min_inner_size(vec2(460.0, 360.0)).with_always_on_top();
     let prefs = match tour {
-        Some((_, words)) => Prefs { language: if words.contains(&"fa") { Language::Farsi } else { Language::English }, theme: if words.contains(&"dark") { Theme::Dark } else { Theme::Light } },
+        Some((_, words)) => Prefs { language: Language::of_words(words), theme: if words.contains(&"dark") { Theme::Dark } else { Theme::Light } },
         None => Prefs::load(),
     };
     let folder = tour.map(|t| PathBuf::from(t.0));
@@ -211,7 +211,7 @@ fn ending(kind: &str, link: &str, stream: bool) -> &'static str {
 impl Catch {
     fn new(ctx: &egui::Context, page: Page, prefs: Prefs, tour: Option<PathBuf>) -> Self {
         let mut page = opened(page);
-        i18n::set_farsi(prefs.language == Language::Farsi);
+        i18n::set(prefs.language);
         let dark = prefs.theme.is_dark();
         ui::install(ctx, dark);
         ctx.send_viewport_cmd(ViewportCommand::SetTheme(if dark { egui::SystemTheme::Dark } else { egui::SystemTheme::Light }));

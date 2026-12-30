@@ -21,7 +21,7 @@ use crate::explorer::menu::{self, Of};
 use crate::explorer::{What, reveal};
 use crate::files::size_text;
 use crate::fluent::{self, Words, line, within};
-use crate::i18n::{self, farsi, tr};
+use crate::i18n::{self, rtl, tr};
 use crate::icons::{self, Icon};
 use crate::job::Later;
 use crate::viewer::kind::{ARCHIVED, BASES, MODELS, BOOKS, COMICS, FONTS, Kind, MAILS, SITES, LETTERS, NOVELS, PAPERS, PICTURES, RAWS, SLIDES, TEXTS};
@@ -429,7 +429,7 @@ impl Viewer {
         }
         let several = self.stage.head().filter(|h| h.pages > 1).map(|h| h.page);
         // To where one reads on.
-        let (back, on) = if farsi() { (Key::ArrowRight, Key::ArrowLeft) } else { (Key::ArrowLeft, Key::ArrowRight) };
+        let (back, on) = if rtl() { (Key::ArrowRight, Key::ArrowLeft) } else { (Key::ArrowLeft, Key::ArrowRight) };
         match () {
             _ if pages && any(&[(Modifiers::SHIFT, Key::R)]) => self.sheets.turn(false),
             _ if pages && any(&[(NONE, Key::R)]) => self.sheets.turn(true),
@@ -572,7 +572,7 @@ impl Viewer {
             let p = ui::c();
             ui::text(ui, "Install this font?", 17.0, true, p.ink);
             ui.add_space(6.0);
-            let (g, rtl) = ui::own_way_galley(ui, &name, 14.0, p.ink, ui.available_width());
+            let (g, rtl) = ui::own_way_galley(ui, &name, 14.0, false, p.ink, ui.available_width());
             let (at, _) = ui.allocate_exact_size(vec2(ui.available_width(), g.size().y), egui::Sense::hover());
             ui::draw_as_is(ui, at, (g, rtl));
             ui.add_space(6.0);
@@ -677,7 +677,7 @@ impl Viewer {
         {
             const NEAR: f32 = 110.0;
             for on in [false, true] {
-                let right = on != farsi();
+                let right = on != rtl();
                 let x = if right { rect.right() - 34.0 } else { rect.left() + 34.0 };
                 if (at.x - x).abs() > NEAR {
                     continue;
@@ -760,7 +760,7 @@ impl Viewer {
             }
             if let Some((page, pages)) = self.stage.head().map(|h| (h.page, h.pages)).filter(|h| h.1 > 1) {
                 ui.add_space(8.0);
-                let (before, after) = if farsi() { ('\u{E76C}', '\u{E76B}') } else { ('\u{E76B}', '\u{E76C}') };
+                let (before, after) = if rtl() { ('\u{E76C}', '\u{E76B}') } else { ('\u{E76B}', '\u{E76C}') };
                 if fluent::icon_button(ui, after, "The next page (Page Down)", false).clicked() {
                     self.stage.page(page + 1);
                 }
@@ -831,7 +831,7 @@ impl Viewer {
             self.texts.line_field(ui);
         }
         if self.texts.can_go_back() {
-            let sign = if farsi() { '\u{E72A}' } else { '\u{E72B}' };
+            let sign = if rtl() { '\u{E72A}' } else { '\u{E72B}' };
             if fluent::icon_button(ui, sign, "Back to where you were (Backspace)", false).clicked() {
                 self.texts.go_back();
             }
@@ -903,7 +903,7 @@ impl Viewer {
         ui.add_space(6.0);
         self.sheets.page_field(ui);
         if self.sheets.can_go_back() {
-            let sign = if farsi() { '\u{E72A}' } else { '\u{E72B}' };
+            let sign = if rtl() { '\u{E72A}' } else { '\u{E72B}' };
             if fluent::icon_button(ui, sign, "Back to where you were (Backspace)", false).clicked() {
                 self.sheets.go_back();
             }
@@ -932,10 +932,10 @@ impl Viewer {
         }
         if (pages || text) && self.files.len() > 1 {
             // Pictures have arrows at both sides for this. Here they would lie on the text.
-            if item(if farsi() { '\u{E76B}' } else { '\u{E76C}' }, "The next file") {
+            if item(if rtl() { '\u{E76B}' } else { '\u{E76C}' }, "The next file") {
                 self.step(true);
             }
-            if item(if farsi() { '\u{E76C}' } else { '\u{E76B}' }, "The file before") {
+            if item(if rtl() { '\u{E76C}' } else { '\u{E76B}' }, "The file before") {
                 self.step(false);
             }
         }
@@ -1043,7 +1043,7 @@ pub fn show_facts(ui: &mut Ui, facts: &[(&'static str, String)], first: f32) {
         let row = row.with_min_y(row.top() + 3.0);
         line(ui, ui::part(row, 0.0, first - 6.0), &Words::ours(*name), 12.5, false, p.muted);
         // Numbers and Latin names also begin at the reading side.
-        let place = ui::part(row, first, if farsi() == rtl { wide - first } else { g.size().x });
+        let place = ui::part(row, first, if i18n::rtl() == rtl { wide - first } else { g.size().x });
         ui::draw_as_is(ui, place, (g, rtl));
     }
 }

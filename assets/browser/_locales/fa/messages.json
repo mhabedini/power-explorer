@@ -1,6 +1,6 @@
 {
   "name": {
-    "message": "دانلودهای Power Explorer"
+    "message": "مدیریت دانلود Power Explorer"
   },
   "about": {
     "message": "دانلودها، لینک‌های مگنت و تورنت‌ها را به Power Explorer می‌سپارد."
@@ -18,7 +18,7 @@
     "message": "به Power Explorer وصل است"
   },
   "missing": {
-    "message": "Power Explorer پاسخ نمی‌دهد. آن را باز کنید و به دانلودها، تنظیمات، مرورگر بروید."
+    "message": "Power Explorer پاسخ نمی‌دهد. آن را باز کنید و به مدیریت دانلود، تنظیمات، مرورگر بروید."
   },
   "looking": {
     "message": "در حال جست‌وجوی Power Explorer…"

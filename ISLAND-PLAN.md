@@ -1,7 +1,11 @@
 # The Island
 
-A small live pill at the top of the screen. It shows what is going on, grows when something happens or
-when it is pointed at, and stays out of the way otherwise.
+A small live pill at the top of the screen, or anywhere else it was pulled to. It shows what is going on, grows when
+something happens or when it is pointed at, and stays out of the way otherwise.
+
+It can stand at any place on any monitor (`src/island/place.rs`). At the upper and the lower edge it is held a little,
+and only there it becomes a thin line over a window. Near the lower edge it opens upwards. It is kept as a share of
+the screen, so another resolution or scale changes nothing, and while its monitor is gone it waits on the main one.
 
 ## How it looks
 

@@ -213,7 +213,13 @@ mod tests {
         assert_eq!(look("zzqx"), ["Nothing here has that name. Search the web?: zzqx"]);
         assert!(look("s").len() == 1);
         // Before anything was opened, it is not empty either.
-        assert!(look("")[0].starts_with("Power Explorer: Music player"));
+        assert!(look("")[0].starts_with("Power Explorer: Files, Music player"), "{}", look("")[0]);
+        assert_eq!(look("wallp")[0], "Best match: Wallpapers");
+        assert_eq!(look("unpack")[0], "Best match: Archives");
+        // Each of our apps has its own word, and with it its own icon.
+        let ours: Vec<_> = DEEDS.iter().filter_map(|d| if let Do::Ours(word) = d.what { Some(crate::pages::Nav::of(word).app_icon()) } else { None }).collect();
+        let icons: std::collections::HashSet<_> = ours.iter().collect();
+        assert_eq!(icons.len(), ours.len());
         assert!(Do::ShutDown.is_grave() && !Do::Lock.is_grave());
     }
 }

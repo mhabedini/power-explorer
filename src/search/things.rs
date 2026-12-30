@@ -162,7 +162,7 @@ pub struct Deed {
     pub glyph: char,
 }
 
-pub const DEEDS: [Deed; 14] = [
+pub const DEEDS: [Deed; 18] = [
     Deed { what: Do::ShutDown, name: "Shut down the computer", also: "turn power off خاموش", glyph: '\u{E7E8}' },
     Deed { what: Do::Restart, name: "Restart the computer", also: "reboot ریستارت", glyph: '\u{E777}' },
     Deed { what: Do::Sleep, name: "Put the computer to sleep", also: "خواب", glyph: '\u{E708}' },
@@ -171,12 +171,16 @@ pub const DEEDS: [Deed; 14] = [
     Deed { what: Do::EmptyBin, name: "Empty the Recycle Bin", also: "trash delete سطل زباله", glyph: '\u{E74D}' },
     Deed { what: Do::Screenshot, name: "Take a screenshot", also: "screen shot snip capture picture عکس صفحه", glyph: '\u{E7C5}' },
     Deed { what: Do::Settings, name: "Windows Settings", also: "options control panel تنظیمات", glyph: '\u{E713}' },
+    Deed { what: Do::Ours("files"), name: "Files", also: "explorer folders فایل پوشه", glyph: '\u{E8B7}' },
     Deed { what: Do::Ours("music"), name: "Music player", also: "songs audio موزیک آهنگ", glyph: '\u{EC4F}' },
     Deed { what: Do::Ours("video"), name: "Video player", also: "films movies فیلم", glyph: '\u{E714}' },
-    Deed { what: Do::Ours("downloads"), name: "Downloads", also: "torrent download manager دانلود", glyph: '\u{E896}' },
-    Deed { what: Do::Ours("big"), name: "Big files", also: "space drive full حجیم", glyph: '\u{EDA2}' },
-    Deed { what: Do::Ours("copies"), name: "Repeated files", also: "duplicate copies تکراری", glyph: '\u{E8C8}' },
-    Deed { what: Do::Ours("check"), name: "Laptop check", also: "hardware battery test لپتاپ", glyph: '\u{E9D9}' },
+    Deed { what: Do::Ours("downloads"), name: "Download manager", also: "downloads torrent دانلود", glyph: '\u{E896}' },
+    Deed { what: Do::Ours("archives"), name: "Archives", also: "zip rar 7z unpack extract compress آرشیو فشرده", glyph: '\u{F012}' },
+    Deed { what: Do::Ours("viewer"), name: "Viewer", also: "pictures photos pdf documents عکس تصویر", glyph: '\u{E8B9}' },
+    Deed { what: Do::Ours("island"), name: "Island", also: "timer notch تایمر", glyph: '\u{E916}' },
+    Deed { what: Do::Ours("wallpaper"), name: "Wallpapers", also: "background desktop picture پس زمینه", glyph: '\u{E771}' },
+    Deed { what: Do::Ours("space"), name: "Free up space", also: "big large repeated duplicate copies files drive full clean حجیم تکراری", glyph: '\u{EDA2}' },
+    Deed { what: Do::Ours("check"), name: "PC check", also: "laptop computer hardware battery health test buy sell used لپتاپ", glyph: '\u{E9D9}' },
 ];
 
 impl Do {

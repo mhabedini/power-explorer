@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 460" width="1280" height="460" role="img" aria-label="Power Explorer. The crab of Rust climbs out of its logo, walks along the edge, slips and dangles from it by one claw.">
+<style>
+.ferris { --story: 10.5s; }
+.ferris .fly { animation: fly 5s ease-in-out infinite alternate; }
+.ferris .shell { fill: url(#r4); }
+.ferris .dark { fill: #a52b00; }
+.ferris .tooth { stroke: url(#r4); stroke-width: 2; stroke-linejoin: round; }
+.ferris .arm { fill: none; stroke: #f55008; stroke-width: 9; stroke-linecap: round; }
+.ferris .arm.hold { stroke-width: 3.2; }
+.ferris .light { fill: #fff; }
+.ferris .walk { animation: crab-walk var(--story) linear; }
+.ferris .step { animation: crab-step 170ms 2s ease-in-out 20 alternate; }
+.ferris .swing { transform-origin: 58px 33px; animation: crab-hang var(--story) linear, crab-swing 1.3s var(--story) ease-in-out infinite alternate; }
+.ferris .body { transform: rotate(22deg); animation: crab-tilt var(--story) linear, crab-follow 1.3s calc(var(--story) - 400ms) ease-in-out infinite alternate; }
+.ferris .left, .ferris .lid { visibility: hidden; }
+.ferris .left { animation: crab-seen var(--story) step-end; }
+.ferris .grip { animation: crab-grips var(--story) step-end; }
+.ferris .lid { animation: crab-inside var(--story) step-end; }
+.ferris .kick { transform-origin: 28px 6px; animation: crab-kick 420ms ease-in-out infinite alternate, crab-stride 170ms 2s ease-in-out 20 alternate; }
+.ferris .kick.late { animation-delay: -300ms, 1.83s; }
+.ferris .wave { transform-origin: 34px -4px; animation: crab-wave 850ms ease-in-out infinite alternate; }
+.ferris .snap { animation: crab-snap 430ms ease-in-out infinite alternate; }
+.ferris .snap.other { animation-name: crab-snap-other; }
+.ferris .eyes { transform-origin: 0 -3px; animation: crab-blink 4.2s infinite; }
+@keyframes crab-walk {
+  0% { transform: translate(-50.3px, 5.6px); animation-timing-function: ease-out; }
+  4.76% { transform: translate(-50.3px, -7.9px); }
+  11.43% { transform: translate(-50.3px, -7.9px); animation-timing-function: ease-in; }
+  15.24% { transform: translate(-50.3px, -20.6px); animation-timing-function: ease-out; }
+  17.14% { transform: translate(-50.3px, -17.9px); }
+  19.05% { transform: translate(-50.3px, -17.9px); animation-timing-function: linear; }
+  27.14% { transform: translate(-57px, -17.9px); animation-timing-function: ease-in-out; }
+  29.52% { transform: translate(-57px, -17.9px); animation-timing-function: linear; }
+  51.43% { transform: translate(-28.3px, -17.9px); animation-timing-function: ease-out; }
+  60% { transform: translate(-26.8px, -17.9px); animation-timing-function: cubic-bezier(.5, 0, .9, .7); }
+  63.81% { transform: translate(0px, 0px); }
+  100% { transform: translate(0px, 0px); }
+}
+@keyframes crab-hang {
+  0% { transform: rotate(-110deg); }
+  60% { transform: rotate(-110deg); animation-timing-function: cubic-bezier(.5, 0, .9, .7); }
+  63.81% { transform: rotate(-30deg); animation-timing-function: linear; }
+  65.71% { transform: rotate(6deg); animation-timing-function: ease-out; }
+  68% { transform: rotate(26deg); animation-timing-function: ease-in-out; }
+  74.67% { transform: rotate(-21deg); animation-timing-function: ease-in-out; }
+  82.29% { transform: rotate(16deg); animation-timing-function: ease-in-out; }
+  90.86% { transform: rotate(-13deg); animation-timing-function: ease-in-out; }
+  100% { transform: rotate(10deg); }
+}
+@keyframes crab-tilt {
+  0% { transform: rotate(110deg); }
+  51.43% { transform: rotate(110deg); animation-timing-function: ease-in-out; }
+  53.81% { transform: rotate(119deg); animation-timing-function: ease-in-out; }
+  56.19% { transform: rotate(102deg); animation-timing-function: ease-in-out; }
+  58.1% { transform: rotate(121deg); animation-timing-function: ease-in; }
+  60% { transform: rotate(130deg); animation-timing-function: linear; }
+  63.81% { transform: rotate(62deg); animation-timing-function: linear; }
+  65.71% { transform: rotate(42deg); animation-timing-function: ease-out; }
+  68% { transform: rotate(34deg); animation-timing-function: ease-in-out; }
+  75.62% { transform: rotate(8deg); animation-timing-function: ease-in-out; }
+  83.24% { transform: rotate(36deg); animation-timing-function: ease-in-out; }
+  90.86% { transform: rotate(11deg); animation-timing-function: ease-in-out; }
+  96.19% { transform: rotate(33deg); }
+  100% { transform: rotate(33deg); }
+}
+@keyframes crab-seen { 0% { visibility: visible; } 63.05% { visibility: hidden; } }
+@keyframes crab-grips { 0% { visibility: hidden; } 63.05% { visibility: visible; } }
+@keyframes crab-inside { 0% { visibility: visible; } 16.67% { visibility: hidden; } }
+@keyframes fly { from { transform: translateY(1px); } to { transform: translateY(-1.5px); } }
+@keyframes crab-step { from { transform: none; } to { transform: translateY(-1.1px); } }
+@keyframes crab-stride { from { transform: rotate(-13deg); } to { transform: rotate(15deg); } }
+@keyframes crab-swing { from { transform: rotate(10deg); } to { transform: rotate(-10deg); } }
+@keyframes crab-follow { from { transform: rotate(33deg); } to { transform: rotate(13deg); } }
+@keyframes crab-kick { from { transform: rotate(-9deg); } to { transform: rotate(12deg); } }
+@keyframes crab-wave { from { transform: rotate(-16deg); } to { transform: rotate(12deg); } }
+@keyframes crab-snap { from { transform: rotate(-9deg); } to { transform: rotate(5deg); } }
+@keyframes crab-snap-other { from { transform: rotate(9deg); } to { transform: rotate(-5deg); } }
+@keyframes crab-blink { 0%, 94%, 100% { transform: none; } 97% { transform: scaleY(.08); } }
+.flame { transform-origin: 32px 43px; animation: burn 190ms ease-in-out infinite alternate; }
+.flame.late { animation-delay: -90ms; animation-duration: 230ms; }
+@keyframes burn { from { transform: scaleY(.86); } to { transform: scaleY(1.13); } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+<defs>
+          <linearGradient id="r0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7C66FF"/><stop offset="1" stop-color="#3A1FC0"/></linearGradient>
+          <linearGradient id="r1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8A2E"/><stop offset="1" stop-color="#FF4B4B"/></linearGradient>
+          <linearGradient id="r2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0800F"/><stop offset="1" stop-color="#C95F06"/></linearGradient>
+          <linearGradient id="r3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF0B8"/><stop offset="1" stop-color="#FFD25E"/></linearGradient>
+        </defs>
+<rect width="1280" height="460" rx="36" fill="#ffc53d"/>
+<g fill="none" stroke="#1d1145" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(74 152) scale(6.6)"><path transform="translate(1.5 0)" d="M0 0 V-14.5 H5 a4.3 4.3 0 0 1 0 8.6 H0"/><path transform="translate(14.2 0)" d="M0 -5 a5 5 0 1 1 10 0 a5 5 0 1 1 -10 0Z"/><path transform="translate(27.8 0)" d="M0 -10 L3.4 0 L6.8 -10 L10.2 0 L13.6 -10"/><path transform="translate(45 0)" d="M0.2 -5 H10 A5 5 0 1 0 8.3 -1.3"/><path transform="translate(59.6 0)" d="M0 -10 V0 M0 -4.6 A5 5 0 0 1 5 -10"/></g><g transform="translate(74 294) scale(6.6)"><path transform="translate(1.5 0)" d="M8.3 -14.5 H0 V0 H8.3 M0 -7.3 H7.2"/><path transform="translate(13.7 0)" d="M0 -10 L8.8 0 M8.8 -10 L0 0"/><path transform="translate(26.9 0)" d="M0 -10 V5 M0 -5 a5 5 0 1 1 10 0 a5 5 0 1 1 -10 0Z"/><path transform="translate(41.5 0)" d="M0 -15 V0"/><path transform="translate(46.1 0)" d="M0 -5 a5 5 0 1 1 10 0 a5 5 0 1 1 -10 0Z"/><path transform="translate(60.7 0)" d="M0 -10 V0 M0 -4.6 A5 5 0 0 1 5 -10"/><path transform="translate(68.3 0)" d="M0.2 -5 H10 A5 5 0 1 0 8.3 -1.3"/><path transform="translate(82.9 0)" d="M0 -10 V0 M0 -4.6 A5 5 0 0 1 5 -10"/></g></g>
+<rect x="76" y="358" width="716" height="76" rx="24" fill="#fff"/>
+<svg x="92" y="373" width="46" height="46" viewBox="0 0 64 64">
+<defs><clipPath id="a1t"><rect x="2" y="2" width="60" height="60" rx="16"/></clipPath><linearGradient id="a1g0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6CC7FF"/><stop offset="1" stop-color="#1A62EE"/></linearGradient><linearGradient id="a1g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E7CFF"/><stop offset="1" stop-color="#0C3DBE"/></linearGradient></defs>
+<g clip-path="url(#a1t)"><rect width="64" height="64" fill="url(#a1g0)"/><rect x="12" y="11" width="27" height="44" rx="4.5" fill="#BFE2FF" transform="rotate(-9 25 40)"/><g transform="rotate(7 40 40)"><rect x="24" y="13" width="28" height="44" rx="4.5" fill="#fff"/><rect x="29" y="19" width="18" height="4" rx="2" fill="#5AA2F8"/><rect x="29" y="26.5" width="12" height="4" rx="2" fill="#A9D0FF"/></g>
+<path d="M0 36 H20 C26 36 26 42 32 42 H64 V64 H0Z" fill="url(#a1g1)"/><rect x="2" y="2" width="60" height="60" rx="16" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="2.4"/></g>
+</svg>
+<svg x="150" y="373" width="46" height="46" viewBox="0 0 64 64">
+<defs><clipPath id="a2t"><rect x="2" y="2" width="60" height="60" rx="16"/></clipPath><linearGradient id="a2g0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#56688A"/><stop offset="1" stop-color="#182133"/></linearGradient><linearGradient id="a2g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9BE9FF"/><stop offset="1" stop-color="#2483F2"/></linearGradient></defs>
+<g clip-path="url(#a2t)"><rect width="64" height="64" fill="url(#a2g0)"/><path d="M42 42 L66 66" stroke="#FFB02E" stroke-width="12"/><path d="M38 38 L45 45" stroke="#DCE6F5" stroke-width="8"/><circle cx="28" cy="28" r="20" fill="#fff"/><circle cx="28" cy="28" r="14" fill="url(#a2g1)"/><path d="M19.5 27 A8.6 8.6 0 0 1 26.5 19.6" fill="none" stroke="#fff" stroke-width="3.8" stroke-linecap="round"/><rect x="2" y="2" width="60" height="60" rx="16" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="2.4"/></g>
+</svg>
+<svg x="208" y="373" width="46" height="46" viewBox="0 0 64 64">
+<defs><clipPath id="a3t"><rect x="2" y="2" width="60" height="60" rx="16"/></clipPath><linearGradient id="a3g0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C8FBEF"/><stop offset="1" stop-color="#46CDBD"/></linearGradient><linearGradient id="a3g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1FA79C"/><stop offset="1" stop-color="#0B6E6A"/></linearGradient><linearGradient id="a3g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#BDEBE3"/></linearGradient></defs>
+<g clip-path="url(#a3t)"><rect width="64" height="64" fill="url(#a3g0)"/><circle cx="23" cy="22" r="8.5" fill="#FFD84F"/><path d="M0 46 L16 32 L28 43 L42 25 L64 48 V64 H0Z" fill="url(#a3g1)"/><path d="M0 52 C14 42 28 47 40 52 L40 64 H0Z" fill="#0A5653"/>
+<path d="M62 33 V62 H33Z" fill="#073E3D"/><path d="M62 33 C51 32 44 35 43.5 43 C43 51 41 58 33 62Z" fill="url(#a3g2)"/><rect x="2" y="2" width="60" height="60" rx="16" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="2.4"/></g>
+</svg>
+<svg x="266" y="373" width="46" height="46" viewBox="0 0 64 64">
+<defs><clipPath id="a4t"><rect x="2" y="2" width="60" height="60" rx="16"/></clipPath><linearGradient id="a4g0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B48CFF"/><stop offset="1" stop-color="#5620CE"/></linearGradient><linearGradient id="a4g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9C4FF"/><stop offset="1" stop-color="#B795FF"/></linearGradient></defs>
+<g clip-path="url(#a4t)"><rect width="64" height="64" fill="url(#a4g0)"/><rect width="64" height="21" fill="#241050"/><path d="M8 0 H19 L9 21 H-2Z M30 0 H41 L31 21 H20Z M52 0 H63 L53 21 H42Z" fill="url(#a4g1)"/><path d="M25 31 L45 41.5 L25 52Z" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><rect x="2" y="2" width="60" height="60" rx="16" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="2.4"/></g>
+</svg>
+<svg x="324" y="373" width="46" height="46" viewBox="0 0 64 64">
+<defs><clipPath id="a5t"><rect x="2" y="2" width="60" height="60" rx="16"/></clipPath><linearGradient id="a5g0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFA3C9"/><stop offset="1" stop-color="#E01F6C"/></linearGradient><linearGradient id="a5g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE07A"/><stop offset="1" stop-color="#FF9A2E"/></linearGradient></defs>
+<g clip-path="url(#a5t)"><rect width="64" height="64" fill="url(#a5g0)"/><circle cx="37" cy="37" r="27" fill="#2B0F2E"/><circle cx="37" cy="37" r="20" fill="none" stroke="#6A3566" stroke-width="2.2"/><path d="M37 37 L19 19 A26 26 0 0 1 28 13Z M37 37 L55 55 A26 26 0 0 1 46 61Z" fill="#fff" opacity=".22"/><circle cx="37" cy="37" r="11.5" fill="url(#a5g1)"/><circle cx="37" cy="37" r="3" fill="#2B0F2E"/><path d="M12.5 13 V32 L20 40" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12.5" cy="13" r="5" fill="#fff"/><rect x="2" y="2" width="60" height="60" rx="16" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="2.4"/></g>
+</svg>
+<svg x="382" y="373" width="46" height="46" viewBox="0 0 64 64">
+<defs><clipPath id="a6t"><rect x="2" y="2" width="60" height="60" rx="16"/></clipPath><linearGradient id="a6g0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC069"/><stop offset="1" stop-color="#F03A5F"/></linearGradient><linearGradient id="a6g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD35E"/><stop offset="1" stop-color="#FF7A3D"/></linearGradient></defs>
+<g clip-path="url(#a6t)"><rect width="64" height="64" fill="url(#a6g0)"/><rect x="8" y="12" width="48" height="24" rx="12" fill="#1B0F1E"/><circle cx="20" cy="24" r="7" fill="url(#a6g1)"/><path d="M34 22 V26 M40.5 18.5 V29.5 M47 21.5 V26.5" stroke="#fff" stroke-width="3.8" stroke-linecap="round"/><rect x="18" y="43" width="28" height="7" rx="3.5" fill="#fff" opacity=".5"/><rect x="2" y="2" width="60" height="60" rx="16" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="2.4"/></g>
+</svg>
+<svg x="440" y="373" width="46" height="46" viewBox="0 0 64 64">
+<defs><clipPath id="a7t"><rect x="2" y="2" width="60" height="60" rx="16"/></clipPath><linearGradient id="a7g0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8CEB6B"/><stop offset="1" stop-color="#0F9A55"/></linearGradient></defs>
+<g clip-path="url(#a7t)"><rect width="64" height="64" fill="url(#a7g0)"/><path d="M24 13 a4 4 0 0 1 4 -4 H36 a4 4 0 0 1 4 4 V24 H48.5 a2.5 2.5 0 0 1 1.8 4.2 L33.8 44.5 a2.5 2.5 0 0 1 -3.6 0 L13.7 28.2 A2.5 2.5 0 0 1 15.5 24 H24Z" fill="#fff"/><path d="M0 45 H13 C19 45 18 52.5 24 52.5 H40 C46 52.5 45 45 51 45 H64 V64 H0Z" fill="#075E37"/><rect x="2" y="2" width="60" height="60" rx="16" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="2.4"/></g>
+</svg>
+<svg x="498" y="373" width="46" height="46" viewBox="0 0 64 64">
+<defs><clipPath id="a8t"><rect x="2" y="2" width="60" height="60" rx="16"/></clipPath><linearGradient id="a8g0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB733"/><stop offset="1" stop-color="#E97A08"/></linearGradient><linearGradient id="a8g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE391"/><stop offset="1" stop-color="#FFC845"/></linearGradient><linearGradient id="a8g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF7A4A"/><stop offset="1" stop-color="#D9341F"/></linearGradient></defs>
+<g clip-path="url(#a8t)"><rect width="64" height="64" fill="url(#a8g0)"/><rect x="0" y="0" width="64" height="23" fill="url(#a8g1)"/><rect x="0" y="23" width="64" height="3.5" fill="#B35A00"/><path d="M24 0 H40 V39 L36 35.5 L32 39 L28 35.5 L24 39Z" fill="url(#a8g2)"/><path d="M24 23 H40 V26.5 H24Z" fill="#A32214"/><rect x="21" y="45.5" width="22" height="7.5" rx="3.75" fill="#8E4300"/><rect x="2" y="2" width="60" height="60" rx="16" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="2.4"/></g>
+</svg>
+<svg x="556" y="373" width="46" height="46" viewBox="0 0 64 64">
+<defs><clipPath id="a9t"><rect x="2" y="2" width="60" height="60" rx="16"/></clipPath><linearGradient id="a9g0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1C2C8C"/><stop offset="1" stop-color="#1C2C8C"/></linearGradient><linearGradient id="a9g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1C2C8C"/><stop offset="0.5" stop-color="#8A4FE0"/><stop offset="1" stop-color="#FFA37B"/></linearGradient><linearGradient id="a9g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C04FC4"/><stop offset="1" stop-color="#5A2AA8"/></linearGradient></defs>
+<g clip-path="url(#a9t)"><rect width="64" height="64" fill="url(#a9g0)"/><rect width="64" height="64" fill="url(#a9g1)"/><circle cx="44" cy="19" r="8" fill="#FFF3CF"/><path d="M0 40 C14 24 26 30 36 38 C46 45 54 36 64 30 V64 H0Z" fill="url(#a9g2)"/><path d="M0 52 C10 42 22 40 34 47 C46 54 56 48 64 44 V64 H0Z" fill="#2A1670"/><rect x="13" y="48" width="38" height="9" rx="4.5" fill="#fff"/><circle cx="21" cy="52.5" r="2.6" fill="#2F8CF5"/><circle cx="32" cy="52.5" r="2.6" fill="#FF7A3D"/><circle cx="43" cy="52.5" r="2.6" fill="#24B866"/><rect x="2" y="2" width="60" height="60" rx="16" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="2.4"/></g>
+</svg>
+<svg x="614" y="373" width="46" height="46" viewBox="0 0 64 64">
+<defs><clipPath id="a10t"><rect x="2" y="2" width="60" height="60" rx="16"/></clipPath><linearGradient id="a10g0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF9F4F"/><stop offset="1" stop-color="#E2460E"/></linearGradient></defs>
+<g clip-path="url(#a10t)"><rect width="64" height="64" fill="url(#a10g0)"/><rect x="9.5" y="9.5" width="22" height="45" rx="5" fill="#fff"/><rect x="35.5" y="38.5" width="19" height="16" rx="4.5" fill="#FFE0B8"/><rect x="35.5" y="9.5" width="19" height="25" rx="4.5" fill="#9E2A04" fill-opacity=".55"/><path d="M45 12.6 Q46.3 20.7 53.4 22 Q46.3 23.3 45 31.4 Q43.7 23.3 36.6 22 Q43.7 20.7 45 12.6Z" fill="#fff"/><rect x="2" y="2" width="60" height="60" rx="16" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="2.4"/></g>
+</svg>
+<svg x="672" y="373" width="46" height="46" viewBox="0 0 64 64">
+<defs><clipPath id="a12t"><rect x="2" y="2" width="60" height="60" rx="16"/></clipPath><linearGradient id="a12g0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6AD2FF"/><stop offset="1" stop-color="#0C5DC2"/></linearGradient><linearGradient id="a12g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#B9D3EC"/></linearGradient></defs>
+<g clip-path="url(#a12t)"><rect width="64" height="64" fill="url(#a12g0)"/><rect x="11" y="11" width="42" height="33" rx="5" fill="#0A2C5E"/><rect x="15" y="15" width="34" height="25" rx="2" fill="#F4FBFF"/><path d="M24 27.5 L30 33.5 L41 21.5" stroke="#12A150" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M5 47 H59 a7 7 0 0 1 -7 7 H12 a7 7 0 0 1 -7 -7Z" fill="url(#a12g1)"/><rect x="2" y="2" width="60" height="60" rx="16" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="2.4"/></g>
+</svg>
+<svg class="ferris" x="800" y="14" width="450" height="416" viewBox="2 -16 106 98" overflow="visible">
+        <defs><linearGradient id="r4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a1c"/><stop offset="1" stop-color="#f03c00"/></linearGradient></defs>
+        <g class="fly">
+        <g class="flame"><path d="M14 43 H27 C28 51 24 54 20.5 61.5 C17 54 13 51 14 43Z" fill="url(#r1)"/><path d="M17 43 H24 C24.5 48 22.5 50 20.5 54 C18.5 50 16.5 48 17 43Z" fill="#FFF0A8"/></g>
+        <g class="flame late"><path d="M37 43 H50 C51 51 47 54 43.5 61.5 C40 54 36 51 37 43Z" fill="url(#r1)"/><path d="M40 43 H47 C47.5 48 45.5 50 43.5 54 C41.5 50 39.5 48 40 43Z" fill="#FFF0A8"/></g>
+        <rect x="13" y="38" width="15" height="7.5" rx="2.5" fill="url(#r0)"/><rect x="36" y="38" width="15" height="7.5" rx="2.5" fill="url(#r0)"/>
+        <path d="M9 13 a6 6 0 0 1 6 -6 H24 a5 5 0 0 1 3.6 1.5 L30.5 11.5 H49 a6 6 0 0 1 6 6 V34 H9Z" fill="url(#r2)"/>
+        <g class="swing"><path class="shell grip" transform="translate(61.5 34) rotate(-78) scale(.4)" d="M1 3C15 -2 19 -18 8 -31C8 -23 4 -17 -2 -13L-3 3Z"/></g>
+        <rect x="6.5" y="16.5" width="51" height="24.5" rx="6.5" fill="url(#r3)"/>
+        <g class="walk"><g class="step"><g class="swing">
+          <path class="arm hold grip" d="M61.5 34Q69.5 37 67 50.5"/>
+          <g transform="translate(67 49.5)"><g class="body"><g transform="scale(.34) translate(35 9)">
+            <g transform="scale(-1 1)"><path class="kick dark" d="M26 8L45 13Q48 15 47 18L41 40L38 21L22 17Z"/></g><path class="kick dark late" d="M26 8L45 13Q48 15 47 18L41 40L38 21L22 17Z"/>
+            <g class="left" transform="scale(-1 1)"><g class="wave"><path d="M34 -4Q50 -4 53 -20" class="arm"/><g transform="translate(53.5 -20) rotate(14)"><path class="shell snap" d="M-1 3C-15 -1 -20 -20 -7 -35C-8 -24 -4 -17 2 -13L3 3Z"/><path class="shell snap other" d="M1 3C15 -2 19 -18 8 -31C8 -23 4 -17 -2 -13L-3 3Z"/></g></g></g>
+            <g class="wave"><path d="M34 -4Q50 -4 53 -20" class="arm"/><g transform="translate(53.5 -20) rotate(14)"><path class="shell snap" d="M-1 3C-15 -1 -20 -20 -7 -35C-8 -24 -4 -17 2 -13L3 3Z"/><path class="shell snap other" d="M1 3C15 -2 19 -18 8 -31C8 -23 4 -17 -2 -13L-3 3Z"/></g></g>
+            <path d="M-41 4Q0 34 41 4Z" class="dark"/>
+            <g transform="scale(-1 1)"><path class="kick shell late" d="M30 0L57 5Q61 7 60 11L51 38L50 17L32 14Z"/></g><path class="kick shell" d="M30 0L57 5Q61 7 60 11L51 38L50 17L32 14Z"/>
+            <path class="shell tooth" d="M-43 4L-50 -0.3 L-42.1 -3.3L-47.8 -8.7 L-39.3 -10.2L-43.6 -16.5 L-34.8 -16.6L-37.4 -23.4 L-28.8 -22L-29.6 -29.1 L-21.5 -26.3L-20.5 -33.4 L-13.3 -29.3L-10.5 -36.1 L-4.5 -30.8L0 -36.9 L4.5 -30.8L10.5 -36.1 L13.3 -29.3L20.5 -33.4 L21.5 -26.3L29.6 -29.1 L28.8 -22L37.4 -23.4 L34.8 -16.6L43.6 -16.5 L39.3 -10.2L47.8 -8.7 L42.1 -3.3L50 -0.3 L43 4Q26 17 0 17Q-26 17 -43 4Z"/>
+            <g class="eyes"><ellipse cx="-10" cy="-3" rx="6.4" ry="8"/><ellipse cx="10" cy="-3" rx="6.4" ry="8"/><ellipse class="light" cx="-12.2" cy="-6.5" rx="2.5" ry="3.5"/><ellipse class="light" cx="7.8" cy="-6.5" rx="2.5" ry="3.5"/></g>
+            <path d="M-5.5 8.5H5.5C5 13.5 -5 13.5 -5.5 8.5Z" fill="#1d0a05"/>
+          </g></g></g>
+          <path class="shell grip" transform="translate(61.5 34) rotate(-78) scale(.4)" d="M-1 3C-15 -1 -20 -20 -7 -35C-8 -24 -4 -17 2 -13L3 3Z"/>
+        </g></g></g>
+        <rect class="lid" x="6.5" y="16.5" width="51" height="24.5" rx="6.5" fill="url(#r3)"/>
+        </g>
+      </svg>
+</svg>

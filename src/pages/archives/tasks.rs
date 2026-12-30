@@ -73,14 +73,14 @@ fn result_text(report: &Report) -> String {
     if report.renamed > 0 {
         parts.push(tr(&format!("{} renamed for Windows", report.renamed)));
     }
-    parts.join(if i18n::farsi() { "، " } else { ", " })
+    parts.join(i18n::comma())
 }
 
 /// "3:12 left" and the speed.
 pub fn pace(row: &Row) -> String {
     let speed = row.speed.map(|s| tr(&format!("{}/s", size_text(s as u64))));
     let left = row.left.map(|l| tr(&format!("{} left", clock(l as f64))));
-    [speed, left].into_iter().flatten().collect::<Vec<_>>().join(if i18n::farsi() { "، " } else { ", " })
+    [speed, left].into_iter().flatten().collect::<Vec<_>>().join(i18n::comma())
 }
 
 /// Pause or go on, and stop. Gives where they begin.

@@ -275,7 +275,7 @@ fn panes_are_pulled_in_both_languages() {
     let mut hand = Hand::new(&folder);
     crate::explorer::settings::change(|s| (s.side, s.preview) = (true, true));
     for farsi in [false, true] {
-        crate::i18n::set_farsi(farsi);
+        crate::i18n::set(if farsi { crate::prefs::Language::Farsi } else { crate::prefs::Language::English });
         hand.frame(Vec::new(), NONE);
         // From the side where a line begins.
         let at = |x: f32, y: f32| pos2(if farsi { 1100.0 - x } else { x }, y);
@@ -302,7 +302,7 @@ fn panes_are_pulled_in_both_languages() {
         }
         assert_eq!([SIDE.now(), PREVIEW.now(), bars::SEARCH.now()], [230.0, 300.0, 230.0]);
     }
-    crate::i18n::set_farsi(false);
+    crate::i18n::set(crate::prefs::Language::English);
 }
 
 /// All in one, as the columns are the same in every folder.

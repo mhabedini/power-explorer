@@ -137,7 +137,7 @@ impl Page for Body {
             }
             match i {
                 SWOLLEN => f.fail("The case is bulging, which usually means a swollen battery. That is a fire risk."),
-                BIOS => f.fail("The BIOS has a password. Do not buy it unless the seller can remove it in front of you."),
+                BIOS => f.fail("The BIOS has a password. It has to be removed before the computer changes hands."),
                 _ => f.warn(format!("{} has a problem.", item.0)),
             }
         }

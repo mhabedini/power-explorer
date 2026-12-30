@@ -2,6 +2,8 @@
 name = "windows-toolbox"
 version = "0.1.0"
 edition = "2024"
+# With the permission for 7-Zip that stands in README.md, under "Licence".
+license = "GPL-3.0-only"
 description = "Laptop check, file tools and media player for Windows"
 
 [dependencies]

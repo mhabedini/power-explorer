@@ -1,4 +1,4 @@
-//! The launcher: the laptop at the top, then a card for each app that shows what is going on in it,
+//! The launcher: the computer at the top, then a card for each app that shows what is going on in it,
 //! and below them the films that were stopped half way.
 
 use super::*;
@@ -31,16 +31,13 @@ impl App {
         }
         fluent::page(ui, "launcher", 1160.0, |ui| {
             ui.spacing_mut().item_spacing.y = GAP;
-            self.this_laptop(ui, commands);
+            self.this_computer(ui, commands);
             self.search_field(ui, commands);
             let width = ui.available_width();
-            // Four columns. The laptop check, the music and the films take two each.
-            let column = (width - 3.0 * GAP) / 4.0;
-            let wide = 2.0 * column + GAP;
+            let wide = (width - GAP) / 2.0;
             let (first, _) = ui.allocate_exact_size(vec2(width, HEIGHT), Sense::hover());
             self.check_card(ui, ui::part(first, 0.0, wide), commands);
-            self.big_card(ui, ui::part(first, wide + GAP, column), commands);
-            self.copies_card(ui, ui::part(first, wide + column + 2.0 * GAP, column), commands);
+            self.space_card(ui, ui::part(first, wide + GAP, wide), commands);
             let (second, _) = ui.allocate_exact_size(vec2(width, HEIGHT), Sense::hover());
             self.music_card(ui, ui::part(second, 0.0, wide), commands);
             self.video_card(ui, ui::part(second, wide + GAP, wide), commands);
@@ -128,7 +125,7 @@ impl App {
             _ if waiting > 0 => format!("{waiting} waiting"),
             _ => "Files and torrents, at full speed".into(),
         };
-        let app = Tile { nav: Nav::Downloads, icon: Icon::AppDownloads, name: "Downloads", note: Words::Ours(note), live: !running.is_empty() };
+        let app = Tile { nav: Nav::Downloads, icon: Icon::AppDownloads, name: "Download manager", note: Words::Ours(note), live: !running.is_empty() };
         if open_card(ui, rect, &app).clicked() {
             commands.push(Command::Go(app.nav));
         }
@@ -144,7 +141,7 @@ impl App {
         }
         if running.is_empty() {
             let row = Rect::from_min_max(pos2(inner.left(), inner.bottom() - 36.0), inner.max);
-            within(ui, row, if i18n::farsi() { egui::Layout::right_to_left(egui::Align::Center) } else { egui::Layout::left_to_right(egui::Align::Center) }, |ui| {
+            within(ui, row, if i18n::rtl() { egui::Layout::right_to_left(egui::Align::Center) } else { egui::Layout::left_to_right(egui::Align::Center) }, |ui| {
                 if ui::secondary(ui, "Add a download").clicked() {
                     if tray::may(&tray::Ask::ShowDownloads) {
                         self.downloads.lock().offer(ui.ctx(), tray::Handed::default());
@@ -186,7 +183,7 @@ impl App {
     }
 
     fn viewer_card(&mut self, ui: &mut Ui, rect: Rect, commands: &mut Vec<Command>) {
-        let app = Tile { nav: Nav::Viewer, icon: Icon::AppViewer, name: "Viewer", note: Words::ours("Photos, PDFs, Office files and books"), live: false };
+        let app = Tile { nav: Nav::Viewer, icon: Icon::AppViewer, name: "Viewer", note: Words::ours("Photos, PDFs, Office, books"), live: false };
         if open_card(ui, rect, &app).clicked() {
             commands.push(Command::Go(app.nav));
         }
@@ -200,8 +197,8 @@ impl App {
         });
     }
 
-    /// The laptop's name and parts, as at the top of Windows' own Settings, and the way there.
-    fn this_laptop(&mut self, ui: &mut Ui, commands: &mut Vec<Command>) {
+    /// The computer's name and parts, as at the top of Windows' own Settings, and the way there.
+    fn this_computer(&mut self, ui: &mut Ui, commands: &mut Vec<Command>) {
         let p = ui::c();
         let (rect, _) = ui.allocate_exact_size(vec2(ui.available_width(), 64.0), Sense::hover());
         icons::paint(ui, Icon::Laptop, Rect::from_center_size(ui::part(rect, 0.0, 78.0).center(), vec2(78.0, 50.0)));
@@ -211,7 +208,7 @@ impl App {
                 let memory = crate::probe::specs::ram_size(s.fitted_ram());
                 (Words::Name(s.title()), Words::Ours(format!("{}, {} memory, {}", s.cpu, memory, gpus)))
             }
-            None => (Words::ours("Reading this laptop"), Words::ours("The first checks have started by themselves.")),
+            None => (Words::ours("Reading this computer"), Words::ours("The first checks have started by themselves.")),
         };
         let text = ui::part(rect, 94.0, rect.width() - 94.0 - 290.0);
         line(ui, text.with_min_y(rect.top() + 7.0), &name, 22.0, true, p.ink);
@@ -228,14 +225,16 @@ impl App {
 
     fn check_card(&mut self, ui: &mut Ui, rect: Rect, commands: &mut Vec<Command>) {
         let p = ui::c();
-        let (done, total) = (self.results.done(), Results::total());
+        // Before the question is answered it is about the computer of the user, as the first checks run by themselves.
+        let purpose = self.purpose.unwrap_or(Purpose::Mine);
+        let (done, total) = self.results.progress(purpose);
         let pending = self.pending();
         let live = !pending.is_empty();
         let app = Tile {
             nav: Nav::Overview,
             icon: Icon::AppCheck,
-            name: "Laptop check",
-            note: Words::ours(if live { "Checking…" } else { "Before you buy a used laptop" }),
+            name: "PC check",
+            note: Words::ours(if live { "Checking…" } else { "Your computer, or one to buy or sell" }),
             live,
         };
         let response = open_card(ui, rect, &app);
@@ -244,12 +243,13 @@ impl App {
         // One mark for each check, in the colour of what it found.
         let caption = inner.with_min_y(rect.top() + 88.0);
         line(ui, caption, &Words::Ours(format!("{done} of {total} checked")), 13.0, false, p.ink);
-        let count = |s| self.results.with_status(s).count();
+        let count = |s| self.results.seen(purpose, s).count();
         let (bad, warn) = (count(Status::Fail), count(Status::Warn));
         let found = match (bad, warn) {
             (0, 0) if done > 0 => "Fine so far".to_owned(),
             (0, 0) => String::new(),
-            (0, n) => format!("{n} worth discussing"),
+            (0, n) if purpose == Purpose::Buying => format!("{n} worth discussing"),
+            (0, n) => format!("{n} worth knowing"),
             (n, _) => format!("{n} with problems"),
         };
         let color = if bad > 0 { p.fail } else if warn > 0 { p.warn } else { p.pass };
@@ -257,7 +257,7 @@ impl App {
         let gap = 4.0;
         let each = (inner.width() - gap * (total - 1) as f32) / total as f32;
         let track = Rect::from_min_size(pos2(inner.left(), rect.top() + 114.0), vec2(inner.width(), 6.0));
-        for (i, id) in TestId::all().enumerate() {
+        for (i, id) in TestId::all().filter(|id| purpose.needs(*id)).enumerate() {
             let color = match self.results.status(id) {
                 Some(status) => ui::status_color(status),
                 None if pending.contains(&id) => p.accent,
@@ -272,14 +272,16 @@ impl App {
 
         let row = Rect::from_min_max(pos2(inner.left(), inner.bottom() - 32.0), inner.max);
         let mut started = false;
-        within(ui, row, if i18n::farsi() { egui::Layout::right_to_left(egui::Align::Center) } else { egui::Layout::left_to_right(egui::Align::Center) }, |ui| {
-            if done == total {
-                if ui::primary(ui, "See the report").clicked() {
-                    commands.push(Command::Go(Nav::Report));
-                    started = true;
-                }
-            } else if ui::primary(ui, if self.guide.is_some() { "Continue the guided check" } else { "Start the guided check" }).clicked() {
-                commands.push(Command::StartGuide);
+        within(ui, row, if i18n::rtl() { egui::Layout::right_to_left(egui::Align::Center) } else { egui::Layout::left_to_right(egui::Align::Center) }, |ui| {
+            let (text, command) = match self.purpose {
+                None => ("Choose what to check", Command::Go(Nav::Overview)),
+                Some(_) if done == total => ("See the report", Command::Go(Nav::Report)),
+                Some(_) if self.guide.is_some() => ("Continue the guided check", Command::StartGuide),
+                Some(Purpose::Mine) => ("Go on with the check", Command::Go(Nav::Overview)),
+                Some(_) => ("Start the guided check", Command::StartGuide),
+            };
+            if ui::primary(ui, text).clicked() {
+                commands.push(command);
                 started = true;
             }
         });
@@ -288,56 +290,39 @@ impl App {
         }
     }
 
-    /// The biggest files, and how full each drive is.
-    fn big_card(&mut self, ui: &mut Ui, rect: Rect, commands: &mut Vec<Command>) {
+    /// How full each drive is, and beside it what the last search found in extra copies, or a picture of the idea.
+    fn space_card(&mut self, ui: &mut Ui, rect: Rect, commands: &mut Vec<Command>) {
         let p = ui::c();
         let app = Tile {
-            nav: Nav::BigFiles,
-            icon: Icon::AppBig,
-            name: "Big files",
-            note: Words::Ours(self.big.status().unwrap_or_else(|| "What fills a drive".into())),
-            live: self.big.running(),
+            nav: Nav::Space,
+            icon: Icon::AppSpace,
+            name: "Free up space",
+            note: Words::Ours(self.space.status().unwrap_or_else(|| "Big and repeated files".into())),
+            live: self.space.running(),
         };
         if open_card(ui, rect, &app).clicked() {
             commands.push(Command::Go(app.nav));
         }
         let inner = rect.shrink(PAD);
+        let half = (inner.width() - 32.0) * 0.6;
         for (i, v) in self.drives.get().iter().take(3).enumerate() {
             let top = rect.top() + 84.0 + i as f32 * 37.0;
-            let row = Rect::from_min_size(pos2(inner.left(), top), vec2(inner.width(), 20.0));
+            let row = ui::part(Rect::from_min_size(pos2(inner.left(), top), vec2(inner.width(), 20.0)), 0.0, half);
             line(ui, ui::part(row, 0.0, 40.0), &Words::Name(i18n::whole(&format!("{}:", v.letter))), 13.0, true, p.ink);
             line_far(ui, row, &Words::Ours(format!("{} free", size_text(v.free))), 12.5, false, p.muted);
-            // Red when nearly full, as Explorer shows it.
-            let full = 1.0 - v.free as f32 / v.total.max(1) as f32;
-            let color = if full > 0.9 { p.fail } else { p.accent };
-            let bar = Rect::from_min_size(pos2(inner.left(), top + 22.0), vec2(inner.width(), 5.0));
+            let bar = Rect::from_min_size(pos2(row.left(), top + 22.0), vec2(row.width(), 5.0));
             ui.painter().rect_filled(bar, 2.5, p.ink.gamma_multiply(0.12));
-            ui.painter().rect_filled(ui::filled(bar, bar.width() * full), 2.5, color);
+            ui.painter().rect_filled(ui::filled(bar, bar.width() * v.full()), 2.5, crate::pages::files::fullness_color(v));
         }
-    }
-
-    /// The repeated files, and what the last search found, or a picture of the idea.
-    fn copies_card(&mut self, ui: &mut Ui, rect: Rect, commands: &mut Vec<Command>) {
-        let p = ui::c();
-        let app = Tile {
-            nav: Nav::Repeated,
-            icon: Icon::AppCopies,
-            name: "Repeated files",
-            note: Words::Ours(self.copies.status().unwrap_or_else(|| "Extra copies".into())),
-            live: self.copies.running(),
-        };
-        if open_card(ui, rect, &app).clicked() {
-            commands.push(Command::Go(app.nav));
-        }
-        let inner = rect.shrink(PAD);
-        if let Some((bytes, sets)) = self.copies.extra() {
-            line(ui, inner.with_min_y(rect.top() + 100.0), &Words::Ours(size_text(bytes)), 28.0, true, p.ink);
-            line(ui, inner.with_min_y(rect.top() + 140.0), &Words::Ours(format!("in extra copies of {sets} files")), 13.0, false, p.muted);
+        let side = ui::part(inner, half + 32.0, inner.width() - half - 32.0);
+        if let Some((bytes, sets)) = self.space.extra() {
+            line(ui, side.with_min_y(rect.top() + 100.0), &Words::Ours(size_text(bytes)), 28.0, true, p.ink);
+            line(ui, side.with_min_y(rect.top() + 140.0), &Words::Ours(format!("in extra copies of {sets} files")), 13.0, false, p.muted);
             return;
         }
         // The same page three times over.
-        let tint = Color32::from_rgb(0x12, 0x9A, 0x92);
-        let middle = pos2(inner.center().x, rect.top() + 138.0);
+        let tint = Color32::from_rgb(0xE8, 0x6A, 0x1E);
+        let middle = pos2(side.center().x, rect.top() + 138.0);
         for (i, shift) in [-34.0, 0.0, 34.0].into_iter().enumerate() {
             let sheet = Rect::from_center_size(middle + vec2(shift, 0.0), vec2(66.0, 84.0));
             fluent::shadow(ui, sheet.shrink(6.0), 6.0);
@@ -369,7 +354,7 @@ impl App {
             let size = side / 128.0;
             let x = ui::part(rect, rect.width() - PAD - 180.0 * size, side).center().x;
             let sleeve = Rect::from_center_size(pos2(x, y), Vec2::splat(side));
-            let way = if i18n::farsi() { -1.0 } else { 1.0 };
+            let way = if i18n::rtl() { -1.0 } else { 1.0 };
             let disc = sleeve.center() + vec2(52.0 * size * way, 0.0);
             let tint = Color32::from_rgb(0xD6, 0x33, 0x8A);
             fluent::shadow(ui, Rect::from_center_size(disc, Vec2::splat(104.0 * size)), 52.0 * size);
@@ -451,7 +436,7 @@ impl App {
             let response = open_card(ui, rect, &app);
             // Three frames of a film, one behind the other.
             let tint = Color32::from_rgb(0x6B, 0x45, 0xD6);
-            let way = if i18n::farsi() { -1.0 } else { 1.0 };
+            let way = if i18n::rtl() { -1.0 } else { 1.0 };
             let size = if rect.width() < 520.0 { 0.84 } else { 1.0 };
             let y = if size < 1.0 { rect.bottom() - PAD - 42.0 } else { rect.center().y };
             let middle = pos2(ui::part(rect, rect.width() - PAD - 196.0 * size, 168.0 * size).center().x, y);
@@ -481,7 +466,7 @@ impl App {
         let ctx = ui.ctx().clone();
         let inner = rect.shrink(PAD);
         let row = Rect::from_min_max(pos2(inner.left(), inner.bottom() - 32.0), inner.max);
-        let near = if i18n::farsi() { egui::Layout::right_to_left(egui::Align::Center) } else { egui::Layout::left_to_right(egui::Align::Center) };
+        let near = if i18n::rtl() { egui::Layout::right_to_left(egui::Align::Center) } else { egui::Layout::left_to_right(egui::Align::Center) };
         let picked = within(ui, row, near, |ui| ui::secondary(ui, "Open files").clicked());
         if picked {
             if let Some(player) = self.player_at(nav)

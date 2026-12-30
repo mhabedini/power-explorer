@@ -328,7 +328,7 @@ impl Downloads {
         let main = ui::part(area, wide, area.width() - wide);
         within(ui, side.shrink2(vec2(10.0, 0.0)).with_min_y(area.top() + 4.0), ui::column(), |ui| self.sidebar(ui, &view));
 
-        let main = main.with_max_x(main.right() - if i18n::farsi() { 0.0 } else { 16.0 }).with_min_x(main.left() + if i18n::farsi() { 16.0 } else { 0.0 });
+        let main = main.with_max_x(main.right() - if i18n::rtl() { 0.0 } else { 16.0 }).with_min_x(main.left() + if i18n::rtl() { 16.0 } else { 0.0 });
         let bar = Rect::from_min_size(main.min, vec2(main.width(), 44.0));
         within(ui, bar, near_row(), |ui| self.toolbar(ui, &view));
         let foot = Rect::from_min_max(pos2(main.left(), main.bottom() - FOOT), main.max);
@@ -636,7 +636,7 @@ impl Downloads {
             let text = ui::part(cell, 0.0, (width - if on { ui::SORT_MARK } else { 0.0 }).max(0.0)).with_min_y(rect.top() + 8.0);
             let at = line(ui, text, &Words::ours(column.name()), 12.5, on, if on { p.ink } else { p.muted });
             if let Some((_, down)) = sorted {
-                let x = if i18n::farsi() { at.left() - 13.0 } else { at.right() + 13.0 };
+                let x = if i18n::rtl() { at.left() - 13.0 } else { at.right() + 13.0 };
                 ui::sort_mark(ui.painter(), pos2(x, at.center().y), 12.5, down);
             }
             if response.has_focus() {
@@ -762,7 +762,7 @@ impl Downloads {
             match column {
                 Column::Name => {
                     let spot = Rect::from_center_size(ui::part(cell, 0.0, 22.0).center(), Vec2::splat(28.0));
-                    let arrow = if folded { if i18n::farsi() { '\u{E76B}' } else { '\u{E76C}' } } else { '\u{E70D}' };
+                    let arrow = if folded { if i18n::rtl() { '\u{E76B}' } else { '\u{E76C}' } } else { '\u{E70D}' };
                     fold = fluent::icon_at(ui, spot, response.id.with("fold"), arrow, if folded { "Show the downloads of this group" } else { "Hide the downloads of this group" }).clicked();
                     ui::glyph(ui, ui::part(cell, 24.0, 24.0).center(), '\u{F12B}', 18.0, p.accent);
                     let words = ui::part(cell, 58.0, cell.width() - 62.0);
@@ -1195,7 +1195,7 @@ fn make_torrent(folder: bool) {
 
 /// A row that begins at the reading side.
 pub fn near_row() -> egui::Layout {
-    if i18n::farsi() { egui::Layout::right_to_left(egui::Align::Center) } else { egui::Layout::left_to_right(egui::Align::Center) }
+    if i18n::rtl() { egui::Layout::right_to_left(egui::Align::Center) } else { egui::Layout::left_to_right(egui::Align::Center) }
 }
 
 fn color_of(state: State) -> Color32 {

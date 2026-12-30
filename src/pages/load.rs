@@ -184,7 +184,7 @@ fn draw(ui: &mut Ui, snapshot: &Snapshot) {
             }
             rows.push(("Temperature", match l.celsius() {
                 Some(c) => format!("{c:.0} °C at most"),
-                None => "Not shared by this laptop".into(),
+                None => "Not shared by this computer".into(),
             }));
             ui::rows(ui, rows);
         }

@@ -46,6 +46,8 @@ pub enum Ask {
     /// A download is complete: its name, and where it is.
     Done(crate::downloads::ended::Said),
     NewWindow,
+    /// What is new in the next version.
+    Update,
     /// One of the apps, by the word that opens it.
     Open(String),
     PauseAll,
@@ -589,7 +591,7 @@ fn menu(window: HWND) {
         let _ = GetCursorPos(&mut at);
         // Otherwise it would not close when the user clicks elsewhere.
         let _ = SetForegroundWindow(window);
-        let way = if i18n::farsi() { TPM_LAYOUTRTL | TPM_RIGHTALIGN } else { TPM_LEFTALIGN };
+        let way = if i18n::rtl() { TPM_LAYOUTRTL | TPM_RIGHTALIGN } else { TPM_LEFTALIGN };
         let chosen = TrackPopupMenuEx(menu, (TPM_RETURNCMD | TPM_NONOTIFY | TPM_BOTTOMALIGN | way).0, at.x, at.y, window, None);
         let _ = DestroyMenu(menu);
         if let Some((_, _, what)) = items.into_iter().find(|i| i.0 == chosen.0 as usize) {

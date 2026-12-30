@@ -133,10 +133,10 @@ impl Ownership {
             f.fail(format!("Still joined to the company network {who}. Ask for proof of sale."));
         }
         if self.mdm.is_some() {
-            f.fail("A company can control or wipe this laptop remotely.");
+            f.fail("A company can control or wipe this computer remotely.");
         }
         if self.antitheft {
-            f.fail("The Absolute anti-theft agent is running. The registered owner can lock this laptop.");
+            f.fail("The Absolute anti-theft agent is running. The registered owner can lock this computer.");
         }
         if self.serial_missing {
             f.warn("The serial number is missing, which can mean a replaced motherboard.");

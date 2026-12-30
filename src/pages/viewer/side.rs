@@ -3,7 +3,7 @@
 use super::choose::turned_size;
 use super::sheets::{Seen, Sheets, piece};
 use crate::fluent::{self, Words, within};
-use crate::i18n::{self, farsi, tr};
+use crate::i18n::{self, rtl, tr};
 use crate::ui;
 use crate::viewer::pdf::{Chapter, Lead, Plan};
 use crate::widths::Pane;
@@ -204,7 +204,7 @@ impl Sheets {
                 let deep = f32::from(one.deep.min(8)) * 12.0;
                 if has_parts(&plan.chapters, *n) {
                     let arrow = ui::part(place, deep, 24.0);
-                    let sign = if self.side.unfolded.contains(n) { '\u{E70D}' } else if farsi() { '\u{E76B}' } else { '\u{E76C}' };
+                    let sign = if self.side.unfolded.contains(n) { '\u{E70D}' } else if rtl() { '\u{E76B}' } else { '\u{E76C}' };
                     ui::glyph(ui, arrow.center(), sign, 9.0, p.muted);
                     let turn = ui.interact(arrow, response.id.with("fold"), Sense::click());
                     let hint = if self.side.unfolded.contains(n) { "Hide its parts" } else { "Show its parts" };

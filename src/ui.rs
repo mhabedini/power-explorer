@@ -1,10 +1,11 @@
 //! Theme and the widgets that every page shares, after the look of Windows 11 Settings.
 //!
 //! Text goes through these functions, which translate it and lay it out in the right direction.
-//! In Farsi the whole window is mirrored: "near" is the side where reading starts.
+//! In Farsi and Arabic the whole window is mirrored: "near" is the side where reading starts.
 
 use crate::viewer::reading::Ground;
-use crate::i18n::{self, farsi, tr};
+use crate::i18n::{self, rtl, tr};
+use crate::prefs::Language;
 use crate::icons::{self, Icon};
 use crate::model::{Status, TestId};
 use eframe::egui::{
@@ -295,7 +296,7 @@ pub fn color_fields(ui: &mut Ui) {
     ui.spacing_mut().scroll.fade.strength = 0.0;
 }
 
-/// For Farsi, in every weight. Built in, because Windows does not have it. SIL Open Font License,
+/// For Farsi and Arabic, in every weight. Built in, because Windows does not have it. SIL Open Font License,
 /// see assets/fonts/OFL.txt.
 pub const VAZIRMATN: &[u8] = include_bytes!("../assets/fonts/Vazirmatn.ttf");
 
@@ -304,15 +305,19 @@ fn fonts() -> FontDefinitions {
     let fallback = fonts.families[&FontFamily::Proportional].clone();
     let folder = std::env::var("SystemRoot").unwrap_or_else(|_| r"C:\Windows".into()) + r"\Fonts\";
     // Windows' own fonts, read from the machine. egui's built-in fonts stand in if missing.
-    // A piece of Farsi must come from one font, or its letters would not join, so in Farsi
-    // Vazirmatn goes first. In English it only writes the name of the other language.
+    // A piece of Farsi or Arabic must come from one font, or its letters would not join, so there
+    // Vazirmatn goes first. In the other languages it only writes names.
     const OWN: &str = "";
     let text = [("text", "SegUIVar.ttf", 400.0), ("farsi", OWN, 400.0), ("plain", "segoeui.ttf", 0.0)];
     let strong = [("strong", "SegUIVar.ttf", 600.0), ("farsi bold", OWN, 650.0), ("bold", "seguisb.ttf", 0.0)];
     let icons = [("fluent", "SegoeIcons.ttf", 0.0), ("mdl2", "segmdl2.ttf", 0.0)];
     // For code. Consolas stands in where the newer one is not installed.
     let code = [("code", "CascadiaMono.ttf", 400.0), ("code plain", "consola.ttf", 0.0), ("farsi", OWN, 400.0), ("plain", "segoeui.ttf", 0.0)];
-    let skip = if farsi() { 1 } else { 0 };
+    let skip = if rtl() { 1 } else { 0 };
+    let own = own_script();
+    if let Some(i) = own {
+        NEEDED.fetch_or(1 << i, Relaxed);
+    }
     for (family, files) in [
         (FontFamily::Proportional, &text[skip..]),
         (semibold(), &strong[skip..]),
@@ -334,6 +339,20 @@ fn fonts() -> FontDefinitions {
             fonts.font_data.insert(name.into(), Arc::new(data));
             names.push(name.to_owned());
         }
+        // The script of the language goes before the others: Chinese and Japanese draw some of the same signs in
+        // different ways.
+        if let Some(i) = own.filter(|_| family != glyphs()) {
+            if family == semibold() && let Some(bytes) = script(SCRIPTS.len() + i, BOLD[i], &folder) {
+                let mut data = FontData::from_static(bytes);
+                // The newer Windows has all weights for Hindi in one file, where bold is the second.
+                if bytes.starts_with(b"ttcf") && SCRIPTS[i].0 == "indian" {
+                    data.index = 1;
+                }
+                fonts.font_data.insert("own bold".into(), Arc::new(data));
+                names.push("own bold".into());
+            }
+            names.push(SCRIPTS[i].0.to_owned());
+        }
         names.extend(fallback.clone());
         fonts.families.insert(family, names);
     }
@@ -342,7 +361,10 @@ fn fonts() -> FontDefinitions {
         let Some(bytes) = script(i, files, &folder) else { continue };
         fonts.font_data.insert((*name).into(), Arc::new(FontData::from_static(bytes)));
         for family in [FontFamily::Proportional, semibold(), FontFamily::Monospace] {
-            fonts.families.entry(family).or_default().push((*name).to_owned());
+            let names = fonts.families.entry(family).or_default();
+            if !names.iter().any(|n| n == name) {
+                names.push((*name).to_owned());
+            }
         }
     }
     fonts
@@ -365,6 +387,20 @@ const SCRIPTS: [Script; 9] = [
     ("signs", &["seguisym.ttf"], &[(0x2070, 0x2BFF), (0x1D400, 0x1D7FF), (0x1F100, 0x1F1FF)]),
 ];
 
+/// The heavier fonts of the first of them, for headings in these languages.
+const BOLD: [&[&str]; 4] = [&["YuGothB.ttc", "meiryob.ttc"], &["msyhbd.ttc", "msjhbd.ttc"], &["malgunbd.ttf"], &["NirmalaB.ttf", "Nirmala.ttc"]];
+
+/// The place among them of the script that the language in use is written in.
+fn own_script() -> Option<usize> {
+    match i18n::chosen() {
+        Language::Japanese => Some(0),
+        Language::Chinese => Some(1),
+        Language::Korean => Some(2),
+        Language::Hindi => Some(3),
+        _ => None,
+    }
+}
+
 static NEEDED: AtomicU32 = AtomicU32::new(0);
 
 /// Takes in the fonts that a text needs. They are there from the next picture on, which is asked for.
@@ -386,7 +422,7 @@ pub fn need(ctx: &egui::Context, text: &str) {
 
 /// The font of a script, as Windows has it in memory for all programs. It stays for as long as the program runs.
 fn script(i: usize, files: &[&str], folder: &str) -> Option<&'static [u8]> {
-    static KEPT: [OnceLock<Option<&'static [u8]>>; SCRIPTS.len()] = [const { OnceLock::new() }; SCRIPTS.len()];
+    static KEPT: [OnceLock<Option<&'static [u8]>>; SCRIPTS.len() + BOLD.len()] = [const { OnceLock::new() }; SCRIPTS.len() + BOLD.len()];
     *KEPT[i].get_or_init(|| files.iter().find_map(|f| crate::win::map_file(std::path::Path::new(&format!("{folder}{f}")))))
 }
 
@@ -394,7 +430,7 @@ fn script(i: usize, files: &[&str], folder: &str) -> Option<&'static [u8]> {
 
 /// The side where reading starts, for columns.
 pub fn near() -> Align {
-    if farsi() { Align::Max } else { Align::Min }
+    if rtl() { Align::Max } else { Align::Min }
 }
 
 /// A column whose contents start at the reading side. Rows inside it follow.
@@ -404,16 +440,16 @@ pub fn column() -> Layout {
 
 /// A row that starts at the far side, for buttons at the end of a line.
 pub fn from_near() -> Layout {
-    if farsi() { Layout::right_to_left(Align::Center) } else { Layout::left_to_right(Align::Center) }
+    if rtl() { Layout::right_to_left(Align::Center) } else { Layout::left_to_right(Align::Center) }
 }
 
 pub fn from_far() -> Layout {
-    if farsi() { Layout::left_to_right(Align::Center) } else { Layout::right_to_left(Align::Center) }
+    if rtl() { Layout::left_to_right(Align::Center) } else { Layout::right_to_left(Align::Center) }
 }
 
 /// A part of `rect` that begins `start` points from the reading side.
 pub fn part(rect: Rect, start: f32, width: f32) -> Rect {
-    let left = if farsi() { rect.right() - start - width } else { rect.left() + start };
+    let left = if rtl() { rect.right() - start - width } else { rect.left() + start };
     Rect::from_min_size(pos2(left, rect.top()), vec2(width, rect.height()))
 }
 
@@ -435,7 +471,7 @@ fn galley(ui: &Ui, text: &str, size: f32, strong: bool, color: Color32, width: f
 
 /// Draws laid-out text so that it fills `rect` from the reading side.
 fn draw(ui: &Ui, rect: Rect, g: Arc<Galley>) {
-    let at = if farsi() { rect.right_top() } else { rect.left_top() };
+    let at = if rtl() { rect.right_top() } else { rect.left_top() };
     ui.painter().galley(at, g, c().ink);
 }
 
@@ -448,7 +484,7 @@ pub fn centered(ui: &Ui, at: Pos2, text: &str, size: f32, strong: bool, color: C
 /// The same in several lines where it is wider than `width`.
 pub fn centered_in(ui: &Ui, at: Pos2, text: &str, size: f32, color: Color32, width: f32) {
     let mut g = Arc::unwrap_or_clone(galley(ui, text, size, false, color, width));
-    let middle = if farsi() { -g.size().x / 2.0 } else { g.size().x / 2.0 };
+    let middle = if rtl() { -g.size().x / 2.0 } else { g.size().x / 2.0 };
     for row in &mut g.rows {
         row.pos.x += middle - row.rect().center().x;
     }
@@ -470,15 +506,15 @@ fn text_within(ui: &mut Ui, text: &str, size: f32, strong: bool, color: Color32,
 /// Laid out as it is, never translated: names of files, songs and folders, and subtitles. Right to
 /// left in Farsi, or when the text itself is written that way. The bool says which.
 pub fn as_is_galley(ui: &Ui, text: &str, size: f32, strong: bool, color: Color32, width: f32) -> (Arc<Galley>, bool) {
-    let rtl = farsi() || i18n::is_rtl(text);
+    let rtl = rtl() || i18n::is_rtl(text);
     (i18n::layout_way(ui.painter(), text, font(size, strong), color, width, rtl), rtl)
 }
 
 /// As [`as_is_galley`], but the direction is that of the text alone, whatever the language of the program: for what
 /// people write to each other.
-pub fn own_way_galley(ui: &Ui, text: &str, size: f32, color: Color32, width: f32) -> (Arc<Galley>, bool) {
+pub fn own_way_galley(ui: &Ui, text: &str, size: f32, strong: bool, color: Color32, width: f32) -> (Arc<Galley>, bool) {
     let rtl = i18n::is_rtl(text);
-    (i18n::layout_way(ui.painter(), text, font(size, false), color, width, rtl), rtl)
+    (i18n::layout_way(ui.painter(), text, font(size, strong), color, width, rtl), rtl)
 }
 
 /// Draws an [`as_is_galley`] inside `rect`, from its reading side.
@@ -709,7 +745,7 @@ pub fn link_card(ui: &mut Ui, icon: Icon, title: &str, note: &str, mark: Mark) -
     let (rect, response) = card_row(ui, Some(icon), title, note, 92.0, Sense::click());
     response.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, tr(title)));
     let end = part(rect, rect.width() - 34.0, 20.0).center();
-    glyph(ui, end, if farsi() { '\u{E76B}' } else { '\u{E76C}' }, 11.0, c().muted);
+    glyph(ui, end, if rtl() { '\u{E76B}' } else { '\u{E76C}' }, 11.0, c().muted);
     paint_mark(ui, part(rect, rect.width() - 76.0, 20.0).center(), mark);
     response.on_hover_cursor(CursorIcon::PointingHand)
 }
@@ -1276,7 +1312,7 @@ pub fn floating_hint(ui: &Ui, at: Pos2, text: &str, opacity: f32) {
     let mut p = ui.painter().clone();
     p.set_opacity(opacity);
     p.rect_filled(rect.expand2(vec2(18.0, 11.0)), 8.0, Color32::from_black_alpha(215));
-    p.galley(if farsi() { rect.right_top() } else { rect.left_top() }, g, Color32::WHITE);
+    p.galley(if rtl() { rect.right_top() } else { rect.left_top() }, g, Color32::WHITE);
 }
 
 // --- Grids ---

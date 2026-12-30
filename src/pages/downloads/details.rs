@@ -73,7 +73,7 @@ impl Details {
         let names: &[&str] = if row.torrent { &TORRENT } else { &LINK };
         self.tab = self.tab.min(names.len() - 1);
         let top = Rect::from_min_size(rect.min + vec2(8.0, 2.0), vec2(rect.width() - 56.0, 40.0));
-        let top = if i18n::farsi() { top.translate(vec2(40.0, 0.0)) } else { top };
+        let top = if i18n::rtl() { top.translate(vec2(40.0, 0.0)) } else { top };
         within(ui, top, near_row(), |ui| fluent::tabs(ui, names, &mut self.tab));
         let cross = Rect::from_center_size(ui::part(rect, rect.width() - 40.0, 32.0).with_max_y(rect.top() + 44.0).center(), Vec2::splat(32.0));
         if fluent::icon_at(ui, cross, ui.scope_id().with("close details"), '\u{E711}', "Close the details").clicked() {

@@ -162,7 +162,7 @@ impl Page for Touchscreen {
         );
         if self.supported == 0 {
             ui::panel(ui, |ui| {
-                ui::label(ui, "Windows sees no touchscreen on this laptop.");
+                ui::label(ui, "Windows sees no touchscreen on this computer.");
                 small(ui, "If the advert promised one, it is broken or has no driver. Mark it as a problem.");
             });
             return;
@@ -182,7 +182,7 @@ impl Page for Touchscreen {
         if self.supported == 0 && !self.judged {
             self.judged = true;
             if cx.results.status(TestId::Touchscreen).is_none() {
-                let outcome = Outcome::new(Status::Skipped, "This laptop has no touchscreen.");
+                let outcome = Outcome::new(Status::Skipped, "This computer has no touchscreen.");
                 cx.results.set(TestId::Touchscreen, outcome);
             }
         }

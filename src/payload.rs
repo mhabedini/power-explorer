@@ -1,6 +1,7 @@
 //! The files that go with the program: the libraries of FFmpeg and 7-Zip, and their licences. An
-//! installed program has them in two folders beside it, and our own library for File Explorer right beside it. The setup is
-//! one file, so there they are packed and joined to the end of the program, where Windows does not mind them.
+//! installed program has them in two folders beside it. Right beside it are our own library for File Explorer, the licences
+//! of what is compiled in, and that of the program itself. The setup is one file, so there they are packed and joined to the
+//! end of the program, where Windows does not mind them.
 
 use crate::archives::seven;
 use crate::explorer::in_windows::LIBRARY;
@@ -21,19 +22,23 @@ const SEVEN: &str = seven::FOLDER;
 const SEVEN_FILES: [&str; 3] = ["7z.dll", "7z.sfx", SEVEN_LICENCE];
 /// Both licences have the same name in their folders.
 const SEVEN_LICENCE: &str = "7zip-LICENSE.txt";
+/// The licences of the crates in the program, written by `src/licences.rs`.
+pub const OTHERS: &str = "third-party-licences.txt";
+/// The licence of the program itself, put together by `build.rs`. FFmpeg's has the usual name.
+pub const OWN: &str = "PowerExplorer-LICENSE.txt";
 
 /// Where a file of the payload belongs, from the folder of the program.
 pub fn home(name: &str) -> PathBuf {
     match name {
         SEVEN_LICENCE => Path::new(SEVEN).join(LICENCE),
         n if SEVEN_FILES.contains(&n) => Path::new(SEVEN).join(n),
-        LIBRARY => LIBRARY.into(),
+        LIBRARY | OTHERS | OWN => name.into(),
         n => Path::new(FOLDER).join(n),
     }
 }
 
 fn names() -> impl Iterator<Item = &'static str> {
-    FILES.into_iter().chain([LICENCE]).chain(SEVEN_FILES).chain([LIBRARY])
+    FILES.into_iter().chain([LICENCE]).chain(SEVEN_FILES).chain([LIBRARY, OTHERS, OWN])
 }
 const MARK: &[u8; 16] = b"ToolboxPayload 1";
 /// The mark, and the lengths of the program, of the list and of what is packed.
@@ -165,7 +170,7 @@ pub fn pack(to: &Path) -> Result<()> {
     join(&exe, &files, to)
 }
 
-fn join(exe: &Path, files: &[(String, Vec<u8>)], to: &Path) -> Result<()> {
+pub fn join(exe: &Path, files: &[(String, Vec<u8>)], to: &Path) -> Result<()> {
     let program = std::fs::read(exe)?;
     let list = serde_json::to_vec(&files.iter().map(|(n, b)| Item::of(n, b)).collect::<Vec<_>>())?;
     let packed = shrink(&files.iter().map(|(_, b)| b.as_slice()).collect::<Vec<_>>().concat())?;
@@ -244,8 +249,9 @@ pub fn installed_in(program: &Path) -> Vec<PathBuf> {
     let all = |folder: &str| std::fs::read_dir(program.join(folder)).into_iter().flatten().flatten().map(|e| e.path());
     let mut found: Vec<PathBuf> = all(FOLDER).filter(|p| ours(p, &["av", "sw"], &[".dll", ".new"])).collect();
     found.extend(all(SEVEN).filter(|p| ours(p, &["7z", "license"], &[".dll", ".sfx", ".new"])));
-    let own = program.join(LIBRARY);
-    found.extend([own.with_extension("new"), own].into_iter().filter(|p| p.is_file()));
+    for own in [LIBRARY, OTHERS, OWN].map(|name| program.join(name)) {
+        found.extend([own.with_extension("new"), own].into_iter().filter(|p| p.is_file()));
+    }
     found
 }
 

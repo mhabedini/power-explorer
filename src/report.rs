@@ -1,48 +1,70 @@
 //! The saved report: one HTML file with no outside parts, readable on any phone.
 
-use crate::i18n::{digits, farsi, tr};
-use crate::model::{Results, Status, TestId, Verdict};
+use crate::i18n::{chosen, numerals, rtl, tr};
+use crate::model::{Purpose, Results, Status, TestId, Verdict};
 use crate::probe::specs::Specs;
 use crate::ui::status_word;
 use std::fmt::Write;
 use std::path::PathBuf;
 use windows::Win32::System::SystemInformation::GetLocalTime;
 
-pub fn verdict_text(results: &Results) -> (&'static str, String) {
-    let count = |s| results.with_status(s).count();
+/// What the result means for this purpose: a headline, and a sentence below it.
+pub fn verdict_text(results: &Results, purpose: Purpose) -> (&'static str, String) {
+    let count = |s| results.seen(purpose, s).count();
     let (fail, warn) = (count(Status::Fail), count(Status::Warn));
-    let left = Results::total() - results.done();
+    let (done, total) = results.progress(purpose);
+    let left = total - done;
     // Whole sentences for one and for many, because other languages do not build them from parts.
     let say = |n: usize, one: &str, many: &str| if n == 1 { one.to_owned() } else { many.replace("{}", &n.to_string()) };
-    match results.verdict() {
-        Verdict::WalkAway => (
-            "Do not buy it as it is",
-            "It has a fault that is costly or impossible to repair.".into(),
-        ),
-        Verdict::Unfinished => {
+    match (results.verdict(purpose), purpose) {
+        (Verdict::WalkAway, Purpose::Mine) => ("Something needs attention", say(fail, "1 part has a problem.", "{} parts have a problem.")),
+        (Verdict::WalkAway, Purpose::Buying) => ("Do not buy it as it is", "It has a fault that is costly or impossible to repair.".into()),
+        // The buyer reads this too, in the report.
+        (Verdict::WalkAway, Purpose::Selling) => ("It has a serious fault", "It is costly or impossible to repair, and a buyer has to know of it.".into()),
+        (Verdict::Unfinished, _) => {
             let mut text = say(left, "1 check to go.", "{} checks to go.");
             if fail + warn > 0 {
                 text.push(' ');
-                text += &say(fail + warn, "1 thing to discuss so far.", "{} things to discuss so far.");
+                text += &match purpose {
+                    Purpose::Buying => say(fail + warn, "1 thing to discuss so far.", "{} things to discuss so far."),
+                    _ => say(fail + warn, "1 thing to know so far.", "{} things to know so far."),
+                };
             }
             ("Not finished yet", text)
         }
-        Verdict::Negotiate => (
-            "Agree on the price first",
-            say(fail + warn, "It works, with 1 point to discuss.", "It works, with {} points to discuss."),
-        ),
-        Verdict::Good => match count(Status::Skipped) {
-            0 => ("Good to buy", "Nothing wrong was found.".into()),
-            n => (
-                "Nothing wrong found",
-                say(
-                    n,
-                    "1 check was skipped or is not on this laptop. Make sure that is right.",
-                    "{} checks were skipped or are not on this laptop. Make sure that is right.",
+        (Verdict::Negotiate, Purpose::Mine) => ("Healthy, with something to know", say(warn, "1 thing to keep an eye on.", "{} things to keep an eye on.")),
+        (Verdict::Negotiate, Purpose::Buying) => {
+            ("Agree on the price first", say(fail + warn, "It works, with 1 point to discuss.", "It works, with {} points to discuss."))
+        }
+        (Verdict::Negotiate, Purpose::Selling) => {
+            ("It works, with something to know", say(fail + warn, "1 point that a buyer has to know of.", "{} points that a buyer has to know of."))
+        }
+        (Verdict::Good, _) => {
+            let open = TestId::all().filter(|id| purpose.needs(*id) && results.open.contains_key(id)).count();
+            match (count(Status::Skipped), open, purpose) {
+                (0, 0, Purpose::Mine) => ("Your computer is healthy", "Nothing wrong was found.".into()),
+                (0, 0, Purpose::Buying) => ("Good to buy", "Nothing wrong was found.".into()),
+                (0, 0, Purpose::Selling) => ("In good condition", "Nothing wrong was found.".into()),
+                (0, n, _) => (
+                    "Nothing wrong found",
+                    say(n, "1 check could not tell by itself. Look at it yourself.", "{} checks could not tell by themselves. Look at them yourself."),
                 ),
-            ),
-        },
+                (n, ..) => (
+                    "Nothing wrong found",
+                    say(
+                        n,
+                        "1 check was skipped or is not on this computer. Make sure that is right.",
+                        "{} checks were skipped or are not on this computer. Make sure that is right.",
+                    ),
+                ),
+            }
+        }
     }
+}
+
+/// The checks that the report lists: for the user's own computer those that ran by themselves, and what else was tried.
+pub fn listed(results: &Results, purpose: Purpose) -> impl Iterator<Item = TestId> {
+    TestId::all().filter(move |id| purpose.needs(*id) || purpose.counts(*id) && results.status(*id).is_some())
 }
 
 fn escape(text: &str) -> String {
@@ -54,18 +76,20 @@ fn shown(text: &str) -> String {
     escape(&tr(text))
 }
 
-pub fn html(results: &Results, specs: Option<&Specs>, when: &str) -> String {
-    let (headline, reason) = verdict_text(results);
-    let tone = match results.verdict() {
+/// A report for a buyer goes to strangers, so it has no serial numbers. All that was found stays in it.
+pub fn html(results: &Results, purpose: Purpose, specs: Option<&Specs>, when: &str) -> String {
+    let (headline, reason) = verdict_text(results, purpose);
+    let open = purpose != Purpose::Selling;
+    let tone = match results.verdict(purpose) {
         Verdict::WalkAway => "fail",
         Verdict::Negotiate => "warn",
         Verdict::Good => "pass",
         Verdict::Unfinished => "skip",
     };
-    let model = specs.map(Specs::title).unwrap_or_else(|| "Laptop".into());
+    let model = specs.map(Specs::title).unwrap_or_else(|| "Computer".into());
     let serial = specs.map(|s| s.serial.as_str()).unwrap_or_default();
     let mut body = String::new();
-    for id in TestId::all() {
+    for id in listed(results, purpose) {
         let Some(o) = results.outcomes.get(&id) else {
             let _ = write!(
                 body,
@@ -94,7 +118,7 @@ pub fn html(results: &Results, specs: Option<&Specs>, when: &str) -> String {
         }
         if !o.details.is_empty() {
             body.push_str("<table>");
-            for (k, v) in &o.details {
+            for (k, v) in o.details.iter().filter(|(k, _)| open || id != TestId::Specs || k != "Serial number") {
                 let _ = write!(body, "<tr><th>{}</th><td>{}</td></tr>", shown(k), shown(v));
             }
             body.push_str("</table>");
@@ -125,23 +149,27 @@ footer{{color:#566763;font-size:14px;margin-top:24px}}
 {body}
 <footer>{footer}</footer>
 </main></body></html>"#,
-        font = if farsi() { font() } else { String::new() },
-        lang = if farsi() { "fa" } else { "en" },
-        dir = if farsi() { "rtl" } else { "ltr" },
+        font = if rtl() { font() } else { String::new() },
+        lang = chosen().code(),
+        dir = if rtl() { "rtl" } else { "ltr" },
         title = shown(&format!("Power Explorer report: {model}")),
-        meta = shown(&format!(
-            "Serial {}. Checked on {}.",
-            if serial.is_empty() { "not set" } else { serial },
-            if farsi() { digits(when) } else { when.to_owned() },
-        )),
+        meta = shown(&if open {
+            format!("Serial {}. Checked on {}.", if serial.is_empty() { "not set" } else { serial }, numerals(when))
+        } else {
+            format!("Checked on {}.", numerals(when))
+        }),
         model = shown(&model),
         headline = tr(headline),
         reason = shown(&reason),
-        footer = tr("Made by Power Explorer. Contains the serial numbers of this laptop and its drives, so share it with care."),
+        footer = tr(if open {
+            "Made by Power Explorer. Contains the serial numbers of this computer and its drives, so share it with care."
+        } else {
+            "Made by Power Explorer. The serial number was left out."
+        }),
     )
 }
 
-/// The Farsi font goes into the page, so that it looks the same on the seller's phone.
+/// The font of Farsi and Arabic goes into the page, so that it looks the same on the seller's phone.
 fn font() -> String {
     const SIGNS: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
     let mut text = String::with_capacity(crate::ui::VAZIRMATN.len() * 4 / 3 + 200);
@@ -162,10 +190,10 @@ pub fn now() -> String {
 }
 
 /// Saves in Documents, in a folder of its own.
-pub fn save(results: &Results, specs: Option<&Specs>) -> Result<PathBuf, String> {
+pub fn save(results: &Results, purpose: Purpose, specs: Option<&Specs>) -> Result<PathBuf, String> {
     let when = now();
-    let page = html(results, specs, &when);
-    let model = specs.map(Specs::title).unwrap_or_else(|| "Laptop".into());
+    let page = html(results, purpose, specs, &when);
+    let model = specs.map(Specs::title).unwrap_or_else(|| "Computer".into());
     let folder = crate::places::reports().ok_or("No folder to save in.")?;
     let path = folder.join(format!("{} {}.html", safe_name(&model), when.replace(':', "-")));
     std::fs::create_dir_all(&folder)
@@ -181,7 +209,7 @@ fn safe_name(text: &str) -> String {
         .take(60)
         .collect();
     let clean = clean.trim().to_owned();
-    if clean.is_empty() { "Laptop".into() } else { clean }
+    if clean.is_empty() { "Computer".into() } else { clean }
 }
 
 #[cfg(test)]
@@ -190,13 +218,26 @@ mod tests {
     use crate::model::Outcome;
 
     #[test]
-    fn text_from_the_laptop_cannot_inject_html() {
+    fn text_from_the_computer_cannot_inject_html() {
         let mut r = Results::default();
         r.set(TestId::Camera, Outcome::new(Status::Warn, "<script>x</script>").detail("A&B", "\"q\""));
         r.notes.insert(TestId::Camera, "<b>bold</b>".into());
-        let page = html(&r, None, "today");
+        let page = html(&r, Purpose::Buying, None, "today");
         assert!(!page.contains("<script>") && !page.contains("<b>"));
         assert!(page.contains("&lt;script&gt;") && page.contains("A&amp;B"));
+    }
+
+    #[test]
+    fn a_report_for_a_buyer_has_no_serial_number_but_every_fault() {
+        let specs = Specs { serial: "SN-4711".into(), ..Default::default() };
+        let mut r = Results::default();
+        r.set(TestId::Specs, Outcome::new(Status::Pass, "").detail("Serial number", "SN-4711").detail("Memory", "16 GB"));
+        r.set(TestId::Memory, Outcome::new(Status::Fail, "It has errors."));
+        let page = |purpose| html(&r, purpose, Some(&specs), "today");
+        assert!(page(Purpose::Mine).contains("SN-4711") && page(Purpose::Buying).contains("SN-4711"));
+        let sold = page(Purpose::Selling);
+        assert!(!sold.contains("SN-4711") && sold.contains("16 GB") && sold.contains("It has errors.") && sold.contains("It has a serious fault"));
+        assert!(!page(Purpose::Mine).contains("buy"));
     }
 
     #[test]
@@ -205,14 +246,14 @@ mod tests {
         for id in TestId::all() {
             r.set(id, Outcome::new(Status::Skipped, ""));
         }
-        let (headline, reason) = verdict_text(&r);
-        assert_ne!(headline, "Good to buy");
-        assert!(reason.contains("18 checks were skipped"));
+        let of = |purpose| verdict_text(&r, purpose);
+        assert!(Purpose::ALL.iter().all(|p| of(*p).0 == "Nothing wrong found"));
+        assert!(of(Purpose::Buying).1.contains("18 checks were skipped"));
     }
 
     #[test]
     fn unfinished_checks_are_listed() {
-        let page = html(&Results::default(), None, "today");
+        let page = html(&Results::default(), Purpose::Buying, None, "today");
         assert_eq!(page.matches("Not done").count(), Results::total());
         assert!(page.contains("18 checks to go."));
     }
@@ -220,6 +261,6 @@ mod tests {
     #[test]
     fn file_names_are_safe() {
         assert_eq!(safe_name("HP 15\" / x360: A"), "HP 15- - x360- A");
-        assert_eq!(safe_name("  "), "Laptop");
+        assert_eq!(safe_name("  "), "Computer");
     }
 }

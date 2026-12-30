@@ -107,7 +107,7 @@ impl Gate {
     fn aim(&self, at: &POINTL, effect: *mut DROPEFFECT) -> Option<Target> {
         let thing = self.thing.borrow();
         let what = thing.as_ref().map(offers).unwrap_or_default();
-        let over = face::target(&what, window::on_stage(at.x, at.y));
+        let over = face::target(&what, window::on_stage(at.x, at.y), window::stand());
         // The file itself stays where it is.
         let shown = match over {
             Some(_) => DROPEFFECT_LINK,

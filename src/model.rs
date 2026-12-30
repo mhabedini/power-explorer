@@ -171,6 +171,37 @@ pub struct Results {
     pub by_hand: BTreeSet<TestId>,
 }
 
+/// Whose computer is checked, and why. It changes what counts and what is said, not how a check works.
+#[derive(Clone, Copy, PartialEq, Eq, Debug, Serialize, Deserialize)]
+pub enum Purpose {
+    /// The user's own: is it healthy? What runs by itself is enough.
+    Mine,
+    Buying,
+    Selling,
+}
+
+impl Purpose {
+    pub const ALL: [Purpose; 3] = [Purpose::Mine, Purpose::Buying, Purpose::Selling];
+
+    pub fn name(self) -> &'static str {
+        match self {
+            Purpose::Mine => "My computer",
+            Purpose::Buying => "One I want to buy",
+            Purpose::Selling => "One I want to sell",
+        }
+    }
+
+    /// Whether the result waits for this check.
+    pub fn needs(self, id: TestId) -> bool {
+        self != Purpose::Mine || self.counts(id) && !TestId::HANDS_ON.contains(&id)
+    }
+
+    /// Whether what this check found is part of the result. That a company looks after the user's own computer is no fault of it.
+    pub fn counts(self, id: TestId) -> bool {
+        self != Purpose::Mine || id != TestId::Ownership
+    }
+}
+
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Verdict {
     Unfinished,
@@ -220,16 +251,25 @@ impl Results {
         self.by_hand.remove(&id);
     }
 
-    pub fn done(&self) -> usize {
-        self.outcomes.len()
-    }
-
     pub fn total() -> usize {
         TestId::all().count()
     }
 
     pub fn with_status(&self, status: Status) -> impl Iterator<Item = (TestId, &Outcome)> {
         self.outcomes.iter().filter(move |(_, o)| o.status == status).map(|(id, o)| (*id, o))
+    }
+
+    /// The same, of the checks that count for this purpose.
+    pub fn seen(&self, purpose: Purpose, status: Status) -> impl Iterator<Item = (TestId, &Outcome)> {
+        self.with_status(status).filter(move |(id, _)| purpose.counts(*id))
+    }
+
+    /// How many of the checks that are needed are done, and how many there are. On the user's own computer one that could not
+    /// tell by itself is done too: the page asks to look at it.
+    pub fn progress(&self, purpose: Purpose) -> (usize, usize) {
+        let settled = |id: &TestId| self.outcomes.contains_key(id) || purpose == Purpose::Mine && self.open.contains_key(id);
+        let needed = || TestId::all().filter(|id| purpose.needs(*id));
+        (needed().filter(settled).count(), needed().count())
     }
 
     /// Parts whose failure is expensive to repair or cannot be repaired at all.
@@ -240,14 +280,15 @@ impl Results {
         )
     }
 
-    pub fn verdict(&self) -> Verdict {
-        // A serious fault is worth saying at once, even with checks left to do.
-        if self.with_status(Status::Fail).any(|(id, _)| Self::is_dealbreaker(id)) {
+    pub fn verdict(&self, purpose: Purpose) -> Verdict {
+        let (done, total) = self.progress(purpose);
+        // A serious fault is worth saying at once, even with checks left to do. On the user's own computer that is each one.
+        if self.seen(purpose, Status::Fail).any(|(id, _)| purpose == Purpose::Mine || Self::is_dealbreaker(id)) {
             Verdict::WalkAway
-        } else if self.done() < Self::total() {
+        } else if done < total {
             Verdict::Unfinished
-        } else if self.with_status(Status::Fail).next().is_some()
-            || self.with_status(Status::Warn).next().is_some()
+        } else if self.seen(purpose, Status::Fail).next().is_some()
+            || self.seen(purpose, Status::Warn).next().is_some()
         {
             Verdict::Negotiate
         } else {
@@ -292,19 +333,39 @@ mod tests {
     #[test]
     fn verdict_follows_the_worst_result() {
         let mut r = all_passing();
-        assert_eq!(r.verdict(), Verdict::Good);
+        assert!(Purpose::ALL.iter().all(|p| r.verdict(*p) == Verdict::Good));
         r.set(TestId::Battery, Outcome::new(Status::Fail, "worn"));
-        assert_eq!(r.verdict(), Verdict::Negotiate);
+        assert_eq!(Purpose::ALL.map(|p| r.verdict(p)), [Verdict::WalkAway, Verdict::Negotiate, Verdict::Negotiate]);
         r.set(TestId::Memory, Outcome::new(Status::Fail, "errors"));
-        assert_eq!(r.verdict(), Verdict::WalkAway);
+        assert!(Purpose::ALL.iter().all(|p| r.verdict(*p) == Verdict::WalkAway));
+    }
+
+    /// The user's own computer needs nobody, and may belong to a company. What was tried by hand counts all the same.
+    #[test]
+    fn the_own_computer_is_judged_by_what_runs_by_itself() {
+        let mut r = Results::default();
+        let mine = Purpose::Mine;
+        assert_eq!((r.progress(mine), r.progress(Purpose::Buying)), ((0, 11), (0, 18)));
+        for id in TestId::AT_START.into_iter().chain(TestId::BY_ITSELF).chain(TestId::UNDER_LOAD) {
+            r.set(id, Outcome::new(Status::Pass, ""));
+        }
+        r.set(TestId::Ownership, Outcome::new(Status::Fail, "managed"));
+        assert_eq!(r.verdict(mine), Verdict::Good);
+        assert_eq!((r.verdict(Purpose::Buying), r.verdict(Purpose::Selling)), (Verdict::WalkAway, Verdict::WalkAway));
+        r.forget(TestId::Camera);
+        assert_eq!(r.verdict(mine), Verdict::Unfinished);
+        r.offer(TestId::Camera, Err("Another program is using the camera.".into()));
+        assert_eq!((r.verdict(mine), r.progress(mine)), (Verdict::Good, (11, 11)));
+        r.set(TestId::Screen, Outcome::new(Status::Warn, "A dead pixel."));
+        assert_eq!(r.verdict(mine), Verdict::Negotiate);
     }
 
     #[test]
     fn a_dealbreaker_shows_before_all_checks_are_done() {
         let mut r = Results::default();
-        assert_eq!(r.verdict(), Verdict::Unfinished);
+        assert_eq!(r.verdict(Purpose::Buying), Verdict::Unfinished);
         r.set(TestId::Ownership, Outcome::new(Status::Fail, "managed"));
-        assert_eq!(r.verdict(), Verdict::WalkAway);
+        assert_eq!(r.verdict(Purpose::Buying), Verdict::WalkAway);
     }
 
     #[test]

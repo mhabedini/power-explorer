@@ -37,6 +37,11 @@ pub struct Volume {
 }
 
 impl Volume {
+    /// How much of it is taken, from 0 to 1.
+    pub fn full(&self) -> f32 {
+        1.0 - self.free as f32 / self.total.max(1) as f32
+    }
+
     pub fn root(&self) -> String {
         format!("{}:\\", self.letter)
     }

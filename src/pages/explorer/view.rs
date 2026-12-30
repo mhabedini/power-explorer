@@ -122,7 +122,7 @@ fn sideways(ui: &mut Ui, rect: Rect, tab: u64, browse: &mut Browse, wide: f32) {
         browse.aside = 0.0;
         return;
     }
-    let turn = if i18n::farsi() { -1.0 } else { 1.0 };
+    let turn = if i18n::rtl() { -1.0 } else { 1.0 };
     if ui.rect_contains_pointer(rect) {
         browse.aside -= ui.input(|i| i.smooth_scroll_delta().x) * turn;
     }
@@ -133,7 +133,7 @@ fn sideways(ui: &mut Ui, rect: Rect, tab: u64, browse: &mut Browse, wide: f32) {
     if response.is_pointer_button_down_on()
         && let Some(at) = response.interact_pointer_pos()
     {
-        let along = if i18n::farsi() { track.right() - at.x } else { at.x - track.left() };
+        let along = if i18n::rtl() { track.right() - at.x } else { at.x - track.left() };
         browse.aside = (along - long / 2.0) / free * over;
     }
     browse.aside = browse.aside.clamp(0.0, over);
@@ -188,11 +188,11 @@ impl Explorer {
             ScrollArea::vertical().id_salt(("files", tab, browse.visit)).auto_shrink(false).show_viewport(ui, |ui, seen| {
                 let width = ui.available_width();
                 // The rows are as wide as their columns. The sheet goes on beside them, to be clicked and drawn on.
-                browse.grid = Grid::new(&browse.groups, if details { wide } else { width }, seen.height(), cell, gap, details, i18n::farsi());
+                browse.grid = Grid::new(&browse.groups, if details { wide } else { width }, seen.height(), cell, gap, details, i18n::rtl());
                 let height = (browse.grid.height + if browse.flat.is_empty() { 0.0 } else { 24.0 }).max(seen.height());
                 let (space, _) = ui.allocate_exact_size(vec2(width, height), Sense::hover());
                 let origin = match details {
-                    true if i18n::farsi() => pos2(space.right() - wide + browse.aside, space.top()),
+                    true if i18n::rtl() => pos2(space.right() - wide + browse.aside, space.top()),
                     _ => space.min - vec2(browse.aside, 0.0),
                 };
                 let view_rect = body.intersect(ui.clip_rect());
@@ -336,7 +336,7 @@ impl Explorer {
             let name = Words::ours(column.name);
             let at = if far { line_far(ui, place, &name, 12.5, on, color) } else { line(ui, place, &name, 12.5, on, color) };
             if on {
-                let x = if i18n::farsi() != far { at.left() - 13.0 } else { at.right() + 13.0 };
+                let x = if i18n::rtl() != far { at.left() - 13.0 } else { at.right() + 13.0 };
                 ui::sort_mark(ui.painter(), pos2(x, at.center().y), 12.5, view.down);
             }
             if response.has_focus() {
@@ -355,7 +355,7 @@ impl Explorer {
             {
                 ui.ctx().set_cursor_icon(CursorIcon::Grabbing);
                 ui.painter().rect_stroke(cell.shrink2(vec2(0.0, 4.0)).expand2(vec2(6.0, 0.0)), 4.0, Stroke::new(1.0, p.accent), StrokeKind::Inside);
-                let along = if i18n::farsi() { rect.right() - at.x } else { at.x - rect.left() };
+                let along = if i18n::rtl() { rect.right() - at.x } else { at.x - rect.left() };
                 let middle = |c: &Column| c.start + c.width / 2.0;
                 let past = all.get(n + 1).filter(|next| along > middle(next)).or_else(|| all.get(n - 1).filter(|last| last.by != By::Name && along < middle(last)));
                 if let Some(other) = past {
@@ -368,7 +368,7 @@ impl Explorer {
             let held = grip.hovered() || grip.dragged();
             ui.painter().vline(edge.center().x, edge.shrink2(vec2(0.0, if held { 6.0 } else { 9.0 })).y_range(), Stroke::new(1.0, if held { p.accent } else { p.line }));
             if grip.dragged() {
-                let by = grip.drag_delta().x * if i18n::farsi() { -1.0 } else { 1.0 };
+                let by = grip.drag_delta().x * if i18n::rtl() { -1.0 } else { 1.0 };
                 *table = table.widened(column.by, column.width + GAP + by);
             }
             if grip.double_clicked() {
@@ -392,7 +392,7 @@ impl Explorer {
         }
         ui::glyph(ui, plus.center(), '\u{E710}', 11.0, p.muted);
         if button.clicked() {
-            menu_at = Some(if i18n::farsi() { plus.right_bottom() } else { plus.left_bottom() });
+            menu_at = Some(if i18n::rtl() { plus.right_bottom() } else { plus.left_bottom() });
         }
         ui::tip(button, "Choose the columns");
         if let Some(at) = menu_at {
@@ -628,7 +628,7 @@ impl Explorer {
         let id = list_id(tab).with(("name of", &renaming.path));
         let width = rect.width().max(150.0);
         let field = Rect::from_center_size(rect.center(), vec2(width, 26.0));
-        let field = if i18n::farsi() { field.translate(vec2(rect.right() - field.right(), 0.0)) } else { field.translate(vec2(rect.left() - field.left(), 0.0)) };
+        let field = if i18n::rtl() { field.translate(vec2(rect.right() - field.right(), 0.0)) } else { field.translate(vec2(rect.left() - field.left(), 0.0)) };
         let output = within(ui, field, egui::Layout::left_to_right(egui::Align::Center), |ui| TextEdit::singleline(&mut renaming.text).id(id).margin(Margin::symmetric(6, 4)).desired_width(width - 12.0).show(ui));
         let response = output.response;
         if std::mem::take(&mut renaming.begin) {
@@ -731,7 +731,7 @@ pub fn about(entry: &Entry) -> String {
         parts.push(i18n::numerals(&win::local_time(entry.time)));
     }
     parts.retain(|p| !p.is_empty());
-    parts.join(if i18n::farsi() { "، " } else { ", " })
+    parts.join(i18n::comma())
 }
 
 /// A long name in two lines, parted between words when there is a good place.

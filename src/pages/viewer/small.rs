@@ -31,7 +31,7 @@ pub fn run(files: Vec<PathBuf>) -> Result<(), Box<dyn std::error::Error>> {
 
 /// One picture of the window, with a file of `TOOLBOX_PICTURES`.
 pub fn tour(folder: &str, words: &[&str]) -> Result<(), Box<dyn std::error::Error>> {
-    let prefs = Prefs { language: if words.contains(&"fa") { Language::Farsi } else { Language::English }, theme: if words.contains(&"dark") { Theme::Dark } else { Theme::Light } };
+    let prefs = Prefs { language: Language::of_words(words), theme: if words.contains(&"dark") { Theme::Dark } else { Theme::Light } };
     let file = std::env::var("TOOLBOX_PICTURES").ok().and_then(|f| crate::viewer::worker::beside(&PathBuf::from(f).join("a")).into_iter().next());
     window(file.into_iter().collect(), prefs, Some(Pictures { folder: folder.into(), since: Instant::now(), asked: false, saved: Default::default() }))
 }
@@ -45,7 +45,7 @@ fn window(files: Vec<PathBuf>, prefs: Prefs, pictures: Option<Pictures>) -> Resu
         crate::options(window),
         Box::new(move |cc| {
             let ctx = &cc.egui_ctx;
-            i18n::set_farsi(prefs.language == Language::Farsi);
+            i18n::set(prefs.language);
             let dark = prefs.theme.is_dark();
             ui::install(ctx, dark);
             ctx.send_viewport_cmd(ViewportCommand::SetTheme(if dark { egui::SystemTheme::Dark } else { egui::SystemTheme::Light }));

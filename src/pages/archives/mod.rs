@@ -3,7 +3,7 @@
 pub mod held;
 pub mod look;
 mod settings;
-mod sheets;
+pub mod sheets;
 pub mod small;
 mod tasks;
 pub mod tree;
@@ -347,7 +347,7 @@ impl Archives {
         let side = ui::part(area, 0.0, wide);
         let main = ui::part(area, wide, area.width() - wide);
         within(ui, side.shrink2(vec2(10.0, 0.0)).with_min_y(area.top() + 4.0), ui::column(), |ui| self.sidebar(ui));
-        let main = main.with_max_x(main.right() - if i18n::farsi() { 0.0 } else { 16.0 }).with_min_x(main.left() + if i18n::farsi() { 16.0 } else { 0.0 });
+        let main = main.with_max_x(main.right() - if i18n::rtl() { 0.0 } else { 16.0 }).with_min_x(main.left() + if i18n::rtl() { 16.0 } else { 0.0 });
         let bar = Rect::from_min_size(main.min, vec2(main.width(), 44.0));
         within(ui, bar, near_row(), |ui| self.toolbar(ui));
         let mut rest = Rect::from_min_max(pos2(main.left(), bar.bottom() + 4.0), pos2(main.right(), main.bottom() - 10.0));
@@ -870,7 +870,7 @@ impl Archives {
                 }
                 if !last {
                     let (gap, _) = ui.allocate_exact_size(vec2(14.0, 30.0), Sense::hover());
-                    ui::glyph(ui, gap.center(), if i18n::farsi() { '\u{E76B}' } else { '\u{E76C}' }, 9.0, p.muted);
+                    ui::glyph(ui, gap.center(), if i18n::rtl() { '\u{E76B}' } else { '\u{E76C}' }, 9.0, p.muted);
                 }
             }
         });
@@ -957,7 +957,7 @@ impl Archives {
             let room = ui::part(cell, 0.0, (width - if on { ui::SORT_MARK } else { 0.0 }).max(0.0));
             let at = line(ui, room.with_min_y(rect.top() + 8.0), &Words::ours(column.name()), 12.5, on, if on { p.ink } else { p.muted });
             if on {
-                let x = if i18n::farsi() { at.left() - 13.0 } else { at.right() + 13.0 };
+                let x = if i18n::rtl() { at.left() - 13.0 } else { at.right() + 13.0 };
                 ui::sort_mark(ui.painter(), pos2(x, at.center().y), 12.5, now.1);
             }
             if response.has_focus() {

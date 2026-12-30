@@ -1,69 +1,150 @@
-# Power Explorer
+<p align="center">
+<a href="https://mhabedini.github.io/power-explorer/"><img src="assets/readme/banner.svg" width="100%" alt="Power Explorer, with the logos of its apps. The crab of Rust climbs out of the logo, slips and dangles from it."></a>
+</p>
 
-One program instead of a folder of separate tools, installed once for everyone who uses the
-computer. It uses the internet only for the links and torrents
-you download or play. In English and Farsi, light and dark. It is a file explorer with tabs, and
-the other apps open in tabs beside the folders (films can be watched together with friends, see below):
+<p align="center">
+<b>A file explorer for Windows with tabs. More apps open in those tabs, right beside your folders.</b><br>
+Windows 10 and 11 · 14 languages · light and dark · no account · written in Rust · GPL 3
+</p>
 
-- **Files**: folders, drives, copy and move with undo, and the right-click menu of Windows. It can take the
-  place of File Explorer.
-- **Search**: any file or app by its name, from anywhere in Windows, with Alt+Space.
-- **Island**: a small live bar at the top of the screen, with the song, downloads, a timer and the battery.
-- **Wallpapers**: free pictures from the internet for the desktop, also a new one every day.
-- **Laptop check**, for a used Windows laptop before you pay for it.
-- **Big files**: the biggest files on a drive you choose.
-- **Repeated files**: files that are on a drive more than once.
-- **Music player** and **Video player**, which remember where you left off.
-- **Downloads**: a download manager for links, magnet links and torrents.
-- **Viewer**: photos, drawings and icons of nearly every kind, also from phones and cameras, PDFs, Office files, books, comics, web pages, mails, fonts, 3D models, databases, texts, code and tables.
-- **Archives**: opens RAR, 7z, ZIP and many more, and packs files. It takes the place of WinRAR.
+<p align="center">
+<a href="https://github.com/mhabedini/power-explorer/releases/latest/download/PowerExplorerSetup.exe"><img src="assets/readme/download.svg" height="50" alt="Download for Windows"></a>
+<a href="https://mhabedini.github.io/power-explorer/"><img src="assets/readme/website.svg" height="50" alt="Visit the website"></a>
+</p>
+
+<p align="center">
+<a href="https://mhabedini.github.io/power-explorer/">mhabedini.github.io/power-explorer</a> shows every app, and many of them can be tried there.<br>
+<a href="https://mhabedini.github.io/power-explorer/privacy/">What stays on your computer</a> · <a href="https://mhabedini.github.io/power-explorer/install/">How to install it</a> · <a href="https://mhabedini.github.io/power-explorer/contact/">Contact the developer, or have an app built</a>
+</p>
+
+<a href="https://mhabedini.github.io/power-explorer/#film"><img src="assets/readme/film.webp" width="100%" alt="Watch the film, about a minute. Beside the button, the crab of Rust dangles from the logo of Power Explorer."></a>
+
+<p align="center">
+All the apps in about a minute, with music. The film is also <a href="video/power-explorer-intro.mp4">here in full size</a> (48 MB).
+</p>
+
+<a href="https://mhabedini.github.io/power-explorer/file-explorer/"><img src="website/img/app-files.webp" width="100%" alt="A folder in the file explorer, with tabs at the top and a photo in the preview"></a>
+
+## All the apps in one window
+
+<table>
+<tr>
+<td width="33%" valign="top">
+<a href="https://mhabedini.github.io/power-explorer/file-explorer/"><img src="website/img/app-files-960.webp" alt="A folder in the file explorer, with a photo in the preview"></a><br>
+<img src="website/icons/app-files.svg" width="24" align="top" alt=""> <b><a href="https://mhabedini.github.io/power-explorer/file-explorer/">Files</a></b><br>
+Your folders, now with tabs, a preview beside the list and undo.
+</td>
+<td width="33%" valign="top">
+<a href="https://mhabedini.github.io/power-explorer/file-search/"><img src="website/img/app-search-960.webp" alt="The search bar over the desktop"></a><br>
+<img src="website/icons/app-search.svg" width="24" align="top" alt=""> <b><a href="https://mhabedini.github.io/power-explorer/file-search/">Search</a></b><br>
+Any file or app by a part of its name, from anywhere with <kbd>Alt</kbd> <kbd>Space</kbd>.
+</td>
+<td width="33%" valign="top">
+<a href="https://mhabedini.github.io/power-explorer/file-viewer/"><img src="website/img/app-viewer-960.webp" alt="A picture in the Viewer"></a><br>
+<img src="website/icons/app-viewer.svg" width="24" align="top" alt=""> <b><a href="https://mhabedini.github.io/power-explorer/file-viewer/">Viewer</a></b><br>
+Photos, PDFs, Office files, books, mails, fonts, 3D models and code.
+</td>
+</tr>
+<tr>
+<td width="33%" valign="top">
+<a href="https://mhabedini.github.io/power-explorer/video-player/"><img src="website/img/app-video-960.webp" alt="A film in the video player"></a><br>
+<img src="website/icons/app-video.svg" width="24" align="top" alt=""> <b><a href="https://mhabedini.github.io/power-explorer/video-player/">Video player</a></b><br>
+Plays nearly everything and knows where you stopped. Also in step with friends in the same network.
+</td>
+<td width="33%" valign="top">
+<a href="https://mhabedini.github.io/power-explorer/music-player/"><img src="website/img/app-music-960.webp" alt="An album in the music player"></a><br>
+<img src="website/icons/app-music.svg" width="24" align="top" alt=""> <b><a href="https://mhabedini.github.io/power-explorer/music-player/">Music player</a></b><br>
+Your songs with covers, a queue and playlists.
+</td>
+<td width="33%" valign="top">
+<a href="https://mhabedini.github.io/power-explorer/desktop-island/"><img src="website/img/app-island-960.webp" alt="The Island at the top of the desktop"></a><br>
+<img src="website/icons/app-island.svg" width="24" align="top" alt=""> <b><a href="https://mhabedini.github.io/power-explorer/desktop-island/">Island</a></b><br>
+The song, downloads, a timer and the battery, always in sight.
+</td>
+</tr>
+<tr>
+<td width="33%" valign="top">
+<a href="https://mhabedini.github.io/power-explorer/download-manager/"><img src="website/img/app-downloads-960.webp" alt="The download manager with its speed"></a><br>
+<img src="website/icons/app-downloads.svg" width="24" align="top" alt=""> <b><a href="https://mhabedini.github.io/power-explorer/download-manager/">Download manager</a></b><br>
+Links, magnet links and torrents. After a lost connection it goes on where it was.
+</td>
+<td width="33%" valign="top">
+<a href="https://mhabedini.github.io/power-explorer/archive-manager/"><img src="website/img/app-archives-960.webp" alt="An archive, opened like a folder"></a><br>
+<img src="website/icons/app-archives.svg" width="24" align="top" alt=""> <b><a href="https://mhabedini.github.io/power-explorer/archive-manager/">Archives</a></b><br>
+Opens RAR, 7z, ZIP and many more like a folder, and packs files.
+</td>
+<td width="33%" valign="top">
+<a href="https://mhabedini.github.io/power-explorer/daily-wallpapers/"><img src="website/img/app-wallpaper-960.webp" alt="Pictures to choose from in Wallpapers"></a><br>
+<img src="website/icons/app-wallpaper.svg" width="24" align="top" alt=""> <b><a href="https://mhabedini.github.io/power-explorer/daily-wallpapers/">Wallpapers</a></b><br>
+Free pictures of space, nature and art for the desktop, a new one every day.
+</td>
+</tr>
+<tr>
+<td width="33%" valign="top">
+<a href="https://mhabedini.github.io/power-explorer/free-up-space/"><img src="website/img/app-space-960.webp" alt="The drives, how full they are, and what to look for"></a><br>
+<img src="website/icons/app-space.svg" width="24" align="top" alt=""> <b><a href="https://mhabedini.github.io/power-explorer/free-up-space/">Free up space</a></b><br>
+What fills your drive, and files that are on it twice. One copy always stays.
+</td>
+<td width="33%" valign="top">
+<a href="https://mhabedini.github.io/power-explorer/used-laptop-check/"><img src="website/img/app-check-960.webp" alt="The question what to check"></a><br>
+<img src="website/icons/app-check.svg" width="24" align="top" alt=""> <b><a href="https://mhabedini.github.io/power-explorer/used-laptop-check/">PC check</a></b><br>
+Is your computer healthy? Eighteen checks, also before you buy or sell one.
+</td>
+<td width="33%" valign="top"></td>
+</tr>
+</table>
 
 Each app keeps its place while you use another: a search goes on, and music keeps playing. Closing the
 tab of a player stops its music. **All apps** on Home shows what each one is doing: the marks of the checks,
 how full your drives are, the song playing with its buttons, and the videos you stopped half way.
 
+It is one program for everyone who uses the computer. It can take the place of File Explorer and of WinRAR, but only when you want that.
+
 ## Install it
 
-1. Run `dist\PowerExplorerSetup.exe`. The file is not signed, so Windows may say "Windows protected
+1. [Download the setup](https://github.com/mhabedini/power-explorer/releases/latest/download/PowerExplorerSetup.exe) (95 MB, about 180 MB once installed, for Windows 10 and 11) and run it. The file is not signed, so Windows may say "Windows protected
    your PC". Choose **More info**, then **Run anyway**.
-2. Press **Install**. Windows asks for an administrator's permission.
+2. Accept the terms and press **Install**. Windows asks for an administrator's permission.
 3. Open **Power Explorer** from the Start menu.
 
+<details>
+<summary><b>What the setup adds, how to update and how to remove it</b></summary>
+
+**Read the terms** in the setup shows them in a few words, and the whole licence below, see [Licence](#licence). An update from inside the program does not ask again.
 It goes into `C:\Program Files\Windows Toolbox`. The setup also adds its players to **Open with**, as
 **Power Music Player** and **Power Video Player**, each with an icon of its own (what opens your
-files by default stays your choice in the settings of Windows), offers **Power Downloads** for magnet
-links and torrent files, and installs a background service. The **Viewer** and **Archives** are added to **Open with** when you turn that on in the settings. To update, run a newer setup. The program was called **Windows Toolbox** before. The setup puts Power Explorer in its place, with your settings, playlists and choices.
+files by default stays your choice in the settings of Windows), offers **Power Download Manager** for magnet
+links and torrent files, and installs a background service. The **Viewer** and **Archives** are added to **Open with** when you turn that on in the settings. Power Explorer updates itself, see below, and a newer setup does the same. The program was called **Windows Toolbox** before. The setup puts Power Explorer in its place, with your settings, playlists and choices.
 Its folder, the program file `WindowsToolbox.exe` and `%LOCALAPPDATA%\Windows Toolbox` keep the old name, so that nothing is lost.
 To remove it, use **Installed apps** in the settings
 of Windows; it asks whether your settings and history should go too.
+
+**Updates.** Once a day Power Explorer asks GitHub which versions there are. When there is a newer one, a card and a button in the top bar tell
+of it, and a window lists what is new, improved and fixed. **Update now** downloads the setup, checks that it arrived as it is on GitHub, and
+installs it: Windows asks for permission, and the program closes for a moment and opens again. Settings has **Check now**, and a switch that
+turns the daily look off. Nothing about you or the computer is sent along; GitHub sees your internet address, as every website does.
 
 The **background service** starts with Windows and runs while the window is closed. It keeps the names
 of files for the search, once that is turned on, and otherwise only waits. Settings shows whether it is
 running.
 
-## Check a laptop
+</details>
 
-1. Install Power Explorer on the laptop, as above.
-2. Open **Laptop check** and press **Start** next to **Guided check**, or **Start the guided check** on
-   Home. It tells you what to prepare, runs the automatic checks, and then leads you through
-   everything that needs your eyes, ears and hands.
-3. At the last step, save the report. It goes into `Power Explorer Reports` in Documents.
-4. Remove the program again if the laptop is not yours.
+## The apps, one by one
 
-If the seller has no administrator password, start the setup with a word after its name, and the
-program opens without being installed: `PowerExplorerSetup.exe --run`.
+### <img src="website/icons/app-files.svg" width="30" align="top" alt=""> Files
 
-The verdict is one of: good to buy, negotiate, walk away, or not finished.
+<p>
+<a href="https://mhabedini.github.io/power-explorer/file-explorer/"><img src="website/img/files-list-960.webp" width="49%" alt="A folder as a list with details"></a>
+<a href="https://mhabedini.github.io/power-explorer/file-explorer/"><img src="website/img/files-pictures-960.webp" width="49%" alt="A folder as large pictures"></a>
+</p>
 
-You can also skip the guide: every check is in the list at the side of the laptop check, and **Only the automatic
-checks** on the overview runs those 12 alone. The speakers, microphone, camera and Wi-Fi can
-always be tried by hand afterwards. The overview lists the ones you have not tried yet, and
-what you decide there counts over the automatic result.
-
-## Files
+<details>
+<summary><b>Tabs, views, keys, the right-click menu, and how to use it in place of File Explorer</b></summary>
 
 The program opens at **Home**: the apps, your folders, the drives, and the files you opened last. At the side are your
-pinned folders (the same as in File Explorer), the drives as a tree, the Recycle Bin and the apps.
+pinned folders (the same as in File Explorer), the drives as a tree, the Recycle Bin and the apps. Connected phones and
+cameras stand with the drives. A phone shows its files once it is unlocked and you allowed it there.
 
 **Tabs.** `Ctrl+T` opens one, `Ctrl+W` or the middle button of the mouse closes it, `Ctrl+Shift+T` brings a closed folder
 back, and `Ctrl+Tab` or `Ctrl+1` to `Ctrl+9` go from one to another. Click a folder with the middle button for a tab of
@@ -125,7 +206,17 @@ something else, and begins where you left it, in the preview or in the player. F
 
 One thing of other explorers is not there: two folders side by side in one tab.
 
-## The other apps
+</details>
+
+### <img src="website/icons/app-viewer.svg" width="30" align="top" alt=""> Viewer
+
+<p>
+<a href="https://mhabedini.github.io/power-explorer/file-viewer/"><img src="website/img/view-pdf-960.webp" width="49%" alt="A PDF in the Viewer"></a>
+<a href="https://mhabedini.github.io/power-explorer/file-viewer/"><img src="website/img/view-sheet-960.webp" width="49%" alt="A table of Excel in the Viewer"></a>
+</p>
+
+<details>
+<summary><b>Every kind of file it opens, and its keys</b></summary>
 
 **Viewer** shows JPG, PNG, GIF, WebP, BMP, TIFF, ICO, AVIF, JPEG XL, JPEG 2000, PSD, TGA, DDS, EXR, HDR, QOI and a few old kinds, SVG drawings,
 and, with the codecs of Windows, HEIC photos of phones and the RAW files of cameras. Most RAW files hold a JPG that the camera
@@ -215,36 +306,17 @@ Office files, books, mails, fonts, 3D models and databases open in the Viewer wh
 | `Ctrl+A`, `Ctrl+C`, `Ctrl+P` | Choose all, copy, print |
 | `Backspace` | Back to where you were before a link |
 
-**Island** is off until you turn it on. It shows the song that plays in any program, your downloads, a timer
-and the battery, and grows for a moment when something happens. A film in our own player moves in it, also while the window is
-minimized. When several things play at once, it shows the one that was started last, and a button goes to the others. Each
-download has a circle of its own, and the open Island lists them with their speed. Point at it to open it, and pull it left or right along the top edge to where you want it. Drag a link onto it
-to play or download it, or files to keep them at hand until you drag them out again. Over a window that
-reaches the top of the screen it is a thin line, and in full screen it is gone.
+</details>
 
-**Wallpapers** shows free pictures from the internet: the pictures of the day from Bing, the best photos of Wikimedia Commons, space from NASA, and
-paintings from the Cleveland Museum of Art. Open one, and press **Set as wallpaper**, or let a new one come by itself every hour or every day.
-The heart keeps a picture in a list of your own. **My own one back** brings back the wallpaper that you had before.
+### <img src="website/icons/app-video.svg" width="30" align="top" alt=""> Video player and music player
 
-**Search** is off until you turn it on. From then on **Alt+Space** (or Ctrl+Space, or Ctrl+Shift+Space)
-opens a bar over whatever you do. Type part of a name, in any order of words, and Enter opens it: apps,
-files and folders of all fixed drives, sums (`1250 * 12%`), units (`25 km to mi`), and things the computer
-can do (`shut down`, which asks once more). Ctrl+Enter shows a file in its folder, Ctrl+C copies its path,
-Ctrl+K has more, Esc closes. What you open often comes first.
+<p>
+<a href="https://mhabedini.github.io/power-explorer/video-player/"><img src="website/img/room-film-960.webp" width="49%" alt="A film that friends watch at the same moment"></a>
+<a href="https://mhabedini.github.io/power-explorer/video-player/"><img src="website/img/app-music-960.webp" width="49%" alt="An album in the music player"></a>
+</p>
 
-Turning it on makes the background service read the **names** on your drives once, and afterwards only what
-changes. It never opens a file. Names stay on this computer, in a folder that only Windows and
-administrators can open, and each user finds only what they may open themselves. For this the service runs
-with the rights of Windows itself (LocalSystem), as nothing less may read the names of an NTFS drive.
-Turning it off deletes the names, for everyone at the computer.
-
-**Big files** finds the biggest files on a drive you choose, and **Repeated files** the files that
-are on it more than once. Only one of the two searches at a time. For repeated files you pick
-how sure to be: by name and size (seconds), by start and end, by spot checks, or every byte (proof,
-but up to an hour on a big hard disk), or step by step, deciding after each step whether to go on.
-It only reads, at low priority, and on a hard disk in the order the files lie on it. Tick what you no longer need, or press **Choose extra
-copies**, and move them to the Recycle Bin in one go. One copy of each file is always kept, and
-files of Windows and programs cannot be deleted from there.
+<details>
+<summary><b>Formats, memory, links and torrents, and watching together</b></summary>
 
 **Music player** and **Video player** play nearly everything, through FFmpeg, which comes with the
 program. Nothing from the Microsoft Store is needed. Video: MP4, MKV, WebM, MOV, AVI, WMV, FLV, TS, DVD
@@ -263,7 +335,8 @@ It remembers, for each file, where you stopped, the audio track, subtitles and s
 it up from there the next time, even after the file was moved or renamed. **Continue watching**
 lists what you stopped half way. There are also the queue with shuffle and repeat, playlists
 (M3U in and out), subtitles inside the film (text, DVD, Blu-ray and broadcast ones) or from SRT, VTT, ASS
-and other files beside it, A-B repeat, and saving a still. Keys: Space plays and pauses, Enter is full screen, ←/→ jump 5 seconds (with Ctrl 30, with Shift a minute),
+and other files beside it, A-B repeat, and saving a still: `S` saves the picture that you see to `Pictures\Power Explorer`, and a small card over the film says so and
+opens it when you want. Keys: Space plays and pauses, Enter is full screen, ←/→ jump 5 seconds (with Ctrl 30, with Shift a minute),
 ↑/↓ change the volume, T pins the window, and F1 shows all the others. Each player keeps its memory in `%LOCALAPPDATA%\Windows Toolbox`; **Clear history**, under
 the three dots, forgets it.
 
@@ -283,13 +356,13 @@ solid and grows while the file comes; the rest is dashed. At the end, **Play** b
 they see it under **Rooms at home** and press **Join**, and you decide about each of them (compare the number). **Send it to devices at home** passes the film that you play
 to them inside your network: they press **Get it from …** and need neither a copy nor the internet. Windows may ask once whether the program may use the network; for this it has to be allowed.
 
-**Watch together.** In the video player, press the button with the two people, or W. **Open a room** gives a link; send it to
+**Watch together.** With friends in the same network, such as your Wi-Fi, each on a device of their own. In the video player, press the button with the two people, or W. **Open a room** gives a link; send it to
 your friends in any messenger. Whoever opens it, or pastes it under **Join a room**, sees the same film at the same moment: play, pause,
 jumps and speed go to everyone. The film itself is not sent. For a file each person needs an own copy (it says when the copies differ),
 a web link is opened by each, and of a torrent everyone gets the same file while it downloads. Nothing opens before the friend has agreed. When
 someone's download is behind, the film waits, or goes on with **Go on without them**. The chat is at the side, and over the film when the panel is
-closed. Up to eight people. There is no server and no account: the computers find each other through the public network of torrents and speak directly,
-encrypted. They see each other's internet address, as in a video call. Behind some strict routers, company networks and VPNs that does not work, and it says so. The
+closed. Up to eight people. There is no server and no account: the computers find each other in the network and speak directly, encrypted.
+**It does not work over the internet.** The
 app for Android is `dist\WatchTogether.apk`; it and the one for iPhone and Mac are in [apps/watch_together](apps/watch_together/README.md), and how it all works in
 [WATCH-TOGETHER-PLAN.md](WATCH-TOGETHER-PLAN.md).
 
@@ -297,7 +370,19 @@ app for Android is `dist\WatchTogether.apk`; it and the one for iPhone and Mac a
 film. The grid button puts them beside it, a click on a face makes it large and the film small, and the eye hides them all, while you still hear everyone.
 A click with the right button on a face silences that person for you. On the phone this works on Android.
 
-**Downloads** takes links, magnet links and `.torrent` files, one or many at once. Drop them on the page,
+</details>
+
+### <img src="website/icons/app-downloads.svg" width="30" align="top" alt=""> Download manager
+
+<p>
+<a href="https://mhabedini.github.io/power-explorer/download-manager/"><img src="website/img/app-downloads-960.webp" width="49%" alt="The list of downloads"></a>
+<a href="https://mhabedini.github.io/power-explorer/download-manager/"><img src="website/img/downloads-speed-960.webp" width="49%" alt="The details of a download, with its speed"></a>
+</p>
+
+<details>
+<summary><b>The queue, groups, limits, and the extension for the browser</b></summary>
+
+The **Download manager** takes links, magnet links and `.torrent` files, one or many at once. Drop them on the page,
 paste them, or copy a link anywhere and it asks. Each download is asked about in a window of its own, so the program and other
 downloads go on beside it. A torrent that nobody offers right now can be added too: it waits in the list and
 begins with all its files when somebody has it. A file comes over several connections, goes on after a
@@ -328,6 +413,26 @@ the profile. Keep the tab in front, as it waits otherwise. It stops when Instagr
 already are not fetched again. The other button takes only the posts seen so far. The extension only reads along what the page
 gets, and asks Instagram for nothing by itself.
 
+For **Firefox, Chrome, Edge and Brave** there is an extension that hands over what you download in the browser, also
+from sites where you are signed in. **Download with Power Explorer** is in the menu of the right mouse button on every page. It opens a small window
+with what you clicked (on Instagram the post under the mouse, also in the feed) and with the films, sounds and streams that the page has loaded: choose some, its quality, name and folder. The main window need
+not be open. If nothing was found, play the film for a moment first. A song without a link of its own, which a page puts together while it plays, is listed as well. The button of the extension shows the same list. Films with
+copy protection, as those of Netflix, cannot be downloaded. For pages of YouTube and Instagram nothing of your account goes along. It is not in their stores, so you add it once by hand: **Download manager >
+Settings > Browser** shows the steps. Firefox forgets it when it closes, until Mozilla has signed it:
+`package.ps1` writes `dist/FirefoxExtension.zip` for that.
+
+</details>
+
+### <img src="website/icons/app-archives.svg" width="30" align="top" alt=""> Archives
+
+<p>
+<a href="https://mhabedini.github.io/power-explorer/archive-manager/"><img src="website/img/app-archives-960.webp" width="49%" alt="An archive, opened like a folder"></a>
+<a href="https://mhabedini.github.io/power-explorer/archive-manager/"><img src="website/img/archives-work-960.webp" width="49%" alt="Archives that are unpacked at the same time"></a>
+</p>
+
+<details>
+<summary><b>Kinds of archives, passwords, and the right-click menu</b></summary>
+
 **Archives** opens nearly every archive: RAR (old and new), 7z, ZIP and ZIPX, TAR, GZ, BZ2, XZ, ZST, LZ4, BR, LZMA, CAB,
 ISO, WIM, ARJ, LZH, CPIO, DEB, RPM, DMG, VHD, JAR, APK and comic books, also in several parts, as a program that unpacks
 itself, and with a password or hidden names. It looks at the content, so a wrong ending does not matter. An archive is
@@ -352,18 +457,121 @@ The settings of the archives have three switches, all off at first: **entries in
 archives** (Windows then asks you which program opens them), and **unpack finished downloads**. For the first part of the menu of
 Windows 11, Windows asks for the permission of an administrator. Without it the entries are under **Show more options**.
 
-For **Firefox, Chrome, Edge and Brave** there is an extension that hands over what you download in the browser, also
-from sites where you are signed in. **Download with Power Explorer** is in the menu of the right mouse button on every page. It opens a small window
-with what you clicked (on Instagram the post under the mouse, also in the feed) and with the films, sounds and streams that the page has loaded: choose some, its quality, name and folder. The main window need
-not be open. If nothing was found, play the film for a moment first. A song without a link of its own, which a page puts together while it plays, is listed as well. The button of the extension shows the same list. Films with
-copy protection, as those of Netflix, cannot be downloaded. For pages of YouTube and Instagram nothing of your account goes along. It is not in their stores, so you add it once by hand: **Downloads >
-Settings > Browser** shows the steps. Firefox forgets it when it closes, until Mozilla has signed it:
-`package.ps1` writes `dist/FirefoxExtension.zip` for that.
+</details>
 
-**Language and colours:** use the buttons at the top, or Settings. At first, Power Explorer follows
-the language and the light or dark theme of Windows. Your choice is kept in the same folder. Settings
-and history of the older portable version, or of LapCheck, are taken over when they lie beside the
-setup.
+### <img src="website/icons/app-search.svg" width="30" align="top" alt=""> Search
+
+<p>
+<a href="https://mhabedini.github.io/power-explorer/file-search/"><img src="website/img/app-search-960.webp" width="100%" alt="The search bar over the desktop"></a>
+</p>
+
+<details>
+<summary><b>What it finds, its keys, and what the background service reads</b></summary>
+
+**Search** is off until you turn it on. From then on **Alt+Space** (or Ctrl+Space, or Ctrl+Shift+Space)
+opens a bar over whatever you do. Type part of a name, in any order of words, and Enter opens it: apps,
+files and folders of all fixed drives, sums (`1250 * 12%`), units (`25 km to mi`), and things the computer
+can do (`shut down`, which asks once more). Ctrl+Enter shows a file in its folder, Ctrl+C copies its path,
+Ctrl+K has more, Esc closes. What you open often comes first.
+
+Turning it on makes the background service read the **names** on your drives once, and afterwards only what
+changes. It never opens a file. Names stay on this computer, in a folder that only Windows and
+administrators can open, and each user finds only what they may open themselves. For this the service runs
+with the rights of Windows itself (LocalSystem), as nothing less may read the names of an NTFS drive.
+Turning it off deletes the names, for everyone at the computer.
+
+</details>
+
+### <img src="website/icons/app-island.svg" width="30" align="top" alt=""> Island
+
+<p>
+<a href="https://mhabedini.github.io/power-explorer/desktop-island/"><img src="website/img/app-island-960.webp" width="100%" alt="The Island at the top of the desktop"></a>
+</p>
+
+<details>
+<summary><b>What it shows, and how to move it</b></summary>
+
+**Island** is off until you turn it on. It shows the song that plays in any program, your downloads, a timer
+and the battery, and grows for a moment when something happens. A film in our own player moves in it, also while the window is
+minimized. When several things play at once, it shows the one that was started last, and a button goes to the others. Each
+download has a circle of its own, and the open Island lists them with their speed. Point at it to open it, and pull it to where you want it: along the top, to the lower edge or anywhere between, on any of your
+monitors. It stays there, and waits on the main one while its monitor is unplugged. Drag a link onto it
+to play or download it, or files to keep them at hand until you drag them out again. Over a window that
+reaches its edge of the screen it is a thin line. A film in full screen always makes it a thin line at the edge of the screen, wherever you put
+it, and only a click opens it there. Over a game or slides in full screen it is gone.
+
+</details>
+
+### <img src="website/icons/app-wallpaper.svg" width="30" align="top" alt=""> Wallpapers
+
+<p>
+<a href="https://mhabedini.github.io/power-explorer/daily-wallpapers/"><img src="website/img/app-wallpaper-960.webp" width="100%" alt="Pictures to choose from in Wallpapers"></a>
+</p>
+
+<details>
+<summary><b>Where the pictures come from</b></summary>
+
+**Wallpapers** shows free pictures from the internet: the pictures of the day from Bing, the best photos of Wikimedia Commons, space from NASA, and
+paintings from the Cleveland Museum of Art. Open one, and press **Set as wallpaper**, or let a new one come by itself every hour or every day.
+The heart keeps a picture in a list of your own. **My own one back** brings back the wallpaper that you had before.
+
+</details>
+
+### <img src="website/icons/app-space.svg" width="30" align="top" alt=""> Free up space
+
+<p>
+<a href="https://mhabedini.github.io/power-explorer/free-up-space/"><img src="website/img/big-found-960.webp" width="49%" alt="The largest files of a drive"></a>
+<a href="https://mhabedini.github.io/power-explorer/free-up-space/#twice"><img src="website/img/copies-found-960.webp" width="49%" alt="Groups of the same files"></a>
+</p>
+
+<details>
+<summary><b>How it searches, and what it never deletes</b></summary>
+
+Choose a drive: you see how full each one is. One search finds its biggest files and the files that
+are on it more than once, or only one of the two, if you like. For repeated files you pick
+how sure to be: by name and size (seconds), by start and end, by spot checks, or every byte (proof,
+but up to an hour on a big hard disk), or step by step, deciding after each step whether to go on.
+It only reads, at low priority, and on a hard disk in the order the files lie on it. Tick what you no longer need, or press **Choose extra
+copies**, and move them to the Recycle Bin in one go. One copy of each file is always kept, and
+files of Windows and programs cannot be deleted from there.
+
+</details>
+
+### <img src="website/icons/app-check.svg" width="30" align="top" alt=""> PC check
+
+<p>
+<a href="https://mhabedini.github.io/power-explorer/used-laptop-check/"><img src="website/img/check-prepare-960.webp" width="49%" alt="What to prepare for the check"></a>
+<a href="https://mhabedini.github.io/power-explorer/used-laptop-check/"><img src="website/img/check-keyboard-960.webp" width="49%" alt="The check of the keyboard"></a>
+</p>
+
+**PC check** first asks what you want to check, and you can change the answer at any time:
+
+- **My computer**: the checks that run by themselves tell in a few minutes whether it is healthy.
+- **One I want to buy**: all eighteen checks, step by step, with a verdict before you pay.
+- **One I want to sell**: the same checks, and a report for the buyer. It leaves out the serial number, but never a fault.
+
+To check a used laptop before you buy it:
+
+1. Install Power Explorer on the laptop, as above.
+2. Open **PC check**, choose **One I want to buy**, and press **Start** next to **Guided check**.
+   It tells you what to prepare, runs the automatic checks, and then leads you through
+   everything that needs your eyes, ears and hands.
+3. At the last step, save the report. It goes into `Power Explorer Reports` in Documents.
+4. Remove the program again if the laptop is not yours.
+
+<details>
+<summary><b>All checks, and what they cannot tell you</b></summary>
+
+If the seller has no administrator password, start the setup with a word after its name, and the
+program opens without being installed: `PowerExplorerSetup.exe --run`.
+
+For a laptop to buy, the verdict is one of: good to buy, agree on the price first, do not buy it as it is, or not finished. For
+your own computer it says whether it is healthy, and for one to sell what a buyer has to know.
+
+You can also skip the guide: every check is in the list at the side of the PC check, and **Only the automatic
+checks** on the overview runs those 12 alone. The speakers, microphone, camera and Wi-Fi can
+always be tried by hand afterwards. The overview lists the ones you have not tried yet, and
+what you decide there counts over the automatic result.
 
 | Group | Checks |
 |---|---|
@@ -378,7 +586,7 @@ For the camera, it watches the picture for a few seconds. Nothing is saved.
 
 Bring a USB stick, headphones, and an HDMI cable if there is a screen to plug into.
 
-## What it cannot tell you
+#### What it cannot tell you
 
 - **Fan speed and the temperature of each core.** Those need a kernel driver, which
   antivirus programs flag. It measures the loss of speed that overheating causes.
@@ -391,6 +599,19 @@ Bring a USB stick, headphones, and an HDMI cable if there is a screen to plug in
 - **Wi-Fi networks, when Windows location access is off.** The page has a button that
   opens the setting.
 
+</details>
+
+### Language and colours
+
+English, Español, Français, Deutsch, Italiano, Português, Türkçe, Русский, العربية, فارسی, हिन्दी, 简体中文, 日本語 and 한국어.
+Arabic and Farsi run from right to left. If a word reads wrong in your language, please tell me: **Contact** in Settings, above About, opens an
+email, or copies the address.
+
+Use the buttons at the top, or Settings. At first, Power Explorer follows
+the language and the light or dark theme of Windows. Your choice is kept in the same folder. Settings
+and history of the older portable version, or of LapCheck, are taken over when they lie beside the
+setup.
+
 ## Build it
 
 Needs Rust with the MSVC tools, on Windows 10 or 11.
@@ -402,6 +623,25 @@ Needs Rust with the MSVC tools, on Windows 10 or 11.
 This writes `dist\PowerExplorerSetup.exe`, with the libraries of `ffmpeg\bin` and `7zip\bin` and the one of `preview\` for File Explorer packed in.
 `assets\menu\make.ps1` is only needed after a change to the entry for the menu of Windows 11. To try a change, `cargo build --profile quick` is much
 faster.
+
+For a release, GitHub builds the setup itself (`.github/workflows/release.yml`):
+
+1. Write what is new in this version at the top of `CHANGELOG.md`. Everyone who has an older version is shown these lines before updating.
+2. Change `version` in `Cargo.toml`, and run `cargo check` so that `Cargo.lock` follows.
+3. Commit all three, and push a tag with the same number.
+
+The setup is in a release of that name when it is done. The website offers it from then on, and every installed Power Explorer finds it within
+a day. Without the lines in `CHANGELOG.md`, or with another number in `Cargo.toml`, the build stops and says so.
+
+```powershell
+git tag v0.2.0
+git push origin main v0.2.0
+```
+
+The website is the folder `website/`. Each push to `main` that changes it puts it online (`.github/workflows/website.yml`). After adding a page or changing a
+title, `perl website-address.pl https://mhabedini.github.io/power-explorer/` in Git Bash brings the sitemap and the previews up to date.
+
+The film is drawn and scored by code in `video/source/`; the first lines of `make.js` tell how to make it again. The full one is `video/power-explorer-intro.mp4`, and the website has a light one in `website/film/`.
 
 Tests:
 
@@ -439,8 +679,8 @@ Ways to run it without clicking:
 |---|---|
 | `windows-toolbox --probe out.json` | Automatic checks, saved as JSON |
 | `windows-toolbox --stress out.json` | Short load tests, saved as JSON |
-| `windows-toolbox --tour folder [words]` | A picture of every page. Words: a width and a height, `fa`, `dark`, `quick` to leave out the automatic checks, `downloads` for that page only, `archives` for that one with the archive in `TOOLBOX_MEDIA`, `explorer` for the folder in `TOOLBOX_FILES` in all its views, `viewer` for the pictures and PDFs in the folder `TOOLBOX_PICTURES`, where the first PDF is searched for `TOOLBOX_WORDS`, `together` for the panel of a room with made-up friends, and `apps` for the launcher, the apps and the overview only, without any search or check that reads the drive. With `TOOLBOX_MEDIA` set to a folder of short test files, it also plays them, with `TOOLBOX_LINK` a link too, and with `TOOLBOX_MEMORY` to one with a `music.json` and `video.json`, the players start with that memory |
-| `windows-toolbox --setup-tour folder [words]` | A picture of each stage of the setup, without installing anything. Words: `remove`, `fa`, `dark` |
+| `windows-toolbox --tour folder [words]` | A picture of every page. Words: a width and a height, a language such as `fa` or `de`, `dark`, `quick` to leave out the automatic checks, `downloads` for that page only, `archives` for that one with the archive in `TOOLBOX_MEDIA`, `explorer` for the folder in `TOOLBOX_FILES` in all its views, `viewer` for the pictures and PDFs in the folder `TOOLBOX_PICTURES`, where the first PDF is searched for `TOOLBOX_WORDS`, `together` for the panel of a room with made-up friends, `update` for a made-up new version in the settings, and `apps` for the launcher, the apps and the overview only, without any search or check that reads the drive. With `TOOLBOX_MEDIA` set to a folder of short test files, it also plays them, with `TOOLBOX_LINK` a link too, and with `TOOLBOX_MEMORY` to one with a `music.json` and `video.json`, the players start with that memory. `TOOLBOX_POINT` set to a place such as `190,20` holds the mouse there. `untranslated.txt` and `cut.txt` in the folder then list texts without a translation, and texts too long for their place |
+| `windows-toolbox --setup-tour folder [words]` | A picture of each stage of the setup, without installing anything. Words: `remove`, `update`, `fa`, `dark` |
 | `windows-toolbox --pack setup.exe` | Writes the setup: this program with the libraries beside it packed in. `package.ps1` does it |
 | `windows-toolbox --download link` | Adds a download. When the program runs already, it goes there |
 | `windows-toolbox --view files` | Opens pictures and PDFs in a window of their own. The files alone do the same |
@@ -459,13 +699,13 @@ Ways to run it without clicking:
 | `windows-toolbox --join link` | Opens the video player with the link of a room filled in |
 | `windows-toolbox --catch-tour folder [words]` | A picture of the small download window. Words: `fa`, `dark` |
 | `windows-toolbox --wallpaper` | Waits in the background and gets a new wallpaper when it is time, while that is turned on |
-| `windows-toolbox --open word` | Opens an app: `search`, `island`, `wallpaper`, `music`, `video`, `downloads`, `archives`, `big`, `copies` or `check` |
+| `windows-toolbox --open word` | Opens an app: `search`, `island`, `wallpaper`, `music`, `video`, `downloads`, `archives`, `space` or `check` |
 | `windows-toolbox --background` | Starts near the clock, without its window |
 | `windows-toolbox --new` | Opens one more window |
 | `windows-toolbox --apart folder …` | A program of its own beside the one you use, with its data in that folder. For tests |
 | `windows-toolbox file.mp4 …` | Opens the video player with these files or links, or the music player when there is no video among them |
 
-All Farsi texts are in `src/fa.rs`. A test fails when a text has no translation. The icons come
+The texts are English in the code. Farsi is in `src/fa.rs`, and each other language has a file in `src/langs`. A test fails when a text has no translation. The icons come
 from `assets/make_icons.py`, and the logo and those of the apps are drawings of their own in `assets/icons` (`logo.svg`, `app-*.svg`). The Farsi font is [Vazirmatn](https://github.com/rastikerdar/vazirmatn),
 built in under the SIL Open Font License (`assets/fonts/OFL.txt`). The players use
 [FFmpeg](https://ffmpeg.org) under the LGPL 3, as separate files that can be replaced
@@ -482,4 +722,32 @@ Markdown is read with [pulldown-cmark](https://github.com/raphlinus/pulldown-cma
 [two-face](https://codeberg.org/CosmicHarper/two-face), under MIT or the Apache License 2.0. The descriptions of the languages in it are by many people, under MIT, BSD and Apache 2.0:
 [their names and licences](https://codeberg.org/CosmicHarper/two-face/src/branch/main/generated/acknowledgements_full.md).
 
+All libraries that are compiled in are listed with their licence texts in [third-party-licences.txt](third-party-licences.txt), which the setup puts beside the program. `src/licences.rs`
+writes it from the crates on this computer. After a dependency came, went or changed (or when a test says that the file is out of date), make it again:
+
+```powershell
+cargo test --profile quick writes_the_licences -- --ignored
+```
+
+It stops and names a crate whose licence text it cannot find, or whose licence needs a look first, also because it may not go together with the GPL 3.
+The setup puts the licence of the program itself there too, as `PowerExplorer-LICENSE.txt`: the words at the top of `src/main.rs`, and `LICENSE`.
+
 The design and its reasons are in [PLAN.md](PLAN.md), that of the archives in [ARCHIVES-PLAN.md](ARCHIVES-PLAN.md) and that of the Viewer in [VIEWER-PLAN.md](VIEWER-PLAN.md).
+
+## Licence
+
+Copyright (C) 2026 Mohammad Hosein Abedini
+
+Power Explorer, with the Android app and the website in this repository, is free software under the
+[GNU General Public License, version 3](LICENSE). You may use it, look into it, change it and pass it on. Whoever
+passes on the program, changed or not, must offer its code under the same licence. It comes without any warranty.
+
+7-Zip has a rule of its own for the part that opens RAR archives: nobody may use that part to make a program that
+packs RAR. The GPL alone does not allow such a rule beside it, so this permission is added:
+
+> Additional permission under GNU GPL version 3 section 7: If you modify this Program, or any covered work, by linking
+> or combining it with 7-Zip (or a modified version of it), containing parts covered by the terms of the GNU LGPL with
+> the unRAR license restriction, the licensors of this Program grant you additional permission to convey the resulting
+> work.
+
+FFmpeg, 7-Zip, the fonts and the libraries named above are by others and keep their own licences.

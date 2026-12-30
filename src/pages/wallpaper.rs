@@ -494,7 +494,7 @@ impl Page {
                 let ends = [(at > 0, -1, "The one before"), (at + 1 < shown.len(), 1, "The next one")];
                 for (there, way, hint) in ends {
                     // Right to left, the next one is at the left.
-                    let left = (way < 0) != i18n::farsi();
+                    let left = (way < 0) != i18n::rtl();
                     let x = if left { rect.left() + 30.0 } else { rect.right() - 30.0 };
                     let button = Rect::from_center_size(pos2(x, rect.center().y), Vec2::splat(38.0));
                     let key = if left { Key::ArrowLeft } else { Key::ArrowRight };

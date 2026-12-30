@@ -1,10 +1,11 @@
-//! The second language, and text that runs from right to left.
+//! The languages, and text that runs from right to left.
 //!
 //! The program writes everything in English. Text is translated only at the moment it is drawn
-//! or put in the report, by looking it up in `fa.rs`. So a result found an hour ago follows a
-//! change of language too. Entries with `{}` match any text in that place, such as a number or
-//! the name of a part, and put it into the translation.
+//! or put in the report, by looking it up in the table of the language: `fa.rs`, or one of those in
+//! `langs`. So a result found an hour ago follows a change of language too. Entries with `{}` match
+//! any text in that place, such as a number or the name of a part, and put it into the translation.
 
+use crate::prefs::Language;
 use eframe::egui::{
     Align, Color32, FontId, Galley, Painter,
     text::{LayoutJob, LayoutSection, TextFormat},
@@ -18,22 +19,52 @@ use unicode_bidi::{BidiClass, BidiInfo, Level, bidi_class};
 
 thread_local! {
     /// Only the thread of the window draws text or writes the report.
-    static FARSI: Cell<bool> = const { Cell::new(false) };
+    static LANGUAGE: Cell<Language> = const { Cell::new(Language::English) };
 }
 
-pub fn set_farsi(on: bool) {
-    FARSI.set(on);
+pub fn set(language: Language) {
+    if LANGUAGE.replace(language) != language {
+        DONE.with_borrow_mut(HashMap::clear);
+    }
 }
 
-/// Farsi is also what decides the direction of the whole window.
+pub fn chosen() -> Language {
+    LANGUAGE.get()
+}
+
+/// Only Farsi has digits, a calendar and a font of its own here. For the direction ask [`rtl`].
 pub fn farsi() -> bool {
-    FARSI.get()
+    chosen() == Language::Farsi
+}
+
+/// Whether the whole window goes from right to left.
+pub fn rtl() -> bool {
+    chosen().is_rtl()
+}
+
+/// Between the parts of a list.
+pub fn comma() -> &'static str {
+    match chosen() {
+        Language::Farsi | Language::Arabic => "، ",
+        Language::Chinese => "，",
+        Language::Japanese => "、",
+        _ => ", ",
+    }
+}
+
+/// At the end of a sentence.
+fn stop() -> &'static str {
+    match chosen() {
+        Language::Chinese | Language::Japanese => "。",
+        Language::Hindi => "।",
+        _ => ".",
+    }
 }
 
 struct Template {
     /// The fixed text around the places.
     parts: Vec<&'static str>,
-    farsi: &'static str,
+    ours: &'static str,
 }
 
 struct Catalog {
@@ -42,15 +73,36 @@ struct Catalog {
     templates: Vec<Template>,
 }
 
-fn catalog() -> &'static Catalog {
-    static CATALOG: OnceLock<Catalog> = OnceLock::new();
-    CATALOG.get_or_init(|| {
+/// Every text of the program in a language, beside the English one. The names of the languages themselves are the same in all.
+fn table(language: Language) -> &'static [(&'static str, &'static str)] {
+    use crate::langs;
+    match language {
+        Language::English => &[],
+        Language::Farsi => crate::fa::TEXT,
+        Language::Spanish => langs::es::TEXT,
+        Language::French => langs::fr::TEXT,
+        Language::German => langs::de::TEXT,
+        Language::Turkish => langs::tr::TEXT,
+        Language::Russian => langs::ru::TEXT,
+        Language::Arabic => langs::ar::TEXT,
+        Language::Chinese => langs::zh::TEXT,
+        Language::Italian => langs::it::TEXT,
+        Language::Portuguese => langs::pt::TEXT,
+        Language::Japanese => langs::ja::TEXT,
+        Language::Korean => langs::ko::TEXT,
+        Language::Hindi => langs::hi::TEXT,
+    }
+}
+
+fn catalog(language: Language) -> &'static Catalog {
+    static CATALOGS: [OnceLock<Catalog>; Language::ALL.len()] = [const { OnceLock::new() }; Language::ALL.len()];
+    CATALOGS[language as usize].get_or_init(|| {
         let mut c = Catalog { exact: HashMap::new(), templates: Vec::new() };
-        for (english, farsi) in crate::fa::TEXT {
+        for (english, ours) in table(language) {
             if english.contains("{}") {
-                c.templates.push(Template { parts: english.split("{}").collect(), farsi });
+                c.templates.push(Template { parts: english.split("{}").collect(), ours });
             } else {
-                c.exact.insert(english, farsi);
+                c.exact.insert(english, ours);
             }
         }
         let fixed = |t: &Template| t.parts.iter().map(|p| p.len()).sum::<usize>();
@@ -62,9 +114,24 @@ fn catalog() -> &'static Catalog {
 thread_local! {
     static DONE: RefCell<HashMap<String, String>> = RefCell::default();
     static MISSING: RefCell<BTreeSet<String>> = RefCell::default();
+    static CUT: RefCell<BTreeSet<String>> = RefCell::default();
 }
 
-/// Texts that were shown in Farsi without a translation, for the tour to report.
+/// Texts of the program that did not fit in their place, for the tour to report.
+pub fn cut() -> Vec<String> {
+    CUT.with_borrow(|c| c.iter().cloned().collect())
+}
+
+pub fn note_cut(text: &str) {
+    CUT.with_borrow_mut(|c| {
+        // Enough for a report, and little to keep in a program that runs for weeks.
+        if c.len() < 300 && !c.contains(text) {
+            c.insert(text.to_owned());
+        }
+    });
+}
+
+/// Texts that were shown without a translation, for the tour to report.
 pub fn missing() -> Vec<String> {
     MISSING.with_borrow(|m| m.iter().cloned().collect())
 }
@@ -86,7 +153,7 @@ pub fn language(code: &str) -> Option<String> {
     }
     let newer = OLDER.iter().find(|(old, _)| *old == code).map_or(&*code, |(_, new)| new);
     let name = (*NAME.get_or_init(|| unsafe { crate::win::system_fn("icu.dll", "uloc_getDisplayLanguage") }))?;
-    let (of, inside) = (CString::new(newer).ok()?, if farsi() { c"fa" } else { c"en" });
+    let (of, inside) = (CString::new(newer).ok()?, CString::new(chosen().code()).ok()?);
     let (mut text, mut status) = ([0u16; 64], 0);
     let len = unsafe { name(of.as_ptr(), inside.as_ptr(), text.as_mut_ptr(), text.len() as i32, &mut status) };
     let found = String::from_utf16_lossy(text.get(..usize::try_from(len).ok()?)?);
@@ -96,13 +163,13 @@ pub fn language(code: &str) -> Option<String> {
 
 /// The text in the chosen language.
 pub fn tr(text: &str) -> String {
-    if !farsi() || text.is_empty() {
+    if chosen() == Language::English || text.is_empty() {
         return text.to_owned();
     }
     if let Some(known) = DONE.with_borrow(|d| d.get(text).cloned()) {
         return known;
     }
-    let translated = to_farsi(text).unwrap_or_else(|| {
+    let translated = translate(text).unwrap_or_else(|| {
         if text.chars().any(|c| c.is_ascii_alphabetic()) {
             MISSING.with_borrow_mut(|m| m.insert(text.to_owned()));
         }
@@ -118,36 +185,44 @@ pub fn tr(text: &str) -> String {
     translated
 }
 
-pub fn to_farsi(text: &str) -> Option<String> {
+fn translate(text: &str) -> Option<String> {
+    if Language::ALL.iter().any(|l| l.name() == text) {
+        return Some(text.to_owned());
+    }
     if is_number(text) {
-        return Some(digits(text));
+        return Some(figure(text));
     }
     if is_count(text) {
-        return Some(digits(text).replace(',', "\u{066C}"));
+        return Some(match chosen() {
+            Language::Farsi => digits(text).replace(',', "\u{066C}"),
+            Language::German | Language::Spanish | Language::Turkish | Language::Italian | Language::Portuguese => text.replace(',', "."),
+            Language::French | Language::Russian => text.replace(',', "\u{A0}"),
+            _ => text.to_owned(),
+        });
     }
     lookup(text).or_else(|| sentences(text)).or_else(|| list(text))
 }
 
 /// "2.4 GHz, 5 GHz", if every part is known.
 fn list(text: &str) -> Option<String> {
-    let parts: Option<Vec<_>> = text.contains(", ").then(|| text.split(", ").map(to_farsi).collect())?;
-    Some(parts?.join("، "))
+    let parts: Option<Vec<_>> = text.contains(", ").then(|| text.split(", ").map(translate).collect())?;
+    Some(parts?.join(comma()))
 }
 
 fn lookup(text: &str) -> Option<String> {
-    let c = catalog();
+    let c = catalog(chosen());
     if let Some(found) = c.exact.get(text) {
         return Some((*found).to_owned());
     }
     // A fault from a list, put in the report as a sentence.
     if let Some(found) = text.strip_suffix('.').and_then(|t| c.exact.get(t)) {
-        return Some(format!("{found}."));
+        return Some(format!("{found}{}", stop()));
     }
     c.templates.iter().find_map(|t| {
         let places = capture(&t.parts, text)?;
-        let mut out = t.farsi.to_owned();
+        let mut out = bend(t.ours, &places);
         for (i, place) in places.iter().enumerate() {
-            let value = keep_order(&to_farsi(place).unwrap_or_else(|| (*place).to_owned()));
+            let value = keep_order(&translate(place).unwrap_or_else(|| (*place).to_owned()));
             out = if out.contains("{}") {
                 out.replacen("{}", &value, 1)
             } else {
@@ -158,24 +233,72 @@ fn lookup(text: &str) -> Option<String> {
     })
 }
 
+/// Picks the form of a word that goes with the figure before it: `{} ⟦файл|файла|файлов⟧`. Russian has them for
+/// 1, 2 and 5, Arabic for 3 and 11, where the second one loses its ending after 1, 2 and 100.
+fn bend(ours: &str, places: &[&str]) -> String {
+    let (mut out, mut rest) = (String::new(), ours);
+    while let Some((before, after)) = rest.split_once('⟦') {
+        let (forms, left) = after.split_once('⟧').unwrap_or((after, ""));
+        out.push_str(before);
+        // The last place so far, by its number where it has one.
+        let named = out.rsplit_once('{').and_then(|(_, n)| n.split('}').next()?.parse().ok());
+        let at = named.unwrap_or(out.matches("{}").count().saturating_sub(1));
+        let forms: Vec<&str> = forms.split('|').collect();
+        let figure = places.get(at).copied().unwrap_or("");
+        let word = forms[form(figure).min(forms.len() - 1)];
+        if chosen() == Language::Arabic && matches!(last_two(figure), Some(0..=2)) {
+            out.push_str(&word.replace("ًا", ""));
+        } else {
+            out.push_str(word);
+        }
+        rest = left;
+    }
+    out + rest
+}
+
+/// What the form of a word goes by: the last two digits of a whole figure. `None` for a broken one.
+fn last_two(figure: &str) -> Option<u64> {
+    let figure = figure.replace(',', "");
+    let digits = figure.split(|c: char| !c.is_ascii_digit()).next().unwrap_or("");
+    let whole = !figure[digits.len()..].starts_with('.');
+    whole.then(|| digits.parse::<u64>().unwrap_or(0) % 100)
+}
+
+fn form(figure: &str) -> usize {
+    let (whole, n) = (last_two(figure).is_some(), last_two(figure).unwrap_or(0));
+    match chosen() {
+        Language::Russian => match (n % 10, n / 10) {
+            _ if !whole => 1,
+            (1, tens) if tens != 1 => 0,
+            (2..=4, tens) if tens != 1 => 1,
+            _ => 2,
+        },
+        Language::Arabic => !(whole && (3..=10).contains(&n)) as usize,
+        _ => 0,
+    }
+}
+
 /// Unseen marks around a piece that is written from left to right, whatever stands beside it.
 const MARKS: [char; 2] = ['\u{2066}', '\u{2069}'];
 
 /// Names and dates read from left to right as a whole. Without this, the "1.0" of "1.0 TB" and
 /// the year of a date would end up on the other side of the rest.
 fn keep_order(text: &str) -> String {
-    let farsi = text.chars().any(|c| matches!(bidi_class(c), BidiClass::AL | BidiClass::R));
+    if !rtl() {
+        return text.to_owned();
+    }
+    let turned = text.chars().any(|c| matches!(bidi_class(c), BidiClass::AL | BidiClass::R));
     let figure = !text.contains(|c: char| c.is_ascii_alphabetic() || c == ' ' || c == '-');
-    if farsi || figure {
+    if turned || figure {
         text.to_owned()
     } else {
         format!("{}{text}{}", MARKS[0], MARKS[1])
     }
 }
 
-/// A name that ends in a sign, such as "C:", so that the sign stays at its end in Farsi.
+/// A name that ends in a sign, such as "C:", so that the sign stays at its end from right to left too.
 pub fn whole(name: &str) -> String {
-    if farsi() { format!("{}{name}{}", MARKS[0], MARKS[1]) } else { name.to_owned() }
+    if rtl() { format!("{}{name}{}", MARKS[0], MARKS[1]) } else { name.to_owned() }
 }
 
 /// Kept apart from what stands beside it, in the direction that it has itself.
@@ -202,7 +325,7 @@ fn sentences(text: &str) -> Option<String> {
         out.push(piece.unwrap_or_else(|| text[from..end].to_owned()));
         from = (end + 1).min(text.len());
     }
-    any.then(|| out.join(" "))
+    any.then(|| out.join(if stop() == "。" { "" } else { " " }))
 }
 
 /// What stands in the places of a template, if the text fits it.
@@ -241,6 +364,35 @@ fn is_count(text: &str) -> bool {
         && groups.all(|g| g.len() == 3 && g.chars().all(|c| c.is_ascii_digit()))
 }
 
+/// A short figure as the language writes it: 2.4 or 2,4, and 50%, 50 % or %50.
+fn figure(text: &str) -> String {
+    let comma = match chosen() {
+        Language::Farsi => return digits(text),
+        Language::English | Language::Arabic | Language::Chinese | Language::Japanese | Language::Korean | Language::Hindi => return text.to_owned(),
+        _ => text.replace('.', ","),
+    };
+    match (comma.strip_suffix('%'), chosen()) {
+        (Some(share), Language::Turkish) => format!("%{share}"),
+        (Some(share), Language::Spanish | Language::Italian | Language::Portuguese) => format!("{share}%"),
+        (Some(share), _) => format!("{share}\u{A0}%"),
+        (None, _) => comma,
+    }
+}
+
+/// Sunday to Saturday in a few letters, as Windows shortens them. `None` where only the whole word tells them apart.
+pub fn short_days() -> [Option<String>; 7] {
+    use windows::Win32::Globalization::{GetLocaleInfoEx, LOCALE_SABBREVDAYNAME1};
+    let place = windows::core::HSTRING::from(chosen().place());
+    std::array::from_fn(|day| {
+        let mut text = [0u16; 40];
+        // Windows begins with Monday.
+        let which = LOCALE_SABBREVDAYNAME1 + (day as u32 + 6) % 7;
+        let len = if rtl() { 0 } else { unsafe { GetLocaleInfoEx(&place, which, Some(&mut text)) } };
+        let name = String::from_utf16_lossy(&text[..(len - 1).max(0) as usize]);
+        Some(name.trim_end_matches('.').to_owned()).filter(|n| !n.is_empty())
+    })
+}
+
 /// A time or date, with the digits of the language.
 pub fn numerals(text: &str) -> String {
     if farsi() { digits(text) } else { text.to_owned() }
@@ -257,10 +409,10 @@ pub fn digits(text: &str) -> String {
         .collect()
 }
 
-/// Lays out text that is already translated. Farsi lines are broken here and put in visual
+/// Lays out text that is already translated. Lines from right to left are broken here and put in visual
 /// order, because the text engine joins the letters but knows nothing about direction.
 pub fn layout(p: &Painter, text: &str, font: FontId, color: Color32, width: f32) -> Arc<Galley> {
-    layout_way(p, text, font, color, width, farsi())
+    layout_way(p, text, font, color, width, rtl())
 }
 
 /// The first letter that has a direction is written from right to left.
@@ -404,6 +556,13 @@ fn mirrored(c: char) -> char {
 mod tests {
     use super::*;
 
+    fn to_farsi(text: &str) -> Option<String> {
+        set(Language::Farsi);
+        let found = translate(text);
+        set(Language::English);
+        found
+    }
+
     /// The number of a file stays before its name, also in a line that goes from right to left.
     #[test]
     fn names_that_begin_with_a_number_keep_their_order() {
@@ -480,12 +639,21 @@ mod tests {
     /// Where each character lands on the screen, with the fonts that the window uses.
     fn drawn(text: &str) -> String {
         use eframe::egui;
-        let ctx = egui::Context::default();
-        crate::ui::install(&ctx, false);
+        // Fonts are read anew only for another language, as that takes the most time.
+        thread_local!(static PEN: std::cell::RefCell<Option<(Language, egui::Context)>> = const { std::cell::RefCell::new(None) });
+        let ctx = PEN.with_borrow_mut(|pen| match pen {
+            Some((language, ctx)) if *language == chosen() => ctx.clone(),
+            _ => {
+                let ctx = egui::Context::default();
+                crate::ui::install(&ctx, false);
+                *pen = Some((chosen(), ctx.clone()));
+                ctx
+            }
+        });
         let mut shown = Vec::new();
         for _ in 0..2 {
             let _ = ctx.run_ui(egui::RawInput::default(), |ui| {
-                let g = layout_way(ui.painter(), text, FontId::proportional(14.0), Color32::BLACK, f32::INFINITY, farsi() || is_rtl(text));
+                let g = layout_way(ui.painter(), text, FontId::proportional(14.0), Color32::BLACK, f32::INFINITY, rtl() || is_rtl(text));
                 // The text engine pads joined letters with glyphs that have no width and no picture.
                 shown = g.rows[0].glyphs.iter().filter(|g| g.advance_width > 0.0).map(|g| (g.pos.x, g.chr)).collect();
             });
@@ -495,8 +663,8 @@ mod tests {
     }
 
     #[test]
-    fn farsi_lands_in_the_right_order_on_screen() {
-        set_farsi(true);
+    fn farsi_and_arabic_land_in_the_right_order_on_screen() {
+        set(Language::Farsi);
         assert_eq!(drawn("۵۲٫۴"), "۵۲٫۴");
         assert_eq!(drawn("۱۸/۵"), "۱۸/۵");
         assert_eq!(drawn("سه"), "هس");
@@ -508,15 +676,18 @@ mod tests {
         assert_eq!(drawn(&tr("F15 from 2022-08-12")), "2022-08-12 خیرات ،F15");
         assert_eq!(drawn(&tr("i5-12600K, 10 cores, 16 threads")), "هتشر ۱۶ ،هتسه ۱۰ ،i5-12600K");
         // Every translation has to survive the text engine.
-        for (_, farsi) in crate::fa::TEXT {
-            let filled = farsi.replace("{}", "۱۲").replace("{0}", "RTX 3080").replace("{1}", "۴٫۵٪").replace("{2}", "A");
-            let seen = drawn(&filled);
-            let written = |c: &char| c.is_alphanumeric() && bidi_class(*c) != BidiClass::NSM;
-            let lost: Vec<char> = filled.chars().filter(|c| written(c) && !seen.contains(*c)).collect();
-            // Lam and alef share one picture, under the name of the first of them.
-            assert!(lost.iter().all(|c| "اآ".contains(*c)), "{filled} lost {lost:?}");
+        for language in [Language::Farsi, Language::Arabic] {
+            set(language);
+            for (_, ours) in table(language) {
+                let filled = bend(ours, &["12", "12", "12"]).replace("{}", "۱۲").replace("{0}", "RTX 3080").replace("{1}", "۴٫۵٪").replace("{2}", "A");
+                let seen = drawn(&filled);
+                let written = |c: &char| c.is_alphanumeric() && bidi_class(*c) != BidiClass::NSM;
+                let lost: Vec<char> = filled.chars().filter(|c| written(c) && !seen.contains(*c)).collect();
+                // Lam and alef share one picture, under the name of the first of them, and so do the letters in the middle of "Office".
+                assert!(lost.iter().all(|c| "اآأإ".contains(*c) || "fil".contains(*c) && filled.contains("ff")), "{filled} lost {lost:?}");
+            }
         }
-        set_farsi(false);
+        set(Language::English);
         // A Farsi name in the English program, where the spaces come from another font.
         assert_eq!(drawn("گزارش سفر.docx"), "docx.رفس شرازگ");
     }
@@ -524,28 +695,104 @@ mod tests {
     /// Every entry must keep its places: a lost one would hide a figure from the buyer.
     #[test]
     fn translations_keep_their_places() {
-        for (english, farsi) in crate::fa::TEXT {
-            let wanted = english.matches("{}").count();
-            let numbered = (0..wanted).filter(|i| farsi.contains(&format!("{{{i}}}"))).count();
-            assert!(
-                farsi.matches("{}").count() == wanted || numbered == wanted,
-                "{english:?} and {farsi:?} have different places"
-            );
-            let words = english.chars().any(|c| c.is_ascii_lowercase()) && english.contains(' ');
-            assert!(farsi.chars().any(|c| c > '\u{600}') || !words, "{english:?}");
+        for language in Language::ALL {
+            // Letters that a text in this language has.
+            let own = match language {
+                Language::Farsi | Language::Arabic => '\u{600}'..='\u{6FF}',
+                Language::Russian => '\u{400}'..='\u{4FF}',
+                Language::Hindi => '\u{900}'..='\u{97F}',
+                Language::Korean => '\u{AC00}'..='\u{D7AF}',
+                Language::Japanese => '\u{3040}'..='\u{9FFF}',
+                Language::Chinese => '\u{4E00}'..='\u{9FFF}',
+                _ => 'a'..='z',
+            };
+            for (english, ours) in table(language) {
+                let wanted = english.matches("{}").count();
+                let numbered = (0..wanted).filter(|i| ours.contains(&format!("{{{i}}}"))).count();
+                let plain = ours.matches("{}").count();
+                assert!(if plain > 0 { plain == wanted } else { numbered == wanted }, "{english:?} and {ours:?} have different places");
+                // Names, units and signs are the same everywhere, but no sentence is, and no English word is left standing.
+                let words: Vec<&str> = english.split(|c: char| !c.is_ascii_alphanumeric()).filter(|w| w.len() > 1 && w.chars().all(|c| c.is_ascii_lowercase())).collect();
+                assert!(ours.chars().any(|c| own.contains(&c)) || words.len() < 4, "{language:?}: {english:?}");
+                // French says "5 minutes" too, but where the letters are others, the same is a text that was forgotten.
+                let same = ours == english && !own.contains(&'a') && english.contains(' ');
+                assert!(!same || words.iter().all(|w| w.len() < 4), "{language:?} is English: {english:?}");
+                // The forms of a word stand between these, with a figure before them.
+                let forms = ours.split('⟦').skip(1).map(|p| p.split_once('⟧').map_or(0, |(f, _)| f.split('|').count()));
+                let count = match language {
+                    Language::Russian => 3,
+                    Language::Arabic => 2,
+                    _ => 0,
+                };
+                assert!(forms.into_iter().all(|f| f == count) && (wanted > 0 || !ours.contains('⟦')), "{language:?}: {ours:?}");
+            }
         }
         let names: BTreeSet<_> = crate::fa::TEXT.iter().map(|(e, _)| e).collect();
         assert_eq!(names.len(), crate::fa::TEXT.len(), "an entry is there twice");
     }
 
+    #[test]
+    fn every_language_has_every_text() {
+        let all: BTreeSet<_> = crate::fa::TEXT.iter().map(|(e, _)| *e).collect();
+        for language in Language::ALL.into_iter().filter(|l| *l != Language::English) {
+            let here: BTreeSet<_> = table(language).iter().map(|(e, _)| *e).collect();
+            assert_eq!(here.len(), table(language).len(), "{language:?} has an entry twice");
+            let lost: Vec<_> = all.symmetric_difference(&here).collect();
+            assert!(lost.is_empty(), "{language:?}: {lost:#?}");
+        }
+    }
+
+    #[test]
+    fn every_language_has_its_letters_in_the_fonts() {
+        use eframe::egui::{self, FontId};
+        for language in Language::ALL {
+            set(language);
+            let ctx = egui::Context::default();
+            crate::ui::install(&ctx, false);
+            let letters: BTreeSet<char> = table(language).iter().flat_map(|(_, t)| t.chars()).chain(language.name().chars()).filter(|c| !c.is_whitespace() && !"⟦⟧\u{200C}".contains(*c)).collect();
+            let mut lacking: Vec<char> = Vec::new();
+            let _ = ctx.run_ui(egui::RawInput::default(), |ui| {
+                for font in [FontId::proportional(14.0), FontId::new(14.0, crate::ui::semibold())] {
+                    lacking.extend(letters.iter().copied().filter(|c| !ui.fonts_mut(|f| f.has_glyph(&font, *c))));
+                }
+            });
+            assert!(lacking.is_empty(), "{language:?}: {lacking:?}");
+        }
+        set(Language::English);
+    }
+
+    #[test]
+    fn figures_are_written_as_people_are_used_to() {
+        let of = |language, text: &str| {
+            set(language);
+            let found = translate(text);
+            set(Language::English);
+            found.unwrap_or_else(|| text.to_owned())
+        };
+        let all = |text: &str| [Language::German, Language::Spanish, Language::French, Language::Turkish, Language::Chinese].map(|l| of(l, text));
+        assert_eq!(all("50%"), ["50\u{A0}%", "50%", "50\u{A0}%", "%50", "50%"]);
+        assert_eq!(all("2.4 GB"), ["2,4 GB", "2,4 GB", "2,4 Go", "2,4 GB", "2.4 GB"]);
+        assert_eq!(all("1,287,348"), ["1.287.348", "1.287.348", "1\u{A0}287\u{A0}348", "1.287.348", "1,287,348"]);
+        assert_eq!(["1 minute", "2 minutes", "5 minutes", "11 minutes", "21 minutes", "22 minutes"].map(|t| of(Language::Russian, t)), ["1 минута", "2 минуты", "5 минут", "11 минут", "21 минута", "22 минуты"]);
+        assert_eq!(["5 minutes", "11 minutes", "103 minutes"].map(|t| of(Language::Arabic, t)), ["5 دقائق", "11 دقيقة", "103 دقائق"]);
+        assert_eq!(["3 files", "12 files", "100 files", "2.5 GB"].map(|t| of(Language::Arabic, t)), ["3 ملفات", "12 ملفًا", "100 ملف", "2.5 غيغابايت"]);
+        // What is no figure of its own stays as it is.
+        assert_eq!(all("0.1.0"), ["0.1.0"; 5]);
+    }
+
     /// Reads the program's own source, so that a new English text without a translation fails.
     #[test]
     fn every_text_is_translated() {
+        set(Language::Farsi);
         let mut lost = Vec::new();
         let folder = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("src");
         for file in files(&folder) {
             let name = file.file_name().unwrap().to_string_lossy().into_owned();
-            if ["fa.rs", "i18n.rs", "icons.rs", "tour.rs", "headless.rs", "main.rs", "wmi.rs", "win.rs", "tests.rs", "old_tests.rs", "scratch.rs"].contains(&name.as_str()) {
+            // The tables of the languages.
+            if file.parent().is_some_and(|f| f.ends_with("langs")) {
+                continue;
+            }
+            if ["fa.rs", "i18n.rs", "icons.rs", "tour.rs", "headless.rs", "main.rs", "wmi.rs", "win.rs", "tests.rs", "old_tests.rs", "scratch.rs", "licences.rs"].contains(&name.as_str()) {
                 continue;
             }
             let source = std::fs::read_to_string(&file).unwrap();
@@ -553,11 +800,19 @@ mod tests {
             let source = source.split("#[cfg(test)]\nmod ").next().unwrap().split("#[cfg(test)]\npub mod tests {").next().unwrap().to_owned();
             for text in literals(&source) {
                 let text = text.trim().to_owned();
-                if is_for_people(&text) && !crate::fa::NOT_SHOWN.contains(&text.as_str()) && lookup(&text).is_none() {
+                // An entry with places can fit a text by chance, and leave most of it in English. So no English word may be left.
+                let exact = |t: &str| catalog(Language::Farsi).exact.contains_key(t);
+                let whole = |t: String| !t.split(|c: char| !c.is_ascii_alphanumeric()).any(|w| w.len() > 1 && w.starts_with(|c: char| c.is_ascii_lowercase()));
+                let found = match lookup(&text) {
+                    Some(ours) => text.contains('{') || exact(&text) || text.strip_suffix('.').is_some_and(exact) || whole(ours),
+                    None => false,
+                };
+                if is_for_people(&text) && !crate::fa::NOT_SHOWN.contains(&text.as_str()) && !found {
                     lost.push(format!("{name}: {text}"));
                 }
             }
         }
+        set(Language::English);
         assert!(lost.is_empty(), "{} texts have no Farsi:\n{}", lost.len(), lost.join("\n"));
     }
 

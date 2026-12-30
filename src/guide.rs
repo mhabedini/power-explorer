@@ -86,7 +86,7 @@ impl Prepare {
                 ui,
                 Some(Icon::Storage),
                 "Allow reading drive health",
-                "A drive on this laptop only shows its health to an administrator.",
+                "A drive on this computer only shows its health to an administrator.",
                 200.0,
                 |ui| ui::secondary(ui, "Restart as administrator").clicked(),
             );
@@ -114,7 +114,7 @@ pub fn automatic(ui: &mut Ui, cx: &mut Cx, left: usize, mark: impl Fn(TestId) ->
         ui,
         Some(Icon::Automatic),
         "Automatic checks",
-        "These need nobody. They play a few tones, open the camera for a moment, then load the laptop for a few minutes.",
+        "These need nobody. They play a few tones, open the camera for a moment, then load the computer for a few minutes.",
     );
     let total = automatic_ids().count();
     let settled = |id: &TestId| cx.results.status(*id).is_some() || cx.results.open.contains_key(id);
@@ -139,7 +139,7 @@ pub fn automatic(ui: &mut Ui, cx: &mut Cx, left: usize, mark: impl Fn(TestId) ->
                         cx.commands.push(Command::CheckEverything);
                     }
                 } else if done < total {
-                    ui::working(ui, "Reading from Windows. Some laptops take up to a minute.");
+                    ui::working(ui, "Reading from Windows. Some computers take up to a minute.");
                 } else {
                     ui::strong(ui, "All automatic checks are done.");
                     small(ui, "Now come the parts that need your eyes and hands.");

@@ -10,14 +10,14 @@ use eframe::egui::Ui;
 use std::time::{Duration, Instant};
 
 fn waiting(ui: &mut Ui) {
-    ui::working(ui, "Reading from Windows. Some laptops take up to a minute.");
+    ui::working(ui, "Reading from Windows. Some computers take up to a minute.");
 }
 
 pub struct Specs;
 
 impl Page for Specs {
     fn show(&mut self, ui: &mut Ui, cx: &mut Cx) {
-        ui::title(ui, "Specs", "What is inside this laptop. Check it against what the seller promised.");
+        ui::title(ui, "Specs", "What is inside this computer. If you want to buy it, check it against what the seller promised.");
         let Some(Probe::Specs(s)) = cx.probes.get(&TestId::Specs) else { return waiting(ui) };
         ui::panel(ui, |ui| ui::rows(ui, s.rows()));
         if !s.faulty_devices.is_empty() {
@@ -47,7 +47,7 @@ impl Page for Storage {
         ui::title(
             ui,
             "Drive health",
-            "Each drive keeps its own record of wear and errors. Hours powered on also hint at the laptop's real age.",
+            "Each drive keeps its own record of wear and errors. Hours powered on also hint at the computer's real age.",
         );
         let Some(Probe::Storage(drives)) = cx.probes.get(&TestId::Storage) else {
             return waiting(ui);

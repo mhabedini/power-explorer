@@ -1,7 +1,7 @@
 //! How wide the user made the panes and columns, and the handles to pull them with. A double click on one brings the usual
 //! width back.
 
-use crate::i18n::farsi;
+use crate::i18n::rtl;
 use crate::{places, ui};
 use eframe::egui::{CursorIcon, Id, Rect, Response, Sense, Stroke, Ui, pos2, vec2};
 use std::collections::BTreeMap;
@@ -38,6 +38,9 @@ fn set(name: &str, wide: Option<f32>) {
 
 /// Writes these down, once the mouse has let go. What another window has written meanwhile about the others stays.
 fn save(names: &[String]) {
+    // Two at once would each put back what the other has just changed.
+    static ONE: Mutex<()> = Mutex::new(());
+    let _one = ONE.lock().unwrap_or_else(|e| e.into_inner());
     let mut kept = read();
     for name in names {
         match of(name) {
@@ -106,7 +109,7 @@ impl Pane {
         // More of it lies in the pane, as many lists have their scroll bar at the other side.
         const IN: f32 = 6.0;
         const OUT: f32 = 3.0;
-        let on_right = far == farsi();
+        let on_right = far == rtl();
         let (x, turn) = if on_right { (rect.right(), 1.0) } else { (rect.left(), -1.0) };
         let at = Rect::from_two_pos(pos2(x - IN * turn, rect.top()), pos2(x + OUT * turn, rect.bottom()));
         let grip = grip(ui, Id::unique(("width-of", self.name)), at, x);
@@ -170,7 +173,7 @@ impl Table {
             if let Some((was, by)) = pulled(ui, &grip, || all.clone())
                 && was.len() == all.len()
             {
-                let new = moved(&was, n, if farsi() { -by } else { by }, self.first);
+                let new = moved(&was, n, if rtl() { -by } else { by }, self.first);
                 for (i, wide) in new.iter().enumerate().skip(1) {
                     set(&self.key(others[i - 1].0), Some(*wide));
                 }

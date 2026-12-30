@@ -403,6 +403,12 @@ pub unsafe fn system_fn<T: Copy>(dll: &str, name: &str) -> Option<T> {
     }
 }
 
+/// Why Windows refused something, in the words of Windows.
+pub fn why(e: &std::io::Error) -> String {
+    let told = e.raw_os_error().map(|code| windows::core::Error::from_hresult(windows::core::HRESULT::from_win32(code as u32)).message());
+    told.unwrap_or_else(|| e.to_string()).trim().trim_end_matches('.').to_owned()
+}
+
 /// For failures that happen before there is a window to show them in.
 pub fn show_error(text: &str) {
     use windows::Win32::UI::WindowsAndMessaging::{MB_ICONERROR, MB_OK, MessageBoxW};

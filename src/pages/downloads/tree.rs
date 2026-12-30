@@ -3,7 +3,7 @@
 use super::bar_of;
 use crate::files::size_text;
 use crate::fluent::{self, Words, line, line_far};
-use crate::i18n::farsi;
+use crate::i18n::rtl;
 use crate::media::library;
 use crate::media::torrent::Part;
 use crate::ui;
@@ -99,7 +99,7 @@ impl Tree {
                     let shut = self.closed.contains(folder);
                     let arrow = Rect::from_center_size(ui::part(rect, start, 18.0).center(), Vec2::splat(22.0));
                     let turn = ui.interact(arrow, response.id.with("fold"), Sense::click());
-                    ui::glyph(ui, arrow.center(), if !shut { '\u{E70D}' } else if farsi() { '\u{E76B}' } else { '\u{E76C}' }, 10.0, p.muted);
+                    ui::glyph(ui, arrow.center(), if !shut { '\u{E70D}' } else if rtl() { '\u{E76B}' } else { '\u{E76C}' }, 10.0, p.muted);
                     if turn.clicked() && !self.closed.remove(folder) {
                         self.closed.insert(folder.clone());
                     }

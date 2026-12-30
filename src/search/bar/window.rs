@@ -4,6 +4,8 @@ use super::list::{self, Results, Row, Thing};
 use super::{Keys, Settings};
 use crate::fluent::{self, Words};
 use crate::i18n::{self, tr};
+use crate::icons;
+use crate::pages::Nav;
 use crate::prefs::{Language, Prefs};
 use crate::search::sums;
 use crate::search::things::{self, App as Installed, Do, Known, Look, Past};
@@ -455,7 +457,7 @@ impl Bar {
         let now = (prefs, prefs.theme.is_dark());
         if self.prefs != Some(now) {
             self.prefs = Some(now);
-            i18n::set_farsi(prefs.language == Language::Farsi);
+            i18n::set(prefs.language);
             ui::install(ctx, now.1);
             if let Some(window) = window() {
                 set(window, DWMWA_USE_IMMERSIVE_DARK_MODE, now.1 as i32);
@@ -473,6 +475,9 @@ impl Bar {
         self.told = lock(&FAILED).take().map(|t| (t, true));
         self.frames = 0;
         self.scroll = true;
+        // A picture that Windows did not have the last time is asked for again.
+        self.icons.retain(|_, picture| picture.is_some());
+        self.wished.retain(|look| self.icons.contains_key(look));
         if self.looked.is_none_or(|t| t.elapsed() > Duration::from_secs(300)) {
             self.look_at_apps();
         }
@@ -694,7 +699,7 @@ impl Bar {
         ui::glyph(ui, ui::part(rect, 20.0, 20.0).center(), '\u{E721}', 18.0, p.muted);
         let room = ui::part(rect.shrink2(vec2(0.0, 15.0)), 54.0, rect.width() - 74.0);
         let size = 20.0;
-        let rtl = if self.typed.is_empty() { i18n::farsi() } else { i18n::is_rtl(&self.typed) };
+        let rtl = if self.typed.is_empty() { i18n::rtl() } else { i18n::is_rtl(&self.typed) };
         if self.typed.is_empty() {
             let hint = Words::ours("Search files and apps, or type a sum");
             fluent::line(ui, room.with_min_y(room.top() + 1.0), &hint, size, false, p.muted);
@@ -719,7 +724,7 @@ impl Bar {
             .char_limit(300)
             .lock_focus(true)
             // Next to the glass, in both directions of reading.
-            .align(if i18n::farsi() { egui::Align2::RIGHT_TOP } else { egui::Align2::LEFT_TOP })
+            .align(if i18n::rtl() { egui::Align2::RIGHT_TOP } else { egui::Align2::LEFT_TOP })
             .desired_width(room.width());
         let out = fluent::within(ui, room, egui::Layout::left_to_right(Align::Center), |ui| edit.show(ui));
         let name = tr("Search files and apps, or type a sum");
@@ -735,7 +740,7 @@ impl Bar {
             let (from, to) = out.cursor_range.map_or((end, end), |r| (usize::from(r.secondary.index), usize::from(r.primary.index)));
             // It stands next to the glass, and is read from its own side.
             let long = laid.0.size().x;
-            let left = if i18n::farsi() { room.right() - long } else { room.left() };
+            let left = if i18n::rtl() { room.right() - long } else { room.left() };
             let at = |n: usize| if laid.1 { left + long - width(n) } else { left + width(n) };
             if from != to {
                 let (a, b) = (at(from), at(to));
@@ -846,14 +851,16 @@ impl Bar {
         ground(ui, rect, on, hovered);
         let icon = Rect::from_center_size(ui::part(rect, 12.0, 28.0).center(), Vec2::splat(28.0));
         let texture = row.look.as_ref().and_then(|l| self.icons.get(l)).and_then(|t| t.as_ref());
-        match texture {
-            Some(t) => {
+        match (&row.thing, texture) {
+            // Our own apps, with the icons that their tabs have.
+            (Thing::Do(Do::Ours(word)), _) => icons::paint(ui, Nav::of(word).app_icon(), Rect::from_center_size(icon.center(), Vec2::splat(26.0))),
+            (_, Some(t)) => {
                 let whole = Rect::from_min_max(Pos2::ZERO, pos2(1.0, 1.0));
                 // A small icon is not blown up.
                 let size = t.resolution_vec2().max_elem().min(26.0);
                 ui.painter().image(t.id(), Rect::from_center_size(icon.center(), Vec2::splat(size)), whole, Color32::WHITE);
             }
-            None => ui::glyph(ui, icon.center(), row.glyph, 18.0, p.muted),
+            (_, None) => ui::glyph(ui, icon.center(), row.glyph, 18.0, p.muted),
         }
         if let Some(look) = row.look.as_ref().filter(|l| !self.icons.contains_key(l)).cloned()
             && self.wished.insert(look.clone())
@@ -1007,7 +1014,7 @@ fn marked(ui: &Ui, rect: Rect, name: &str, query: &Query, size: f32) {
     }
     add(&name[at..], false);
     let galley = ui.painter().layout_job(job);
-    let left = if i18n::farsi() { rect.right() - galley.size().x } else { rect.left() };
+    let left = if i18n::rtl() { rect.right() - galley.size().x } else { rect.left() };
     ui.painter().galley(pos2(left, rect.top()), galley, p.ink);
 }
 
@@ -1143,7 +1150,7 @@ struct Tour {
     saved: Arc<AtomicUsize>,
 }
 
-const STOPS: [(&str, &str); 9] = [
+const STOPS: [(&str, &str); 11] = [
     ("empty", ""),
     ("typed", "holiday"),
     ("menu", "holiday"),
@@ -1153,6 +1160,9 @@ const STOPS: [(&str, &str); 9] = [
     ("farsi", "گزارش"),
     ("reading", "report"),
     ("off", "report"),
+    // Our own apps: all of them, as before anything was opened, and among what else is found.
+    ("ours", ""),
+    ("found", "explorer"),
 ];
 
 impl Tour {
@@ -1160,7 +1170,7 @@ impl Tour {
         use crate::prefs::Theme;
         Self {
             prefs: Prefs {
-                language: if words.contains(&"fa") { Language::Farsi } else { Language::English },
+                language: Language::of_words(words),
                 theme: if words.contains(&"dark") { Theme::Dark } else { Theme::Light },
             },
             folder: folder.into(),
@@ -1175,13 +1185,15 @@ impl Tour {
         ctx.request_repaint_after(Duration::from_millis(30));
         let Some((name, typed)) = STOPS.get(self.at).copied() else {
             let _ = std::fs::write(self.folder.join("untranslated.txt"), i18n::missing().join("\n"));
+            let _ = std::fs::write(self.folder.join("cut.txt"), i18n::cut().join("\n"));
             return ctx.send_viewport_cmd(egui::ViewportCommand::Close);
         };
         if self.since.is_none() {
-            self.since = Some(Instant::now());
             bar.typed = typed.to_owned();
             bar.asked = Some((typed.to_owned(), 0));
             bar.results = made_up(name, typed);
+            // Reading the programs takes a moment, which is not to be taken from the pictures.
+            self.since = Some(Instant::now());
             bar.chosen = if name == "typed" { 1 } else { 0 };
             bar.menu = (name == "menu").then_some(1);
             bar.sure = (name == "sure").then_some(Do::ShutDown);
@@ -1231,7 +1243,8 @@ fn made_up(name: &str, typed: &str) -> Results {
     }
     let drive = |reading| DriveState { letter: 'D', names: 412_345, reading, problem: None };
     let state = State { on: name != "off", drives: vec![drive(name == "reading")] };
-    list::build(typed, &found, &[], &past, Some(state), 100)
+    let apps: Vec<Installed> = if name == "found" { things::apps().into_iter().filter(|a| a.name == "Power Explorer").collect() } else { Vec::new() };
+    list::build(typed, &found, &apps, &past, Some(state), 100)
 }
 
 #[cfg(test)]

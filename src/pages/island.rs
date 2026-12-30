@@ -13,7 +13,7 @@ pub struct Page {
     now: Later<Option<Settings>>,
     looked: Option<Instant>,
     /// Pictures of the open Island and of the pill, and the language they are in.
-    pictures: Option<(bool, [(TextureHandle, Vec2); 2], TextureHandle)>,
+    pictures: Option<(crate::prefs::Language, [(TextureHandle, Vec2); 2], TextureHandle)>,
 }
 
 impl Page {
@@ -49,7 +49,7 @@ impl Page {
             Some(at) => Some(Settings { on: at > 0, ..Settings::default() }),
             None => *self.now.get(),
         };
-        ui::title_with(ui, Some(Icon::AppIsland), "Island", "A small live bar at the top of your screen. It grows when something happens.");
+        ui::title_with(ui, Some(Icon::AppIsland), "Island", "A small live bar on your screen. It grows when something happens.");
         self.preview(ui);
         let Some(now) = now else { return };
         if now.on { self.on(ui, &ctx, now) } else { self.off(ui, &ctx) }
@@ -58,9 +58,9 @@ impl Page {
 
     /// The Island as it looks, on a ground like a wallpaper.
     fn preview(&mut self, ui: &mut Ui) {
-        let farsi = crate::i18n::farsi();
+        let language = crate::i18n::chosen();
         let scale = ui.ctx().pixels_per_point();
-        if self.pictures.as_ref().is_none_or(|(f, ..)| *f != farsi) {
+        if self.pictures.as_ref().is_none_or(|(l, ..)| *l != language) {
             let load = |name: &str| {
                 // A little smaller than it is, so that the buttons below stay in view.
                 let image = island::picture(name, scale * 0.8);
@@ -68,7 +68,7 @@ impl Page {
                 (ui.ctx().load_texture(name, image, TextureOptions::LINEAR), vec2(size[0] as f32, size[1] as f32) / scale)
             };
             let wall = ui.ctx().load_texture("island wall", wall(), TextureOptions::LINEAR);
-            self.pictures = Some((farsi, [load("open-song"), load("song-loads")], wall));
+            self.pictures = Some((language, [load("open-song"), load("song-loads")], wall));
         }
         let Some((_, [open, pill], wall)) = &self.pictures else { return };
         let (rect, _) = ui.allocate_exact_size(vec2(ui.available_width(), open.1.y + 6.0), Sense::hover());
@@ -105,7 +105,7 @@ impl Page {
 
     fn on(&mut self, ui: &mut Ui, ctx: &egui::Context, now: Settings) {
         ui.spacing_mut().item_spacing.y = 4.0;
-        ui::setting(ui, Some(Icon::AppIsland), "The Island is on", "It starts with Windows and stays at the top of the main screen.", 130.0, |ui| {
+        ui::setting(ui, Some(Icon::AppIsland), "The Island is on", "It starts with Windows and stays where you put it.", 130.0, |ui| {
             if ui::secondary(ui, "Turn off").clicked() {
                 self.change(ctx, || island::turn(false));
             }
@@ -116,15 +116,15 @@ impl Page {
                 self.change(ctx, move || Settings { by_click: at == 1, ..Settings::load() }.keep());
             }
         });
-        ui::setting(ui, Some(Icon::Screen), "Over a window that reaches the top", "As a thin line it leaves the title and the tabs of the window free.", 250.0, |ui| {
+        ui::setting(ui, Some(Icon::Screen), "Over a window at its edge", "As a thin line it leaves the title and the tabs of the window free.", 250.0, |ui| {
             let mut at = now.above as usize;
             if ui::choice(ui, &["Thin line", "In full"], &mut at) {
                 self.change(ctx, move || Settings { above: at == 1, ..Settings::load() }.keep());
             }
         });
-        ui::setting(ui, Some(Icon::Touchpad), "Its place", "Pull it left or right along the top edge. It stays there.", 200.0, |ui| {
-            if now.aside != 0 && ui::secondary(ui, "Back to the middle").clicked() {
-                self.change(ctx, || Settings { aside: 0, ..Settings::load() }.keep());
+        ui::setting(ui, Some(Icon::Touchpad), "Its place", "Pull it anywhere on your screens. It stays there.", 200.0, |ui| {
+            if (now.aside, now.down, now.screen) != (0, 0, 0) && ui::secondary(ui, "Back to the top").clicked() {
+                self.change(ctx, || Settings { aside: 0, down: 0, screen: 0, ..Settings::load() }.keep());
             }
         });
         ui.spacing_mut().item_spacing.y = 8.0;
@@ -136,7 +136,7 @@ impl Page {
             ui.spacing_mut().item_spacing.y = 6.0;
             for (symbol, what, then) in [
                 ('\u{E8B0}', "Point at it", "It opens, with the buttons of the song, your downloads, a timer and the search"),
-                ('\u{E759}', "Pull it to a side", "It moves along the top edge and stays where you let it go"),
+                ('\u{E759}', "Pull it anywhere", "It goes to any place on any of your screens, and stays where you let it go"),
                 ('\u{E71B}', "Drag a link onto it", "It is played or downloaded"),
                 ('\u{F12B}', "Drag files onto it", "They wait there until you drag them out again, into any folder or program"),
                 ('\u{E995}', "Turn the mouse wheel over it", "The volume changes"),

@@ -194,7 +194,7 @@ impl Shared {
             return;
         }
         let window = ViewportBuilder::default()
-            .with_title(tr("Downloads"))
+            .with_title(tr("Download manager"))
             .with_inner_size(vec2(1060.0, 680.0))
             .with_min_inner_size(vec2(860.0, 520.0))
             .with_clamp_size_to_monitor_size(true)

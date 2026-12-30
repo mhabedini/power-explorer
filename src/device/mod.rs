@@ -41,6 +41,39 @@ mod hardware {
         let seen: Vec<_> =
             hook.take().iter().filter(|e| e.vk == VK_F24.0).map(|e| (e.key, e.down)).collect();
         assert_eq!(seen, [(0x76, true), (0x76, false)]);
+        drop(hook);
+
+        // As in the program: its own window is in front, and the window library has asked for raw keys. That kept every key from the hook.
+        use windows::Win32::UI::Input::RIDEV_DEVNOTIFY;
+        use windows::Win32::UI::WindowsAndMessaging::*;
+        use windows::core::w;
+        unsafe {
+            let before = GetForegroundWindow();
+            let window = CreateWindowExW(WS_EX_TOOLWINDOW, w!("STATIC"), w!(""), WS_POPUP | WS_VISIBLE, 0, 0, 1, 1, None, None, None, None).unwrap();
+            let _ = SetForegroundWindow(window);
+            let pump = || {
+                for _ in 0..10 {
+                    let mut message = MSG::default();
+                    while PeekMessageW(&mut message, None, 0, 0, PM_REMOVE).as_bool() {
+                        DispatchMessageW(&message);
+                    }
+                    std::thread::sleep(Duration::from_millis(10));
+                }
+            };
+            pump();
+            let in_front = GetForegroundWindow() == window;
+            keyboard::raw_keys(RIDEV_DEVNOTIFY, window).unwrap();
+            let hook = keyboard::KeyHook::install(Default::default()).expect("hook");
+            hook.capture(true);
+            press(false);
+            press(true);
+            pump();
+            let seen = hook.take().iter().filter(|e| e.vk == VK_F24.0).count();
+            let _ = SetForegroundWindow(before);
+            let _ = DestroyWindow(window);
+            assert!(in_front, "the window did not come to the front, so this shows nothing");
+            assert_eq!(seen, 2);
+        }
     }
 
     #[test]

@@ -248,7 +248,7 @@ impl Leaf<'_> {
             What::Table(Rows { rows, .. }) => rows.iter().take(3).flatten().filter(|c| is_right(&c.text.chars().collect::<Vec<_>>())).count() * 2 > rows.iter().take(3).map(Vec::len).sum(),
             // Words of ours stand on the side of those that they belong to.
             What::Named(_) => self.around(n + 1).unwrap_or_else(|| is_right(&letters)),
-            What::Fields(_) => i18n::farsi(),
+            What::Fields(_) => i18n::rtl(),
             What::Slide(_, _, title) if title.is_blank() => self.around(n + 1).unwrap_or_else(|| is_right(&letters)),
             What::Slide(_, _, title) => is_right(&title.text.chars().collect::<Vec<_>>()),
             _ => is_right(&letters),

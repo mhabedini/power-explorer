@@ -984,10 +984,10 @@ impl Texts {
                     let by = ui.input(|i| i.smooth_scroll_delta().y);
                     ui.scroll_with_delta(vec2(by, 0.0));
                 }
-                let way = if i18n::farsi() { egui::Layout::right_to_left(egui::Align::Center) } else { egui::Layout::left_to_right(egui::Align::Center) };
+                let way = if i18n::rtl() { egui::Layout::right_to_left(egui::Align::Center) } else { egui::Layout::left_to_right(egui::Align::Center) };
                 let wide: Vec<_> = names.iter().map(|n| {
                     let short: String = n.chars().take(40).collect();
-                    let (g, rtl) = ui::own_way_galley(ui, &short, 12.5, p.ink, f32::INFINITY);
+                    let (g, rtl) = ui::own_way_galley(ui, &short, 12.5, false, p.ink, f32::INFINITY);
                     (g.size().x + 24.0, g, rtl)
                 }).collect();
                 let all = wide.iter().map(|w| w.0 + 4.0).sum::<f32>().max(ui.available_width());
@@ -1455,7 +1455,7 @@ impl Texts {
             fluent::within(ui, field.shrink2(vec2(12.0, 8.0)), egui::Layout::top_down(egui::Align::Min), |ui| {
                 egui::ScrollArea::vertical().id_salt("whole cell").auto_shrink(false).show(ui, |ui| {
                     let shown: String = text.chars().take(20_000).collect();
-                    let (g, rtl) = ui::own_way_galley(ui, &shown, self.size * 0.95, p.ink, ui.available_width() - 14.0);
+                    let (g, rtl) = ui::own_way_galley(ui, &shown, self.size * 0.95, false, p.ink, ui.available_width() - 14.0);
                     let (at, _) = ui.allocate_exact_size(vec2(ui.available_width() - 14.0, g.size().y), Sense::hover());
                     ui::draw_as_is(ui, at, (g, rtl));
                 });
@@ -1663,7 +1663,7 @@ impl Texts {
             let mut all = vec![("Kind", format!("{} ({})", tr("3D model"), known.format))];
             all.extend([("Title", i18n::own_way(known.title.trim())), ("Author", i18n::own_way(known.author.trim()))].into_iter().filter(|f| !f.1.is_empty()));
             all.extend(self.shapes.size_text().map(|s| ("Measures", s)));
-            all.extend([("Triangles", known.triangles), ("Points", known.points)].into_iter().filter(|n| n.1 > 0).map(|(name, n)| (name, i18n::numerals(&n.to_string()))));
+            all.extend([("Triangles", known.triangles), ("Corners", known.points)].into_iter().filter(|n| n.1 > 0).map(|(name, n)| (name, i18n::numerals(&n.to_string()))));
             return all;
         }
         let kind = match (facts.other, &facts.language) {

@@ -42,7 +42,7 @@ impl SettingsPage {
         let before = self.draft.clone();
         fluent::page(ui, "archive settings", 860.0, |ui| {
             ui.horizontal(|ui| {
-                let arrow = if i18n::farsi() { '\u{E72A}' } else { '\u{E72B}' };
+                let arrow = if i18n::rtl() { '\u{E72A}' } else { '\u{E72B}' };
                 close = fluent::icon_button(ui, arrow, "Back to the archives", false).clicked();
                 ui::text(ui, "Settings of the archives", 24.0, true, ui::c().ink);
             });
@@ -121,7 +121,7 @@ impl SettingsPage {
     fn downloads(&mut self, ui: &mut Ui) {
         group(ui, "Downloads");
         let s = &mut self.draft;
-        turn(ui, "Unpack finished downloads", "An archive from Downloads is unpacked into a folder beside it.", &mut s.downloads);
+        turn(ui, "Unpack finished downloads", "An archive from the download manager is unpacked into a folder beside it.", &mut s.downloads);
         if s.downloads {
             turn(ui, "Then move the archive to the Recycle Bin", "Only when everything came out whole.", &mut s.downloads_recycle);
         }

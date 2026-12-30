@@ -630,7 +630,7 @@ pub struct Grid {
     /// How much of it is seen at once.
     pub seen: f32,
     pub width: f32,
-    pub farsi: bool,
+    pub rtl: bool,
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -642,11 +642,11 @@ pub struct Part {
 
 impl Grid {
     /// `cell` is the least width of one. They grow to fill the row, but for pictures, which only move apart.
-    pub fn new(groups: &Ordered, width: f32, seen: f32, cell: Vec2, gap: f32, one: bool, farsi: bool) -> Self {
+    pub fn new(groups: &Ordered, width: f32, seen: f32, cell: Vec2, gap: f32, one: bool, rtl: bool) -> Self {
         let columns = if one { 1 } else { (((width - gap) / (cell.x + gap)).floor() as usize).max(1) };
         let wide = (width - gap * (columns + 1) as f32) / columns as f32;
         let head = if groups.len() > 1 || groups.first().is_some_and(|g| !g.0.is_empty()) { 38.0 } else { 0.0 };
-        let mut grid = Self { columns, cell: vec2(wide, cell.y), gap, head, groups: Vec::with_capacity(groups.len()), height: gap, seen, width, farsi };
+        let mut grid = Self { columns, cell: vec2(wide, cell.y), gap, head, groups: Vec::with_capacity(groups.len()), height: gap, seen, width, rtl };
         let mut first = 0;
         for (_, list) in groups {
             grid.groups.push(Part { top: grid.height, first, count: list.len() });
@@ -669,7 +669,7 @@ impl Grid {
         let group = &self.groups[self.group_of(n)?];
         let (row, column) = ((n - group.first) / self.columns, (n - group.first) % self.columns);
         let x = self.gap + column as f32 * (self.cell.x + self.gap);
-        let x = if self.farsi { self.width - x - self.cell.x } else { x };
+        let x = if self.rtl { self.width - x - self.cell.x } else { x };
         Some(Rect::from_min_size(pos2(x, group.top + self.head + row as f32 * (self.cell.y + self.gap)), self.cell))
     }
 
@@ -728,8 +728,8 @@ impl Grid {
         match by {
             Step::Up => on(false, 1),
             Step::Down => on(true, 1),
-            Step::Left => next(self.farsi),
-            Step::Right => next(!self.farsi),
+            Step::Left => next(self.rtl),
+            Step::Right => next(!self.rtl),
             Step::Page(down) => on(down, page),
             Step::Begin => 0,
             Step::End => last,
@@ -748,10 +748,10 @@ mod tests {
     use super::*;
     use crate::scratch::Scratch;
 
-    fn grid(counts: &[usize], columns: usize, farsi: bool) -> Grid {
+    fn grid(counts: &[usize], columns: usize, rtl: bool) -> Grid {
         let mut n = 0;
         let groups = counts.iter().map(|c| (format!("g{c}"), { n += c; (n - c..n).collect() })).collect();
-        Grid::new(&groups, columns as f32 * 110.0 + 10.0, 400.0, vec2(100.0, 50.0), 10.0, columns == 1, farsi)
+        Grid::new(&groups, columns as f32 * 110.0 + 10.0, 400.0, vec2(100.0, 50.0), 10.0, columns == 1, rtl)
     }
 
     #[test]

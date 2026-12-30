@@ -266,8 +266,8 @@ struct Pane<W> {
     scale: f32,
     /// What Explorer has behind it.
     ground: Option<Color32>,
-    /// Dark, and in Farsi.
-    look: Option<(bool, bool)>,
+    /// Dark, and in which language.
+    look: Option<(bool, Language)>,
     events: Vec<Event>,
     focused: bool,
     pointer: Pos2,
@@ -409,10 +409,10 @@ impl<W: Write> Pane<W> {
     /// The colours of Explorer, and the language of the program, which may have been changed since the last file.
     fn dress(&mut self, anew: bool) {
         if anew {
-            i18n::set_farsi(Prefs::load().language == Language::Farsi);
+            i18n::set(Prefs::load().language);
         }
         let dark = self.ground.map_or_else(win::prefers_dark, |g| g.intensity() < 0.5);
-        let look = Some((dark, i18n::farsi()));
+        let look = Some((dark, i18n::chosen()));
         if self.look != look {
             self.look = look;
             ui::install(&self.ctx, dark);

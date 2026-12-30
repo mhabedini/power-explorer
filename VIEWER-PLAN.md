@@ -207,7 +207,7 @@ of the Viewer: it was 1.2 s when the program had been started before, which it h
 
 - **Open with:** a switch in the settings of the files offers the Viewer to Windows for its kinds of files, as Power Viewer. It is off until somebody turns it on. Which program opens a file stays the choice of the user, and a button opens the
   page of Windows for that. Files that Windows runs, such as scripts, and films and music are not offered.
-- **The logo** is the folder of a file explorer that lifts off on two engines, without a ground behind it. Each of the 12 apps has a coloured tile with a picture of its own. They are drawings in `assets/icons`; the ones that were not chosen are in `logo-choices`.
+- **The logo** is the folder of a file explorer that lifts off on two engines, without a ground behind it. Each app has a coloured tile with a picture of its own. They are drawings in `assets/icons`; the ones that were not chosen are in `logo-choices`.
 - **What keeps the old name:** `WindowsToolbox.exe`, its folder, the folders of its data and its keys in the registry. The setup would otherwise find neither the program that is there nor what the user has chosen. The way in the Start menu gets the new name.
 - **The setup starts the program once** when it is done, so that the first picture and the first film do not wait.
 - **All views were gone over with a list of rules for good interfaces**, within the design that was there: whatever has the keys shows a ring, also in menus, chapters and small pages; the figures between Larger and Smaller are real buttons with

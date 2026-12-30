@@ -3,8 +3,8 @@
 use crate::guide::{self, Prepare};
 use crate::i18n;
 use crate::icons::{self, Icon};
-use crate::model::{Outcome, Results, Status, TestId, Verdict};
-use crate::files::{self, Find, Volume};
+use crate::model::{Outcome, Purpose, Results, Status, TestId, Verdict};
+use crate::files::{self, Volume};
 use crate::job::Later;
 use crate::media::{library, links};
 use crate::pages::explorer::playing::Shared;
@@ -18,6 +18,7 @@ use crate::archives::queue::{State as ArchiveState, desk};
 use crate::downloads::{self as fetching, Order};
 use crate::tray::{self, Ask};
 use crate::widths::Pane;
+use crate::fluent::{self, Words};
 use crate::{frame, report, service, win};
 use eframe::egui::{
     self, Frame, Margin, Rect, ScrollArea, Sense, Ui, UiBuilder, Vec2, ViewportCommand, pos2, vec2,
@@ -37,9 +38,12 @@ pub struct App {
     probes: BTreeMap<TestId, Probe>,
     incoming: Receiver<Probe>,
     pages: BTreeMap<TestId, Box<dyn Page>>,
-    /// The apps beside the laptop check.
-    big: Files,
-    copies: Files,
+    /// What the computer is checked for, once the user said it.
+    purpose: Option<Purpose>,
+    /// The guided check begins as soon as that is known.
+    guide_waits: bool,
+    /// The apps beside the PC check.
+    space: Files,
     music: Player,
     video: Player,
     downloads: downloads::Shared,
@@ -56,13 +60,15 @@ pub struct App {
     search: pages::search::Page,
     /// Which of the made-up states of the search the picture tour shows.
     search_state: usize,
+    update: pages::update::Page,
+    contact: pages::contact::Page,
     island: pages::island::Page,
     wallpaper: pages::wallpaper::Page,
     island_state: usize,
     /// The media keys, and the player they are for.
     keys: crate::media::keys::Keys,
     keys_for: Nav,
-    /// The laptop is kept from sleeping, and its screen from going dark.
+    /// The computer is kept from sleeping, and its screen from going dark.
     awake: (bool, bool),
     /// The page that is open, the same as that of the tab.
     nav: Nav,
@@ -96,6 +102,8 @@ struct Session {
     results: Results,
     prefs: Prefs,
     guided: bool,
+    #[serde(default)]
+    purpose: Option<Purpose>,
 }
 
 fn session_file() -> PathBuf {
@@ -106,7 +114,7 @@ impl App {
     /// `gpu` shows the pictures of videos. `open` are files to play at once, from the command line.
     pub fn new(ctx: &egui::Context, resume: bool, tour: Option<Tour>, gpu: Option<RenderState>, open: Vec<String>) -> Self {
         let mut prefs = tour.as_ref().map_or_else(Prefs::load, |t| t.prefs);
-        let (mut results, mut guide) = (Results::default(), None);
+        let (mut results, mut guide, mut purpose) = (Results::default(), None, None);
         if resume {
             let file = session_file();
             let session = std::fs::read_to_string(&file)
@@ -116,6 +124,7 @@ impl App {
                 results = s.results;
                 prefs = s.prefs;
                 guide = s.guided.then_some(Nav::Prepare);
+                purpose = s.purpose;
             }
             let _ = std::fs::remove_file(file);
         }
@@ -140,8 +149,9 @@ impl App {
             probes: BTreeMap::new(),
             incoming: probe::start(move || wake.request_repaint()),
             pages: pages::all(),
-            big: Files::new(Find::Big),
-            copies: Files::new(Find::Repeated),
+            purpose,
+            guide_waits: false,
+            space: Files::default(),
             music,
             video,
             downloads: downloads::Shared::default(),
@@ -153,6 +163,8 @@ impl App {
             service: Later::default(),
             search: pages::search::Page::default(),
             search_state: 0,
+            update: Default::default(),
+            contact: Default::default(),
             island: pages::island::Page::default(),
             wallpaper: Default::default(),
             island_state: 0,
@@ -207,7 +219,7 @@ impl App {
 
     /// Puts language and theme into effect.
     fn dress(&mut self, ctx: &egui::Context) {
-        i18n::set_farsi(self.prefs.language == Language::Farsi);
+        i18n::set(self.prefs.language);
         self.dark = self.wants_dark();
         ui::install(ctx, self.dark);
     }
@@ -280,8 +292,8 @@ impl App {
         if nav != self.nav && let Some(player) = self.player_at(self.nav).filter(|p| p.is_open()) {
             player.save();
         }
-        if let Some(files) = self.files_at(nav) {
-            files.enter();
+        if nav == Nav::Space {
+            self.space.enter();
         }
         if nav == Nav::Home {
             self.drives.look(ctx, files::volumes);
@@ -368,17 +380,9 @@ impl App {
         }
     }
 
-    fn files_at(&mut self, nav: Nav) -> Option<&mut Files> {
-        match nav {
-            Nav::BigFiles => Some(&mut self.big),
-            Nav::Repeated => Some(&mut self.copies),
-            _ => None,
-        }
-    }
-
     /// A file search is reading a drive.
     fn searching(&self) -> bool {
-        self.big.running() || self.copies.running()
+        self.space.running()
     }
 
     /// Where a tile of the launcher leads.
@@ -390,6 +394,11 @@ impl App {
     }
 
     fn start_guide(&mut self, ctx: &egui::Context) {
+        // The overview asks for it.
+        if self.purpose.is_none() {
+            self.guide_waits = true;
+            return self.go(ctx, Nav::Overview);
+        }
         let step = self.guide.unwrap_or(Nav::Prepare);
         self.guide = Some(step);
         self.go(ctx, step);
@@ -406,7 +415,7 @@ impl App {
     fn restart_as_admin(&mut self, ctx: &egui::Context) {
         fetching::manager().note_all();
         let session =
-            Session { results: self.results.clone(), prefs: self.prefs, guided: self.guide.is_some() };
+            Session { results: self.results.clone(), prefs: self.prefs, guided: self.guide.is_some(), purpose: self.purpose };
         let saved = serde_json::to_string(&session)
             .map_err(|e| e.to_string())
             .and_then(|text| std::fs::write(session_file(), text).map_err(|e| e.to_string()));
@@ -426,6 +435,13 @@ impl App {
         match command {
             Command::Go(nav) => self.go(ctx, nav),
             Command::StartGuide => self.start_guide(ctx),
+            Command::Check(purpose) => {
+                self.purpose = Some(purpose);
+                self.saved = None;
+                if std::mem::take(&mut self.guide_waits) {
+                    self.start_guide(ctx);
+                }
+            }
             Command::LeaveGuide => {
                 self.guide = None;
                 // These two pages only exist inside the guide.
@@ -477,8 +493,7 @@ impl App {
         for page in self.pages.values_mut() {
             page.tick(&mut cx);
         }
-        self.big.tick();
-        self.copies.tick();
+        self.space.tick();
         // A file search would spoil the drive speed test, and the load tests would slow it down.
         if self.busy().is_none()
             && !self.searching()
@@ -501,6 +516,7 @@ impl eframe::App for App {
         }
         if first {
             crate::explorer::drag::feed(input, _ctx.pointer_latest_pos());
+            input.events.extend(self.tour.as_ref().and_then(|t| t.pointer).map(egui::Event::PointerMoved));
         }
         // Of the other windows only the one that is typed in.
         if !first && !input.focused || !frame::wants_paste(first) {
@@ -560,6 +576,7 @@ impl eframe::App for App {
         }
         tray::set_open(self.video.is_open(), self.music.is_open());
         self.mind_archives(ctx);
+        self.mind_updates();
         if self.tour.is_none() && !tray::is_guest() {
             let told = self.icon_until.is_some_and(|t| t > Instant::now());
             let on = tray::is_hidden() || view.is_busy() || desk().is_busy() || told || fetching::starts_with_windows();
@@ -585,9 +602,7 @@ impl eframe::App for App {
             }
         }
 
-        let (big_running, copies_running) = (self.big.running(), self.copies.running());
-        self.big.hold(copies_running);
-        self.copies.hold(big_running);
+
         self.explorer.begin();
         self.take_drops(&ctx);
         if !self.fullscreen {
@@ -649,6 +664,9 @@ impl eframe::App for App {
         self.downloads.show_beside(&ctx, self.nav == Nav::Downloads);
         if self.nav == Nav::Archives && !covering {
             self.archives.windows(&ctx);
+        }
+        if !covering {
+            self.update.show(&ctx, self.nav == Nav::Video && self.video.playing());
         }
         let play = self.downloads.lock().windows(&ctx);
         if let Some(link) = play {
@@ -727,6 +745,10 @@ impl App {
                 tray::show();
                 self.go(ctx, Nav::of(&word));
             }
+            Ask::Update => {
+                tray::show();
+                self.update.open();
+            }
             Ask::NewWindow => self.new_window(),
             Ask::Media(press) => {
                 use crate::media::keys::Press;
@@ -792,6 +814,18 @@ impl App {
             })
         });
         self.keys.tell(now);
+    }
+
+    /// While the window is closed, Windows tells of a new version. Otherwise a card in the window does.
+    fn mind_updates(&mut self) {
+        if self.tour.is_some() || tray::is_guest() || !tray::is_hidden() || !crate::update::is_untold() {
+            return;
+        }
+        let Some(next) = crate::update::view().next else { return };
+        crate::update::told();
+        let new: Vec<&str> = next.of(crate::update::Kind::New).map(|c| c.title.as_str()).filter(|t| !t.is_empty()).collect();
+        let text = if new.is_empty() { i18n::tr("Improvements and fixes") } else { i18n::whole(&new.join(", ")) };
+        self.notify(&format!("Version {} is here", next.version), &text, Ask::Update);
     }
 
     fn notify(&mut self, title: &str, text: &str, click: Ask) {
@@ -913,18 +947,25 @@ impl App {
         match tour.step(ctx, ready, !self.pending().is_empty() || self.searching()) {
             Some(stop) => {
                 self.guide = stop.guided.then_some(stop.nav);
+                if stop.guided {
+                    self.purpose = Some(Purpose::Buying);
+                }
                 self.go(ctx, stop.nav);
                 match stop.nav {
                     Nav::Test(id) if stop.start => self.pages.get_mut(&id).unwrap().start(),
                     Nav::Automatic if stop.start => self.check_everything(),
-                    Nav::BigFiles if stop.start => self.big.tour_step(),
-                    Nav::Repeated if stop.start => self.copies.tour_step(),
+                    Nav::Overview if stop.start => {
+                        let at = Purpose::ALL.iter().position(|p| Some(*p) == self.purpose).map_or(0, |i| i + 1);
+                        self.purpose = Purpose::ALL.get(at).copied();
+                    }
+                    Nav::Space if stop.start => self.space.tour_step(),
                     Nav::Music if stop.start => self.music.tour_step(ctx),
                     Nav::Video if stop.start && tour.rooms => self.video.tour_room(ctx),
                     Nav::Video if stop.start => self.video.tour_step(ctx),
                     Nav::Downloads if stop.start => self.downloads.lock().tour_step(ctx),
                     Nav::Archives if stop.start => self.archives.tour_step(ctx),
                     Nav::Viewer if stop.start => self.viewer.tour_step(ctx),
+                    Nav::Settings if stop.start => self.update.tour_step(),
                     Nav::Search if stop.start => self.search_state += 1,
                     Nav::Island if stop.start => self.island_state += 1,
                     Nav::Wallpaper if stop.start => self.wallpaper.tour_on(),
@@ -936,7 +977,7 @@ impl App {
                 }
             }
             None if tour.done() => {
-                let page = report::html(&self.results, self.specs(), &report::now());
+                let page = report::html(&self.results, self.checked_for(), self.specs(), &report::now());
                 tour.save_report(&page);
                 ctx.send_viewport_cmd(ViewportCommand::Close);
             }
@@ -966,10 +1007,10 @@ impl App {
                     self.top_bar(ui, commands);
                 }
             });
-        // Only the laptop check has a list at its side. The other apps have the whole window.
+        // Only the PC check has a list at its side. The other apps have the whole window.
         if self.nav.in_check() {
             let sidebar =
-                if i18n::farsi() { egui::Panel::right("sidebar") } else { egui::Panel::left("sidebar") };
+                if i18n::rtl() { egui::Panel::right("sidebar") } else { egui::Panel::left("sidebar") };
             let room = ui.available_width();
             let shown = sidebar
                 .exact_size(SIDEBAR.wide(room, PAGE))
@@ -1081,13 +1122,10 @@ impl App {
             if ui::quiet(ui, Some(symbol), "", hint).clicked() {
                 commands.push(Command::SetPrefs(Prefs { theme: next, ..self.prefs }));
             }
-            let (name, language) = match self.prefs.language {
-                Language::English => ("فارسی", Language::Farsi),
-                Language::Farsi => ("English", Language::English),
-            };
-            if ui::quiet(ui, None, name, "").clicked() {
+            if let Some(language) = fluent::languages(ui, self.prefs.language) {
                 commands.push(Command::SetPrefs(Prefs { language, ..self.prefs }));
             }
+            self.update.button(ui);
             0.0
             }
         });
@@ -1192,8 +1230,7 @@ impl App {
         match self.nav {
             Nav::Test(id) => self.pages.get_mut(&id).unwrap().show(ui, &mut cx),
             Nav::Prepare => self.prepare.show(ui, &mut cx),
-            Nav::BigFiles => self.big.show(ui, &mut cx),
-            Nav::Repeated => self.copies.show(ui, &mut cx),
+            Nav::Space => self.space.show(ui, &mut cx),
             Nav::Search => self.search.show(ui, self.tour.is_some().then_some(self.search_state)),
             Nav::Wallpaper => self.wallpaper.show(ui),
             Nav::Island => self.island.show(ui, self.tour.is_some().then_some(self.island_state)),
@@ -1214,17 +1251,14 @@ impl App {
             }
             Nav::Prepare | Nav::Automatic => true,
             Nav::Report => self.way().is_some(),
-            Nav::BigFiles => self.big.has_bar(),
-            Nav::Repeated => self.copies.has_bar(),
+            Nav::Space => self.space.has_bar(),
             Nav::Files | Nav::Home | Nav::Overview | Nav::Settings | Nav::Music | Nav::Video | Nav::Downloads | Nav::Archives | Nav::Viewer | Nav::Search | Nav::Island | Nav::Wallpaper => false,
         }
     }
 
     fn bar(&mut self, ui: &mut Ui, commands: &mut Vec<Command>) {
-        match self.nav {
-            Nav::BigFiles => return self.big.bar(ui),
-            Nav::Repeated => return self.copies.bar(ui),
-            _ => {}
+        if self.nav == Nav::Space {
+            return self.space.bar(ui);
         }
         let way = self.way();
         if let Nav::Test(id) = self.nav {
@@ -1282,10 +1316,35 @@ impl App {
         });
     }
 
-    // --- Home ---
+    // --- The overview of the PC check ---
+
+    /// Before the user said it, the computer is taken for their own.
+    fn checked_for(&self) -> Purpose {
+        self.purpose.unwrap_or(Purpose::Mine)
+    }
+
+    /// Asks what the computer is checked for.
+    fn question(&self, ui: &mut Ui, commands: &mut Vec<Command>) {
+        ui::section(ui, "What do you want to check?");
+        ui.scope(|ui| {
+            ui.spacing_mut().item_spacing.y = 6.0;
+            for purpose in Purpose::ALL {
+                let (icon, note) = match purpose {
+                    Purpose::Mine => (Icon::Home, "Is it healthy? The checks run by themselves, look at the battery, the drive, the memory, the speed and the sound, and take a few minutes."),
+                    Purpose::Buying => (Icon::Guide, "All 18 checks before you pay, one step at a time, with a verdict at the end."),
+                    Purpose::Selling => (Icon::Report, "The same 18 checks, and a report to show the buyer, without the serial number."),
+                };
+                if ui::link_card(ui, icon, purpose.name(), note, Mark::None).clicked() {
+                    commands.push(Command::Check(purpose));
+                }
+            }
+        });
+        ui.add_space(4.0);
+        ui::small(ui, "You can change this at any time. What was checked already stays.");
+    }
 
     fn overview(&mut self, ui: &mut Ui, commands: &mut Vec<Command>) {
-        let name = self.specs().map(Specs::title).unwrap_or_else(|| "Reading this laptop".into());
+        let name = self.specs().map(Specs::title).unwrap_or_else(|| "Reading this computer".into());
         let lead = match self.specs() {
             Some(s) => format!(
                 "{}, {} memory, {}",
@@ -1307,8 +1366,14 @@ impl App {
             });
         });
         ui.add_space(6.0);
+        let Some(purpose) = self.purpose else { return self.question(ui, commands) };
+        let mut at = Purpose::ALL.iter().position(|p| *p == purpose).unwrap_or(0);
+        if ui::choice(ui, &Purpose::ALL.map(Purpose::name), &mut at) {
+            commands.push(Command::Check(Purpose::ALL[at]));
+        }
+        ui.add_space(4.0);
         self.verdict(ui);
-        self.actions(ui, commands);
+        self.actions(ui, purpose, commands);
 
         let by_hand = guide::left_for_the_buyer(&self.results, &self.pending());
         if !by_hand.is_empty() {
@@ -1325,11 +1390,10 @@ impl App {
             });
         }
 
-        for (heading, status) in
-            [("Problems", Status::Fail), ("Worth discussing", Status::Warn), ("Fine so far", Status::Pass)]
-        {
+        let worth = if purpose == Purpose::Buying { "Worth discussing" } else { "Worth knowing" };
+        for (heading, status) in [("Problems", Status::Fail), (worth, Status::Warn), ("Fine so far", Status::Pass)] {
             let found: Vec<(TestId, Outcome)> =
-                self.results.with_status(status).map(|(id, o)| (id, o.clone())).collect();
+                self.results.seen(purpose, status).map(|(id, o)| (id, o.clone())).collect();
             if found.is_empty() {
                 continue;
             }
@@ -1346,12 +1410,12 @@ impl App {
         ui.add_space(6.0);
         ui::small(
             ui,
-            "Power Explorer leaves the laptop's settings as they were. Its one file, for drive speed, is deleted afterwards.",
+            "Power Explorer leaves the computer's settings as they were. Its one file, for drive speed, is deleted afterwards.",
         );
     }
 
-    /// The ways on from the home page.
-    fn actions(&mut self, ui: &mut Ui, commands: &mut Vec<Command>) {
+    /// The ways on from the overview. The own computer is checked by what runs by itself, any other one with the guide.
+    fn actions(&mut self, ui: &mut Ui, purpose: Purpose, commands: &mut Vec<Command>) {
         if let Some(now) = self.busy() {
             let position = self.run_length.saturating_sub(self.queue.len()).max(1);
             let note = if self.run_length > 1 {
@@ -1369,15 +1433,29 @@ impl App {
                 commands.push(Command::StopRun);
             }
         }
-        let finished = self.results.done() == Results::total();
+        let mine = purpose == Purpose::Mine;
+        let (done, total) = self.results.progress(purpose);
+        let finished = done == total;
         if finished {
-            let note = "Save it, print it, or show it to the seller.";
+            let note = match purpose {
+                Purpose::Mine => "Save it or print it, to compare with later.",
+                Purpose::Buying => "Save it, print it, or show it to the seller.",
+                Purpose::Selling => "Save it, print it, or show it to the buyer.",
+            };
             if ui::link_card(ui, Icon::Report, "See the report", note, Mark::None).clicked() {
                 commands.push(Command::Go(Nav::Report));
             }
         }
+        if mine {
+            self.only_automatic(ui, mine, commands);
+        }
         let (title, note, button) = match self.guide {
             Some(_) => ("Continue the guided check", "Goes on where you left it.", "Continue"),
+            None if mine => (
+                "Guided check",
+                "Also takes you through what you try yourself: the screen, the keyboard, the touchpad, the ports and the body.",
+                "Start",
+            ),
             None => (
                 "Guided check",
                 "Takes you through every check, one step at a time. Best if this is your first time.",
@@ -1385,20 +1463,27 @@ impl App {
             ),
         };
         let start = ui::setting(ui, Some(Icon::Guide), title, note, 110.0, |ui| {
-            if finished { ui::secondary(ui, button).clicked() } else { ui::primary(ui, button).clicked() }
+            if finished || mine { ui::secondary(ui, button).clicked() } else { ui::primary(ui, button).clicked() }
         });
         if start {
             commands.push(Command::StartGuide);
         }
+        if !mine {
+            self.only_automatic(ui, mine, commands);
+        }
+    }
+
+    /// Starts what runs by itself, as long as something of it is left.
+    fn only_automatic(&self, ui: &mut Ui, first: bool, commands: &mut Vec<Command>) {
         if self.busy().is_none() && !self.to_run().is_empty() {
             let run = ui::setting(
                 ui,
                 Some(Icon::Automatic),
-                "Only the automatic checks",
+                if first { "Automatic checks" } else { "Only the automatic checks" },
                 "Takes a few minutes and needs nobody. It plays a few tones, opens the camera for a moment, \
-                 then loads the laptop. Unplug headphones first.",
+                 then loads the computer. Unplug headphones first.",
                 110.0,
-                |ui| ui::secondary(ui, "Start").clicked(),
+                |ui| if first { ui::primary(ui, "Start").clicked() } else { ui::secondary(ui, "Start").clicked() },
             );
             if run {
                 commands.push(Command::CheckEverything);
@@ -1407,15 +1492,16 @@ impl App {
     }
 
     fn verdict(&self, ui: &mut Ui) {
-        let (headline, reason) = report::verdict_text(&self.results);
+        let purpose = self.checked_for();
+        let (headline, reason) = report::verdict_text(&self.results, purpose);
         let p = ui::c();
-        let (color, status) = match self.results.verdict() {
+        let (color, status) = match self.results.verdict(purpose) {
             Verdict::Good => (p.pass, Some(Status::Pass)),
             Verdict::Negotiate => (p.warn, Some(Status::Warn)),
             Verdict::WalkAway => (p.fail, Some(Status::Fail)),
             Verdict::Unfinished => (p.accent, None),
         };
-        let (done, total) = (self.results.done(), Results::total());
+        let (done, total) = self.results.progress(purpose);
         ui::panel(ui, |ui| {
             ui.horizontal(|ui| {
                 ui::ring(ui, 76.0, done as f32 / total as f32, color, &format!("{done}/{total}"));
@@ -1439,15 +1525,16 @@ impl App {
     // --- Report and settings ---
 
     fn report(&mut self, ui: &mut Ui, commands: &mut Vec<Command>) {
-        ui::title_with(
-            ui,
-            Some(Icon::Report),
-            "Report",
-            "Save it as a web page to show the seller, print it, or keep it as a record of the laptop's state.",
-        );
+        let purpose = self.checked_for();
+        let lead = match purpose {
+            Purpose::Mine => "Save it as a web page, or print it, as a record of the computer's state to compare with later.",
+            Purpose::Buying => "Save it as a web page to show the seller, print it, or keep it as a record of the computer's state.",
+            Purpose::Selling => "Save it as a web page to show the buyer, or print it. The serial number is left out, all that was found is in it.",
+        };
+        ui::title_with(ui, Some(Icon::Report), "Report", lead);
         self.verdict(ui);
         if ui::primary(ui, "Save and open").clicked() {
-            let saved = report::save(&self.results, self.specs());
+            let saved = report::save(&self.results, purpose, self.specs());
             if let Ok(path) = &saved {
                 let _ = win::shell_open(&path.to_string_lossy());
             }
@@ -1460,7 +1547,7 @@ impl App {
         }
         ui.add_space(4.0);
         ui.spacing_mut().item_spacing.y = 4.0;
-        for id in TestId::all() {
+        for id in report::listed(&self.results, purpose) {
             let mut note = guide::summary(&self.results, id);
             if note.is_empty() {
                 note = "Not done yet.".into();
@@ -1479,9 +1566,11 @@ impl App {
         let mut prefs = self.prefs;
         ui.spacing_mut().item_spacing.y = 4.0;
         ui::setting(ui, Some(Icon::Language), "Language", "Also used for the saved report.", 200.0, |ui| {
-            let mut at = (prefs.language == Language::Farsi) as usize;
-            if ui::choice(ui, &["English", "فارسی"], &mut at) {
-                prefs.language = [Language::English, Language::Farsi][at];
+            let mut at = Language::ALL.iter().position(|l| *l == prefs.language).unwrap_or(0);
+            let names = Language::ALL.map(|l| Words::Name(l.name().into()));
+            ui::need(ui.ctx(), &Language::ALL.map(Language::name).concat());
+            if pages::archives::sheets::pick(ui, "Language", &names, &mut at, 200.0) {
+                prefs.language = Language::ALL[at];
             }
         });
         ui::setting(ui, Some(Icon::Screen), "Colours", "Light or dark, or as Windows has it.", 310.0, |ui| {
@@ -1495,6 +1584,7 @@ impl App {
             commands.push(Command::SetPrefs(prefs));
         }
         self.file_settings.show(ui);
+        self.update.settings(ui);
         ui::section(ui, "The program");
         let (note, state) = match self.service.get() {
             None => ("", ""),
@@ -1511,19 +1601,23 @@ impl App {
         ui::setting(ui, Some(Icon::Automatic), "Background service", note, 120.0, |ui| {
             ui::text(ui, state, 14.0, false, ui::c().muted);
         });
+        self.contact.settings(ui);
         ui::section(ui, "About");
         ui::panel(ui, |ui| {
             ui::rows(
                 ui,
                 [
                     ("Version", env!("CARGO_PKG_VERSION")),
-                    ("Internet", "Only used for the links and torrents you open"),
+                    ("Licence", "Free software under the GPL 3, without any warranty. Its text is in PowerExplorer-LICENSE.txt in the folder of the program"),
+                    ("Internet", "For what you open or turn on, and once a day to look for a new version"),
                     ("Players", "FFmpeg 9.1, under the LGPL 3. Its licence is in the folder of the program"),
                     ("Archives", "7-Zip 26.06, under the LGPL 2.1 and the unRAR licence. They are in the folder of the program"),
                     ("Viewer", "hayro, resvg, skrifa and others, under MIT or the Apache License 2.0"),
                     ("Torrents", "librqbit, under the Apache License 2.0"),
                     ("Farsi font", "Vazirmatn, under the SIL Open Font License 1.1"),
+                    ("Everything else", "The list and the licences are in third-party-licences.txt in the folder of the program"),
                     ("Files", "Settings and playlists in your own program data, reports in Documents"),
+                    ("Claude", "The name and the logo belong to Anthropic, which has no part in this program"),
                 ],
             );
         });
@@ -1558,7 +1652,7 @@ fn inset(ui: &mut Ui, add: impl FnOnce(&mut Ui)) {
     const WIDEST: f32 = 1000.0;
     let area = ui.available_rect_before_wrap();
     let spare = (area.width() - BAR - WIDEST).max(0.0);
-    let (left, right) = if i18n::farsi() { (spare, BAR) } else { (0.0, BAR + spare) };
+    let (left, right) = if i18n::rtl() { (spare, BAR) } else { (0.0, BAR + spare) };
     let inner = Rect::from_min_max(
         pos2(area.left() + left, area.top()),
         pos2(area.right() - right, area.bottom()),

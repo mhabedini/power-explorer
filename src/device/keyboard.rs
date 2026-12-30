@@ -9,7 +9,9 @@ use std::sync::{Mutex, MutexGuard};
 use std::time::Instant;
 use windows::Win32::Foundation::{LPARAM, LRESULT, WPARAM};
 use windows::Win32::System::Threading::GetCurrentThreadId;
+use windows::Win32::Foundation::HWND;
 use windows::Win32::UI::Input::KeyboardAndMouse::{VK_NUMLOCK, VK_PAUSE};
+use windows::Win32::UI::Input::{RAWINPUTDEVICE, RAWINPUTDEVICE_FLAGS, RIDEV_REMOVE, RegisterRawInputDevices};
 use windows::Win32::UI::WindowsAndMessaging::{
     CallNextHookEx, GetMessageW, KBDLLHOOKSTRUCT, LLKHF_EXTENDED, MSG, PostThreadMessageW,
     SetWindowsHookExW, UnhookWindowsHookEx, WH_KEYBOARD_LL, WM_KEYDOWN, WM_QUIT, WM_SYSKEYDOWN,
@@ -46,6 +48,11 @@ pub struct KeyHook {
 
 impl KeyHook {
     pub fn install(ctx: egui::Context) -> Option<Self> {
+        // The window library asks for raw keys, which nothing here reads. While a program has them and its window is in front,
+        // Windows does not call its hook at all.
+        if let Err(e) = raw_keys(RIDEV_REMOVE, HWND::default()) {
+            eprintln!("raw keys: {e}");
+        }
         *shared() = Some(Shared { ctx: Some(ctx), ..Default::default() });
         let (tx, rx) = channel();
         std::thread::spawn(move || unsafe {
@@ -71,6 +78,12 @@ impl KeyHook {
     pub fn take(&self) -> Vec<KeyEvent> {
         shared().as_mut().map(|s| std::mem::take(&mut s.events)).unwrap_or_default()
     }
+}
+
+/// Asks Windows for the raw input of the keyboard, or with `RIDEV_REMOVE` for no more of it. It counts for the whole program.
+pub fn raw_keys(flags: RAWINPUTDEVICE_FLAGS, window: HWND) -> windows::core::Result<()> {
+    let keyboard = RAWINPUTDEVICE { usUsagePage: 1, usUsage: 6, dwFlags: flags, hwndTarget: window };
+    unsafe { RegisterRawInputDevices(&[keyboard], size_of::<RAWINPUTDEVICE>() as u32) }
 }
 
 impl Drop for KeyHook {

@@ -5,13 +5,13 @@ use super::faces::Faces;
 use super::view::hint;
 use super::*;
 use crate::fluent::{self, Words, icon_button, line, within};
-use crate::i18n::{farsi, tr, whole};
+use crate::i18n::{rtl, tr, whole};
 use crate::media::web::{self, Opened as Found};
 use crate::media::{ffmpeg::Body, torrent};
 use crate::together::door::{Asking, Finder};
 use crate::together::give::{Giver, Opener, Taken};
 use crate::together::room::{Film, Line, Person, Source, Stand, tidy};
-use crate::together::{Secret, Together, clock as room_clock, print};
+use crate::together::{INTERNET, Secret, Together, clock as room_clock, print};
 use crate::ui;
 use eframe::egui::{Align, Align2, Margin, Rect, Sense, TextEdit, Ui, Vec2, pos2, vec2};
 use std::path::PathBuf;
@@ -705,7 +705,7 @@ impl Player {
     pub(super) fn show_side(&mut self, ui: &mut Ui, rect: Rect) {
         let p = ui::c();
         ui.painter().rect_filled(rect, 0.0, p.ground);
-        let edge = if farsi() { rect.right() } else { rect.left() };
+        let edge = if rtl() { rect.right() } else { rect.left() };
         ui.painter().vline(edge, rect.y_range(), egui::Stroke::new(1.0, p.line));
         let inner = rect.shrink2(vec2(16.0, 10.0));
         let head = Rect::from_min_size(inner.min, vec2(inner.width(), 40.0));
@@ -732,7 +732,7 @@ impl Player {
         let p = ui::c();
         egui::ScrollArea::vertical().id_salt("door").auto_shrink(false).show(ui, |ui| {
             ui.spacing_mut().item_spacing.y = 8.0;
-            ui::paragraph(ui, "Watch the same film with friends, each at home. Playing, pausing and jumping go to everyone, and you can chat.");
+            ui::paragraph(ui, "Watch the same film with friends in the same network, such as your Wi-Fi, each on a device of their own. Playing, pausing and jumping go to everyone, and you can chat.");
             ui.add_space(8.0);
             ui::text(ui, "Your name", 13.0, true, p.ink);
             let mut name = self.name().clone();
@@ -780,7 +780,7 @@ impl Player {
                 }
             });
             ui.add_space(4.0);
-            ui::text(ui, "Only people with the link, or those you let in, can join. What goes between you is encrypted. They can see your internet address, as in a video call.", 12.5, false, p.muted);
+            ui::text(ui, "Only people in the same network who have the link, or whom you let in, can join. What goes between you is encrypted.", 12.5, false, p.muted);
         });
     }
 
@@ -889,12 +889,14 @@ impl Player {
                     ui::text(ui, "Somebody has another version. Everyone should update to the newest one.", 13.0, false, p.fail);
                 } else if search.none {
                     ui::text(ui, "There is no network, or something blocks this program.", 13.0, false, p.fail);
-                } else if search.strict {
+                } else if INTERNET && search.strict {
                     ui::text(ui, "Your router or VPN makes direct connections hard. If nobody appears, try another network, such as a phone's hotspot.", 12.5, false, p.muted);
-                } else if late && !search.left {
+                } else if INTERNET && late && !search.left {
                     ui::text(ui, "The public network cannot be reached from here. Only people in the same home can join.", 12.5, false, p.muted);
+                } else if late {
+                    ui::text(ui, "Nobody was found yet. Look whether you are all in the same network, and whether a firewall or a VPN is in the way.", 12.5, false, p.muted);
                 } else {
-                    ui::text(ui, "It can take a minute until you find each other. Keep this open.", 12.5, false, p.muted);
+                    ui::text(ui, "Everyone has to be in the same network, such as the same Wi-Fi. Keep this open.", 12.5, false, p.muted);
                 }
             });
         }
@@ -1224,7 +1226,7 @@ impl Player {
             let ink = |c: Color32| c.gamma_multiply(strength);
             let name = fluent::fitted(ui, &Words::Name(l.name.clone()), 12.0, true, ink(Color32::from_gray(205)), 300.0);
             let short: String = if l.text.chars().count() > 160 { l.text.chars().take(159).chain(['…']).collect() } else { l.text.clone() };
-            let text = ui::own_way_galley(ui, &short, 14.0, ink(Color32::WHITE), 380.0_f32.min(screen.width() - 80.0));
+            let text = ui::own_way_galley(ui, &short, 14.0, false, ink(Color32::WHITE), 380.0_f32.min(screen.width() - 80.0));
             let size = vec2(name.0.size().x.max(text.0.size().x) + 24.0, name.0.size().y + text.0.size().y + 14.0);
             at -= size.y + 6.0;
             let bubble = ui::part(Rect::from_min_size(pos2(screen.left(), at), vec2(screen.width(), size.y)), 20.0, size.x);
@@ -1460,7 +1462,7 @@ fn show_lines(ui: &mut Ui, lines: &[Line], me: &str) {
                 line(ui, ui::part(row, 10.0, row.width() - 20.0), &Words::Name(l.name.clone()), 12.0, true, p.muted);
             }
             let ink = if own { p.on_accent } else { p.ink };
-            let laid = ui::own_way_galley(ui, &l.text, 14.0, ink, whole_width * 0.78 - 24.0);
+            let laid = ui::own_way_galley(ui, &l.text, 14.0, false, ink, whole_width * 0.78 - 24.0);
             let size = laid.0.size() + vec2(24.0, 14.0);
             let (row, response) = ui.allocate_exact_size(vec2(whole_width, size.y), Sense::hover());
             let bubble = ui::part(row, if own { row.width() - size.x } else { 0.0 }, size.x);

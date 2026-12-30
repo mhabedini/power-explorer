@@ -1,11 +1,13 @@
 //! How the Island looks and moves.
 
 use super::paint::{self, Canvas, Textures};
+use super::place::{Edge, Stand};
 use super::state::{Act, Dragged, Facts, Form, News, Song, Target};
 use crate::files::size_text;
 use crate::fluent::{self, Words};
 use crate::i18n;
 use crate::pages::player::clock;
+use crate::prefs::Language;
 use crate::search::things::{self, Look as IconOf};
 use crate::ui::{self, glyph, mix, part};
 use crate::win;
@@ -18,12 +20,12 @@ use std::path::PathBuf;
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
-/// Everything is laid out on this, with the Island at the top in the middle. Only the part of it
+/// Everything is laid out on this, with the open Island in the middle of its width. Only the part of it
 /// that the Island takes is a window.
 pub const STAGE: Vec2 = vec2(620.0, 744.0);
 
-const TOP: f32 = 7.0;
-const REST: f32 = 34.0;
+pub const TOP: f32 = 7.0;
+pub const REST: f32 = 34.0;
 pub const WIDE: f32 = 404.0;
 const PAD: f32 = 18.0;
 /// The gap between the pill and the bubble beside it.
@@ -152,6 +154,7 @@ pub struct Face {
     choosing: bool,
     level: Option<(f32, bool, Instant)>,
     pub hand: bool,
+    stand: Stand,
 }
 
 impl Face {
@@ -183,6 +186,7 @@ impl Face {
             choosing: false,
             level: None,
             hand: false,
+            stand: Stand::default(),
         };
         for (spring, to) in [(&mut face.top, 0.0), (&mut face.width, 60.0), (&mut face.height, 4.0), (&mut face.round, 2.0)] {
             spring.jump(to);
@@ -199,14 +203,42 @@ impl Face {
         self.level = Some((level, muted, Instant::now()));
     }
 
-    fn body(&self) -> Rect {
-        Rect::from_min_size(pos2((STAGE.x - self.width.at) / 2.0, self.top.at), vec2(self.width.at, self.height.at))
+    /// It was put somewhere else. While it is pulled this follows the mouse, so nothing swings.
+    pub fn stand(&mut self, stand: Stand) {
+        self.top.at += stand.top - self.stand.top;
+        self.top.to += stand.top - self.stand.top;
+        self.stand = stand;
     }
 
+    /// Around the place of the pill, but never beyond what the open Island takes.
+    fn body(&self) -> Rect {
+        let size = vec2(self.width.at, self.height.at);
+        let (from, to) = ((STAGE.x - WIDE) / 2.0, (STAGE.x + WIDE) / 2.0);
+        let left = if size.x < WIDE { (STAGE.x / 2.0 + self.stand.lean - size.x / 2.0).clamp(from, to - size.x) } else { (STAGE.x - size.x) / 2.0 };
+        // The line goes nearer to the edge than all others.
+        let floor = self.stand.floor + 5.0 * ((REST - size.y) / (REST - LINE)).clamp(0.0, 1.0);
+        let top = self.top.at.min((floor - size.y).max(TOP));
+        Rect::from_min_size(pos2(left, top), size)
+    }
+
+    /// At the far side of the pill, or at the other where the screen ends.
     fn bubble_rect(&self) -> Rect {
         let body = self.body();
-        let x = if i18n::farsi() { body.left() - GAP - self.across / 2.0 } else { body.right() + GAP + self.across / 2.0 };
-        Rect::from_center_size(pos2(x, TOP + REST / 2.0), vec2(self.across, REST) * self.bubble.at.max(0.0))
+        let room = GAP + self.across;
+        // Only near a side of the screen the pill leans, and that side ends there.
+        let left = self.stand.lean >= 0.0 || body.left() - (STAGE.x - WIDE) / 2.0 >= room;
+        let right = self.stand.lean <= 0.0 || (STAGE.x + WIDE) / 2.0 - body.right() >= room;
+        let at_left = if i18n::rtl() { left || !right } else { left && !right };
+        let x = if at_left { body.left() - GAP - self.across / 2.0 } else { body.right() + GAP + self.across / 2.0 };
+        Rect::from_center_size(pos2(x, body.top() + REST / 2.0), vec2(self.across, REST) * self.bubble.at.max(0.0))
+    }
+
+    /// The strip between a part of the Island and the edge that it hangs on.
+    fn gap(&self, from: f32, to: f32, rect: Rect, over: f32) -> Option<Rect> {
+        match self.stand.edge? {
+            Edge::Top => Some(Rect::from_min_max(pos2(from, 0.0), pos2(to, rect.top() + over))),
+            Edge::Bottom => Some(Rect::from_min_max(pos2(from, rect.bottom() - over), pos2(to, self.stand.floor + TOP))),
+        }
     }
 
     /// Something in it is being pulled, such as the time bar or a file, so the Island itself is not.
@@ -214,10 +246,10 @@ impl Face {
         self.ctx.dragged_id().is_some()
     }
 
-    /// Whether a point belongs to the Island. The gap above it does too, so that the mouse finds it
-    /// at the edge of the screen.
+    /// Whether a point belongs to the Island. The gap between it and its edge does too, so that the mouse
+    /// finds it at the end of the screen.
     pub fn holds(&self, at: Pos2) -> bool {
-        let reach = |r: Rect, by: f32| Rect::from_min_max(pos2(r.left() - by, 0.0), r.max + Vec2::splat(by)).contains(at);
+        let reach = |r: Rect, by: f32| r.expand(by).contains(at) || self.gap(r.left() - by, r.right() + by, r, 0.0).is_some_and(|g| g.contains(at));
         reach(self.body(), if self.look == Look::Open { 6.0 } else { 0.0 }) || self.bubble.at > 0.5 && reach(self.bubble_rect(), 0.0)
     }
 
@@ -337,12 +369,14 @@ impl Face {
 
     /// Where everything is to go.
     fn aim(&mut self, ui: &Ui, facts: &Facts, form: Form, acts: &[Act]) {
+        let Stand { top, floor, edge, .. } = self.stand;
+        let line = if edge == Some(Edge::Bottom) { floor + 5.0 - LINE } else { top - 5.0 };
         let (top, width, height, round) = match &self.look {
-            Look::Line => (2.0, 92.0, 4.0, 2.0),
-            Look::Rest(act) => (TOP, rest_width(ui, facts, *act), REST, REST / 2.0),
-            Look::Peek(news) => (TOP, peek_width(ui, facts, news), PEEK, PEEK / 2.0),
-            Look::Open => (TOP, WIDE, open_height(facts), 32.0),
-            Look::Drop => (TOP, WIDE, DROP, 32.0),
+            Look::Line => (line, 92.0, LINE, 2.0),
+            Look::Rest(act) => (top, rest_width(ui, facts, *act), REST, REST / 2.0),
+            Look::Peek(news) => (top, peek_width(ui, facts, news), PEEK, PEEK / 2.0),
+            Look::Open => (top, WIDE, open_height(facts), 32.0),
+            Look::Drop => (top, WIDE, DROP, 32.0),
         };
         for (spring, to) in [(&mut self.top, top), (&mut self.width, width), (&mut self.height, height), (&mut self.round, round)] {
             spring.to = to;
@@ -410,7 +444,9 @@ impl Face {
         let open = ((body.height() - PEEK) / 80.0).clamp(0.0, 1.0);
         // Almost nothing, but enough for Windows to give the mouse to it.
         let strip = if form == Form::Line { body.shrink2(vec2(4.0, 0.0)) } else { body.shrink2(vec2(round.min(20.0), 0.0)) };
-        ui.painter().rect_filled(Rect::from_min_max(pos2(strip.left(), 0.0), pos2(strip.right(), body.bottom().min(body.top() + 4.0))), 0.0, Color32::from_black_alpha(1));
+        if let Some(gap) = self.gap(strip.left(), strip.right(), body, body.height().min(4.0)) {
+            ui.painter().rect_filled(gap, 0.0, Color32::from_black_alpha(1));
+        }
         if open > 0.0 {
             let shadow = Shadow { offset: [0, 6], blur: 24, spread: 0, color: Color32::from_black_alpha((110.0 * open) as u8) };
             ui.painter().add(shadow.as_shape(body, egui::CornerRadius::same(round as u8)));
@@ -423,7 +459,7 @@ impl Face {
             let scale = ui.ctx().pixels_per_point();
             let size = Vec2::from(glow.resolution().map(|v| v as f32)) / scale;
             let snap = |v: f32| (v * scale).round() / scale;
-            let across = |x: f32| if i18n::farsi() { (snap(body.right()) - x) / size.x } else { (x - snap(body.left())) / size.x };
+            let across = |x: f32| if i18n::rtl() { (snap(body.right()) - x) / size.x } else { (x - snap(body.left())) / size.x };
             let down = |y: f32| (y - snap(body.top())) / size.y;
             let uv = Rect::from_min_max(pos2(across(body.left()), down(body.top())), pos2(across(body.right()), down(body.bottom())));
             let shape = egui::epaint::RectShape::filled(body, round, Color32::from_white_alpha((255.0 * self.hero[3].at) as u8));
@@ -486,7 +522,9 @@ impl Face {
         }
         let middle = rect.center();
         ui.painter().rect(rect, rect.height() / 2.0, Color32::BLACK, Stroke::new(1.0, Color32::from_white_alpha(30)), StrokeKind::Middle);
-        ui.painter().rect_filled(Rect::from_min_max(pos2(rect.left() + 8.0, 0.0), pos2(rect.right() - 8.0, TOP + 2.0)), 0.0, Color32::from_black_alpha(1));
+        if let Some(gap) = self.gap(rect.left() + 8.0, rect.right() - 8.0, rect, 2.0) {
+            ui.painter().rect_filled(gap, 0.0, Color32::from_black_alpha(1));
+        }
         if size < 0.6 {
             return;
         }
@@ -661,7 +699,7 @@ impl Face {
         let back = ui.interact(part(row, 0.0, 36.0), ui.scope_id().with("times back"), Sense::click());
         let middle = pos2(part(row, 0.0, 36.0).center().x, rect.top() + 32.0);
         disc(ui, middle, 16.0, &back, 0.0);
-        glyph(ui, middle, if i18n::farsi() { '\u{E76C}' } else { '\u{E76B}' }, 12.0, MUTED);
+        glyph(ui, middle, if i18n::rtl() { '\u{E76C}' } else { '\u{E76B}' }, 12.0, MUTED);
         if back.clicked() {
             self.choosing = false;
         }
@@ -696,10 +734,13 @@ impl Face {
         if self.bubble.at > 0.05 {
             area = area.union(self.bubble_rect().expand(1.0));
         }
-        let left = (area.left().max(0.0) * scale).floor() as i32;
-        let right = (area.right().min(STAGE.x) * scale).ceil() as i32;
-        let bottom = (area.bottom().min(STAGE.y) * scale).ceil() as i32;
-        self.canvas.clear([left, 0], (right - left).max(1) as usize, bottom.max(1) as usize);
+        if let Some(gap) = self.gap(body.left(), body.right(), body, 0.0) {
+            area = area.union(gap);
+        }
+        let area = area.intersect(Rect::from_min_max(Pos2::ZERO, pos2(STAGE.x, self.stand.floor + TOP)));
+        let [left, top] = [area.left(), area.top()].map(|v| (v * scale).floor() as i32);
+        let [right, bottom] = [area.right(), area.bottom()].map(|v| (v * scale).ceil() as i32);
+        self.canvas.clear([left, top], (right - left).max(1) as usize, (bottom - top).max(1) as usize);
         if self.shown > 0.0 {
             let all = self.ctx.tessellate(output.shapes, scale);
             paint::paint(&mut self.canvas, &self.textures, &all, scale);
@@ -732,6 +773,7 @@ const OUT: f32 = 0.10;
 const WAIT: f32 = 0.06;
 const IN: f32 = 0.18;
 
+const LINE: f32 = 4.0;
 const PEEK: f32 = 60.0;
 const DROP: f32 = 136.0;
 const SONG: f32 = 186.0;
@@ -782,18 +824,14 @@ fn loads_height(facts: &Facts) -> f32 {
 }
 
 /// Where something that is dragged would land.
-pub fn target(what: &[Target], at: Pos2) -> Option<Target> {
-    let body = Rect::from_min_size(pos2((STAGE.x - WIDE) / 2.0, 0.0), vec2(WIDE, DROP + TOP));
-    if what.is_empty() || !body.expand(8.0).contains(at) {
+pub fn target(what: &[Target], at: Pos2, stand: Stand) -> Option<Target> {
+    let top = stand.top.min((stand.floor - DROP).max(TOP));
+    let body = Rect::from_min_size(pos2((STAGE.x - WIDE) / 2.0, top), vec2(WIDE, DROP));
+    if what.is_empty() || !body.expand(TOP + 8.0).contains(at) {
         return None;
     }
-    let from = if i18n::farsi() { body.right() - at.x } else { at.x - body.left() };
+    let from = if i18n::rtl() { body.right() - at.x } else { at.x - body.left() };
     what.get(((from / WIDE * what.len() as f32).max(0.0) as usize).min(what.len() - 1)).copied()
-}
-
-/// Where the pill lies, for finding out whether a window is under it.
-pub fn pill() -> Rect {
-    Rect::from_min_size(pos2(STAGE.x / 2.0 - 60.0, TOP), vec2(120.0, REST))
 }
 
 // --- Pieces ---
@@ -923,17 +961,43 @@ pub fn time_now() -> String {
     use windows::Win32::Globalization::{GetTimeFormatEx, TIME_NOSECONDS};
     let mut text = [0u16; 40];
     let len = unsafe { GetTimeFormatEx(None, TIME_NOSECONDS, None, None, Some(&mut text)) };
-    let text = String::from_utf16_lossy(&text[..(len - 1).max(0) as usize]);
-    if i18n::farsi() { i18n::digits(&text).replace("AM", "ق.ظ").replace("PM", "ب.ظ") } else { text }
+    time_in(i18n::chosen(), String::from_utf16_lossy(&text[..(len - 1).max(0) as usize]))
+}
+
+/// A time as Windows writes it, with the words of the language for the two halves of the day.
+fn time_in(language: Language, text: String) -> String {
+    // In the east they stand before the figures.
+    let before = |am: &str, pm: &str| match (text.strip_suffix("AM"), text.strip_suffix("PM")) {
+        (Some(time), _) => format!("{am}{}", time.trim_end()),
+        (_, Some(time)) => format!("{pm}{}", time.trim_end()),
+        _ => text.clone(),
+    };
+    match language {
+        Language::Farsi => i18n::digits(&text).replace("AM", "ق.ظ").replace("PM", "ب.ظ"),
+        Language::Arabic => text.replace("AM", "ص").replace("PM", "م"),
+        Language::Chinese => before("上午", "下午"),
+        Language::Japanese => before("午前", "午後"),
+        Language::Korean => before("오전 ", "오후 "),
+        _ => text,
+    }
 }
 
 /// The day in the words and the calendar of the language in use.
 fn day_now() -> String {
     use windows::Win32::Globalization::{ENUM_DATE_FORMATS_FLAGS, GetDateFormatEx};
-    use windows::core::{PCWSTR, w};
+    use windows::core::{HSTRING, PCWSTR, w};
     let mut text = [0u16; 80];
-    let (place, shape) = if i18n::farsi() { (w!("fa-IR"), w!("dddd d MMMM")) } else { (w!("en-GB"), w!("dddd d MMMM")) };
-    let len = unsafe { GetDateFormatEx(place, ENUM_DATE_FORMATS_FLAGS(0), None, shape, Some(&mut text), PCWSTR::null()) };
+    let language = i18n::chosen();
+    let shape = match language {
+        Language::Spanish | Language::Portuguese => w!("dddd, d 'de' MMMM"),
+        Language::German => w!("dddd, d. MMMM"),
+        Language::Turkish => w!("d MMMM dddd"),
+        Language::Russian | Language::Hindi => w!("dddd, d MMMM"),
+        Language::Chinese | Language::Japanese => w!("M月d日 dddd"),
+        Language::Korean => w!("M월 d일 dddd"),
+        Language::English | Language::French | Language::Italian | Language::Farsi | Language::Arabic => w!("dddd d MMMM"),
+    };
+    let len = unsafe { GetDateFormatEx(&HSTRING::from(language.place()), ENUM_DATE_FORMATS_FLAGS(0), None, shape, Some(&mut text), PCWSTR::null()) };
     let text = String::from_utf16_lossy(&text[..(len - 1).max(0) as usize]);
     if i18n::farsi() { i18n::digits(&text) } else { text }
 }
@@ -997,8 +1061,7 @@ fn pace(bytes: u64, looking: bool) -> Words {
 
 /// How many files of a group are here.
 fn count_of((here, all): (usize, usize)) -> Words {
-    let text = format!("{here} / {all}");
-    Words::Name(if i18n::farsi() { i18n::digits(&text) } else { text })
+    Words::Name(i18n::numerals(&format!("{here} / {all}")))
 }
 
 /// The files of the only thing that runs, when it is a group.
@@ -1028,8 +1091,7 @@ fn circles_width(ui: &Ui, facts: &Facts, most: usize) -> f32 {
 const CIRCLE: f32 = 26.0;
 
 fn further(more: usize) -> Words {
-    let text = format!("+{more}");
-    Words::Name(if i18n::farsi() { i18n::digits(&text) } else { text })
+    Words::Name(i18n::numerals(&format!("+{more}")))
 }
 
 fn circles(ui: &Ui, facts: &Facts, rect: Rect, most: usize) {
@@ -1313,7 +1375,7 @@ fn loads_part(ui: &Ui, facts: &Facts, rect: Rect, done: &mut Vec<Do>) {
         top - LOAD_ROW / 2.0 - 2.0
     };
     // The unit is a whole phrase in Farsi.
-    let speeds = if i18n::farsi() || loads.each.iter().take(shown).any(|l| l.looking) { 118.0 } else { 78.0 };
+    let speeds = if i18n::rtl() || loads.each.iter().take(shown).any(|l| l.looking) { 118.0 } else { 78.0 };
     for load in loads.each.iter().take(shown) {
         let y = below();
         ring(ui, pos2(part(rect, PAD, 36.0).center().x, y), 9.0, 2.4, load.share.unwrap_or(0.0), LOAD);
@@ -1458,6 +1520,16 @@ fn drop_look(ui: &Ui, dragged: &Dragged, rect: Rect) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_half_of_the_day_stands_where_people_expect_it() {
+        let of = |language, text: &str| time_in(language, text.to_owned());
+        assert_eq!(of(Language::Japanese, "6:45 PM"), "午後6:45");
+        assert_eq!(of(Language::Chinese, "6:45\u{202F}AM"), "上午6:45");
+        assert_eq!(of(Language::Korean, "6:45 PM"), "오후 6:45");
+        assert_eq!(of(Language::Arabic, "6:45 PM"), "6:45 م");
+        assert_eq!([of(Language::Japanese, "18:45"), of(Language::German, "6:45 PM")], ["18:45", "6:45 PM"]);
+    }
 
     #[test]
     fn the_open_island_stays_on_its_stage() {

@@ -4,6 +4,7 @@
 use super::drop::{Gate, Thing, give};
 use super::face::{self, Do, Face, Pace, STAGE};
 use super::media::{self, Press, Watch};
+use super::place::{self, Edge, Screen, Spot, Stand};
 use super::state::{all_packs, Charge, Dragged, Facts, Form, News, Song, Target, Timer};
 use super::state::Around;
 use super::{Loads, Settings, Told};
@@ -14,7 +15,7 @@ use crate::prefs::{Language, Prefs};
 use crate::search::{bar, things};
 use crate::tray::{self, Ask, Handed};
 use crate::{device, win};
-use eframe::egui::{self, PointerButton, Pos2, pos2};
+use eframe::egui::{self, PointerButton, Pos2, Vec2, pos2, vec2};
 use std::cell::{Cell, RefCell};
 use std::path::PathBuf;
 use std::sync::Mutex;
@@ -31,7 +32,7 @@ use windows::Win32::System::Power::{GetSystemPowerStatus, SYSTEM_POWER_STATUS};
 use windows::Win32::System::Threading::CreateMutexW;
 use windows::Win32::UI::Accessibility::{HWINEVENTHOOK, SetWinEventHook};
 use windows::Win32::UI::Controls::WM_MOUSELEAVE;
-use windows::Win32::UI::HiDpi::{DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2, GetDpiForMonitor, MDT_EFFECTIVE_DPI, SetProcessDpiAwarenessContext};
+use windows::Win32::UI::HiDpi::{DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2, SetProcessDpiAwarenessContext};
 use windows::Win32::UI::Input::KeyboardAndMouse::{ReleaseCapture, SetCapture, TME_LEAVE, TRACKMOUSEEVENT, TrackMouseEvent};
 use windows::Win32::UI::Shell::{QUNS_PRESENTATION_MODE, QUNS_RUNNING_D3D_FULL_SCREEN, SHQueryUserNotificationState};
 use windows::Win32::UI::WindowsAndMessaging::*;
@@ -68,10 +69,11 @@ thread_local! {
     static HEARD: RefCell<Vec<Event>> = const { RefCell::new(Vec::new()) };
     /// The upper left corner of the stage on the screen, and the pixels in a point.
     static STAGE_AT: Cell<(i32, i32, f32)> = const { Cell::new((0, 0, 1.0)) };
+    static STAND: Cell<Option<Stand>> = const { Cell::new(None) };
     static HAND: Cell<bool> = const { Cell::new(false) };
-    /// Where the mouse was last, on the screens from the left.
-    static MOUSE: Cell<i32> = const { Cell::new(0) };
-    /// It is being pulled along the edge of the screen.
+    /// Where the mouse was last, on all screens together.
+    static MOUSE: Cell<POINT> = const { Cell::new(POINT { x: 0, y: 0 }) };
+    /// It is being pulled to another place.
     static MOVES: Cell<bool> = const { Cell::new(false) };
     static GIVES: Cell<bool> = const { Cell::new(false) };
     /// Whether what is told now would be seen.
@@ -95,6 +97,11 @@ pub fn gives() -> bool {
 pub fn on_stage(x: i32, y: i32) -> Pos2 {
     let (left, top, scale) = STAGE_AT.get();
     pos2((x - left) as f32 / scale, (y - top) as f32 / scale)
+}
+
+/// Where on the stage the Island is.
+pub fn stand() -> Stand {
+    STAND.get().unwrap_or_default()
 }
 
 // --- For the other windows of the program ---
@@ -138,7 +145,7 @@ pub fn tell(what: &Told) -> bool {
 fn place_of(window: HWND, l: LPARAM) -> Pos2 {
     let mut at = POINT { x: (l.0 & 0xFFFF) as i16 as i32, y: (l.0 >> 16 & 0xFFFF) as i16 as i32 };
     let _ = unsafe { ClientToScreen(window, &mut at) };
-    MOUSE.set(at.x);
+    MOUSE.set(at);
     on_stage(at.x, at.y)
 }
 
@@ -175,7 +182,7 @@ unsafe extern "system" fn answer(window: HWND, m: u32, w: WPARAM, l: LPARAM) -> 
             return LRESULT(0);
         }
         WM_SETCURSOR => {
-            unsafe { SetCursor(LoadCursorW(None, if MOVES.get() { IDC_SIZEWE } else if HAND.get() { IDC_HAND } else { IDC_ARROW }).ok()) };
+            unsafe { SetCursor(LoadCursorW(None, if MOVES.get() { IDC_SIZEALL } else if HAND.get() { IDC_HAND } else { IDC_ARROW }).ok()) };
             return LRESULT(1);
         }
         // It never takes the keyboard from the window in use.
@@ -251,7 +258,7 @@ pub fn run() -> Result<(), Box<dyn std::error::Error>> {
         }
     }
     Gate::open(window);
-    i18n::set_farsi(Prefs::load().language == Language::Farsi);
+    i18n::set(Prefs::load().language);
     let mut program = Program::new(window);
     let mut m = MSG::default();
     while !ENDS.load(Relaxed) {
@@ -282,9 +289,8 @@ struct Program {
     settings: Settings,
     watch: Watch,
     sheet: Sheet,
-    /// The part of the screen that the pill would cover, and the whole screen.
-    under: RECT,
-    screen: RECT,
+    screens: Vec<Screen>,
+    spot: Spot,
     looked: Instant,
     /// When it last looked for the program that tells of the downloads, and when it last found it.
     asked: Instant,
@@ -300,13 +306,19 @@ struct Program {
     /// It was closed by a click, and opens again only once the mouse has left.
     spent: bool,
     held: bool,
-    /// Where the mouse went down, and how far aside the Island was then, in pixels.
-    grip: Option<(i32, i32)>,
+    /// Where the mouse went down, and how far from it the middle of the pill was, in points. While it is
+    /// pulled the pill comes to lie below the mouse.
+    grip: Option<(POINT, Vec2)>,
+    /// When it last came nearer to the mouse.
+    drawn: Instant,
     /// Left open for a finger until then.
     touched: Option<Instant>,
     rings: Option<Instant>,
     showing: bool,
     film: crate::media::tile::Watched,
+    /// Where it stands when no film is in the way.
+    home: Spot,
+    over_film: bool,
 }
 
 /// The mouse has to rest for so long before the Island opens, so that one that only passes does not
@@ -325,6 +337,8 @@ impl Program {
             let _ = unsafe { PostMessageW(Some(window), WAKE, WPARAM(0), LPARAM(0)) };
         });
         let settings = Settings::load();
+        let screens = Screen::all();
+        let home = place::spot(&settings, &screens);
         let mut program = Self {
             window,
             facts: Facts { above: settings.above, ..Facts::load() },
@@ -332,8 +346,8 @@ impl Program {
             settings,
             watch,
             sheet: Sheet::default(),
-            under: RECT::default(),
-            screen: RECT::default(),
+            spot: home,
+            screens,
             looked: now,
             asked: now,
             met: now,
@@ -345,42 +359,39 @@ impl Program {
             spent: false,
             held: false,
             grip: None,
+            drawn: now,
             touched: None,
             rings: None,
             showing: false,
             film: Default::default(),
+            home,
+            over_film: false,
         };
         program.place();
         program.facts.set_charge(charge());
-        program.facts.around = around(window, program.under, program.screen);
+        program.look_under();
         program
     }
 
-    /// Finds the main screen, and its scale.
+    /// Goes to where the settings have it, on the screens as they are.
     fn place(&mut self) {
-        let mut about = MONITORINFO { cbSize: size_of::<MONITORINFO>() as u32, ..Default::default() };
-        let (mut across, mut down) = (96, 96);
-        unsafe {
-            let screen = MonitorFromPoint(POINT::default(), MONITOR_DEFAULTTOPRIMARY);
-            let _ = GetMonitorInfoW(screen, &mut about);
-            let _ = GetDpiForMonitor(screen, MDT_EFFECTIVE_DPI, &mut across, &mut down);
+        self.home = place::spot(&self.settings, &self.screens);
+        self.spot = if self.over_film { place::over_film(&self.settings, &self.screens) } else { self.home };
+        let Spot { stage, stand, screen, .. } = self.spot;
+        STAGE_AT.set((stage.0, stage.1, screen.scale));
+        STAND.set(Some(stand));
+        self.face.set_scale(screen.scale);
+        self.face.stand(stand);
+    }
+
+    fn look_under(&mut self) {
+        self.facts.around = around(self.window, self.home.under, &self.home.screen);
+        // Away from the edges it hides no title and no tabs, and it was put there on purpose.
+        self.facts.around.covered &= self.home.stand.edge.is_some();
+        if self.over_film != self.facts.over_film() && !MOVES.get() {
+            self.over_film = !self.over_film;
+            self.place();
         }
-        let scale = across as f32 / 96.0;
-        let across = about.rcMonitor.right - about.rcMonitor.left;
-        let middle = (about.rcMonitor.left + about.rcMonitor.right) / 2 + within_reach((self.settings.aside as i64 * across as i64 / 10_000) as i32, across, scale);
-        let left = middle - (STAGE.x * scale / 2.0).round() as i32;
-        // Below a taskbar that is at the top.
-        let top = about.rcWork.top;
-        STAGE_AT.set((left, top, scale));
-        self.face.set_scale(scale);
-        self.screen = about.rcMonitor;
-        let pill = face::pill();
-        self.under = RECT {
-            left: left + (pill.left() * scale) as i32,
-            top: top + (pill.top() * scale) as i32,
-            right: left + (pill.right() * scale) as i32,
-            bottom: top + (pill.bottom() * scale) as i32,
-        };
     }
 
     /// Takes in what happened and draws when something is to be seen of it. Returns when to come again.
@@ -398,6 +409,7 @@ impl Program {
         if now.duration_since(self.looked) >= Duration::from_secs(1) {
             self.look_around();
         }
+        dirty |= MOVES.get() && self.pull();
         dirty |= self.mind_program(now);
         let before = self.facts.form();
         self.open_or_close(now);
@@ -410,7 +422,7 @@ impl Program {
         let ends = self.facts.pass();
         self.mind_alarm(now);
         let form = self.facts.form();
-        SEEN.set(form != Form::Gone);
+        SEEN.set(form != Form::Gone && !(form == Form::Line && self.facts.over_film()));
         let figures = self.figures(form);
         if figures != self.figures {
             self.figures = figures;
@@ -446,6 +458,9 @@ impl Program {
         }
         if let Some(at) = self.draws {
             pace = if at <= now { Pace::Moves } else { Pace::After(at - now) };
+        }
+        if MOVES.get() && self.grip.is_some_and(|(_, from)| from != Vec2::ZERO) {
+            pace = Pace::Moves;
         }
         if let Pace::After(time) = pace {
             let mut time = ends.map_or(time, |e| e.min(time));
@@ -493,7 +508,7 @@ impl Program {
                 if !down && self.let_go() {
                     return true;
                 }
-                self.grip = (down && self.face.holds(at)).then(|| (MOUSE.get(), self.aside()));
+                self.grip = (down && self.face.holds(at)).then(|| (MOUSE.get(), place::away(&self.spot, MOUSE.get())));
                 let form = self.facts.form();
                 let song = matches!(self.facts.news, Some((News::Song | News::Kept(_), _)));
                 if !down && self.face.holds(at) && (matches!(form, Form::Rest | Form::Line) || form == Form::Peek && song) {
@@ -554,6 +569,7 @@ impl Program {
                 true
             }
             Event::Screens => {
+                self.screens = Screen::all();
                 self.place();
                 self.look_around();
                 true
@@ -566,37 +582,38 @@ impl Program {
                 self.settings = Settings::load();
                 self.facts.above = self.settings.above;
                 self.place();
-                i18n::set_farsi(Prefs::load().language == Language::Farsi);
+                i18n::set(Prefs::load().language);
                 self.face.dress();
                 true
             }
         }
     }
 
-    /// How far it stands from the middle of the screen, in pixels.
-    fn aside(&self) -> i32 {
-        let (left, _, scale) = STAGE_AT.get();
-        left + (STAGE.x * scale / 2.0).round() as i32 - (self.screen.left + self.screen.right) / 2
-    }
-
-    /// Goes along the edge with the mouse. False while it is not pulled.
+    /// Goes with the mouse, over all screens. False while it is not pulled.
     fn pull(&mut self) -> bool {
-        let Some((from, aside)) = self.grip.filter(|_| self.held) else { return false };
-        let (_, _, scale) = STAGE_AT.get();
-        let by = MOUSE.get() - from;
+        let now = Instant::now();
+        let Some((from, away)) = self.grip.filter(|_| self.held) else { return false };
+        let mouse = MOUSE.get();
         if !MOVES.get() {
             // A click may tremble a little, and what lies in the open Island is pulled for itself.
-            if (by.abs() as f32) < 8.0 * scale || self.face.is_pulled_in() || gives() {
+            let by = vec2((mouse.x - from.x) as f32, (mouse.y - from.y) as f32).length();
+            if by < 8.0 * self.spot.screen.scale || self.face.is_pulled_in() || gives() {
                 return false;
             }
             MOVES.set(true);
+            // It goes with the mouse, also over a film.
+            self.over_film = false;
             HEARD.with_borrow_mut(|all| all.insert(0, Event::Left));
+            // The open one would be in the way of where it is to go.
+            self.facts.open = false;
+            self.drawn = now;
         }
-        let across = (self.screen.right - self.screen.left).max(1);
-        let to = within_reach(aside + by, across, scale);
-        // The middle holds on to it a little.
-        let to = if (to.abs() as f32) < 22.0 * scale { 0 } else { to };
-        self.settings.aside = (to as i64 * 10_000 / across as i64) as i32;
+        // Held at its lower end, the pill could not follow the mouse to every place.
+        let left = away * (-now.duration_since(self.drawn).as_secs_f32() / 0.05).exp();
+        let left = if left.length() < 0.5 { Vec2::ZERO } else { left };
+        self.drawn = now;
+        self.grip = Some((from, left));
+        self.settings = place::pulled(&self.settings, &self.screens, mouse, left);
         self.place();
         true
     }
@@ -607,8 +624,8 @@ impl Program {
         if !MOVES.replace(false) {
             return false;
         }
-        let aside = self.settings.aside;
-        Settings { aside, ..Settings::load() }.keep();
+        let Settings { aside, down, screen, .. } = self.settings;
+        Settings { aside, down, screen, ..Settings::load() }.keep();
         self.look_around();
         // It does not open under the mouse that has just put it there.
         self.spent = true;
@@ -651,7 +668,8 @@ impl Program {
             }
             return;
         }
-        if self.settings.by_click || self.spent || self.held {
+        // Over a film the mouse is pushed aside to the edge of the screen, and not to open anything.
+        if self.settings.by_click || self.spent || self.held || self.facts.over_film() {
             return;
         }
         let dwell = match self.facts.form() {
@@ -708,11 +726,11 @@ impl Program {
 
     fn look_around(&mut self) {
         self.looked = Instant::now();
-        self.facts.around = around(self.window, self.under, self.screen);
+        self.look_under();
         if self.facts.around.buried && self.showing {
             rise(self.window);
         }
-        if self.facts.around.full {
+        if self.facts.form() == Form::Gone {
             self.facts.open = false;
         }
         let charge = charge();
@@ -933,12 +951,6 @@ fn alarm(on: bool) {
     }
 }
 
-/// How far it may go to a side, so that also the open one stays on the screen.
-fn within_reach(aside: i32, across: i32, scale: f32) -> i32 {
-    let most = (across as f32 / 2.0 - (face::WIDE / 2.0 + 8.0) * scale).max(0.0) as i32;
-    aside.clamp(-most, most)
-}
-
 fn charge() -> Charge {
     let mut status = SYSTEM_POWER_STATUS::default();
     if unsafe { GetSystemPowerStatus(&mut status) }.is_err() {
@@ -949,8 +961,17 @@ fn charge() -> Charge {
     Charge { percent: there.then_some(status.BatteryLifePercent), plugged: status.ACLineStatus == 1 }
 }
 
+/// Whether a window has the whole screen, taskbar and all. One that is only as large as it goes may reach as far, where
+/// no taskbar is, but it still has its frame. A film that was started from such a window has none, though Windows still
+/// calls it that.
+fn fills(at: RECT, screen: RECT, zoomed: bool, style: u32) -> bool {
+    let whole = at.left <= screen.left && at.top <= screen.top && at.right >= screen.right && at.bottom >= screen.bottom;
+    whole && (!zoomed || style & (WS_CAPTION | WS_THICKFRAME).0 == 0)
+}
+
 /// What lies under the pill: the first window from the front that reaches there.
-fn around(own: HWND, under: RECT, screen: RECT) -> Around {
+fn around(own: HWND, under: RECT, on: &Screen) -> Around {
+    let screen = on.whole;
     struct Look {
         own: HWND,
         under: RECT,
@@ -991,18 +1012,18 @@ fn around(own: HWND, under: RECT, screen: RECT) -> Around {
             if ["Progman", "WorkerW", "Shell_TrayWnd"].contains(&String::from_utf16_lossy(&class[..len]).as_str()) {
                 return true.into();
             }
-            let whole = at.left <= s.left && at.top <= s.top && at.right >= s.right && at.bottom >= s.bottom;
+            let full = fills(at, s, IsZoomed(window).as_bool(), GetWindowLongPtrW(window, GWL_STYLE) as u32);
             let buried = !look.passed && ways & WS_EX_TOPMOST.0 == 0;
-            look.found = Around { covered: true, full: whole && !IsZoomed(window).as_bool(), buried };
+            look.found = Around { covered: true, full, taken: false, buried };
         }
         false.into()
     }
     let mut look = Look { own, under, screen, found: Around::default(), passed: false };
     unsafe {
         let _ = EnumWindows(Some(one), LPARAM(&raw mut look as isize));
-        // A game may take the screen without a window that says so.
-        if let Ok(state) = SHQueryUserNotificationState() {
-            look.found.full |= state == QUNS_RUNNING_D3D_FULL_SCREEN || state == QUNS_PRESENTATION_MODE;
+        // A game may take the main screen without a window that says so. Another screen stays free.
+        if on.key == 0 && let Ok(state) = SHQueryUserNotificationState() {
+            look.found.taken = state == QUNS_RUNNING_D3D_FULL_SCREEN || state == QUNS_PRESENTATION_MODE;
         }
     }
     look.found
@@ -1102,9 +1123,14 @@ pub(super) fn made_up() -> Vec<(&'static str, Facts)> {
     let cold = (Color32::from_rgb(40, 90, 190), Color32::from_rgb(120, 190, 235));
     let english = || song("Evening by the Sea", "The Lighthouse Trio", true, warm);
     let farsi = || song("شب‌های روشن", "گروه مهتاب", true, cold);
+    let arabic = || song("أمسية على البحر", "ثلاثي المنارة", true, cold);
     // The page shows them, too, in the language of the user.
-    let ours = || if i18n::farsi() { farsi() } else { english() };
-    let other = || if i18n::farsi() { farsi() } else { song("Paper Boats", "North Harbour", true, cold) };
+    let ours = || match i18n::chosen() {
+        Language::Farsi => farsi(),
+        Language::Arabic => arabic(),
+        _ => english(),
+    };
+    let other = || if i18n::rtl() { ours() } else { song("Paper Boats", "North Harbour", true, cold) };
     let loads = super::Loads { running: 1, paused: 0, down: 8_600_000, share: Some(0.62), left: Some(145), name: "Holiday film 2160p.mkv".into(), ..Default::default() };
     let each = [("Holiday film 2160p.mkv", 8_600_000, 0.62), ("Garden video.mp4", 3_100_000, 0.18), ("Music collection.zip", 1_900_000, 0.87), ("Photos of the lake.zip", 640_000, 0.41), ("Travel plans.pdf", 90_000, 0.05), ("Old letters.zip", 210_000, 0.7), ("Lecture 4.mp4", 1_200_000, 0.33)];
     let many = |n: usize| {
@@ -1180,13 +1206,20 @@ fn still(facts: &Facts, scale: f32, choosing: bool) -> Face {
     face
 }
 
-/// `--island-tour folder [fa]`: saves a picture of every shape with made-up things in it, on a ground like a
-/// wallpaper, without a window. Says how long each takes to paint.
+/// `--island-tour folder [fa] [low|loose]`: saves a picture of every shape with made-up things in it, on a ground like
+/// a wallpaper, without a window, at the lower edge or away from the edges if asked. Says how long each takes to paint.
 pub fn tour(folder: &str, words: &[&str]) -> Result<(), Box<dyn std::error::Error>> {
     use eframe::egui::{Color32, ColorImage};
-    i18n::set_farsi(words.contains(&"fa"));
+    i18n::set(Language::of_words(words));
     for (i, (name, facts)) in made_up().iter().enumerate() {
         let mut face = still(facts, 1.5, *name == "open-times");
+        if let Some(edge) = words.iter().find_map(|w| [("low", Some(Edge::Bottom)), ("loose", None)].into_iter().find(|(name, _)| name == w)) {
+            let top = if edge.1.is_some() { STAGE.y - face::TOP - face::REST } else { 60.0 };
+            face.stand(Stand { top, floor: STAGE.y - face::TOP, edge: edge.1, ..Stand::default() });
+            face.settle();
+            face.frame(facts, Vec::new());
+            face.settle();
+        }
         let since = Instant::now();
         for _ in 0..20 {
             face.frame(facts, Vec::new());
@@ -1207,18 +1240,6 @@ pub fn tour(folder: &str, words: &[&str]) -> Result<(), Box<dyn std::error::Erro
         crate::tour::write_png(&PathBuf::from(folder).join(format!("{i:02}-{name}.png")), &ColorImage::new([wide, high], pixels.collect()))?;
     }
     std::fs::write(PathBuf::from(folder).join("untranslated.txt"), i18n::missing().join("\n"))?;
+    std::fs::write(PathBuf::from(folder).join("cut.txt"), i18n::cut().join("\n"))?;
     Ok(())
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn it_stays_on_the_screen() {
-        let most = within_reach(9999, 1920, 1.0);
-        assert_eq!(most, 960 - (face::WIDE / 2.0) as i32 - 8);
-        assert_eq!((within_reach(-9999, 1920, 1.0), within_reach(100, 1920, 1.0), within_reach(0, 1920, 1.0)), (-most, 100, 0));
-        assert_eq!(within_reach(300, 320, 2.0), 0, "a screen that is too small for it");
-    }
 }

@@ -76,7 +76,7 @@ impl Explorer {
             return;
         }
         let any = |keys: &[Key]| ctx.input_mut(|i| keys.iter().any(|k| i.consume_key(Modifiers::NONE, *k)));
-        let (back, on) = if i18n::farsi() { (Key::ArrowRight, Key::ArrowLeft) } else { (Key::ArrowLeft, Key::ArrowRight) };
+        let (back, on) = if i18n::rtl() { (Key::ArrowRight, Key::ArrowLeft) } else { (Key::ArrowLeft, Key::ArrowRight) };
         if any(&[Key::Space, Key::Escape]) {
             self.large = None;
             self.playing.pause();

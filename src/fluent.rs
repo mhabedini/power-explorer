@@ -1,8 +1,9 @@
 //! Shapes of Windows 11 that the launcher and the players share: tabs, symbol buttons, menus,
 //! pictures cut to a frame, and lines of text that are shortened to fit.
 
-use crate::i18n::{farsi, tr};
+use crate::i18n::{rtl, tr};
 use crate::icons::{self, Icon};
+use crate::prefs::Language;
 use crate::ui::{self, c, glyph, part};
 use eframe::egui::{
     self, Color32, CursorIcon, Galley, Mesh, Rect, Response, Sense, Shadow, Stroke, StrokeKind, TextureHandle, Ui,
@@ -36,6 +37,7 @@ type Laid = (Arc<Galley>, bool);
 
 /// One line, cut with an ellipsis where it does not fit.
 pub fn fitted(ui: &Ui, text: &Words, size: f32, strong: bool, color: Color32, width: f32) -> Laid {
+    let ours = matches!(text, Words::Ours(_));
     let text = match text {
         Words::Ours(t) => tr(t),
         Words::Name(t) => t.clone(),
@@ -45,6 +47,14 @@ pub fn fitted(ui: &Ui, text: &Words, size: f32, strong: bool, color: Color32, wi
     if whole.0.size().x <= width {
         return whole;
     }
+    if ours {
+        crate::i18n::note_cut(&text);
+    }
+    shortened(&text, width, lay)
+}
+
+/// As much of the beginning as there is room for.
+fn shortened(text: &str, width: f32, lay: impl Fn(&str) -> Laid) -> Laid {
     let chars: Vec<char> = text.chars().collect();
     let cut = |n: usize| lay(&(chars[..n].iter().collect::<String>().trim_end().to_owned() + "…"));
     let (mut low, mut high) = (0, chars.len());
@@ -63,6 +73,16 @@ pub fn line(ui: &Ui, rect: Rect, text: &Words, size: f32, strong: bool, color: C
     at
 }
 
+/// As [`line`], in the direction of the text itself: for what somebody wrote.
+pub fn line_written(ui: &Ui, rect: Rect, text: &str, size: f32, color: Color32) -> Rect {
+    let lay = |t: &str| ui::own_way_galley(ui, t, size, false, color, f32::INFINITY);
+    let whole = lay(text);
+    let laid = if whole.0.size().x <= rect.width() { whole } else { shortened(text, rect.width(), lay) };
+    let at = Rect::from_min_size(part(rect, 0.0, laid.0.size().x).min, laid.0.size());
+    ui::draw_as_is(ui, at, laid);
+    at
+}
+
 /// As [`line`], at the far side of `rect`.
 pub fn line_far(ui: &Ui, rect: Rect, text: &Words, size: f32, strong: bool, color: Color32) -> Rect {
     let laid = fitted(ui, text, size, strong, color, rect.width());
@@ -76,11 +96,11 @@ pub fn line_far(ui: &Ui, rect: Rect, text: &Words, size: f32, strong: bool, colo
 /// Darkens a rounded picture, most on the reading side, so that words read over it. One shape, as
 /// pieces side by side would show a seam.
 pub fn shade(ui: &Ui, rect: Rect, round: f32, strength: f32) {
-    let id = egui::Id::unique(("shade", farsi()));
+    let id = egui::Id::unique(("shade", rtl()));
     let texture = ui.data(|d| d.get_temp::<TextureHandle>(id)).unwrap_or_else(|| {
         const STEPS: usize = 64;
         let dark = |i: usize| Color32::from_black_alpha((215.0 - 150.0 * i as f32 / (STEPS - 1) as f32) as u8);
-        let pixels = (0..STEPS).map(|i| dark(if farsi() { STEPS - 1 - i } else { i })).collect();
+        let pixels = (0..STEPS).map(|i| dark(if rtl() { STEPS - 1 - i } else { i })).collect();
         let image = egui::ColorImage::new([STEPS, 1], pixels);
         let made = ui.ctx().load_texture("shade", image, egui::TextureOptions::LINEAR);
         ui.data_mut(|d| d.insert_temp(id, made.clone()));
@@ -94,7 +114,7 @@ pub fn shade(ui: &Ui, rect: Rect, round: f32, strength: f32) {
 pub fn middle(ui: &mut Ui, name: &str, at: egui::Pos2, height: f32, add: impl FnOnce(&mut Ui)) {
     let id = ui.scope_id().with((name, "middle"));
     let width: f32 = ui.data(|d| d.get_temp(id)).unwrap_or(240.0);
-    let near = if farsi() { egui::Layout::right_to_left(egui::Align::Center) } else { egui::Layout::left_to_right(egui::Align::Center) };
+    let near = if rtl() { egui::Layout::right_to_left(egui::Align::Center) } else { egui::Layout::left_to_right(egui::Align::Center) };
     let used = within(ui, Rect::from_center_size(at, vec2(width, height)), near, |ui| {
         add(ui);
         ui.min_rect().width()
@@ -366,6 +386,26 @@ pub fn menu(button: &Response, stay: bool, add: impl FnOnce(&mut Ui)) {
     });
 }
 
+/// The button with the language in use, and the list that it opens. `Some` when another one was chosen.
+pub fn languages(ui: &mut Ui, now: Language) -> Option<Language> {
+    let button = ui::quiet(ui, Some('\u{E774}'), now.name(), "Language");
+    let mut chosen = None;
+    menu(&button, false, |ui| {
+        // Only now, as some of their fonts are large.
+        ui::need(ui.ctx(), &Language::ALL.map(Language::name).concat());
+        let room = (ui.ctx().content_rect().height() - 90.0).max(120.0);
+        egui::ScrollArea::vertical().max_height(room).show(ui, |ui| {
+            for language in Language::ALL {
+                let mark = if language == now { '\u{E73E}' } else { ' ' };
+                if item(ui, Some(mark), &Words::Name(language.name().into())) {
+                    chosen = Some(language).filter(|l| *l != now);
+                }
+            }
+        });
+    });
+    chosen
+}
+
 /// A window over the page, which waits until it is closed. True when the user pressed Escape or
 /// clicked beside it.
 pub fn dialog(ctx: &egui::Context, name: &str, width: f32, add: impl FnOnce(&mut Ui)) -> bool {
@@ -409,8 +449,17 @@ pub fn item(ui: &mut Ui, symbol: Option<char>, text: &Words) -> bool {
     item_below(ui, symbol, text, 0)
 }
 
+/// With the key that does the same.
+pub fn item_key(ui: &mut Ui, symbol: Option<char>, text: &Words, key: &str) -> bool {
+    one_item(ui, symbol, text, 0, key)
+}
+
 /// So many steps below the others, as the parts of a chapter.
 pub fn item_below(ui: &mut Ui, symbol: Option<char>, text: &Words, deep: u8) -> bool {
+    one_item(ui, symbol, text, deep, "")
+}
+
+fn one_item(ui: &mut Ui, symbol: Option<char>, text: &Words, deep: u8, key: &str) -> bool {
     let p = c();
     let (rect, response) = ui.allocate_exact_size(vec2(ui.available_width(), 34.0), Sense::click());
     let name = match text {
@@ -425,7 +474,13 @@ pub fn item_below(ui: &mut Ui, symbol: Option<char>, text: &Words, deep: u8) -> 
         glyph(ui, part(rect, 8.0, 16.0).center(), symbol, 13.0, p.ink);
     }
     let shift = 34.0 + 14.0 * f32::from(deep);
-    let room = part(rect, shift, rect.width() - shift - 8.0);
+    let mut room = part(rect, shift, rect.width() - shift - 8.0);
+    if !key.is_empty() {
+        let laid = fitted(ui, &Words::Name(key.to_owned()), 12.0, false, p.muted, 60.0);
+        let size = laid.0.size();
+        ui::draw_as_is(ui, Rect::from_center_size(part(rect, rect.width() - size.x - 10.0, size.x).center(), size), laid);
+        room = part(rect, shift, rect.width() - shift - size.x - 22.0);
+    }
     let laid = fitted(ui, text, 14.0, false, p.ink, room.width());
     let size = laid.0.size();
     ui::draw_as_is(ui, Rect::from_center_size(part(room, 0.0, size.x).center(), size), laid);
@@ -591,7 +646,7 @@ fn thumbnail(ui: &Ui, rect: Rect, item: &Item, lit: f32, round: f32) {
         glyph(ui, rect.center() + vec2(1.0, 0.0), '\u{F5B0}', r * 0.8, Color32::WHITE.gamma_multiply(lit));
     }
     if item.watched {
-        let spot = pos2(if farsi() { rect.left() + 12.0 } else { rect.right() - 12.0 }, rect.bottom() - if big { 18.0 } else { 12.0 });
+        let spot = pos2(if rtl() { rect.left() + 12.0 } else { rect.right() - 12.0 }, rect.bottom() - if big { 18.0 } else { 12.0 });
         ui.painter().circle_filled(spot, 8.0, Color32::from_black_alpha(190));
         glyph(ui, spot, '\u{E73E}', 9.0, Color32::WHITE);
     } else if item.progress > 0.0 {

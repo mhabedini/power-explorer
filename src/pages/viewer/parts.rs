@@ -1,7 +1,7 @@
 //! What the views of pages, texts and tables have in common: the bar to find words, the ones to scroll, and small notes.
 
 use super::find::Find;
-use crate::i18n::{farsi, numerals, tr};
+use crate::i18n::{self, numerals, tr};
 use crate::{fluent, ui};
 use eframe::egui::epaint::Shadow;
 use eframe::egui::{Color32, Id, Key, Margin, Pos2, Rect, Sense, Stroke, StrokeKind, TextEdit, Ui, Vec2, pos2, vec2};
@@ -150,7 +150,7 @@ pub fn tell(ui: &Ui, rect: Rect, leads: Option<String>, said: &mut Option<(Strin
     let wide = g.size().x;
     let x = match middle {
         true => rect.center().x - wide / 2.0,
-        false if farsi() => rect.right() - wide - 26.0,
+        false if i18n::rtl() => rect.right() - wide - 26.0,
         false => rect.left() + 18.0,
     };
     let field = Rect::from_min_size(pos2(x, rect.bottom() - g.size().y - 18.0), g.size());

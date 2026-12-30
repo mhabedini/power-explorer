@@ -101,7 +101,7 @@ pub fn pick(ui: &mut Ui, name: &str, options: &[Words], at: &mut usize, width: f
     egui::Popup::menu(&response).show(|ui| {
         ui.set_width(width.max(200.0));
         ui.spacing_mut().item_spacing.y = 2.0;
-        ScrollArea::vertical().max_height(320.0).show(ui, |ui| {
+        ScrollArea::vertical().max_height(340.0).show(ui, |ui| {
             for (i, option) in options.iter().enumerate() {
                 if fluent::item(ui, Some(if i == *at { '\u{E73E}' } else { ' ' }), option) {
                     changed = i != *at;

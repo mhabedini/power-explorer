@@ -21,6 +21,7 @@ use std::time::{Duration, Instant};
 
 mod faces;
 mod online;
+mod still;
 mod together;
 mod view;
 use online::{IN_FIRST, Online};
@@ -233,6 +234,7 @@ pub struct Player {
     /// The list shown is the queue, not one of the library.
     on_queue: bool,
     flash: Option<Flash>,
+    stills: still::Stills,
     online: Online,
     /// Watch Together.
     side: together::Side,
@@ -304,6 +306,7 @@ impl Player {
             drawer: false,
             on_queue: true,
             flash: None,
+            stills: Default::default(),
             online: Online::default(),
             side: together::Side::default(),
             arrival: (None, String::new(), None),
@@ -372,6 +375,11 @@ impl Player {
             _ => {
                 self.drawer = false;
                 self.full = true;
+                // A picture of the film, into the folder that is meant for it.
+                if let Some(folder) = std::env::var_os("TOOLBOX_STILL") {
+                    self.stills.folder = Some(folder.into());
+                    self.save_still(ctx);
+                }
             }
         }
         self.toured += 1;
@@ -1146,7 +1154,7 @@ impl Player {
         }
         if self.kind == Kind::Video {
             if pressed(Key::S, none) {
-                self.save_still();
+                self.save_still(ctx);
             }
             if pressed(Key::V, none) {
                 self.toggle_titles();
@@ -1195,23 +1203,6 @@ impl Player {
     }
 
     // --- The queue ---
-
-    fn save_still(&mut self) {
-        let Some((size, rgba)) = self.engine().and_then(Engine::still) else { return };
-        let name = self.current().map(library::title).unwrap_or_default();
-        let time = clock(self.engine().map_or(0.0, Engine::time)).replace(':', "-");
-        let folder = win::pictures().unwrap_or_else(std::env::temp_dir).join("Power Explorer");
-        let path = folder.join(format!("{name} {time}.png"));
-        let written = std::fs::create_dir_all(&folder).and_then(|()| write_png(&path, size, &rgba));
-        let path = path.to_string_lossy().into_owned();
-        self.message = Some(match written {
-            Ok(()) => {
-                let _ = crate::explorer::reveal(&path);
-                (Status::Pass, format!("Saved the picture as {path}."))
-            }
-            Err(e) => (Status::Fail, format!("The picture could not be saved: {e}")),
-        });
-    }
 
     fn add(&mut self, files: Vec<String>) {
         let files: Vec<String> = files.into_iter().filter(|f| self.kind.plays(f)).collect();

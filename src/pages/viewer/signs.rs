@@ -2,7 +2,8 @@
 //! draws them, and only those in view are asked for.
 
 use crate::fluent::{self, Words};
-use crate::i18n::{self, farsi, tr};
+use crate::i18n::{self, rtl, tr};
+use crate::prefs::Language;
 use crate::ui;
 use crate::viewer::font::{Drawn, Letters};
 use crate::viewer::office::About;
@@ -52,7 +53,8 @@ pub fn sample(letters: &Letters) -> String {
     const ARABIC: &str = "نص حكيم له سر قاطع وذو شأن عظيم مكتوب على ثوب أخضر";
     const LATIN: &str = "The quick brown fox jumps over the lazy dog 0123456789";
     match letters.knows {
-        [latin, true, _] if farsi() || !latin => FARSI.into(),
+        [_, _, true] if i18n::chosen() == Language::Arabic => ARABIC.into(),
+        [latin, true, _] if rtl() || !latin => FARSI.into(),
         [false, _, true] => ARABIC.into(),
         [true, ..] => LATIN.into(),
         _ => letters.some.clone(),
@@ -140,9 +142,9 @@ impl Signs {
             let (at, _) = row(ui, size * 2.6);
             let mut typed = self.typed.clone().unwrap_or_default();
             let usual = sample(letters);
-            let near = if farsi() { egui::Align::Max } else { egui::Align::Min };
+            let near = if rtl() { egui::Align::Max } else { egui::Align::Min };
             fluent::within(ui, at, egui::Layout::top_down(near), |ui| {
-                let field = TextEdit::singleline(&mut typed).id(id.with("own")).hint_text(tr("Write a text of your own")).align(if farsi() { egui::Align2::RIGHT_CENTER } else { egui::Align2::LEFT_CENTER }).font(ui::font(size, false)).margin(Margin::symmetric(10, 8)).desired_width(column - 2.0);
+                let field = TextEdit::singleline(&mut typed).id(id.with("own")).hint_text(tr("Write a text of your own")).align(if rtl() { egui::Align2::RIGHT_CENTER } else { egui::Align2::LEFT_CENTER }).font(ui::font(size, false)).margin(Margin::symmetric(10, 8)).desired_width(column - 2.0);
                 let field = ui.add(field);
                 if field.changed() {
                     self.typed = Some(typed.clone()).filter(|t| !t.is_empty());

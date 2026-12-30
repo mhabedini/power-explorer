@@ -1,6 +1,6 @@
 {
   "name": {
-    "message": "Power Explorer Downloads"
+    "message": "Power Explorer Download Manager"
   },
   "about": {
     "message": "Hands downloads, magnet links and torrents to Power Explorer."
@@ -18,7 +18,7 @@
     "message": "Connected to Power Explorer"
   },
   "missing": {
-    "message": "Power Explorer does not answer. Open it, then Downloads, Settings, Browser."
+    "message": "Power Explorer does not answer. Open it, then Download manager, Settings, Browser."
   },
   "looking": {
     "message": "Looking for Power Explorer…"

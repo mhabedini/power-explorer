@@ -10,7 +10,7 @@ use std::io::Write;
 use std::path::PathBuf;
 use std::sync::Arc;
 
-const HELP: &str = "\
+pub const HELP: &str = "\
 WindowsToolbox.exe --archive list    ARCHIVE
 WindowsToolbox.exe --archive test    ARCHIVE
 WindowsToolbox.exe --archive unpack  ARCHIVE [FOLDER]

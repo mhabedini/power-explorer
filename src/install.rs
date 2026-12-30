@@ -27,7 +27,7 @@ const EXE: &str = "WindowsToolbox.exe";
 const LINK: &str = "Power Explorer.lnk";
 const OLD_LINK: &str = "Windows Toolbox.lnk";
 /// In the settings of Windows, in older versions.
-const OLD_NAMES: [&str; 4] = ["Windows Toolbox", "Toolbox Video Player", "Toolbox Music Player", "Toolbox Downloads"];
+const OLD_NAMES: [&str; 5] = ["Windows Toolbox", "Toolbox Video Player", "Toolbox Music Player", "Toolbox Downloads", "Power Downloads"];
 const APPS: &str = r"Microsoft\Windows\CurrentVersion\Uninstall\WindowsToolbox";
 const RUN_BOX: &str = r"Microsoft\Windows\CurrentVersion\App Paths\WindowsToolbox.exe";
 const OPENS: &str = r"Classes\Applications\WindowsToolbox.exe";
@@ -50,7 +50,7 @@ struct Kind {
 const MAGNET: &str = "WindowsToolbox.Magnet";
 /// The kind of link that leads into a room to watch together.
 const ROOM: &str = "watchtogether";
-const DOWNLOADS: &str = "Power Downloads";
+const DOWNLOADS: &str = "Power Download Manager";
 
 const KINDS: [Kind; 3] = [
     Kind {
@@ -182,7 +182,11 @@ pub fn run(words: &[&str]) -> i32 {
     let Some(place) = Place::everyone() else { return Failed { step: Step::Files, code: 3 }.exit_code() };
     let done = match words {
         ["--remove"] => remove(&place),
-        _ => std::env::current_exe().at(Step::Files).and_then(|from| install(&place, &from, words.contains(&"--desktop"))),
+        _ => std::env::current_exe().at(Step::Files).and_then(|from| {
+            // It is read with the rights of an administrator, so until then nobody may put another file in its place.
+            let _held = (from != place.exe()).then(|| crate::update::hold(&from));
+            install(&place, &from, words.contains(&"--desktop"))
+        }),
     };
     done.err().map_or(0, Failed::exit_code)
 }
@@ -333,7 +337,7 @@ fn move_file(from: &Path, to: Option<&Path>, how: MOVE_FILE_FLAGS) -> Result<()>
 
 fn shortcut(link: &Path, exe: &Path) -> Result<()> {
     let (link, exe) = (wide(&link.to_string_lossy()), wide(&exe.to_string_lossy()));
-    let about = wide("Laptop check, file tools, archives and media player");
+    let about = wide("File explorer, file tools, archives, media player and PC check");
     unsafe {
         let _ = CoInitializeEx(None, COINIT_APARTMENTTHREADED);
         let shell: IShellLinkW = CoCreateInstance(&ShellLink, None, CLSCTX_INPROC_SERVER)?;
@@ -507,6 +511,10 @@ mod tests {
         }
         assert!(install(&place, &setup, false).is_err(), "without the library for File Explorer");
         std::fs::write(folder.join(LIBRARY), "preview").unwrap();
+        assert!(install(&place, &setup, false).is_err(), "without the licences of what is compiled in");
+        std::fs::write(folder.join(payload::OTHERS), "MIT").unwrap();
+        assert!(install(&place, &setup, false).is_err(), "without our own licence");
+        std::fs::write(folder.join(payload::OWN), "GPL").unwrap();
         let _ = std::fs::write(format!("{}:Zone.Identifier", setup.display()), "[ZoneTransfer]\r\nZoneId=3");
         // Another program that opens films stays in the list.
         let films = r"Classes\.mp4\OpenWithProgids";
@@ -522,6 +530,8 @@ mod tests {
             assert_eq!(std::fs::read_to_string(place.folder.join("7zip").join(f)).unwrap(), format!("7-Zip {f}"));
         }
         assert_eq!(std::fs::read_to_string(place.folder.join(LIBRARY)).unwrap(), "preview");
+        assert_eq!(std::fs::read_to_string(place.folder.join(payload::OTHERS)).unwrap(), "MIT");
+        assert_eq!(std::fs::read_to_string(place.folder.join(payload::OWN)).unwrap(), "GPL");
         let key = |path: &str| format!(r"{software}\{path}");
         let exe = place.exe().display().to_string();
         assert_eq!(read(&key(APPS), "UninstallString"), Some(format!("\"{exe}\" --uninstall")));
@@ -570,6 +580,7 @@ mod tests {
         remove(&place).unwrap();
         assert!(!place.exe().exists() && place.folder.join("mine.txt").exists());
         assert!(!place.folder.join(FOLDER).exists() && !place.folder.join("7zip").exists() && !place.folder.join(LIBRARY).exists());
+        assert!(!place.folder.join(payload::OTHERS).exists() && !place.folder.join(payload::OWN).exists());
         assert!(!place.menu.join(LINK).exists() && !place.on_desktop());
         assert_eq!(read(&key(APPS), "UninstallString"), None);
         assert_eq!(read(&key(films), "WindowsToolbox.Video"), None);
@@ -616,6 +627,9 @@ mod tests {
         for (put, from) in [("7z.dll", "bin/7z.dll"), ("7z.sfx", "bin/7z.sfx"), ("LICENSE.txt", "LICENSE.txt")] {
             assert!(std::fs::read(place.folder.join("7zip").join(put)).unwrap() == std::fs::read(seven.join(from)).unwrap());
         }
+        let others = Path::new(env!("CARGO_MANIFEST_DIR")).join(payload::OTHERS);
+        assert!(std::fs::read(place.folder.join(payload::OTHERS)).unwrap() == std::fs::read(others).unwrap());
+        assert!(std::fs::read_to_string(place.folder.join(payload::OWN)).unwrap() == crate::licences::own());
         let program = std::fs::read(place.exe()).unwrap();
         assert!(std::fs::read(&setup).unwrap().starts_with(&program) && Payload::of(&place.exe()).is_some());
         println!("the program alone: {} bytes", program.len());

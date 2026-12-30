@@ -302,8 +302,10 @@ pub enum Form {
 /// Where the Island stands among the windows.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct Around {
-    /// A program fills the whole screen.
+    /// A window fills the whole screen: a film, a game, slides.
     pub full: bool,
+    /// A game has the screen for itself, or Windows was told that something is being presented.
+    pub taken: bool,
     /// A window lies where the pill would be.
     pub covered: bool,
     /// An ordinary window lies before the Island, though it is to be always on top.
@@ -357,11 +359,20 @@ impl Facts {
         }
     }
 
+    /// A film fills the screen, or whatever else plays there and has told Windows so.
+    pub fn over_film(&self) -> bool {
+        self.around.full && !self.around.taken && self.song.is_some()
+    }
+
     pub fn form(&self) -> Form {
+        let film = self.over_film();
+        // The timer rings until it is answered, and the sound is what the wheel is just turning.
+        let asked = matches!(self.news, Some((News::TimeUp | News::Volume(..), _)));
         match () {
-            _ if self.around.full => Form::Gone,
+            _ if (self.around.full || self.around.taken) && !film => Form::Gone,
             _ if self.dragged.is_some() => Form::Drop,
             _ if self.open => Form::Open,
+            _ if film && !asked => Form::Line,
             _ if self.news.is_some() => Form::Peek,
             _ if self.around.covered && !self.above => Form::Line,
             _ => Form::Rest,
@@ -545,9 +556,32 @@ mod tests {
         assert_eq!(f.form(), Form::Peek);
         f.open = true;
         assert_eq!(f.form(), Form::Open);
-        // Nothing comes before a game or a film.
+        // Nothing comes before a game or slides.
         f.around.full = true;
         assert_eq!(f.form(), Form::Gone);
+    }
+
+    #[test]
+    fn over_a_film_it_is_a_line_whatever_the_settings_say() {
+        let mut f = Facts { above: true, ..Facts::default() };
+        f.set_song(Some(song("A film", true)));
+        f.next_news();
+        assert_eq!(f.form(), Form::Rest);
+        f.around.full = true;
+        assert_eq!(f.form(), Form::Line);
+        // Nobody who watches wants to know what was downloaded.
+        f.tell(News::Failed("a".into(), 1));
+        assert_eq!(f.form(), Form::Line);
+        f.next_news();
+        f.tell(News::TimeUp);
+        assert_eq!(f.form(), Form::Peek);
+        f.next_news();
+        f.set_song(Some(song("A film", false)));
+        assert_eq!(f.form(), Form::Line, "it stops for a moment");
+        f.open = true;
+        assert_eq!(f.form(), Form::Open);
+        f.around.taken = true;
+        assert_eq!(f.form(), Form::Gone, "a game, with music from elsewhere");
     }
 
     #[test]

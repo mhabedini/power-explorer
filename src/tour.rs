@@ -31,6 +31,8 @@ pub struct Tour {
     pub size: Option<[f32; 2]>,
     /// Only Watch Together, with made-up friends.
     pub rooms: bool,
+    /// The mouse, held at one place of the window for pictures of what it brings up: `TOOLBOX_POINT=x,y`.
+    pub pointer: Option<egui::Pos2>,
     /// The list of downloads opens in a window beside the film.
     pub beside: bool,
     folder: PathBuf,
@@ -45,11 +47,14 @@ impl Tour {
     pub fn new(folder: &str, words: &[&str]) -> Self {
         let look = |nav| Stop { nav, start: false, guided: false, finish: false, pause: Duration::from_millis(500) };
         let guided = |nav| Stop { guided: true, ..look(nav) };
-        let mut stops = vec![look(Nav::Home), look(Nav::Overview), look(Nav::Settings), look(Nav::BigFiles), look(Nav::Repeated)];
-        // A search of the Windows drive for copies: under way, done, then all but one copy chosen.
-        stops.push(Stop { start: true, pause: Duration::from_secs(3), ..look(Nav::Repeated) });
-        stops.push(Stop { finish: true, ..look(Nav::Repeated) });
-        stops.push(Stop { start: true, ..look(Nav::Repeated) });
+        let mut stops = vec![look(Nav::Home), look(Nav::Overview)];
+        // The question what to check, then each answer to it.
+        stops.extend([Stop { start: true, ..look(Nav::Overview) }; 3]);
+        stops.extend([look(Nav::Settings), look(Nav::Space)]);
+        // A search of the Windows drive: under way, done, then all but one copy chosen.
+        stops.push(Stop { start: true, pause: Duration::from_secs(3), ..look(Nav::Space) });
+        stops.push(Stop { finish: true, ..look(Nav::Space) });
+        stops.push(Stop { start: true, ..look(Nav::Space) });
         stops.extend([look(Nav::Music), look(Nav::Video)]);
         // With test files: a video with subtitles, the same with its queue open, then in full screen,
         // then with the menu of its subtitles, then a song.
@@ -92,7 +97,7 @@ impl Tour {
         // `apps`: the launcher and the apps, without a drive search or a check, so that nothing is
         // read from the drive but the test files of the players.
         if words.contains(&"apps") {
-            let search = |s: &Stop| matches!(s.nav, Nav::BigFiles | Nav::Repeated) && (s.start || s.finish);
+            let search = |s: &Stop| s.nav == Nav::Space && (s.start || s.finish);
             stops.retain(|s| (!s.nav.in_check() || s.nav == Nav::Overview) && !search(s) && !s.guided);
             // Each page once, but every step of the players.
             let mut seen = Vec::new();
@@ -137,6 +142,11 @@ impl Tour {
             stops = vec![look(Nav::Home), Stop { pause: Duration::from_secs(6), ..look(Nav::Wallpaper) }];
             stops.extend([4, 14, 14, 12, 1].map(|s| Stop { start: true, pause: Duration::from_secs(s), ..look(Nav::Wallpaper) }));
         }
+        // `update`: a made-up new version: its card, its window with each thing that can happen, and the settings.
+        if words.contains(&"update") {
+            stops = vec![look(Nav::Home)];
+            stops.extend([Stop { start: true, ..look(Nav::Settings) }; 9]);
+        }
         // `explorer`: Home, then a folder of `TOOLBOX_FILES` in all its views, with its menus, then the settings.
         if words.contains(&"explorer") {
             stops = vec![look(Nav::Files)];
@@ -146,11 +156,15 @@ impl Tour {
         let numbers: Vec<f32> = words.iter().filter_map(|w| w.parse().ok()).collect();
         Self {
             prefs: Prefs {
-                language: if words.contains(&"fa") { Language::Farsi } else { Language::English },
+                language: Language::of_words(words),
                 theme: if words.contains(&"dark") { Theme::Dark } else { Theme::Light },
             },
             size: numbers.try_into().ok(),
             rooms: words.contains(&"together"),
+            pointer: std::env::var("TOOLBOX_POINT").ok().and_then(|at| {
+                let (x, y) = at.split_once(',')?;
+                Some(egui::pos2(x.trim().parse().ok()?, y.trim().parse().ok()?))
+            }),
             beside: words.contains(&"beside"),
             folder: folder.into(),
             stops,
@@ -216,6 +230,7 @@ impl Tour {
     pub fn save_report(&self, page: &str) {
         let _ = std::fs::write(self.folder.join("report.html"), page);
         let _ = std::fs::write(self.folder.join("untranslated.txt"), i18n::missing().join("\n"));
+        let _ = std::fs::write(self.folder.join("cut.txt"), i18n::cut().join("\n"));
     }
 }
 

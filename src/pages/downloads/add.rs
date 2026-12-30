@@ -227,9 +227,9 @@ impl Add {
     /// Lets the user choose in a window of Windows, while everything else goes on.
     fn pick(&mut self, ctx: &egui::Context, choose: impl FnOnce() -> Picked + Send + 'static) {
         let (tell, answer) = channel();
-        let (wake, here, farsi) = (ctx.clone(), ctx.viewport_id(), i18n::farsi());
+        let (wake, here, language) = (ctx.clone(), ctx.viewport_id(), i18n::chosen());
         std::thread::spawn(move || {
-            i18n::set_farsi(farsi);
+            i18n::set(language);
             let _ = tell.send(win::with_shell(choose));
             wake.request_repaint_of(here);
         });

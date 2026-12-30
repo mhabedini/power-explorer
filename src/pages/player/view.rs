@@ -4,8 +4,8 @@
 
 use super::*;
 use crate::files::size_text;
-use crate::fluent::{self, Asked, Item, Words, icon_button, item, line, menu, within};
-use crate::i18n::farsi;
+use crate::fluent::{self, Asked, Item, Words, icon_button, item, item_key, line, menu, within};
+use crate::i18n::rtl;
 use crate::icons;
 use crate::media::engine::Plate;
 use crate::media::subs;
@@ -34,7 +34,7 @@ fn side_of(whole: Rect) -> Pane {
 fn beside(whole: Rect) -> (Rect, Rect) {
     let width = side_of(whole).wide(whole.width(), FILM);
     let panel = ui::part(whole, whole.width() - width, width);
-    (if farsi() { whole.with_min_x(panel.right()) } else { whole.with_max_x(panel.left()) }, panel)
+    (if rtl() { whole.with_min_x(panel.right()) } else { whole.with_max_x(panel.left()) }, panel)
 }
 
 /// From left to right in every language, like the buttons on a player.
@@ -119,7 +119,7 @@ impl Player {
         if !empty {
             let (row, _) = ui.allocate_exact_size(vec2(ui.available_width(), 34.0), Sense::hover());
             line(ui, row.with_min_y(row.top() + 8.0), &Words::ours("Play a link or torrent"), 14.0, true, p.ink);
-            let start = if farsi() { 150.0 } else { 176.0 };
+            let start = if rtl() { 150.0 } else { 176.0 };
             self.show_field(ui, ui::part(row, start, row.width() - start));
         }
         self.say(ui);
@@ -268,7 +268,7 @@ impl Player {
     /// Pauses the download of what is open, or goes on with it.
     fn pause_button(&mut self, ui: &mut Ui, rect: Rect) {
         let Some(paused) = self.arrival.2 else { return };
-        let near = if farsi() { Layout::right_to_left(Align::Center) } else { ltr() };
+        let near = if rtl() { Layout::right_to_left(Align::Center) } else { ltr() };
         let (symbol, text) = if paused { (glyph::DOWNLOAD, "Resume download") } else { (glyph::PAUSE, "Pause download") };
         if within(ui, rect, near, |ui| ui::quiet(ui, Some(symbol), text, "").clicked()) {
             self.toggle_download(&ui.ctx().clone());
@@ -521,7 +521,7 @@ impl Player {
     fn folders(&mut self, ui: &mut Ui, ctx: &egui::Context, grid: bool) {
         if let Some((folder, files)) = self.folder.clone() {
             ui.horizontal(|ui| {
-                if ui::quiet(ui, Some(if farsi() { '\u{E72A}' } else { '\u{E72B}' }), "Folders", "").clicked() {
+                if ui::quiet(ui, Some(if rtl() { '\u{E72A}' } else { '\u{E72B}' }), "Folders", "").clicked() {
                     self.folder = None;
                 }
                 let name = Path::new(&folder).file_name().map_or_else(|| folder.clone(), |n| n.to_string_lossy().into_owned());
@@ -1060,7 +1060,7 @@ impl Player {
             }
             ui.separator();
             if open {
-                ab = item(
+                ab = item_key(
                     ui,
                     Some(glyph::REPEAT_ONE),
                     &Words::ours(match self.loop_ab {
@@ -1068,9 +1068,10 @@ impl Player {
                         (Some(_), None) => "Repeat a part: end here",
                         _ => "Stop repeating the part",
                     }),
+                    "B",
                 );
                 if self.kind == Kind::Video {
-                    still = item(ui, Some(glyph::STILL), &Words::ours("Save this picture"));
+                    still = item_key(ui, Some(glyph::STILL), &Words::ours("Save this picture"), "S");
                 }
                 ui.separator();
             }
@@ -1087,7 +1088,7 @@ impl Player {
                 ui.separator();
             }
             even = item(ui, self.memory.even.then_some(glyph::DONE), &Words::ours("Make quiet sound louder"));
-            self.help |= item(ui, Some(glyph::KEYS), &Words::ours("Keyboard shortcuts"));
+            self.help |= item_key(ui, Some(glyph::KEYS), &Words::ours("Keyboard shortcuts"), "F1");
             ui.separator();
             remember = item(ui, self.memory.remember.then_some(glyph::DONE), &Words::ours("Remember where I left off"));
             forget = item(ui, Some(glyph::HISTORY), &Words::ours("Clear history"));
@@ -1112,7 +1113,7 @@ impl Player {
             self.mark_ab();
         }
         if still {
-            self.save_still();
+            self.save_still(ui.ctx());
         }
         if remember {
             self.memory.remember = !self.memory.remember;
@@ -1238,8 +1239,8 @@ impl Player {
             }
         }
         if self.kind == Kind::Video {
-            let bottom = if seen > 0.0 { bar.top() - 56.0 } else { screen.bottom() - 24.0 };
-            self.show_over_film(ui, screen, bottom);
+            self.show_over_film(ui, screen, if seen > 0.0 { bar.top() - 56.0 } else { screen.bottom() - 24.0 });
+            self.show_still(ui, screen);
         }
         if screen != whole {
             let panel = ui::part(whole, screen.width(), whole.width() - screen.width());
@@ -1374,7 +1375,7 @@ impl Player {
             return;
         }
         let area = Rect::from_min_max(pos2(bar.left() + 8.0, bar.top() - 50.0), pos2(bar.right() - 8.0, bar.top() - 6.0));
-        let near = if farsi() { Layout::right_to_left(Align::Center) } else { ltr() };
+        let near = if rtl() { Layout::right_to_left(Align::Center) } else { ltr() };
         within(ui, area, near, |ui| {
             let frame = egui::Frame::new()
                 .fill(PANEL.gamma_multiply(0.95))

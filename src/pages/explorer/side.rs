@@ -62,7 +62,7 @@ impl Explorer {
                     self.line_for(ui, tab, browse, Place::Shell(LINUX.into(), "Linux".into()), None, 0, None);
                 }
                 gap(ui);
-                // Without a name over them there would be two lines called "Downloads".
+                // Under a name of their own, as they are no folders.
                 let (name, _) = ui.allocate_exact_size(vec2(wide(ui), 24.0), Sense::hover());
                 line(ui, ui::part(name, 14.0, name.width() - 20.0).with_min_y(name.top() + 3.0), &Words::ours("Apps"), 12.0, true, ui::c().muted);
                 for app in self.apps.clone().iter().filter(|a| a.nav != Nav::Settings) {
@@ -109,6 +109,9 @@ impl Explorer {
         let drives: Vec<Drive> = self.drives.get().clone();
         for drive in &drives {
             self.folder(ui, ctx, tab, browse, &drive.root(), drive.name(), 1);
+        }
+        for device in self.devices.get().clone() {
+            self.line_for(ui, tab, browse, device, None, 1, None);
         }
     }
 
@@ -195,7 +198,7 @@ impl Explorer {
             let arrow = ui::part(rect, start - 2.0, 20.0);
             let turn = ui.interact(arrow, id.with("arrow"), Sense::CLICK);
             turn.widget_info(|| egui::WidgetInfo::selected(egui::Role::Button, true, open, tr(if open { "Close" } else { "Open" })));
-            let sign = if open { '\u{E70D}' } else if i18n::farsi() { '\u{E76B}' } else { '\u{E76C}' };
+            let sign = if open { '\u{E70D}' } else if i18n::rtl() { '\u{E76B}' } else { '\u{E76C}' };
             ui::glyph(ui, arrow.center(), sign, 9.0, if turn.hovered() { p.ink } else { p.muted });
             pressed.turn = turn.clicked();
         }
@@ -213,7 +216,7 @@ impl Explorer {
         if response.has_focus() {
             ui::focus_ring(ui, rect.shrink(2.0));
             // With the keys the tree opens and closes as in Explorer.
-            let (into, out) = if i18n::farsi() { (egui::Key::ArrowLeft, egui::Key::ArrowRight) } else { (egui::Key::ArrowRight, egui::Key::ArrowLeft) };
+            let (into, out) = if i18n::rtl() { (egui::Key::ArrowLeft, egui::Key::ArrowRight) } else { (egui::Key::ArrowRight, egui::Key::ArrowLeft) };
             ui.memory_mut(|m| m.set_focus_lock_filter(id, egui::EventFilter { horizontal_arrows: branch.open.is_some(), ..Default::default() }));
             if let Some(open) = branch.open {
                 pressed.turn |= ui.input(|i| i.key_pressed(if open { out } else { into }));

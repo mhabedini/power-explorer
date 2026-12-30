@@ -166,22 +166,41 @@ mod tests {
         let folder = Scratch::new("archive crowd");
         let place = folder.to_path_buf();
         let word = format!("--test-{}", std::process::id());
+        let notes = place.join(word.trim_matches('-'));
         // What a crashed one left behind does not come along.
-        let old = lay_down(&place.join(word.trim_matches('-')), &["C:\\old.zip".into()]).unwrap();
+        let old = lay_down(&notes, &["C:\\old.zip".into()]).unwrap();
         std::fs::File::options().write(true).open(&old).unwrap().set_modified(SystemTime::now() - Duration::from_secs(60)).unwrap();
+        // The turn stays here until all have come, one after the other. So it does not matter how busy the computer is.
+        let name = tray::name(&format!("Archives crowd {word}"));
+        let turn = unsafe { CreateMutexW(None, true, PCWSTR(name.as_ptr())) }.unwrap();
         let starts: Vec<_> = (0..8)
             .map(|n| {
                 let (place, word) = (place.clone(), word.clone());
-                std::thread::spawn(move || {
-                    std::thread::sleep(Duration::from_millis(n * 40));
-                    crowd(&place, &word, vec![format!("C:\\{n}.zip").into()]).map(|g| g.recv().unwrap())
-                })
+                let start = std::thread::spawn(move || crowd(&place, &word, vec![format!("C:\\{n}.zip").into()]).map(|g| g.recv().unwrap()));
+                let begun = Instant::now();
+                while std::fs::read_dir(&notes).unwrap().flatten().filter(|e| e.path().extension().is_some_and(|e| e == "json")).count() < n + 2 {
+                    assert!(begun.elapsed() < Duration::from_secs(10), "{n} has not come");
+                    std::thread::sleep(Duration::from_millis(5));
+                }
+                start
             })
             .collect();
+        unsafe {
+            ReleaseMutex(turn).unwrap();
+            CloseHandle(turn).unwrap();
+        }
         let got: Vec<Vec<PathBuf>> = starts.into_iter().filter_map(|s| s.join().unwrap()).collect();
         assert_eq!(got.len(), 1);
         assert_eq!(got[0], (0..8).map(|n| PathBuf::from(format!("C:\\{n}.zip"))).collect::<Vec<_>>());
-        assert_eq!(crowd(&place, &word, vec!["C:\\later.zip".into()]).unwrap().recv().unwrap(), [PathBuf::from("C:\\later.zip")]);
+        // What comes while one gathers goes along too. A busy computer may be too late with it now and then.
+        let next = [PathBuf::from("C:\\next.zip"), PathBuf::from("C:\\late.zip")];
+        assert!((0..5).any(|_| {
+            let gathers = crowd(&place, &word, next[..1].to_vec()).unwrap();
+            let late = lay_down(&notes, &next[1..]).unwrap();
+            let got = gathers.recv().unwrap();
+            let _ = std::fs::remove_file(late);
+            got == next
+        }));
     }
 
     #[test]

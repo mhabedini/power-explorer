@@ -119,7 +119,7 @@ impl Explorer {
                 if response.hovered() {
                     ui.painter().rect_filled(arrow, 4.0, p.ink.gamma_multiply(0.07));
                 }
-                ui::glyph(ui, arrow.center(), if i18n::farsi() { '\u{E76B}' } else { '\u{E76C}' }, 8.0, p.muted);
+                ui::glyph(ui, arrow.center(), if i18n::rtl() { '\u{E76B}' } else { '\u{E76C}' }, 8.0, p.muted);
                 if response.clicked() {
                     self.below_menu(tab, browse, place, arrow.left_bottom() + vec2(0.0, 6.0));
                 }
@@ -141,7 +141,10 @@ impl Explorer {
                 let hidden = crate::explorer::settings::face().hidden;
                 pins::folders_in(path, hidden).into_iter().take(400).map(|(name, path)| Row::named(&name, Do::GoTo(Place::Folder(path)))).collect()
             }
-            _ if *place == Place::pc() => self.drives.get().iter().map(|d| Row::words(d.name(), Do::GoTo(Place::Folder(d.root())))).collect(),
+            _ if *place == Place::pc() => {
+                let devices = self.devices.get().iter().map(|d| Row::named(&d.name(), Do::GoTo(d.clone())));
+                self.drives.get().iter().map(|d| Row::words(d.name(), Do::GoTo(Place::Folder(d.root())))).chain(devices).collect()
+            }
             _ => Vec::new(),
         };
         if !rows.is_empty() && !browse.is_slow() {
@@ -204,7 +207,7 @@ impl Explorer {
         let clear = !browse.typed.is_empty();
         // Room for the sign before the words, and for the cross after them.
         let (near, far) = (32, 30);
-        let margin = if i18n::farsi() { Margin { left: far, right: near, top: 8, bottom: 8 } } else { Margin { left: near, right: far, top: 8, bottom: 8 } };
+        let margin = if i18n::rtl() { Margin { left: far, right: near, top: 8, bottom: 8 } } else { Margin { left: near, right: far, top: 8, bottom: 8 } };
         let field = TextEdit::singleline(&mut browse.typed).id(Id::unique(("search in", tab))).hint_text(hint).align(Align2([ui::near(), egui::Align::Center])).margin(margin).desired_width(rect.width());
         let response = within(ui, rect, ui::from_near(), |ui| {
             ui::color_fields(ui);
@@ -304,7 +307,7 @@ impl Explorer {
             });
         });
         if let Some((under, rows)) = menu {
-            let at = if i18n::farsi() { under.right_bottom() } else { under.left_bottom() };
+            let at = if i18n::rtl() { under.right_bottom() } else { under.left_bottom() };
             self.menu = Some(Menu::plain(tab, at + vec2(0.0, 4.0), rows));
         }
         if let Some(does) = does {
