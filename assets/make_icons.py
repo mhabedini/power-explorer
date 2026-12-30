@@ -2,6 +2,11 @@
 
 Every icon sits on a 32 x 32 grid and is built from flat shapes with soft gradients,
 so that all of them read as one family in the light and the dark theme.
+
+The logo and the icons of the apps, logo.svg and app-*.svg, are not written here. They are drawings of their own
+on a grid of 64 x 64, to be changed in the files themselves. After that, for the icons that Windows shows:
+    cargo test draw_the_icons_of_windows -- --ignored
+and then assets/menu/make.ps1.
 """
 
 import pathlib
@@ -26,35 +31,7 @@ TONES = {
     "steel": ("#C9D3DC", "#93A1AE"),
     "mist": ("#F4F8FB", "#D3DEE7"),
     "night": ("#4B5A68", "#2C3843"),
-    # The folders of the program and its apps: the front, and the back that shows behind it.
-    "power": ("#6A7BFF", "#3A22C9"),
-    "power-back": ("#3B2CC4", "#24128F"),
-    "bolt": ("#FFE46B", "#FFA800"),
-    "check": ("#3F9BEA", "#0B4A8B"),
-    "check-back": ("#1A5FA6", "#0A3A70"),
-    "big": ("#FFAB5C", "#E8590C"),
-    "big-back": ("#D9691C", "#A93D04"),
-    "copies": ("#A5DB4B", "#4C9A12"),
-    "copies-back": ("#5E9E1E", "#39700B"),
-    "music": ("#FF9BD0", "#D6338A"),
-    "music-back": ("#CB3F8B", "#97195C"),
-    "video": ("#A283FF", "#5B32CC"),
-    "video-back": ("#5F3BC4", "#3C1D93"),
-    "downloads": ("#7ED957", "#1E9E45"),
-    "downloads-back": ("#2E9A45", "#12692B"),
-    "search": ("#6B7C8C", "#2C3843"),
-    "search-back": ("#3C4955", "#1D262E"),
-    "archives": ("#FFCB4D", "#E88A00"),
-    "archives-back": ("#D98A0A", "#A65F00"),
-    "viewer": ("#4FD6C4", "#0B8A84"),
-    "viewer-back": ("#178F88", "#075F5B"),
-    "island": ("#FF8A80", "#D13438"),
-    "island-back": ("#C43C3F", "#8E1A1E"),
-    "wallpaper": ("#6CC8FF", "#1B84DB"),
-    "wallpaper-back": ("#2381CC", "#0E5594"),
 }
-# Lit from the corner, not from above.
-ASLANT = {"power", "bolt"}
 
 
 def g(tone):
@@ -283,21 +260,6 @@ ICONS["files"] = [
     circle(23.4, 23.6, 2.6, g("mist")),
 ]
 
-# The mark of Power Explorer: a folder, whose front steps up beside its tab. The program and each of its apps have it, every one in a
-# colour of its own and with its sign on the front, so that they are known as one family wherever Windows shows them. After changing one:
-#     cargo test draw_the_icons_of_windows -- --ignored
-def folder(tone):
-    return [
-        path("M4.8 3.6 H11.6 A3.4 3.4 0 0 1 14 4.6 L16.4 7 H26.6 A4.4 4.4 0 0 1 31 11.4 V22 H1 V7.4 A3.8 3.8 0 0 1 4.8 3.6 Z", g(f"{tone}-back")),
-        path("M1 14.4 A2.4 2.4 0 0 1 3.4 12 H12.6 A3 3 0 0 0 14.8 11 L16 9.8 A3 3 0 0 1 18.2 8.8 H26.6 A4.4 4.4 0 0 1 31 13.2 V24 A4.8 4.8 0 0 1 26.2 28.8 H5.8 A4.8 4.8 0 0 1 1 24 Z", g(tone)),
-    ]
-
-
-# With a bolt: the program itself.
-ICONS["logo"] = folder("power") + [
-    path("M18.9 10.9 L9.9 20.6 A0.7 0.7 0 0 0 10.4 21.8 H14.7 L12.9 27.4 A0.6 0.6 0 0 0 13.9 28 L22.7 18.3 A0.7 0.7 0 0 0 22.2 17.1 H17.9 L19.9 11.5 A0.6 0.6 0 0 0 18.9 10.9 Z", g("bolt")),
-]
-
 # A screen with a play button and a bar of how far it has played.
 ICONS["player"] = [
     rect(2.6, 5, 26.8, 22, 3.6, g("grape")),
@@ -306,68 +268,6 @@ ICONS["player"] = [
     rect(6.4, 22.6, 19.2, 1.8, 0.9, WHITE, 'opacity="0.3"'),
     rect(6.4, 22.6, 11.4, 1.8, 0.9, WHITE),
     circle(17.8, 23.5, 1.9, WHITE),
-]
-
-# The apps. The players, the archives and the Viewer have theirs also in Windows, as in "Open with" and on the files they open.
-# A list: the files.
-ICONS["app-files"] = folder("power") + [
-    rect(8.4, 14.6, 15.2, 2.6, 1.3, WHITE),
-    rect(8.4, 18.9, 15.2, 2.6, 1.3, WHITE, 'opacity="0.8"'),
-    rect(8.4, 23.2, 9.6, 2.6, 1.3, WHITE, 'opacity="0.6"'),
-]
-# A tick: the laptop check.
-ICONS["app-check"] = folder("check") + [line("M10 20.2 L14.4 24.4 L22.4 15.4", WHITE, 3.4)]
-# Bars of growing size: the biggest files.
-ICONS["app-big"] = folder("big") + [
-    rect(8.6, 20.2, 3.8, 5.2, 1.2, WHITE),
-    rect(14.1, 16.8, 3.8, 8.6, 1.2, WHITE),
-    rect(19.6, 12.8, 3.8, 12.6, 1.2, WHITE),
-]
-# Two that are the same: the repeated files.
-ICONS["app-copies"] = folder("copies") + [
-    rect(9.2, 13.4, 9, 9, 2, WHITE, 'opacity="0.55"'),
-    rect(13.8, 16.6, 9.2, 9.2, 2, WHITE),
-]
-# Two joined notes: the music player.
-ICONS["app-music"] = folder("music") + [
-    line("M13.4 23 V14.6 L21.4 12.8 V21.2", WHITE, 2.3),
-    '<ellipse cx="11.4" cy="23.2" rx="3" ry="2.5" fill="#FFFFFF"/>',
-    '<ellipse cx="19.4" cy="21.4" rx="3" ry="2.5" fill="#FFFFFF"/>',
-]
-# The sign to play: the video player.
-ICONS["app-video"] = folder("video") + [
-    path("M12.6 14.6 L21.4 19.4 L12.6 24.2 Z", WHITE, 'stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round"'),
-]
-# An arrow down to a line: the downloads.
-ICONS["app-downloads"] = folder("downloads") + [line("M16 12.8 V20.6 M12 17.2 L16 21.2 L20 17.2 M10 25.2 H22", WHITE, 2.7)]
-# A magnifying glass: the search.
-ICONS["app-search"] = folder("search") + [
-    circle(14.8, 18, 4.9, "none", 'stroke="#FFFFFF" stroke-width="2.7"'),
-    line("M18.6 21.8 L22 25.2", WHITE, 3.1),
-]
-# A zip: the archives.
-ICONS["app-archives"] = folder("archives") + [
-    rect(14.2, 11.4, 3.6, 2.5, 0.6, WHITE),
-    rect(14.2, 15.2, 3.6, 2.5, 0.6, WHITE),
-    path("M12.6 19 H19.4 V24.2 A1.9 1.9 0 0 1 17.5 26.1 H14.5 A1.9 1.9 0 0 1 12.6 24.2 Z M14.8 22 H17.2 V24 H14.8 Z", WHITE, 'fill-rule="evenodd"'),
-]
-# An eye: the Viewer.
-ICONS["app-viewer"] = folder("viewer") + [
-    path("M6.6 19.4 C10.6 12.8 21.4 12.8 25.4 19.4 C21.4 26 10.6 26 6.6 19.4 Z", WHITE),
-    circle(16, 19.4, 3.4, g("viewer-back")),
-    circle(17.2, 18.2, 1, WHITE),
-]
-# The pill at the top of a screen, with a cover and the beats of a song: the Island.
-ICONS["app-island"] = folder("island") + [
-    rect(7, 15, 18, 8.8, 4.4, WHITE),
-    circle(11.4, 19.4, 2.1, g("island-back")),
-    rect(16, 18.4, 1.9, 3, 0.95, g("island-back")),
-    rect(18.8, 17, 1.9, 4.8, 0.95, g("island-back")),
-]
-# Hills and the sun: the wallpapers.
-ICONS["app-wallpaper"] = folder("wallpaper") + [
-    circle(21.6, 14.4, 2.2, WHITE),
-    path("M7 24.6 L12.6 16.8 L16.4 21.4 L18.8 18.8 L25 24.6 Z", WHITE, 'stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round"'),
 ]
 
 ICONS["language"] = [
@@ -380,7 +280,7 @@ ICONS["language"] = [
 def svg(parts, width=32, height=32):
     used = [t for t in TONES if any(f"url(#{t})" in p for p in parts)]
     defs = "".join(
-        f'<linearGradient id="{t}" x1="0" y1="0" x2="{int(t in ASLANT)}" y2="1">'
+        f'<linearGradient id="{t}" x1="0" y1="0" x2="0" y2="1">'
         f'<stop offset="0" stop-color="{TONES[t][0]}"/><stop offset="1" stop-color="{TONES[t][1]}"/></linearGradient>'
         for t in used
     )

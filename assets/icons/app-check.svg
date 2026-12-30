@@ -1,6 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
-<defs><linearGradient id="check" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3F9BEA"/><stop offset="1" stop-color="#0B4A8B"/></linearGradient><linearGradient id="check-back" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A5FA6"/><stop offset="1" stop-color="#0A3A70"/></linearGradient></defs>
-<path d="M4.8 3.6 H11.6 A3.4 3.4 0 0 1 14 4.6 L16.4 7 H26.6 A4.4 4.4 0 0 1 31 11.4 V22 H1 V7.4 A3.8 3.8 0 0 1 4.8 3.6 Z" fill="url(#check-back)"/>
-<path d="M1 14.4 A2.4 2.4 0 0 1 3.4 12 H12.6 A3 3 0 0 0 14.8 11 L16 9.8 A3 3 0 0 1 18.2 8.8 H26.6 A4.4 4.4 0 0 1 31 13.2 V24 A4.8 4.8 0 0 1 26.2 28.8 H5.8 A4.8 4.8 0 0 1 1 24 Z" fill="url(#check)"/>
-<path d="M10 20.2 L14.4 24.4 L22.4 15.4" fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.4"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+<defs><clipPath id="t"><rect x="2" y="2" width="60" height="60" rx="16"/></clipPath><linearGradient id="g0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6AD2FF"/><stop offset="1" stop-color="#0C5DC2"/></linearGradient><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#B9D3EC"/></linearGradient></defs>
+<g clip-path="url(#t)"><rect width="64" height="64" fill="url(#g0)"/><rect x="11" y="11" width="42" height="33" rx="5" fill="#0A2C5E"/><rect x="15" y="15" width="34" height="25" rx="2" fill="#F4FBFF"/><path d="M24 27.5 L30 33.5 L41 21.5" stroke="#12A150" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M5 47 H59 a7 7 0 0 1 -7 7 H12 a7 7 0 0 1 -7 -7Z" fill="url(#g1)"/><rect x="2" y="2" width="60" height="60" rx="16" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="2.4"/></g>
 </svg>
