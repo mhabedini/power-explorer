@@ -10,8 +10,9 @@ use windows::Win32::UI::Shell::PropertiesSystem::PSGetPropertyKeyFromName;
 use windows::Win32::UI::Shell::*;
 use windows::core::{Interface, PCWSTR, w};
 
-/// Where Windows keeps the pinned folders, and the files that were opened last.
-const QUICK: &str = "::{679F85CB-0220-4080-B29B-5540CC05AAB6}";
+/// Where Windows keeps the pinned folders, and the files that were opened last. Without the first word newer ones do not
+/// find it.
+const QUICK: &str = "shell:::{679F85CB-0220-4080-B29B-5540CC05AAB6}";
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct Pin {
@@ -176,6 +177,8 @@ mod tests {
     fn there_are_drives_and_folders_at_the_side() {
         let drives = drives();
         assert!(drives.iter().any(|d| d.letter == 'C' && d.total > d.free && d.kind == Kind::Fixed));
+        // Without this the usual folders would hide that nothing was read.
+        win::with_shell(|| read(&mut Quick::default())).unwrap();
         let quick = quick();
         assert!(!quick.pins.is_empty() && quick.pins.iter().all(|p| Path::new(&p.path).is_dir()));
         assert!(quick.recent.iter().all(|r| !r.dir));
