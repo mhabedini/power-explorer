@@ -463,7 +463,7 @@ class Room {
 
   /// Tries to reach somebody at an address.
   void tryAt(At at, int now) {
-    final good = isPublic(at) || isPrivate(at.ip) && at.port >= 1024 || local && at.ip.isLoopback;
+    final good = overInternet && isPublic(at) || isPrivate(at.ip) && at.port >= 1024 || local && at.ip.isLoopback;
     if (good) _reach(at, now);
   }
 
@@ -482,7 +482,7 @@ class Room {
   Uint8List knock() => _hellos.write((member: _member, key: _zeros, echo: _zeros));
 
   void hear(At from, Uint8List packet, int now) {
-    if (packet.isEmpty) return;
+    if (packet.isEmpty || !overInternet && isPublic((ip: from.ip, port: 1024))) return;
     if (isForDoor(packet)) {
       if (_strangers.take(now)) _out.addAll(answersTo(door, from, packet, now, name: here.name, people: _people.length + 1, secret: secret, local: local, onNews: () => changes++));
       return;

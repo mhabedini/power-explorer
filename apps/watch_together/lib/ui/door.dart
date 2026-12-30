@@ -206,7 +206,7 @@ class _DoorState extends State<Door> {
       const SizedBox(height: 24),
       Text(tr(context, 'Watch Together'), style: theme.textTheme.headlineMedium),
       const SizedBox(height: 4),
-      Text(tr(context, 'The same film at the same second, each of you at home.'), style: theme.textTheme.bodyLarge?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+      Text(tr(context, 'The same film at the same second, each on your own device.'), style: theme.textTheme.bodyLarge?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
     ];
     final name = TextField(
       controller: _name,
@@ -265,7 +265,7 @@ class _DoorState extends State<Door> {
         spacing: 12,
         children: [
           ExcludeSemantics(child: Icon(Icons.lock_rounded, size: 18, color: theme.colorScheme.onSurfaceVariant)),
-          Expanded(child: Text(tr(context, 'Only people with the link, or those you let in, can join. What goes between you is encrypted. They can see your internet address, as in a video call.'), style: quiet)),
+          Expanded(child: Text(tr(context, 'Only people in the same network who have the link, or whom you let in, can join. What goes between you is encrypted.'), style: quiet)),
         ],
       ),
     ];

@@ -588,7 +588,7 @@ impl Room {
             IpAddr::V4(ip) => ip.is_private() || ip.is_link_local(),
             IpAddr::V6(ip) => ip.is_unicast_link_local() || ip.is_unique_local(),
         };
-        if super::dht::is_public(&at) || local(at.ip()) && at.port() >= 1024 || self.local && at.ip().is_loopback() {
+        if super::INTERNET && super::dht::is_public(&at) || local(at.ip()) && at.port() >= 1024 || self.local && at.ip().is_loopback() {
             self.reach(at, now);
         }
     }
@@ -612,6 +612,9 @@ impl Room {
     }
 
     pub fn hear(&mut self, from: SocketAddr, packet: &[u8], now: u64) {
+        if !super::INTERNET && super::dht::is_public(&SocketAddr::new(from.ip(), 1024)) {
+            return;
+        }
         if packet.starts_with(DOOR) {
             if self.strangers.take(now) {
                 let (mut news, people) = (false, self.people.len() + 1);

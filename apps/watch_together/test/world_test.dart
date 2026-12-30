@@ -10,7 +10,7 @@ import 'package:watch_together/room/keys.dart';
 import 'package:watch_together/room/net.dart';
 import 'package:watch_together/room/room.dart';
 
-At at(int i) => (ip: InternetAddress('9.9.9.${i + 1}'), port: 5000);
+At at(int i) => (ip: InternetAddress('10.9.9.${i + 1}'), port: 5000);
 
 /// Rooms on a made-up network: slow, losing packets, with clocks that began at different times.
 class World {
@@ -229,7 +229,7 @@ void main() {
   test('an imitated phone hears the computer', () {
     final w = World(['Computer', 'Phone']);
     // Where the computer is for the phone, and the phone for the computer when it was called there.
-    At other(int i) => (ip: InternetAddress('8.8.4.$i'), port: 5000);
+    At other(int i) => (ip: InternetAddress('10.8.4.$i'), port: 5000);
     final ways = [at(0), other(1)], seen = [at(1), other(2)];
     w.room(0).offer(film, 60000, true, w.clockOf(0));
     w.room(1).tryAt(ways[0], w.clockOf(1));

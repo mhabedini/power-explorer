@@ -19,6 +19,10 @@ use std::sync::atomic::{AtomicBool, Ordering::Relaxed};
 use std::sync::{Arc, Mutex, MutexGuard, OnceLock};
 use std::time::Instant;
 
+/// Rooms reach only as far as the network at home. Over the internet two people often cannot connect without a server that
+/// passes everything on, and there is none. With `true` they search for each other in the public network of torrents, too.
+pub const INTERNET: bool = false;
+
 pub(crate) fn lock<T>(of: &Mutex<T>) -> MutexGuard<'_, T> {
     of.lock().unwrap_or_else(|e| e.into_inner())
 }

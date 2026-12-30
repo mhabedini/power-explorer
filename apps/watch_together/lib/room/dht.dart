@@ -10,6 +10,10 @@ import '../media/bencode.dart';
 import 'cipher.dart';
 import 'keys.dart';
 
+/// Rooms reach only as far as the network at home, as `INTERNET` in `src/together/mod.rs` says for Windows. The two go
+/// together. Torrents search in the public network all the same.
+const overInternet = bool.fromEnvironment('INTERNET');
+
 /// Where the search begins.
 const startAt = [('dht.transmissionbt.com', 6881), ('router.bittorrent.com', 6881), ('router.utorrent.com', 6881), ('dht.libtorrent.org', 25401), ('router.silotis.us', 6881)];
 const _atOnce = 8, _patience = 2500, _nearest = 8, _most = 160;

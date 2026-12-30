@@ -16,7 +16,7 @@ struct World {
 }
 
 fn at(i: usize) -> SocketAddr {
-    SocketAddr::from(([9, 9, 9, i as u8 + 1], 5000))
+    SocketAddr::from(([10, 9, 9, i as u8 + 1], 5000))
 }
 
 impl World {
@@ -314,12 +314,12 @@ fn who_comes_later_sees_the_film_and_the_chat() {
     assert!(w.room(0).people().len() == 3 && w.room(0).stand.hold.is_empty(), "it does not stop for Cid, who comes later");
 }
 
-/// Two ways to the same person, as in one home and through the router.
+/// Two ways to the same person, as in one home with two networks.
 #[test]
 fn a_second_way_to_the_same_person_is_closed() {
     let secret = Secret::new();
     let (mut a, mut b) = (Room::new(secret.clone(), "Ann", false), Room::new(secret, "Bob", false));
-    let ways = |i: u8| (SocketAddr::from(([9, 9, 9, i], 5000)), SocketAddr::from(([192, 168, 1, i], 5000)));
+    let ways = |i: u8| (SocketAddr::from(([10, 9, 9, i], 5000)), SocketAddr::from(([192, 168, 1, i], 5000)));
     a.try_at(ways(2).0, 0);
     a.try_at(ways(2).1, 0);
     for now in (0..10_000).step_by(20) {
@@ -337,6 +337,27 @@ fn a_second_way_to_the_same_person_is_closed() {
     assert_eq!(a.links.iter().find(|l| l.live).unwrap().mark, b.links.iter().find(|l| l.live).unwrap().mark);
 }
 
+/// Nobody is called or heard outside of the home, also when a friend names such an address.
+#[test]
+fn a_room_stays_at_home() {
+    let secret = Secret::new();
+    let (mut a, mut b) = (Room::new(secret.clone(), "Ann", false), Room::new(secret, "Bob", false));
+    let (far, near) = (SocketAddr::from(([9, 9, 9, 9], 5000)), SocketAddr::from(([192, 168, 1, 9], 5000)));
+    let far_six = "[2001:4860:4860::8888]:5000".parse().unwrap();
+    a.try_at(far, 0);
+    a.try_at(far_six, 0);
+    assert!(a.tick(0).is_empty());
+    b.try_at(near, 0);
+    let hello = b.tick(0).remove(0).1;
+    for from in [far, far_six, (far.ip(), 80).into()] {
+        a.hear(from, &hello, 100);
+        a.hear(from, &b.knock(), 100);
+        assert!(a.links.is_empty() && a.tick(200).is_empty(), "{from}");
+    }
+    a.hear(near, &hello, 300);
+    assert_eq!(a.links.len(), 1);
+}
+
 #[test]
 fn strangers_and_old_packets_get_nowhere() {
     let mut w = World::new(&["Ann", "Bob"]);
@@ -348,7 +369,7 @@ fn strangers_and_old_packets_get_nowhere() {
     let hello = hello.unwrap();
     // The old hello from another place, again and again.
     for i in 0..2000u64 {
-        w.act(0, |r, now| r.hear(SocketAddr::from(([7, 7, 7, (i % 250) as u8], 6000)), &hello, now + i));
+        w.act(0, |r, now| r.hear(SocketAddr::from(([10, 7, 7, (i % 250) as u8], 6000)), &hello, now + i));
     }
     w.run(1000);
     assert_eq!(w.room(0).people().len(), 2);
@@ -473,7 +494,7 @@ fn waiting_never_undoes_what_somebody_did() {
 fn an_imitated_phone_hears_the_computer() {
     let mut w = World::new(&["Computer", "Phone"]);
     // Where the computer is for the phone, and the phone for the computer when it was called there.
-    let other = |ip: u8| SocketAddr::from(([8, 8, 4, ip], 5000));
+    let other = |ip: u8| SocketAddr::from(([10, 8, 4, ip], 5000));
     let (ways, seen) = ([at(0), other(1)], [at(1), other(2)]);
     w.act(0, |r, now| r.offer(film(), 60_000, true, now));
     w.act(1, |r, now| r.try_at(ways[0], now));

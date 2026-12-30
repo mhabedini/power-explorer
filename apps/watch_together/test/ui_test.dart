@@ -54,7 +54,7 @@ void _join(Room a, Room b, {bool home = false, int from = 2}) {
 }
 
 ({InternetAddress ip, int port}) _here(int port) => (ip: InternetAddress.loopbackIPv4, port: port);
-({InternetAddress ip, int port}) readAtFor(int i) => (ip: InternetAddress('9.9.9.$i'), port: 5000);
+({InternetAddress ip, int port}) readAtFor(int i) => (ip: InternetAddress('10.9.9.$i'), port: 5000);
 
 Widget _app(Widget home, {bool farsi = false, bool dark = false}) => RepaintBoundary(
       key: const ValueKey('all'),

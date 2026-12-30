@@ -1,7 +1,13 @@
 # Watch Together: plan and protocol
 
-You and a friend watch the same film in sync from two homes, with chat on the side. Up to eight people. No server
+You and your friends watch the same film in sync, each on a device of your own, with chat on the side. Up to eight people. No server
 of ours, no account.
+
+**Since 31 December 2026 only in one network, such as the Wi-Fi at home.** Over the internet it did not work for the user, also not between two
+phones: many networks, above all mobile ones, do not let two devices reach each other directly, and there is no relay. So the search in the DHT is switched off:
+`INTERNET` in `src/together/mod.rs`, and `overInternet` in the phone app (`flutter build apk --dart-define=INTERNET=true` turns it on). With it off, addresses on the
+internet are neither called nor heard, and IPv6 is not used. What is written below about the DHT, routers and IPv6 holds only with it on. Before it is turned on
+again it needs a relay, and a try with two devices in two real networks.
 
 | Where | What |
 |---|---|

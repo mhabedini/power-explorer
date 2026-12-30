@@ -3,7 +3,7 @@
 
 use super::dht::{self, Dht};
 use super::room::Room;
-use super::{clock, lock};
+use super::{INTERNET, clock, lock};
 use std::io::ErrorKind;
 use std::net::{Ipv4Addr, SocketAddr, UdpSocket};
 use std::sync::atomic::{AtomicBool, Ordering::Relaxed};
@@ -63,7 +63,8 @@ impl Sockets {
         let four = UdpSocket::bind(dht::anywhere(false))?;
         four.set_nonblocking(true)?;
         let _ = four.set_multicast_ttl_v4(1);
-        let six = UdpSocket::bind(dht::anywhere(true)).and_then(|s| s.set_nonblocking(true).map(|()| s)).ok();
+        // Those at home find each other over IPv4.
+        let six = if INTERNET { UdpSocket::bind(dht::anywhere(true)).and_then(|s| s.set_nonblocking(true).map(|()| s)).ok() } else { None };
         Ok(Self { four, six, near: NEAR.map(|p| if knocks { near(p).ok() } else { None }), networks: Vec::new() })
     }
 
@@ -141,7 +142,7 @@ pub fn run(room: Arc<Mutex<Room>>, search: Arc<Mutex<Search>>, stop: Arc<AtomicB
     let place = lock(&room).secret.place();
     let mut dhts = [Dht::new(place, false), Dht::new(place, true)];
     let (tell, begin) = mpsc::channel();
-    if !local {
+    if !local && INTERNET {
         std::thread::spawn(move || {
             // Without a network at first, it is asked again.
             for wait in [0, 5, 10, 20, 40, 60, 60, 60] {

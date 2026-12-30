@@ -11,4 +11,4 @@ PRODUCT_NAME = watch_together
 PRODUCT_BUNDLE_IDENTIFIER = app.windowstoolbox.watchTogether
 
 // The copyright displayed in application information
-PRODUCT_COPYRIGHT = Copyright © 2026 app.windowstoolbox. All rights reserved.
+PRODUCT_COPYRIGHT = Copyright © 2026 Mohammad Hosein Abedini. GNU General Public License, version 3.

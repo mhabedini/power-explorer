@@ -116,7 +116,8 @@ class RoomNet {
       } else {
         _four = await RawDatagramSocket.bind(InternetAddress.anyIPv4, 0);
         _four!.multicastHops = 1;
-        _six = await RawDatagramSocket.bind(InternetAddress.anyIPv6, 0).then<RawDatagramSocket?>((s) => s).catchError((_) => null);
+        // Those at home find each other over IPv4.
+        if (overInternet) _six = await RawDatagramSocket.bind(InternetAddress.anyIPv6, 0).then<RawDatagramSocket?>((s) => s).catchError((_) => null);
         for (final p in _near) {
           try {
             final s = await RawDatagramSocket.bind(InternetAddress.anyIPv4, p, reuseAddress: true);
@@ -128,7 +129,7 @@ class RoomNet {
         }
         await _lookAround();
         _around = Timer.periodic(const Duration(seconds: 10), (_) => unawaited(_lookAround()));
-        unawaited(_begin());
+        if (overInternet) unawaited(_begin());
       }
     } on SocketException {
       _four = null;

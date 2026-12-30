@@ -9,6 +9,7 @@ import 'package:flutter/services.dart';
 
 import '../media/player.dart';
 import '../media/torrent.dart';
+import '../room/dht.dart' show overInternet;
 import '../room/door.dart' show Guest, codeText;
 import '../room/net.dart';
 import '../room/room.dart';
@@ -445,9 +446,9 @@ class _RoomPageState extends State<RoomPage> {
         ? ('Somebody has another version. Everyone should update to the newest one.', true)
         : net.none
         ? ('There is no network, or something blocks this app.', true)
-        : net.isStrict
+        : overInternet && net.isStrict
         ? ('Your network makes direct connections hard. If nobody appears, change between Wi-Fi and mobile data.', false)
-        : ('It can take a minute until you find each other. Keep this open.', false);
+        : ('Everyone has to be in the same network, such as the same Wi-Fi. Keep this open.', false);
     return Panel(
       icon: Icons.group_add_rounded,
       title: tr(context, 'Send this link to your friends'),
