@@ -79,6 +79,10 @@ last one, also a delete. When you rename several, they get numbers.
 one, or the right button, offers more: when a file was created or last opened, its ending, how long a film or song is, the points of a picture, when it was taken, title, artist and album. Drag a name to move its column.
 The columns are the same in every folder.
 
+**Widths.** The line between two panes can be dragged, as in File Explorer: the side, the preview and the search here, and the
+side panes of the other apps too. So can the columns of the downloads and the archives. Each keeps its width for the next time,
+and two clicks on the line bring the usual one back.
+
 **Views.** Details, a list, or pictures in four sizes (`Ctrl` and the wheel), sorted and in groups as you like. Each folder
 keeps its view. `Alt+P` shows a picture or the text of the chosen file at the side, and `Space` shows it large over the window.
 The arrow keys then go to the next file, and `Space` or `Esc` closes it.

@@ -16,6 +16,7 @@ use crate::media::links::{self, Link};
 use crate::media::sites;
 use crate::pages::player::clock;
 use crate::tray::Handed;
+use crate::widths::{Pane, Table};
 use crate::{ui, win};
 use details::Details;
 use eframe::egui::{self, Align2, Color32, CursorIcon, Key, Margin, Modifiers, Rect, Response, ScrollArea, Sense, Stroke, StrokeKind, TextEdit, Ui, Vec2, pos2, vec2};
@@ -25,7 +26,10 @@ use sheet::Sheets;
 use std::collections::BTreeSet;
 use std::time::{Duration, Instant};
 
-const SIDE: f32 = 212.0;
+const SIDE: Pane = Pane::new("downloads-side", 212.0, 140.0);
+/// The list keeps so much beside it.
+const LEFT: f32 = 600.0;
+const TABLE: Table = Table { name: "downloads", first: 170.0 };
 const ROW: f32 = 54.0;
 const HEAD: f32 = 32.0;
 const FOOT: f32 = 34.0;
@@ -319,8 +323,9 @@ impl Downloads {
         manager.watch(one.as_deref());
 
         let area = ui.available_rect_before_wrap();
-        let side = ui::part(area, 0.0, SIDE);
-        let main = ui::part(area, SIDE, area.width() - SIDE);
+        let wide = SIDE.wide(area.width(), LEFT);
+        let side = ui::part(area, 0.0, wide);
+        let main = ui::part(area, wide, area.width() - wide);
         within(ui, side.shrink2(vec2(10.0, 0.0)).with_min_y(area.top() + 4.0), ui::column(), |ui| self.sidebar(ui, &view));
 
         let main = main.with_max_x(main.right() - if i18n::farsi() { 0.0 } else { 16.0 }).with_min_x(main.left() + if i18n::farsi() { 16.0 } else { 0.0 });
@@ -340,6 +345,7 @@ impl Downloads {
             self.details.show(ui, below, row, view.detail.as_ref().filter(|d| d.id == id), &mut self.play);
         }
         self.list(ui, rest, &view);
+        SIDE.handle(ui, side, false, area.width(), LEFT);
         self.question(&ctx);
         self.name_group(&ctx, &view);
         if self.asked.is_none() {
@@ -645,6 +651,8 @@ impl Downloads {
             }
             ui::tip(response, "Click to sort. The third click gives back the order of the queue.");
         }
+        let others: Vec<_> = columns[1..].iter().map(|c| (c.0.name(), c.2)).collect();
+        TABLE.handles(ui, rect, columns[1].1, &others);
     }
 
     #[allow(clippy::too_many_arguments)]
@@ -1219,12 +1227,13 @@ fn columns(width: f32) -> Vec<(Column, f32, f32)> {
             list.retain(|c| *c != least);
         }
     }
-    let name = width - all(&list) - 16.0;
+    let wide = TABLE.wide(&list.iter().map(|c| (c.name(), c.width())).collect::<Vec<_>>(), width - 16.0);
+    let name = width - wide.iter().sum::<f32>() - 16.0;
     let mut columns = vec![(Column::Name, 12.0, name - 12.0)];
     let mut start = name + 4.0;
-    for column in list {
-        columns.push((column, start, column.width()));
-        start += column.width();
+    for (column, wide) in list.into_iter().zip(wide) {
+        columns.push((column, start, wide));
+        start += wide;
     }
     columns
 }

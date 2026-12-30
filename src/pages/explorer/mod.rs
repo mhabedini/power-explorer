@@ -30,6 +30,7 @@ use crate::icons::Icon;
 use crate::job::Later;
 use crate::media::{library, links};
 use crate::pages::{Nav, archives};
+use crate::widths::Pane;
 use crate::{frame, ui, win};
 use browse::{Browse, Step};
 use eframe::egui::{self, Context, Event, Key, Modifiers, Pos2, Rect, Ui};
@@ -165,8 +166,11 @@ pub struct Explorer {
 const TOP: f32 = 46.0;
 const COMMANDS: f32 = 44.0;
 const FOOT: f32 = 30.0;
-const SIDE: f32 = 230.0;
-const PREVIEW: f32 = 300.0;
+const SIDE: Pane = Pane::new("explorer-side", 230.0, 140.0);
+/// The list keeps so much beside it.
+const LEFT: f32 = 460.0;
+const PREVIEW: Pane = Pane::new("explorer-preview", 300.0, 200.0);
+const LIST: f32 = 320.0;
 
 fn same_path(a: &str, b: &str) -> bool {
     a.trim_end_matches('\\').eq_ignore_ascii_case(b.trim_end_matches('\\'))
@@ -352,10 +356,15 @@ impl Explorer {
         let top = rest.with_max_y(rest.top() + TOP);
         rest.min.y = top.max.y;
         self.address_row(ui, top, tab, &mut browse, &face);
+        // The handles lie on top of all that is drawn.
+        let mut handles = Vec::new();
         if face.side {
-            let side = ui::part(rest, 0.0, SIDE);
+            let room = rest.width();
+            let wide = SIDE.wide(room, LEFT);
+            let side = ui::part(rest, 0.0, wide);
             self.side(ui, side.shrink2(egui::vec2(8.0, 0.0)), tab, &mut browse);
-            rest = ui::part(rest, SIDE, rest.width() - SIDE);
+            rest = ui::part(rest, wide, room - wide);
+            handles.push((SIDE, side, false, room, LEFT));
         }
         if home {
             let page = rest.with_min_y(rest.top() + 2.0);
@@ -373,14 +382,20 @@ impl Explorer {
             ui.painter().hline(inner.x_range(), foot.top(), egui::Stroke::new(1.0, p.line));
             self.foot(ui, foot, &mut browse, &face);
             let mut list = Rect::from_min_max(egui::pos2(inner.left(), commands.bottom() + 1.0), egui::pos2(inner.right(), foot.top()));
-            if face.preview && list.width() > PREVIEW + 320.0 {
-                let preview = ui::part(list, list.width() - PREVIEW, PREVIEW);
-                list = ui::part(list, 0.0, list.width() - PREVIEW);
+            let room = list.width();
+            if face.preview && room > PREVIEW.least + LIST {
+                let wide = PREVIEW.wide(room, LIST);
+                let preview = ui::part(list, room - wide, wide);
+                list = ui::part(list, 0.0, room - wide);
+                handles.push((PREVIEW, preview, true, room, LIST));
                 let line = if crate::i18n::farsi() { preview.right() } else { preview.left() };
                 ui.painter().vline(line, preview.y_range(), egui::Stroke::new(1.0, p.line));
                 self.preview(ui, preview.shrink(14.0), &mut browse);
             }
             self.list(ui, list, tab, &mut browse, &face);
+        }
+        for (pane, at, far, room, left) in handles {
+            pane.handle(ui, at, far, room, left);
         }
         self.show_menu(&ctx, tab, &mut browse, &face);
         self.show_large(&ctx, tab, &mut browse);

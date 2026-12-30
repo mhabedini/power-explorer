@@ -11,6 +11,7 @@ use crate::media::engine::Plate;
 use crate::media::subs;
 use super::online::ONLINE;
 use crate::ui;
+use crate::widths::Pane;
 use eframe::egui::{Align, CursorIcon, Layout, Rect, Response, Sense, Ui, Vec2, pos2, vec2};
 
 /// The controls stay this long after the mouse last moved over a film.
@@ -19,9 +20,19 @@ const REST: Duration = Duration::from_millis(2500);
 const PANEL: Color32 = Color32::from_rgb(0x1C, 0x1C, 0x1C);
 const WIDEST: f32 = 1160.0;
 
+/// The film keeps so much beside its panel.
+const FILM: f32 = 360.0;
+/// The music keeps so much beside its cover.
+const LISTS: f32 = 400.0;
+
+/// The panel beside a film. Until the user pulls it, it goes with the window.
+fn side_of(whole: Rect) -> Pane {
+    Pane::new("film-side", (whole.width() * 0.4).clamp(340.0, 440.0), 300.0)
+}
+
 /// The room for the film, and that for a panel at its side.
 fn beside(whole: Rect) -> (Rect, Rect) {
-    let width = (whole.width() * 0.4).clamp(340.0, 440.0);
+    let width = side_of(whole).wide(whole.width(), FILM);
     let panel = ui::part(whole, whole.width() - width, width);
     (if farsi() { whole.with_min_x(panel.right()) } else { whole.with_max_x(panel.left()) }, panel)
 }
@@ -48,7 +59,8 @@ impl Player {
             self.show_side(ui, panel);
             let mut rest = ui.new_child(egui::UiBuilder::new().max_rect(screen));
             rest.set_clip_rect(screen);
-            return fluent::page(&mut rest, self.kind.file(), WIDEST, |ui| self.show_library(ui));
+            fluent::page(&mut rest, self.kind.file(), WIDEST, |ui| self.show_library(ui));
+            return side_of(whole).handle(ui, panel, true, whole.width(), FILM);
         }
         if self.at.is_some() {
             self.show_music(ui);
@@ -187,7 +199,10 @@ impl Player {
         let path = self.current().unwrap_or_default().to_owned();
         self.ground(ui, body, &path, if p.dark { 0.34 } else { 0.16 });
         let inner = body.shrink2(vec2(32.0, 20.0));
-        let near = (inner.width() * 0.36).clamp(240.0, 380.0).min(inner.height() - 118.0).max(180.0);
+        // The cover is a square with the names below it, so it cannot be wider than that leaves.
+        let cover = Pane::new("music-cover", (inner.width() * 0.36).clamp(240.0, 380.0), 180.0);
+        let left = LISTS.max(inner.width() - (inner.height() - 118.0));
+        let near = cover.wide(inner.width(), left);
         // The cover and the room around it, but not the lists.
         let held = ui.interact(ui::part(body, 0.0, near + 50.0), ui.scope_id().with("cover"), Sense::click_and_drag());
         self.move_window(&ui.ctx().clone(), &held, held.rect);
@@ -198,6 +213,7 @@ impl Player {
             self.say(ui);
             self.lists(ui, true, false);
         });
+        cover.handle(ui, ui::part(inner, 0.0, near), false, inner.width(), left);
         ui.painter().rect_filled(bar, 0.0, p.card);
         ui.painter().hline(bar.x_range(), bar.top(), egui::Stroke::new(1.0, fluent::edge(0.0)));
         self.controls(ui, bar.shrink2(vec2(20.0, 8.0)), false);
@@ -1224,6 +1240,10 @@ impl Player {
         if self.kind == Kind::Video {
             let bottom = if seen > 0.0 { bar.top() - 56.0 } else { screen.bottom() - 24.0 };
             self.show_over_film(ui, screen, bottom);
+        }
+        if screen != whole {
+            let panel = ui::part(whole, screen.width(), whole.width() - screen.width());
+            side_of(whole).handle(ui, panel, true, whole.width(), FILM);
         }
         if !awake {
             ctx.set_cursor_icon(CursorIcon::None);

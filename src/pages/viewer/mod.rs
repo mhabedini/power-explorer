@@ -31,6 +31,7 @@ use crate::viewer::{Trouble, is_office, is_paper, is_picture, is_written};
 use crate::viewer::pdf::Plan;
 use crate::viewer::picture::Head;
 use crate::viewer::worker::{Wish, beside, once, prepare};
+use crate::widths::Pane;
 use crate::{places, ui, win};
 use eframe::egui::{self, Color32, Context, Key, Modifiers, Rect, ScrollArea, Ui, Vec2, pos2, vec2};
 use sheets::Sheets;
@@ -71,7 +72,10 @@ pub struct Viewer {
 }
 
 const TOP: f32 = 48.0;
-const FACTS: f32 = 290.0;
+const FACTS: Pane = Pane::new("viewer-facts", 290.0, 220.0);
+/// The picture keeps so much beside the facts, and the pages beside the small ones.
+const LEFT: f32 = 300.0;
+const PAGES: f32 = 330.0;
 
 fn name_of(file: &Path) -> String {
     file.file_name().unwrap_or_default().to_string_lossy().into_owned()
@@ -476,21 +480,32 @@ impl Viewer {
         self.bar(ui, top);
         let p = ui::c();
         let mut rest = whole.with_min_y(top.bottom());
-        if self.has_pages() && self.sheets.side.open && self.sheets.plan().is_some() && rest.width() > side::WIDE + 330.0 {
-            let list = ui::part(rest, 8.0, side::WIDE - 8.0).with_max_y(rest.bottom() - 8.0);
+        // The handles lie on top of all that is drawn.
+        let mut handles = Vec::new();
+        if self.has_pages() && self.sheets.side.open && self.sheets.plan().is_some() && rest.width() > side::WIDE.least + PAGES {
+            let room = rest.width();
+            let wide = side::WIDE.wide(room, PAGES);
+            let list = ui::part(rest, 8.0, wide - 8.0).with_max_y(rest.bottom() - 8.0);
+            handles.push((side::WIDE, ui::part(rest, 0.0, wide), false, room, PAGES));
             ui.painter().rect(list, fluent::ROUND, p.card, egui::Stroke::new(1.0, p.card_line), egui::StrokeKind::Inside);
             self.sheets.show_side(ui, list);
-            rest = ui::part(rest, side::WIDE, rest.width() - side::WIDE);
+            rest = ui::part(rest, wide, room - wide);
         }
-        if self.facts && rest.width() > FACTS + 300.0 {
-            let side = ui::part(rest, rest.width() - FACTS, FACTS - 8.0).with_max_y(rest.bottom() - 8.0);
-            rest = ui::part(rest, 0.0, rest.width() - FACTS);
+        if self.facts && rest.width() > FACTS.least + LEFT {
+            let room = rest.width();
+            let wide = FACTS.wide(room, LEFT);
+            let side = ui::part(rest, room - wide, wide - 8.0).with_max_y(rest.bottom() - 8.0);
+            handles.push((FACTS, ui::part(rest, room - wide, wide), true, room, LEFT));
+            rest = ui::part(rest, 0.0, room - wide);
             ui.painter().rect(side, fluent::ROUND, p.card, egui::Stroke::new(1.0, p.card_line), egui::StrokeKind::Inside);
             within(ui, side.shrink2(vec2(18.0, 16.0)), ui::column(), |ui| self.facts_of(ui));
         }
         self.ask_to_install(&ctx);
         let rest = self.note(ui, rest, &ctx);
         self.picture(ui, rest, &ctx);
+        for (pane, at, far, room, left) in handles {
+            pane.handle(ui, at, far, room, left);
+        }
     }
 
     /// Above an Office file: that this is not all of it, and a way to the program that shows that. Gives what is left.

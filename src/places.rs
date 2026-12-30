@@ -105,7 +105,7 @@ fn adopt_from(old: &Path, new: &Path) {
 /// Deletes the settings and what the players remember, but no report.
 pub fn forget() {
     let folder = data();
-    for name in ["settings.json", "music.json", "video.json", "search.json", "search-settings.json", "island.json", "island-settings.json"] {
+    for name in ["settings.json", "music.json", "video.json", "search.json", "search-settings.json", "island.json", "island-settings.json", "widths.json"] {
         let _ = std::fs::remove_file(folder.join(name));
     }
     let _ = std::fs::remove_dir_all(torrents());

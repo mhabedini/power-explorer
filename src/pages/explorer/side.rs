@@ -1,7 +1,7 @@
 //! The side: Home, the pinned folders, the drives with their folders as a tree, and the apps.
 
 use super::browse::Browse;
-use super::{Do, Explorer, SIDE, Wish, app_icon, app_name};
+use super::{Do, Explorer, Wish, app_icon, app_name};
 use crate::explorer::pins::{Drive, LINUX, Pin};
 use crate::explorer::place::{self, Place};
 use crate::fluent::{self, Words, line, within};
@@ -63,7 +63,7 @@ impl Explorer {
                 }
                 gap(ui);
                 // Without a name over them there would be two lines called "Downloads".
-                let (name, _) = ui.allocate_exact_size(vec2((SIDE - 24.0).min(ui.available_width()), 24.0), Sense::hover());
+                let (name, _) = ui.allocate_exact_size(vec2(wide(ui), 24.0), Sense::hover());
                 line(ui, ui::part(name, 14.0, name.width() - 20.0).with_min_y(name.top() + 3.0), &Words::ours("Apps"), 12.0, true, ui::c().muted);
                 for app in self.apps.clone().iter().filter(|a| a.nav != Nav::Settings) {
                     let branch = Branch { name: Words::ours(app_name(app.nav)), sign: Sign::Icon(app_icon(app.nav)), depth: 0, open: None, chosen: false, folder: None };
@@ -151,7 +151,7 @@ impl Explorer {
         let (at, pressed) = self.branch(ui, Id::unique(("side", tab, "top", place.name(), &place)), &branch);
         if pinned == Some(true) {
             let p = ui::c();
-            ui::glyph(ui, ui::part(at, at.width() - 20.0, 12.0).center(), '\u{E718}', 10.0, p.muted.gamma_multiply(0.8));
+            ui::glyph(ui, ui::part(at, at.width() - 20.0, 12.0).center(), '\u{E718}', 10.0, p.muted);
         }
         self.pressed(&ctx, tab, browse, &place, pinned.or((folder.is_some() && !bin).then_some(false)), &pressed);
     }
@@ -169,7 +169,7 @@ impl Explorer {
 
     fn branch(&mut self, ui: &mut Ui, id: Id, branch: &Branch) -> (Rect, Pressed) {
         let p = ui::c();
-        let (rect, _) = ui.allocate_exact_size(vec2((SIDE - 24.0).min(ui.available_width()), ROW), Sense::hover());
+        let (rect, _) = ui.allocate_exact_size(vec2(wide(ui), ROW), Sense::hover());
         let mut pressed = Pressed { go: false, aside: false, menu: None, turn: false };
         if !ui.is_rect_visible(rect) {
             return (rect, pressed);
@@ -238,7 +238,12 @@ impl Explorer {
     }
 }
 
+/// How wide the lines are, with room for the scroll bar beside them.
+fn wide(ui: &Ui) -> f32 {
+    ui.available_width() - 8.0
+}
+
 fn gap(ui: &mut Ui) {
-    let (rect, _) = ui.allocate_exact_size(vec2((SIDE - 24.0).min(ui.available_width()), 11.0), Sense::hover());
+    let (rect, _) = ui.allocate_exact_size(vec2(wide(ui), 11.0), Sense::hover());
     ui.painter().hline(rect.shrink2(vec2(6.0, 0.0)).x_range(), rect.center().y, Stroke::new(1.0, ui::c().line));
 }

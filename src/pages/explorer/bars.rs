@@ -13,10 +13,13 @@ use crate::fluent::{self, Words, line, line_far, within};
 use crate::i18n::{self, tr};
 use crate::icons::{self, Icon};
 use crate::ui;
+use crate::widths::Pane;
 use eframe::egui::{self, Align2, Id, Key, Margin, Rect, Sense, Stroke, StrokeKind, TextEdit, Ui, Vec2, vec2};
 use std::sync::atomic::Ordering::Relaxed;
 
-const SEARCH: f32 = 230.0;
+pub(super) const SEARCH: Pane = Pane::new("explorer-search", 230.0, 120.0);
+/// The address keeps so much beside the search.
+const WAY: f32 = 260.0;
 
 impl Explorer {
     // --- Where it is ---
@@ -42,11 +45,12 @@ impl Explorer {
             self.act(&ctx, tab, browse, Do::Refresh);
         }
         let start = 118.0;
-        let search = SEARCH.min(row.width() * 0.3);
+        let search = SEARCH.wide(row.width() - start, WAY);
         let way = Rect::from_center_size(ui::part(row, start, row.width() - start - search - 10.0).center(), vec2(row.width() - start - search - 10.0, 34.0));
         self.way(ui, way, tab, browse);
         let field = Rect::from_center_size(ui::part(row, row.width() - search, search).center(), vec2(search, 34.0));
         self.search_field(ui, field, tab, browse);
+        SEARCH.handle(ui, field, true, row.width() - start, WAY);
     }
 
     /// The way to the folder, each part of which can be clicked, or the address as text.

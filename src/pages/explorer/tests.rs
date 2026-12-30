@@ -267,6 +267,44 @@ fn drag(hand: &mut Hand, from: Pos2, to: Pos2) {
     hand.frame(Vec::new(), NONE);
 }
 
+/// Alone, as the widths are the same for all: `cargo test panes_are_pulled -- --ignored`
+#[test]
+#[ignore]
+fn panes_are_pulled_in_both_languages() {
+    let folder = made("explorer panes");
+    let mut hand = Hand::new(&folder);
+    crate::explorer::settings::change(|s| (s.side, s.preview) = (true, true));
+    for farsi in [false, true] {
+        crate::i18n::set_farsi(farsi);
+        hand.frame(Vec::new(), NONE);
+        // From the side where a line begins.
+        let at = |x: f32, y: f32| pos2(if farsi { 1100.0 - x } else { x }, y);
+        assert_eq!([SIDE.now(), PREVIEW.now()], [230.0, 300.0]);
+        let list = |h: &Hand| view::on_screen(&h.ctx, TAB, h.browse(), 1).unwrap().width();
+        let before = list(&hand);
+        drag(&mut hand, at(228.0, 400.0), at(178.0, 400.0));
+        assert_eq!((SIDE.now(), PREVIEW.now()), (180.0, 300.0));
+        // The preview ends 9 points before the window does.
+        drag(&mut hand, at(791.0 + 2.0, 400.0), at(791.0 + 62.0, 400.0));
+        assert_eq!((SIDE.now(), PREVIEW.now()), (180.0, 240.0));
+        assert!(list(&hand) >= before, "the list has what they gave");
+        // The search begins 230 before the end of its row.
+        drag(&mut hand, at(862.0, 23.0), at(812.0, 23.0));
+        drag(&mut hand, at(812.0, 23.0), at(762.0, 23.0));
+        assert_eq!(bars::SEARCH.now(), 330.0);
+        // Neither can be pulled over the list.
+        drag(&mut hand, at(178.0, 400.0), at(1090.0, 400.0));
+        assert_eq!(SIDE.now(), 1100.0 - LEFT);
+        for (x, y) in [(1100.0 - LEFT - 2.0, 400.0), (853.0, 400.0), (762.0, 23.0)] {
+            hand.time += 1.0;
+            hand.press(at(x, y), PointerButton::Primary, NONE);
+            hand.press(at(x, y), PointerButton::Primary, NONE);
+        }
+        assert_eq!([SIDE.now(), PREVIEW.now(), bars::SEARCH.now()], [230.0, 300.0, 230.0]);
+    }
+    crate::i18n::set_farsi(false);
+}
+
 /// All in one, as the columns are the same in every folder.
 #[test]
 fn columns_have_a_width_of_their_own_and_more_can_be_added() {

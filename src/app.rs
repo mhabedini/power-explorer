@@ -17,6 +17,7 @@ use crate::ui::{self, Mark};
 use crate::archives::queue::{State as ArchiveState, desk};
 use crate::downloads::{self as fetching, Order};
 use crate::tray::{self, Ask};
+use crate::widths::Pane;
 use crate::{frame, report, service, win};
 use eframe::egui::{
     self, Frame, Margin, Rect, ScrollArea, Sense, Ui, UiBuilder, Vec2, ViewportCommand, pos2, vec2,
@@ -899,6 +900,9 @@ const TOUR_TITLE: &str = "Power Explorer picture tour: runs by itself, then clos
 
 /// Between the content and the edges of the window.
 const SIDE: i8 = 28;
+const SIDEBAR: Pane = Pane::new("check-side", 264.0, 200.0);
+/// The page keeps so much beside it.
+const PAGE: f32 = 560.0;
 
 impl App {
     fn follow_tour(&mut self, ctx: &egui::Context) {
@@ -966,12 +970,14 @@ impl App {
         if self.nav.in_check() {
             let sidebar =
                 if i18n::farsi() { egui::Panel::right("sidebar") } else { egui::Panel::left("sidebar") };
-            sidebar
-                .exact_size(264.0)
+            let room = ui.available_width();
+            let shown = sidebar
+                .exact_size(SIDEBAR.wide(room, PAGE))
                 .resizable(false)
                 .show_separator_line(false)
                 .frame(ground.inner_margin(Margin { left: 12, right: 12, top: 2, bottom: 10 }))
                 .show(ui, |ui| ui.with_layout(ui::column(), |ui| self.sidebar(ui, commands)));
+            SIDEBAR.handle(ui, shown.response.rect, false, room, PAGE);
         }
         if self.way().is_some() {
             egui::Panel::top("steps")

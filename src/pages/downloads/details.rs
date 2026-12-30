@@ -10,6 +10,7 @@ use crate::media::torrent::Kept;
 use crate::media::web::Access;
 use crate::model::Status;
 use crate::pages::player::clock;
+use crate::widths::Table;
 use crate::{ui, win};
 use eframe::egui::{self, Color32, CursorIcon, Margin, Rect, ScrollArea, Sense, Shape, Stroke, StrokeKind, TextEdit, Ui, Vec2, pos2, vec2};
 
@@ -542,7 +543,11 @@ fn peers(ui: &mut Ui, detail: &Detail) {
         columns.extend([("Received", 92.0), ("Sent", 92.0)]);
     }
     let rest = width - columns.iter().map(|c| c.1).sum::<f32>();
-    (columns[0].1, columns[1].1) = (rest * 0.54, rest * 0.46);
+    columns[1].1 = rest * 0.46;
+    const TABLE: Table = Table { name: "peers", first: 100.0 };
+    let wide = TABLE.wide(&columns[1..], width);
+    columns[0].1 = width - wide.iter().sum::<f32>();
+    columns[1..].iter_mut().zip(wide).for_each(|(c, wide)| c.1 = wide);
     let cells = |ui: &Ui, rect: Rect, texts: &[Words], size: f32, color: Color32| {
         let mut start = 0.0;
         for (text, (_, width)) in texts.iter().zip(&columns) {
@@ -552,6 +557,7 @@ fn peers(ui: &mut Ui, detail: &Detail) {
     };
     let (head, _) = ui.allocate_exact_size(vec2(width, 24.0), Sense::hover());
     cells(ui, head, &columns.iter().map(|c| Words::ours(c.0)).collect::<Vec<_>>(), 12.5, p.muted);
+    TABLE.handles(ui, head.with_max_y(head.bottom() + 6.0).with_min_y(head.top() - 6.0), columns[0].1, &columns[1..]);
     ui.spacing_mut().item_spacing.y = 0.0;
     ScrollArea::vertical().id_salt("peers").auto_shrink(false).show_rows(ui, 26.0, detail.peers.len(), |ui, range| {
         for (peer, down, up) in &detail.peers[range] {

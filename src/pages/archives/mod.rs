@@ -18,6 +18,7 @@ use crate::fluent::{self, Words, line, line_far, within};
 use crate::i18n::{self, tr};
 use crate::icons::{self, Icon};
 use crate::pages::downloads::{near_row, note};
+use crate::widths::{Pane, Table};
 use crate::{ui, win};
 use eframe::egui::{self, Align2, Key, Margin, Modifiers, Rect, Response, ScrollArea, Sense, Stroke, StrokeKind, TextEdit, Ui, Vec2, pos2, vec2};
 use held::{Held, Then};
@@ -29,11 +30,15 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use tree::{Node, Tree};
 
-const SIDE: f32 = 212.0;
+const SIDE: Pane = Pane::new("archives-side", 212.0, 140.0);
+/// The list keeps so much beside it.
+const LEFT: f32 = 600.0;
+const TABLE: Table = Table { name: "archives", first: 200.0 };
 const ROW: f32 = 36.0;
 const HEAD: f32 = 32.0;
 const FOOT: f32 = 34.0;
-const PREVIEW: f32 = 292.0;
+const PREVIEW: Pane = Pane::new("archives-preview", 292.0, 200.0);
+const LIST: f32 = 300.0;
 
 #[derive(Clone, Copy, PartialEq, Default, Debug)]
 enum Tab {
@@ -84,12 +89,13 @@ fn columns(width: f32) -> Vec<(Column, f32, f32)> {
             list.retain(|c| *c != least);
         }
     }
-    let name = width - all(&list) - 16.0;
+    let wide = TABLE.wide(&list.iter().map(|c| (c.name(), c.width())).collect::<Vec<_>>(), width - 16.0);
+    let name = width - wide.iter().sum::<f32>() - 16.0;
     let mut columns = vec![(Column::Name, 12.0, name - 12.0)];
     let mut start = name + 4.0;
-    for column in list {
-        columns.push((column, start, column.width()));
-        start += column.width();
+    for (column, wide) in list.into_iter().zip(wide) {
+        columns.push((column, start, wide));
+        start += wide;
     }
     columns
 }
@@ -337,15 +343,17 @@ impl Archives {
             return;
         }
         let area = ui.available_rect_before_wrap();
-        let side = ui::part(area, 0.0, SIDE);
-        let main = ui::part(area, SIDE, area.width() - SIDE);
+        let wide = SIDE.wide(area.width(), LEFT);
+        let side = ui::part(area, 0.0, wide);
+        let main = ui::part(area, wide, area.width() - wide);
         within(ui, side.shrink2(vec2(10.0, 0.0)).with_min_y(area.top() + 4.0), ui::column(), |ui| self.sidebar(ui));
         let main = main.with_max_x(main.right() - if i18n::farsi() { 0.0 } else { 16.0 }).with_min_x(main.left() + if i18n::farsi() { 16.0 } else { 0.0 });
         let bar = Rect::from_min_size(main.min, vec2(main.width(), 44.0));
         within(ui, bar, near_row(), |ui| self.toolbar(ui));
         let mut rest = Rect::from_min_max(pos2(main.left(), bar.bottom() + 4.0), pos2(main.right(), main.bottom() - 10.0));
         if self.tab == Tab::Tasks {
-            return self.tasks(ui, rest);
+            self.tasks(ui, rest);
+            return SIDE.handle(ui, side, false, area.width(), LEFT);
         }
         rest = self.running(ui, rest);
         rest = self.notes(ui, rest);
@@ -353,6 +361,7 @@ impl Archives {
             true => self.archive(ui, rest),
             false => self.start(ui, rest),
         }
+        SIDE.handle(ui, side, false, area.width(), LEFT);
         if self.sheet.is_none() && self.asking.is_none() {
             self.keys(&ctx);
         }
@@ -805,12 +814,15 @@ impl Archives {
         let foot = Rect::from_min_max(pos2(rest.left(), rest.bottom() - FOOT + 10.0), rest.max);
         self.foot(ui, foot);
         rest = Rect::from_min_max(pos2(rest.left(), way.bottom() + 4.0), pos2(rest.right(), foot.top() - 4.0));
-        if self.held.side && rest.width() > 560.0 {
-            let panel = ui::part(rest, rest.width() - PREVIEW, PREVIEW);
-            rest = ui::part(rest, 0.0, rest.width() - PREVIEW - 8.0);
-            self.preview(ui, panel);
+        let room = rest.width();
+        if !self.held.side || room <= 560.0 {
+            return self.list(ui, rest);
         }
-        self.list(ui, rest);
+        let wide = PREVIEW.wide(room, LIST);
+        let panel = ui::part(rest, room - wide, wide);
+        self.preview(ui, panel);
+        self.list(ui, ui::part(rest, 0.0, room - wide - 8.0));
+        PREVIEW.handle(ui, panel, true, room, LIST);
     }
 
     /// The folders down to the one that is shown. Each can be clicked.
@@ -955,6 +967,8 @@ impl Archives {
                 self.sort = Some((column, on && !now.1));
             }
         }
+        let others: Vec<_> = columns[1..].iter().map(|c| (c.0.name(), c.2)).collect();
+        TABLE.handles(ui, rect, columns[1].1, &others);
     }
 
     #[allow(clippy::too_many_arguments)]

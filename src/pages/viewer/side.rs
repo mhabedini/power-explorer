@@ -6,10 +6,11 @@ use crate::fluent::{self, Words, within};
 use crate::i18n::{self, farsi, tr};
 use crate::ui;
 use crate::viewer::pdf::{Chapter, Lead, Plan};
+use crate::widths::Pane;
 use eframe::egui::{self, Color32, CursorIcon, Pos2, Rect, ScrollArea, Sense, Stroke, StrokeKind, Ui, pos2, vec2};
 use std::collections::HashSet;
 
-pub const WIDE: f32 = 224.0;
+pub const WIDE: Pane = Pane::new("viewer-side", 224.0, 212.0);
 /// The longer side of a small page.
 const LONG: f32 = 168.0;
 const LABEL: f32 = 30.0;

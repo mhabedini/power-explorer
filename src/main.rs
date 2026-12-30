@@ -39,6 +39,7 @@ mod tray;
 mod ui;
 mod viewer;
 mod wallpaper;
+mod widths;
 mod win;
 
 use eframe::{egui, egui_wgpu, wgpu};
