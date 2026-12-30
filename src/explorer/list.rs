@@ -2,7 +2,7 @@
 
 use super::columns::Known;
 use super::place::{NETWORK, Place};
-use super::{What, id_of, name_of};
+use super::{What, device, id_of, name_of};
 use crate::media::library::natural;
 use crate::search::text::{Query, folded};
 use crate::win;
@@ -23,7 +23,7 @@ use windows::Win32::Storage::FileSystem::{
 use windows::Win32::System::SystemServices::{SFGAO_FLAGS, SFGAO_FOLDER, SFGAO_HIDDEN, SFGAO_STREAM};
 use windows::Win32::System::Threading::{CreateEventW, INFINITE, SetEvent, WaitForMultipleObjects, WaitForSingleObject};
 use windows::Win32::UI::Shell::PropertiesSystem::PSGetPropertyKeyFromName;
-use windows::Win32::UI::Shell::{BHID_EnumItems, IEnumShellItems, IShellItem, IShellItem2, SHCreateItemFromParsingName, SIGDN_DESKTOPABSOLUTEPARSING, SIGDN_NORMALDISPLAY};
+use windows::Win32::UI::Shell::{IShellItem2, SIGDN_DESKTOPABSOLUTEPARSING, SIGDN_NORMALDISPLAY};
 use windows::core::{HSTRING, Interface, PCWSTR};
 
 const READ_ONLY: u32 = 1;
@@ -189,10 +189,12 @@ impl Reader {
                 Place::Home => {}
                 Place::Folder(path) => follow(path, halt.0, tell),
                 Place::Shell(path, _) => win::with_shell(|| {
-                    tell(match of_shell(path) {
-                        Ok(all) => News::All(all),
-                        Err(_) => News::Trouble(Trouble::NotReady),
-                    });
+                    let left = || unsafe { WaitForSingleObject(halt.0, 0) } == WAIT_OBJECT_0;
+                    match of_shell(path, |part| !left() && tell(News::Some(part))) {
+                        Ok(Some(all)) => drop(tell(News::All(all))),
+                        Ok(None) => {}
+                        Err(_) => drop(tell(News::Trouble(Trouble::NotReady))),
+                    }
                 }),
             }
         });
@@ -285,14 +287,15 @@ fn key(name: &str) -> Option<PROPERTYKEY> {
     Some(key)
 }
 
-/// A place that is no folder of a drive: the Recycle Bin, the network, a phone.
-pub fn of_shell(path: &str) -> windows::core::Result<Vec<Entry>> {
+/// A place that is no folder of a drive: the Recycle Bin, the network, a phone. A phone needs seconds for some hundred
+/// photos, so `part` gets what there is so far, as in [`read`].
+pub fn of_shell(path: &str, part: impl Fn(Vec<Entry>) -> bool) -> windows::core::Result<Option<Vec<Entry>>> {
     let keys = ["System.Size", "System.DateModified", "System.ItemTypeText", "System.Recycle.DateDeleted", "System.Recycle.DeletedFrom", "System.DateCreated", "System.DateAccessed"].map(key);
     let bin = path.eq_ignore_ascii_case(super::place::BIN);
     let mut all = Vec::new();
+    let mut told = Instant::now();
     unsafe {
-        let place: IShellItem = SHCreateItemFromParsingName(&HSTRING::from(path), None)?;
-        let list: IEnumShellItems = place.BindToHandler(None, &BHID_EnumItems)?;
+        let list = device::list(path)?;
         loop {
             let mut one = [None];
             let mut got = 0;
@@ -308,28 +311,41 @@ pub fn of_shell(path: &str) -> windows::core::Result<Vec<Entry>> {
             };
             let marks = item.GetAttributes(SFGAO_FOLDER | SFGAO_STREAM | SFGAO_HIDDEN).unwrap_or(SFGAO_FLAGS(0));
             let Some(found) = name_of(&item, SIGDN_DESKTOPABSOLUTEPARSING) else { continue };
+            let found = device::steady(found);
+            let name = name_of(&item, SIGDN_NORMALDISPLAY).unwrap_or_else(|| super::last_name(&found).to_owned());
+            // A packed folder is a file for us.
+            let dir = marks.contains(SFGAO_FOLDER) && !marks.contains(SFGAO_STREAM);
+            let id = id_of(&item);
+            if let Some(id) = id.as_ref().filter(|_| dir) {
+                device::remember(&found, &name, id);
+            }
             all.push(Entry {
-                name: name_of(&item, SIGDN_NORMALDISPLAY).unwrap_or_else(|| super::last_name(&found).to_owned()),
-                // A packed folder is a file for us.
-                dir: marks.contains(SFGAO_FOLDER) && !marks.contains(SFGAO_STREAM),
+                name,
+                dir,
                 size: more.as_ref().and_then(|m| m.GetUInt64(keys[0].as_ref()?).ok()).unwrap_or(0),
                 time: if bin { time(3) } else { time(1) },
                 made: time(5),
                 opened: time(6),
                 hidden: marks.contains(SFGAO_HIDDEN),
-                id: id_of(&item),
+                id,
                 kind: text(2),
                 from: if bin { text(4) } else { String::new() },
                 path: found,
                 ..Entry::default()
             });
+            if told.elapsed() > Duration::from_millis(400) {
+                told = Instant::now();
+                if !part(all.clone()) {
+                    return Ok(None);
+                }
+            }
         }
     }
     if path.eq_ignore_ascii_case(NETWORK) {
         // Routers and televisions stand there several times.
         all.dedup_by(|a, b| a.path == b.path);
     }
-    Ok(all)
+    Ok(Some(all))
 }
 
 // --- Finding ---

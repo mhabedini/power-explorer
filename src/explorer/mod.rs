@@ -3,6 +3,7 @@
 
 pub mod clip;
 pub mod columns;
+pub mod device;
 pub mod drag;
 pub mod hand;
 pub mod list;
@@ -22,9 +23,9 @@ use std::sync::{Arc, Mutex, MutexGuard};
 use windows::Win32::System::Com::CoTaskMemFree;
 use windows::Win32::UI::Shell::Common::ITEMIDLIST;
 use windows::Win32::UI::Shell::{
-    ILFree, ILGetSize, IShellItem, IShellItemArray, SHCreateItemFromIDList, SHCreateItemFromParsingName, SHCreateShellItemArrayFromIDLists, SHGetIDListFromObject, SIGDN,
+    ILFree, ILGetSize, IShellItem, IShellItemArray, SHCreateItemFromIDList, SHCreateShellItemArrayFromIDLists, SHGetIDListFromObject, SIGDN,
 };
-use windows::core::{HSTRING, PWSTR, Result};
+use windows::core::{PWSTR, Result};
 
 pub(crate) fn lock<T>(of: &Mutex<T>) -> MutexGuard<'_, T> {
     of.lock().unwrap_or_else(|e| e.into_inner())
@@ -49,7 +50,7 @@ impl What {
         unsafe {
             match &self.id {
                 Some(id) => SHCreateItemFromIDList(id.as_ptr().cast()),
-                None => SHCreateItemFromParsingName(&HSTRING::from(self.path.as_str()), None),
+                None => device::item(&self.path),
             }
         }
     }

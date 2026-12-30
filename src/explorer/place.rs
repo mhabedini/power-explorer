@@ -1,6 +1,6 @@
 //! What a tab shows: Home, a folder, or a place of the shell such as the Recycle Bin.
 
-use super::{folder_of, last_name};
+use super::{device, folder_of, last_name};
 use crate::i18n::tr;
 use serde::{Deserialize, Serialize};
 use std::path::Path;
@@ -82,8 +82,13 @@ impl Place {
                 None => Self::pc(),
             }),
             Self::Shell(path, _) if [PC, BIN, NETWORK].contains(&path.as_str()) => Some(Self::Home),
-            // A folder of a phone.
-            Self::Shell(path, _) => Some(path.rsplit_once('\\').filter(|(a, _)| *a != PC && a.contains('\\')).map_or_else(Self::pc, |(above, _)| Self::Shell(above.into(), last_name(above).into()))),
+            // A computer, and what it shares.
+            Self::Shell(path, _) if path.starts_with(r"\\") || path.starts_with(NETWORK) => Some(Self::network()),
+            Self::Shell(path, _) if device::is_one(path) => Some(Self::pc()),
+            // A folder of a phone has a number there, and another name for people.
+            Self::Shell(path, _) => Some(path.rsplit_once('\\').filter(|(a, _)| *a != PC && a.contains('\\')).map_or_else(Self::pc, |(above, _)| {
+                Self::Shell(above.into(), device::called(above).unwrap_or_else(|| last_name(above).into()))
+            })),
         }
     }
 
@@ -201,6 +206,12 @@ mod tests {
         assert_eq!(Place::pc().above(), Some(Place::Home));
         assert_eq!(Place::Home.above(), None);
         assert_eq!(Place::Folder(r"\\pc\share".into()).above(), Some(Place::network()));
+        assert_eq!(Place::Shell(r"\\pc".into(), "pc".into()).above(), Some(Place::network()));
+        let phone = format!(r"{PC}\\\?\usb#a phone#{{1}}");
+        device::remember(&phone, "Phone", &Default::default());
+        device::remember(&format!(r"{phone}\SID-{{10001,,5}}"), "Storage", &Default::default());
+        let photos = Place::Shell(format!(r"{phone}\SID-{{10001,,5}}\{{0E}}"), "DCIM".into());
+        assert_eq!(photos.way().iter().map(Place::name).collect::<Vec<_>>(), ["This PC", "Phone", "Storage", "DCIM"]);
     }
 
     #[test]
