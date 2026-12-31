@@ -8,6 +8,7 @@ use std::sync::atomic::{AtomicBool, Ordering::Relaxed};
 use std::time::{Duration, Instant};
 
 const ADDRESS: &str = "mhaabedini@gmail.com";
+const CODE: &str = "https://github.com/mhabedini/power-explorer";
 const ISSUES: &str = "https://github.com/mhabedini/power-explorer/issues";
 
 /// Windows had no program for emails when it was asked for one.
@@ -78,6 +79,12 @@ impl Page {
         ui::setting(ui, Some(Icon::Cup), "Buy me a Claude", note, 180.0, |ui| {
             if ui::secondary(ui, "Write an email").clicked() {
                 write("A Claude for the developer", CLAUDE);
+            }
+        });
+        let note = "It is open source. If you like it, give it a star at the top of the page, so that others find it too.";
+        ui::setting(ui, Some(Icon::Logo), "Power Explorer on GitHub", note, 180.0, |ui| {
+            if ui::secondary(ui, "Give it a star").clicked() {
+                std::thread::spawn(|| win::with_shell(|| win::shell_open(CODE)));
             }
         });
         ui::setting(ui, Some(Icon::Guide), "Ask on GitHub", "Everybody can read the question and the answer there.", 180.0, |ui| {
