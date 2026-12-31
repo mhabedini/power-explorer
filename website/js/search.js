@@ -13,7 +13,7 @@ const things = [
   app(T('Music player'), 'music-player', 'music', T('Songs, albums and playlists'), T('songs audio albums mp3 flac موزیک آهنگ')),
   app(T('Island'), 'desktop-island', 'island', T('What goes on, always in sight'), T('timer battery bar جزیره')),
   app(T('Download manager'), 'download-manager', 'downloads', T('Links and torrents, also played while they come'), T('torrent magnet downloads دانلود')),
-  app(T('Archives'), 'archive-manager', 'archives', T('Opens and packs RAR, 7z, ZIP and more'), T('zip rar 7z unpack winrar فشرده')),
+  app(T('Archives'), 'archive-manager', 'archives', T('Opens RAR, 7z, ZIP and more, and packs files'), T('zip rar 7z unpack winrar فشرده')),
   app(T('Wallpapers'), 'daily-wallpapers', 'wallpaper', T('A new picture on your desktop every day'), T('background desktop picture nasa bing پس‌زمینه')),
   app(T('Free up space'), 'free-up-space', 'space', T('Big files, and files that are there twice'), T('big large space drive full clean حجیم')),
   app(T('PC check'), 'used-laptop-check', 'check', T('Is yours healthy? Is a used one worth its price?'), T('laptop computer hardware battery health test used buy sell لپتاپ')),

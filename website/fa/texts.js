@@ -128,7 +128,7 @@ const TEXTS = {
   "Only its text is shown." : "فقط متنش نشان داده می‌شود.",
   "Only their names are kept" : "فقط نامشان نگه داشته می‌شود",
   "Open" : "باز",
-  "Opens and packs RAR, 7z, ZIP and more" : "باز کردن و ساختن RAR، 7z، ZIP و بیشتر",
+  "Opens RAR, 7z, ZIP and more, and packs files" : "باز کردن RAR، 7z، ZIP و بیشتر، و فشرده کردن فایل‌ها",
   "PC check" : "بررسی رایانه",
   "Packing list" : "فهرست وسایل",
   "Page by page, and strips are rolled down." : "صفحه به صفحه، و نوارهای بلند پایین می‌روند.",

@@ -225,7 +225,7 @@ pub const TEXT: &[(&str, &str)] = &[
     ("It can change everything that you can. Start it only if you know where the archive is from.", "它能更改你有权更改的一切。只有知道压缩包的来源时才启动它。"),
     ("Start this program?", "要启动此程序吗？"),
     ("Power Archives", "Power Archives"),
-    ("Opens and packs RAR, 7z, ZIP and more", "打开和压缩 RAR、7z、ZIP 等格式"),
+    ("Opens RAR, 7z, ZIP and more", "打开 RAR、7z、ZIP 等格式"),
     ("Open an archive", "打开压缩包"),
     ("The work on your archives goes on", "压缩包仍在处理中"),
     ("An archive has a question", "有压缩包需要你回答"),

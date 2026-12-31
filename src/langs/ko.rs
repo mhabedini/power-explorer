@@ -225,7 +225,7 @@ pub const TEXT: &[(&str, &str)] = &[
     ("It can change everything that you can. Start it only if you know where the archive is from.", "사용자가 바꿀 수 있는 것은 이 프로그램도 모두 바꿀 수 있습니다. 압축 파일의 출처를 알 때만 실행하세요."),
     ("Start this program?", "이 프로그램을 실행할까요?"),
     ("Power Archives", "Power Archives"),
-    ("Opens and packs RAR, 7z, ZIP and more", "RAR, 7z, ZIP 등을 열고 압축합니다"),
+    ("Opens RAR, 7z, ZIP and more", "RAR, 7z, ZIP 등을 엽니다"),
     ("Open an archive", "압축 파일 열기"),
     ("The work on your archives goes on", "압축 파일 작업은 계속됩니다"),
     ("An archive has a question", "압축 파일에 대한 질문이 있습니다"),

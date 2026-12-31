@@ -225,7 +225,7 @@ pub const TEXT: &[(&str, &str)] = &[
     ("It can change everything that you can. Start it only if you know where the archive is from.", "Puede cambiar todo lo que tú puedes cambiar. Inícialo solo si sabes de dónde viene el archivo comprimido."),
     ("Start this program?", "¿Iniciar este programa?"),
     ("Power Archives", "Power Archives"),
-    ("Opens and packs RAR, 7z, ZIP and more", "Abre y comprime RAR, 7z, ZIP y más"),
+    ("Opens RAR, 7z, ZIP and more", "Abre RAR, 7z, ZIP y más"),
     ("Open an archive", "Abrir un archivo comprimido"),
     ("The work on your archives goes on", "El trabajo con tus archivos comprimidos continúa"),
     ("An archive has a question", "Un archivo comprimido tiene una pregunta"),

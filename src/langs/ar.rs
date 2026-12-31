@@ -225,7 +225,7 @@ pub const TEXT: &[(&str, &str)] = &[
     ("It can change everything that you can. Start it only if you know where the archive is from.", "يمكنه تغيير كل ما يمكنك تغييره. لا تشغّله إلا إذا كنت تعرف مصدر الأرشيف."),
     ("Start this program?", "هل تريد تشغيل هذا البرنامج؟"),
     ("Power Archives", "Power Archives"),
-    ("Opens and packs RAR, 7z, ZIP and more", "يفتح ملفات RAR و7z وZIP وغيرها ويضغطها"),
+    ("Opens RAR, 7z, ZIP and more", "يفتح ملفات RAR و7z وZIP وغيرها"),
     ("Open an archive", "فتح أرشيف"),
     ("The work on your archives goes on", "العمل على أرشيفاتك مستمر"),
     ("An archive has a question", "أرشيف ينتظر إجابتك"),

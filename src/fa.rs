@@ -232,7 +232,7 @@ pub const TEXT: &[(&str, &str)] = &[
     ("It can change everything that you can. Start it only if you know where the archive is from.", "می‌تواند هر چیزی را که شما می‌توانید تغییر دهد. فقط اگر می‌دانید آرشیو از کجا آمده اجرایش کنید."),
     ("Start this program?", "این برنامه اجرا شود؟"),
     ("Power Archives", "آرشیو Power"),
-    ("Opens and packs RAR, 7z, ZIP and more", "باز و فشرده کردن RAR، 7z، ZIP و بیشتر"),
+    ("Opens RAR, 7z, ZIP and more", "باز کردن RAR، 7z، ZIP و بیشتر"),
     ("Open an archive", "باز کردن آرشیو"),
     ("The work on your archives goes on", "کار روی آرشیوهای شما ادامه دارد"),
     ("An archive has a question", "یک آرشیو سؤالی دارد"),

@@ -123,7 +123,7 @@ const TEXTS = {
   "Only its text is shown." : "Nur ihr Text wird gezeigt.",
   "Only their names are kept" : "Nur ihre Namen werden behalten",
   "Open" : "Offen",
-  "Opens and packs RAR, 7z, ZIP and more" : "Öffnet und packt RAR, 7z, ZIP und mehr",
+  "Opens RAR, 7z, ZIP and more, and packs files" : "Öffnet RAR, 7z, ZIP und mehr und packt Dateien",
   "PC check" : "PC-Prüfung",
   "Packing list" : "Packliste",
   "Page by page, and strips are rolled down." : "Seite für Seite, und Streifen werden abgerollt.",

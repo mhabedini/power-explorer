@@ -158,7 +158,7 @@ impl App {
         let p = ui::c();
         let rows = crate::archives::queue::desk().rows();
         let running: Vec<_> = rows.iter().filter(|r| !r.state.is_over()).collect();
-        let note = running.first().map_or("Opens and packs RAR, 7z, ZIP and more", |r| r.what.name());
+        let note = running.first().map_or("Opens RAR, 7z, ZIP and more", |r| r.what.name());
         let app = Tile { nav: Nav::Archives, icon: Icon::AppArchives, name: "Archives", note: Words::ours(note), live: !running.is_empty() };
         if open_card(ui, rect, &app).clicked() {
             commands.push(Command::Go(app.nav));
