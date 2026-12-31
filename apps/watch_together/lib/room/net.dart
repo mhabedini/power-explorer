@@ -1,4 +1,4 @@
-/// The sockets of a room. One port serves for the search in the DHT and for the talk, see WATCH-TOGETHER-PLAN.md.
+/// The sockets of a room. One port serves for the search in the DHT and for the talk, see docs/design/watch-together.md.
 library;
 
 import 'dart:async';

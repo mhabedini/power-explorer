@@ -1,5 +1,5 @@
 //! The sockets of a room, and the thread that listens on them. One port serves for the search in the
-//! DHT and for the talk, see WATCH-TOGETHER-PLAN.md.
+//! DHT and for the talk, see docs/design/watch-together.md.
 
 use super::dht::{self, Dht};
 use super::room::Room;

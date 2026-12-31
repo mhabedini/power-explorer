@@ -1,12 +1,5 @@
 # What is new
 
-Each version has a part here. Power Explorer shows it to people before they update, so write it for them: what they can do now, not what
-changed in the code. Only the lists below **New**, **Better** and **Fixed** are shown. An entry begins with a few words in bold, which
-also stand on the card that tells of the new version.
-
-To give out a version: write its part here, set the same number in `Cargo.toml`, run `cargo check` so that `Cargo.lock` follows, commit,
-and push a tag like `v0.2.0`. GitHub builds the setup, puts this text beside it, and every installed Power Explorer finds it within a day.
-
 ## 0.1.0
 
 ### New

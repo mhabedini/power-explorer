@@ -5,3 +5,5 @@
 .kotlin/
 .idea/
 *.iml
+/logo-choices
+/video/*.mp4

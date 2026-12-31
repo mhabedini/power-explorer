@@ -1,13 +1,12 @@
 # Watch Together for Android, iPhone, iPad and Mac
 
 One Flutter app that joins the same rooms as the video player of Power Explorer. What goes between the devices is written down in
-[WATCH-TOGETHER-PLAN.md](../../WATCH-TOGETHER-PLAN.md).
+[docs/design/watch-together.md](../../docs/design/watch-together.md).
 
-**Since 31 December 2026 only for one network,** such as the Wi-Fi at home; `overInternet` in `lib/room/dht.dart` turns the internet on again. This change was written
-without Flutter at hand: it was **not yet built or tested**, and `dist/WatchTogether.apk` is still the version of 25 December.
+**Since 31 December 2026 only for one network,** such as the Wi-Fi at home; `overInternet` in `lib/room/dht.dart` turns the internet on again. This change was **not yet built or tested**.
 
 **State (25 December 2026):** the rooms, encryption, search, chat, torrents and pages are tested on Windows (`flutter test`), also together with
-the real Windows program. The Android app is built (`dist/WatchTogether.apk`) and was tried on a real phone with
+the real Windows program. The Android app was built and tried on a real phone with
 Android 9: films of all usual kinds, the pages and the speed of passing a film on. The call with voice and pictures was tried there with a made-up camera and voice, also with a Windows computer through the internet, but **not with a real camera and microphone**. **Two real devices in one Wi-Fi were not tried yet.** The Apple apps were **never built**, as that needs
 a Mac.
 
@@ -35,10 +34,10 @@ flutter test
 
 ## Android
 
-The Android SDK is in `C:\src\android-sdk`. In PowerShell:
+With the Android SDK, in PowerShell:
 
 ```
-$env:ANDROID_HOME = 'C:\src\android-sdk'
+$env:ANDROID_HOME = 'C:\path\to\android-sdk'
 flutter build apk --release
 ```
 

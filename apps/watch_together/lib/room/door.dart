@@ -1,7 +1,7 @@
 /// Rooms that others in the same home can find without the link, when the user wants that. Whoever finds one asks to
 /// come in, and somebody inside says yes or no. Only then does the key of the room go over, sealed for the one who
 /// asked. The same as `src/together/door.rs` of the Windows program, see "Rooms that can be found" in
-/// WATCH-TOGETHER-PLAN.md.
+/// docs/design/watch-together.md.
 library;
 
 import 'dart:async';

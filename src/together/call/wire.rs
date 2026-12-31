@@ -1,6 +1,6 @@
 //! Voices and pictures of cameras as they go over the network: cut into pieces that fit into a packet, and put
 //! together again. What is lost is not sent anew, as it would come too late. The same is in `lib/room/wire.dart`
-//! of the phone app, and it is described in WATCH-TOGETHER-PLAN.md.
+//! of the phone app, and it is described in docs/design/watch-together.md.
 
 use std::collections::BTreeMap;
 

@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-<defs><linearGradient id="g0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0702F"/><stop offset="1" stop-color="#C4380A"/></linearGradient><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB885"/><stop offset="1" stop-color="#F27A38"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFA66A"/><stop offset="1" stop-color="#E04E14"/></linearGradient></defs>
-<path d="M24 20 C20 5 1.5 6 1.5 24 C1.5 40 12 47 23 42Z M40 20 C44 5 62.5 6 62.5 24 C62.5 40 52 47 41 42Z" fill="url(#g0)"/><path d="M20 21 C15 12 7 15 7 24.5 C7 34 14 39 21 37Z M44 21 C49 12 57 15 57 24.5 C57 34 50 39 43 37Z" fill="#FFC49A"/>
-<path d="M21 42 C16 45 13.5 50 15 55 C20 54.5 25 51 27 45Z M43 42 C48 45 50.5 50 49 55 C44 54.5 39 51 37 45Z" fill="#FFF3DC"/>
-<path d="M32 6 C43 6 48.5 14 48.5 25 C48.5 35 44 42 32 42 C20 42 15.5 35 15.5 25 C15.5 14 21 6 32 6Z" fill="url(#g1)"/>
-<path d="M25 32 C25 27 28 25 32 25 C36 25 39 27 39 32 V49 C39 52 40.5 53 43 53 C48 53 48 61.5 42 61.5 H39 C30 61.5 25 57 25 49Z" fill="url(#g2)"/><path d="M28.5 35 H35.5 M28.5 41 H35.5 M28.5 47 H35" stroke="#B93A0A" stroke-width="2.4" stroke-linecap="round" fill="none" opacity=".75"/><circle cx="22" cy="25" r="3.2" fill="#4A1604"/><circle cx="42" cy="25" r="3.2" fill="#4A1604"/>
-</svg>

@@ -1,6 +1,6 @@
 //! A film goes from one device of a room to another in the same home network, so that only one of them needs a copy or
 //! the internet. Who has it listens on a port of its own; who wants it makes an address on its own computer that the
-//! player reads like any other. See "Films inside the home" in WATCH-TOGETHER-PLAN.md.
+//! player reads like any other. See "Films inside the home" in docs/design/watch-together.md.
 
 use super::keys::{Hello, Hellos, Pair, Seal, Secret, hex, random};
 use super::lock;

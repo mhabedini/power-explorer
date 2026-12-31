@@ -1,6 +1,6 @@
 //! A room: who is in it, how the film stands, and the chat. Packets go in and come out, and the time
 //! is given, so that all of it can be tried without a network. The rules are in
-//! WATCH-TOGETHER-PLAN.md, and the phone app keeps to the same ones.
+//! docs/design/watch-together.md, and the phone app keeps to the same ones.
 
 use super::door::{DOOR, Door};
 use super::give::is_home;

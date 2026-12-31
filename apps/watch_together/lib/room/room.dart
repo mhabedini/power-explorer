@@ -1,6 +1,6 @@
 /// A room: who is in it, how the film stands, and the chat. Packets go in and come out, and the time is given. It
 /// keeps to the same rules as `src/together/room.rs` of the Windows program. The reasons are in
-/// WATCH-TOGETHER-PLAN.md.
+/// docs/design/watch-together.md.
 library;
 
 import 'dart:convert';

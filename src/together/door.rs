@@ -1,6 +1,6 @@
 //! Rooms that others in the same home can find without the link, when the user wants that. Whoever
 //! finds one asks to come in, and somebody inside says yes or no. Only then does the key of the room
-//! go over, sealed for the one who asked. See "Rooms that can be found" in WATCH-TOGETHER-PLAN.md.
+//! go over, sealed for the one who asked. See "Rooms that can be found" in docs/design/watch-together.md.
 
 use super::give::is_home;
 use super::keys::{self, Pair, Seal, Secret};

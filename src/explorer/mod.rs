@@ -1,5 +1,5 @@
 //! The file explorer, without what is seen of it: reading folders, the work on files, and the menus
-//! of Windows. The windows are in `pages/explorer`. See `EXPLORER-PLAN.md`.
+//! of Windows. The windows are in `pages/explorer`. See `docs/design/explorer.md`.
 
 pub mod clip;
 pub mod columns;

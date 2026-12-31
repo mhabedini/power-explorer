@@ -1,4 +1,4 @@
-//! The room link, and what is made from the secret in it: see "Protocol" in WATCH-TOGETHER-PLAN.md.
+//! The room link, and what is made from the secret in it: see "Protocol" in docs/design/watch-together.md.
 
 use ring::aead::{Aad, CHACHA20_POLY1305, LessSafeKey, Nonce, UnboundKey};
 use ring::agreement::{self, EphemeralPrivateKey, UnparsedPublicKey, X25519};

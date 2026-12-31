@@ -1,5 +1,5 @@
 # Shows files in the preview pane of Windows' own File Explorer. It reads and draws nothing itself: the program beside it
-# does, and this hands over the file, the mouse and the keys, and paints what comes back. See VIEWER-PLAN.md.
+# does, and this hands over the file, the mouse and the keys, and paints what comes back. See docs/design/viewer.md.
 [package]
 name = "toolbox-preview"
 version = "0.1.0"

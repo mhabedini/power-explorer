@@ -1,4 +1,4 @@
-//! The Island: a small live pill at the top of the screen, or wherever it was pulled, see `ISLAND-PLAN.md`. It is a program of
+//! The Island: a small live pill at the top of the screen, or wherever it was pulled, see `docs/design/island.md`. It is a program of
 //! its own, so that it goes on when the window is closed, and so small that it may run all day.
 
 pub mod drop;

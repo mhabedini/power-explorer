@@ -1,5 +1,5 @@
 //! Where the pictures come from: places that let everyone have them, without an account. What each of them allows is in
-//! WALLPAPER-PLAN.md.
+//! docs/design/wallpapers.md.
 
 use crate::media::{tags, web};
 use eframe::egui::ColorImage;

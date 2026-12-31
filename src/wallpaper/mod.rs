@@ -1,4 +1,4 @@
-//! Wallpapers: free pictures from the internet for the desktop, by hand or every day by itself. See WALLPAPER-PLAN.md.
+//! Wallpapers: free pictures from the internet for the desktop, by hand or every day by itself. See docs/design/wallpapers.md.
 
 mod desktop;
 pub mod sources;

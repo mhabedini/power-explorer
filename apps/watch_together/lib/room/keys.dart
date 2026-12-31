@@ -1,4 +1,4 @@
-/// The room link, and what is made from the secret in it: see "Protocol" in WATCH-TOGETHER-PLAN.md, which the
+/// The room link, and what is made from the secret in it: see "Protocol" in docs/design/watch-together.md, which the
 /// Windows program keeps to as well.
 library;
 

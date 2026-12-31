@@ -1,5 +1,5 @@
 //! Big and repeated files on one drive. It only reads, and as little as it can: the cheap tests
-//! come first, so that most files are never opened. PLAN.md gives the reasons.
+//! come first, so that most files are never opened. docs/design/overview.md gives the reasons.
 
 mod read;
 mod walk;

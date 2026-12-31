@@ -1,6 +1,6 @@
 /// A film goes from one device of a room to another in the same home network, so that only one of them needs a copy or
 /// the internet. The same as `src/together/give.rs` of the Windows program, see "Films inside the home" in
-/// WATCH-TOGETHER-PLAN.md. All of it runs in isolates of its own, so that the pictures and the room are never held up.
+/// docs/design/watch-together.md. All of it runs in isolates of its own, so that the pictures and the room are never held up.
 library;
 
 import 'dart:async';

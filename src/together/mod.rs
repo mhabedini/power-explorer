@@ -1,5 +1,5 @@
 //! Watch Together: a room in which friends see the same film at the same time, each on their own
-//! computer. What goes between them, and why, is in WATCH-TOGETHER-PLAN.md.
+//! computer. What goes between them, and why, is in docs/design/watch-together.md.
 
 pub mod call;
 mod dht;
