@@ -1,0 +1,187 @@
+/* Phones. Only screens up to 760 px wide load this file, after all the others.
+   What is long on a wide screen becomes a strip here that a finger pushes to the side: the apps, the files, the windows. */
+
+:root { --bar: 60px; --edge: 0px; --side: 1.25rem; --gap: 3.75rem; }
+body { font-size: 1.03125rem; }
+h1, .show h1 { font-size: clamp(2.15rem, 10.4vw, 3.4rem); line-height: 1.03; }
+h2, .opens h2 { font-size: clamp(1.8rem, 8.2vw, 2.7rem); line-height: 1.08; }
+:lang(de) h1, :lang(de) .show h1 { font-size: clamp(1.95rem, 9.4vw, 3.2rem); }
+[dir="rtl"] h1, [dir="rtl"] .show h1 { font-size: clamp(1.9rem, 9vw, 3rem); }
+.lead { margin-block-start: 1rem; font-size: 1.09rem; }
+.button { min-height: 54px; border-radius: 14px; font-size: 1.08rem; }
+
+/* A strip: it goes to both edges of the screen, and what is cut off there shows that there is more. */
+.dock, .scenes, .files, .chips {
+  display: flex; flex-wrap: nowrap; overflow: auto hidden; margin-inline: calc(-1 * var(--side)); padding-inline: var(--side);
+  scroll-padding-inline: var(--side); scrollbar-width: none; overscroll-behavior-x: contain; -webkit-tap-highlight-color: transparent;
+}
+:is(.dock, .scenes, .files, .chips, .pan)::-webkit-scrollbar { display: none; }
+:is(.dock, .scenes, .files, .chips) > * { flex: none; }
+
+/* --- The bar: one or two tabs, the languages, and one button for the menu --- */
+
+.bar .bar-in, .app .bar-in { gap: 0; padding-inline: 0 .5rem; }
+.name, .app .name.here { height: 50px; padding-inline: 1.1rem .9rem; gap: .5rem; border-radius: 18px 18px 0 0; font-size: 1.06rem; }
+.name img { width: 28px; height: 28px; }
+.app .name.home { height: 44px; padding-inline: .8rem 1.5rem; margin-inline-end: -1rem; }
+.app .name.here { flex: none; padding-inline: .7rem; gap: .4rem; font-size: 1rem; }
+.app .name.here img { width: 24px; height: 24px; }
+.bar nav { margin-inline-start: auto; order: 2; }
+.bar .langs-open, .app .bar .langs-open { display: flex; order: 1; margin-inline-start: auto; justify-content: center; min-width: 44px; padding-inline: 0; }
+.bar .langs-open span { display: none; }
+.bar .langs-open ~ .button { display: none; }
+.bar .langs-open svg { width: 22px; }
+.bar nav { margin-inline-start: 0; }
+.bar .apps-open, .app .bar .apps-open { position: relative; justify-content: center; width: 44px; padding: 0; font-size: 0; }
+.apps-open svg { display: none; }
+.apps-open::before, .apps-open::after {
+  content: ""; position: absolute; inset: 50% auto auto 50%; width: 22px; height: 12px; translate: -50% -50%; border-block: 2.5px solid var(--ink); border-radius: 1px;
+  transition: rotate var(--quick), height var(--quick);
+}
+.apps-open::after { height: 0; border-block-end: 0; }
+.bar:has(#apps-menu:popover-open) .apps-open::before { height: 0; border-block-end: 0; rotate: 45deg; }
+.bar:has(#apps-menu:popover-open) .apps-open::after { rotate: -45deg; }
+.apps-menu { inset: calc(var(--bar) + 6px) 8px auto; padding: .9rem .5rem .6rem; }
+.apps-in { gap: .6rem .2rem; }
+.apps-menu p { font-size: .92rem; }
+.apps-menu li a { min-height: 46px; padding-block: .25rem; font-size: 1rem; }
+.apps-menu li img { width: 28px; height: 28px; }
+.langs-menu { inset-inline: auto 8px; width: max-content; }
+
+/* --- The top of the home page --- */
+
+.hero { padding-block-start: 1.9rem; }
+.hero::before, [dir="rtl"] .hero::before { inset-block-end: 12rem; border-radius: 0; }
+.hero-top { position: relative; padding-inline: 0; margin-inline: var(--side); width: auto; }
+.get { gap: .7rem; margin-block-start: 1.5rem; }
+.get p { font-size: .94rem; }
+.hero .get p { width: 100%; min-height: 84px; padding-inline-end: 92px; margin-block-start: .3rem; }
+.hero .rocket { position: absolute; inset-block-end: -4px; inset-inline-end: 0; order: 0; }
+.rocket svg { width: 78px; }
+
+.window { margin-block-start: 1.4rem; padding-inline: 0; animation: none; }
+.dock { margin: 0; padding: 0 12px; gap: 0; }
+.dock button, :lang(de) .dock button { width: 84px; padding: .7rem .25rem .7rem; border-radius: 16px 16px 0 0; font-size: .8rem; line-height: 1.15; }
+.dock img { width: 40px; height: 40px; }
+.dock button::before, .dock button::after { display: block; }
+.dock :focus-visible { border-radius: 16px; }
+.frame { padding: var(--side) var(--side) 0; border-radius: 0; box-shadow: none; }
+.cap { min-height: 0; padding: 1rem 0 0; }
+
+/* A window of the computer would be too small to read here. It is shown larger, and a finger pushes it to the side. */
+.pan {
+  display: block; min-width: 0; overflow: auto hidden; overscroll-behavior-x: contain; scrollbar-width: none; direction: ltr;
+  border-radius: 12px; box-shadow: 0 0 0 1px rgb(29 17 69 / .14), 0 18px 40px -24px rgb(29 17 69 / .45);
+}
+.pan > img, .frame .pan > .shot { width: auto; max-width: none; height: min(88vw, 430px); border-radius: 0; box-shadow: none; }
+.together .pan { box-shadow: 0 0 0 1px #45377a, 0 24px 50px -24px rgb(0 0 0 / .8); }
+
+/* --- The parts of the home page --- */
+
+.film-head p { font-size: 1.03125rem; }
+.cinema { gap: 1rem; margin-block-start: 1.4rem; }
+.scenes { grid-auto-rows: auto; gap: .4rem; }
+.scenes button { min-height: 44px; padding-inline: .5rem .85rem; gap: .5rem; border-radius: 12px; background: var(--mist); font-size: .97rem; white-space: nowrap; }
+.scenes img { width: 28px; height: 28px; }
+
+/* The files, and at once below them what they look like. */
+.opens { gap: 0; }
+.opens-text { display: contents; }
+.opens-shot { order: 0; margin-block-start: 1.1rem; }
+.opens .quiet { order: 1; }
+.files { gap: .4rem; }
+.files button { min-height: 44px; padding-inline: .7rem .9rem; gap: .55rem; background: var(--mist); white-space: nowrap; }
+
+.reach-two { gap: 2.6rem; }
+.scene, .scene.left, .scene.right { height: min(112vw, 620px); }
+.chips button { white-space: nowrap; }
+.reach article .reach-text { min-width: 0; }
+
+.together-in { gap: 1.8rem; }
+.together li { padding-block: .65rem; }
+.verdicts { gap: .4rem; font-size: .97rem; }
+.verdicts li { padding: .35rem .75rem; }
+.checks { margin-block-start: 1.8rem; }
+.checks > div { gap: .7rem; padding-block: 1.1rem; }
+.checks dd { gap: .7rem 1rem; }
+.checks img { width: 28px; height: 28px; }
+
+.folders { gap: 1.4rem; margin-block-start: 1.6rem; }
+.folder h3 { padding: .55rem 1.2rem .6rem; min-width: 0; font-size: 1.08rem; }
+.folder ul { padding: 4px; border-width: 4px; border-end-start-radius: 18px; border-end-end-radius: 18px; border-start-end-radius: 18px; }
+.folder a { gap: .9rem; padding: .6rem .7rem; font-size: .97rem; line-height: 1.3; }
+.folder b { font-size: 1.08rem; }
+.folder img { width: 40px; height: 40px; }
+
+.rust h2 { font-size: clamp(3rem, 16vw, 6rem); }
+.ferris { max-width: 17rem; justify-self: center; margin-block: .6rem; }
+.rust dl { gap: 1.3rem; margin-block-start: 1.6rem; }
+.rust dt, .private dt { font-size: 1.15rem; }
+.rust dd { margin-block-start: .2rem; }
+.private { gap: 1rem; }
+.private dl > div { padding-block: 1rem; }
+
+.install { margin-inline: 8px; border-radius: 24px; }
+.install-in { gap: 1.6rem; padding-block: 2.2rem; }
+.install h2 { margin-block: .8rem 1.2rem; }
+.install ol { padding-block: .2rem; border-radius: 18px; }
+.install ol li { padding-block: 1rem; padding-inline-start: 2.9rem; }
+.install ol li::before { inset-block-start: .9rem; font-size: 2rem; }
+
+/* --- The pages of the apps --- */
+
+.show { padding-block-start: 1.9rem; }
+.part { padding-block: var(--gap); }
+.part.low { padding-block-start: 0; }
+.show-top, .pair, .half { gap: 1.5rem; }
+.show .get { margin-block-start: 1.2rem; }
+.facts { margin-block-start: 1.6rem; }
+.pair-text p { margin-block-start: .8rem; }
+.kinds > div { padding-block: 1rem; }
+.kinds dd { font-size: 1.12rem; }
+.keys li { min-height: 54px; }
+
+/* All the others, small enough to be seen at once. */
+.others > .wrap { padding-block: 2rem 1.25rem; }
+.others .others-top { gap: 1.1rem; }
+.others .button { width: 100%; }
+.others .others-top > div { width: 100%; }
+.others h2 { max-width: none; }
+.others ul, :lang(de) .others ul { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; margin-block-start: 1.4rem; padding: 8px 4px; border-radius: 18px; }
+.others li a { gap: .35rem; padding: .55rem .1rem; font-size: .8rem; line-height: 1.2; }
+.others li img { width: 38px; height: 38px; }
+
+/* --- The footer --- */
+
+footer { margin-block-start: 1rem; padding-block-end: 2rem; }
+.foot-top { gap: 1.8rem; }
+.foot-about p { max-width: none; margin-block-end: 1.1rem; }
+.foot-about .button { width: 100%; }
+footer nav { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem 1rem; }
+footer nav p { margin-block-end: .1rem; }
+footer nav section:last-child { grid-column: 1 / -1; }
+footer nav section:last-child ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1rem; }
+footer li a { white-space: normal; line-height: 1.25; }
+footer .foot-langs { margin-block-start: 1rem; }
+.foot-note { margin-block-start: 1.2rem; font-size: .88rem; }
+
+/* --- Single pages --- */
+
+.check { padding-block-end: 1rem; }
+/* Free up space: the drive at the lower edge leaves room for the files above it. */
+.drive { inset-block-end: 8px; padding: .7rem .9rem .8rem; border-radius: 18px; }
+.full { height: 16px; border-radius: 6px; }
+.drive-foot { flex-wrap: nowrap; gap: .8rem; margin-block-start: .55rem; }
+.drive-foot b { font-size: 1.02rem; }
+.drive-foot span { display: block; font-size: .9rem; line-height: 1.3; }
+.drive .go { flex: none; width: auto; max-width: 52%; min-height: 44px; padding: .3rem .9rem; font-size: .95rem; line-height: 1.2; }
+.calm, .twice, .work { padding-block: 5rem; }
+.calm .side p, .twice .side p, .leaf p { font-size: 1.06rem; }
+/* Search: its strip stands in a part with a place of its own. */
+.tries .chips { flex: 0 0 calc(100% + 2 * var(--side)); margin-inline: calc(-1 * var(--side)); }
+.tries { min-width: 0; }
+/* The Island hangs over the top of its page, so the words begin below it. */
+.show:has(.sun) { padding-block: 4.4rem 10.5rem; }
+.sun { width: 92px; inset-block-end: 3.2rem; }
+.sky:not(.show, .night) { padding-block: 3rem; }
+.leaf { gap: 1.8rem; }

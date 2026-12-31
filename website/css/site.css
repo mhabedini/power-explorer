@@ -57,6 +57,9 @@ h2 { font-size: clamp(2.05rem, 1.35rem + 2.7vw, 3.5rem); line-height: 1.03; }
 h3 { font-size: 1.5rem; font-weight: 700; line-height: 1.2; letter-spacing: -.015em; }
 p { text-wrap: pretty; }
 
+/* On phones, a wide picture is put into one: css/phone.css. */
+.pan { display: contents; }
+
 .wrap { width: 100%; max-width: calc(var(--wide) + 2 * var(--side)); margin-inline: auto; padding-inline: var(--side); }
 .skip { position: fixed; inset-block-start: 8px; inset-inline-start: 8px; z-index: 100; padding: .6rem 1rem; background: var(--ink); color: #fff; border-radius: 10px; transform: translateY(-200%); }
 .skip:focus { transform: none; }

@@ -16,6 +16,22 @@ const file = name => `${SITE}img/${name}.webp`;
 const address = url => location.protocol === 'file:' ? url.replace(/\/(?=#|$)/, '/index.html') : url;
 if (location.protocol === 'file:') document.addEventListener('click', event => { const link = event.target.closest('a[href]'); if (link) link.href = address(link.href); }, true);
 
+// On a phone, the pictures of whole windows are larger than the screen, and a finger pushes them to the side.
+const phone = matchMedia('(max-width: 760px)');
+if (phone.matches) document.querySelectorAll('.frame .shot, .opens-shot .shot, .pair-shot, .together-shot').forEach(shot => {
+  if (shot.getAttribute('width') < 1300 || shot.closest('.bag')) return;
+  const pan = document.createElement('div');
+  pan.className = 'pan';
+  shot.replaceWith(pan);
+  pan.append(shot);
+});
+/** Pushes a strip so far that one of its parts is in the middle. */
+const middle = (strip, one) => {
+  if (strip.scrollWidth <= strip.clientWidth) return;
+  const a = strip.getBoundingClientRect(), b = one.getBoundingClientRect();
+  strip.scrollBy({ left: b.left + b.width / 2 - a.left - a.width / 2, behavior: 'smooth' });
+};
+
 /** The words under a picture, and a link to the app's own page if it has one. */
 function tell(words, { dataset }) {
   words.textContent = dataset.text;
@@ -48,6 +64,7 @@ function tabs(root) {
       one.tabIndex = on ? 0 : -1;
     }
     if (focus) button.focus();
+    middle(button.parentElement, button);
     panel.setAttribute('aria-labelledby', button.id);
     if (words) tell(words, button);
     shot.classList.add('swap');
@@ -62,6 +79,7 @@ function tabs(root) {
     if (two) shot.srcset = `${file(`${img}-960`)} 960w, ${file(img)} 1920w`;
     shot.src = file(img);
     shot.alt = alt;
+    if (shot.parentElement.className === 'pan') shot.parentElement.scrollLeft = 0;
     shot.classList.remove('swap');
   }
 
