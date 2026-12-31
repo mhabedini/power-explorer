@@ -1,5 +1,12 @@
 # What is new
 
+## 0.1.1
+
+### Better
+
+- **Clearer words about RAR.** Archives opens RAR files, and makes them only when you have WinRAR. The page "All apps" no
+  longer sounds as if it could always make them, in any language.
+
 ## 0.1.0
 
 ### New

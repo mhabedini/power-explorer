@@ -1,6 +1,6 @@
 [package]
 name = "windows-toolbox"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 # With the permission for 7-Zip that stands in README.md, under "Licence".
 license = "GPL-3.0-only"
