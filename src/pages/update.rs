@@ -67,17 +67,11 @@ impl Page {
             return;
         }
         let Some(next) = update::view().next else { return };
-        let far = if i18n::rtl() { Align2::LEFT_BOTTOM } else { Align2::RIGHT_BOTTOM };
-        let away = vec2(if i18n::rtl() { 20.0 } else { -20.0 }, -20.0);
-        egui::Area::new(egui::Id::unique("update card")).anchor(far, away).order(egui::Order::Foreground).show(ctx, |ui| {
-            let p = ui::c();
-            let frame = egui::Frame::new().fill(p.card).stroke(Stroke::new(1.0, fluent::edge(0.5))).corner_radius(fluent::ROUND).inner_margin(18);
-            let frame = frame.shadow(egui::Shadow { offset: [0, 6], blur: 22, spread: 0, color: egui::Color32::from_black_alpha(60) });
-            frame.show(ui, |ui| {
-                ui.set_width(340.0);
-                ui.with_layout(ui::column(), |ui| self.card(ui, &next));
-            });
-        });
+        corner(ctx, "update card", 340.0, |ui| self.card(ui, &next));
+    }
+
+    pub fn is_open(&self) -> bool {
+        self.open
     }
 
     fn card(&mut self, ui: &mut Ui, next: &Next) {
@@ -183,8 +177,23 @@ fn has_new(next: &Next) -> bool {
     next.of(Kind::New).next().is_some()
 }
 
+/// A card in the lower corner of the window, over everything else.
+pub fn corner(ctx: &egui::Context, name: &str, width: f32, add: impl FnOnce(&mut Ui)) {
+    let far = if i18n::rtl() { Align2::LEFT_BOTTOM } else { Align2::RIGHT_BOTTOM };
+    let away = vec2(if i18n::rtl() { 20.0 } else { -20.0 }, -20.0);
+    egui::Area::new(egui::Id::unique(name)).anchor(far, away).order(egui::Order::Foreground).show(ctx, |ui| {
+        let p = ui::c();
+        let frame = egui::Frame::new().fill(p.card).stroke(Stroke::new(1.0, fluent::edge(0.5))).corner_radius(fluent::ROUND).inner_margin(18);
+        let frame = frame.shadow(egui::Shadow { offset: [0, 6], blur: 22, spread: 0, color: egui::Color32::from_black_alpha(60) });
+        frame.show(ui, |ui| {
+            ui.set_width(width);
+            ui.with_layout(ui::column(), add);
+        });
+    });
+}
+
 /// The sign of the program with a heading and a line below it.
-fn head(ui: &mut Ui, side: f32, title: &str, size: f32, note: &str) {
+pub fn head(ui: &mut Ui, side: f32, title: &str, size: f32, note: &str) {
     let p = ui::c();
     let (rect, _) = ui.allocate_exact_size(vec2(ui.available_width(), side), Sense::hover());
     icons::paint(ui, Icon::Logo, Rect::from_center_size(ui::part(rect, 0.0, side).center(), Vec2::splat(side)));

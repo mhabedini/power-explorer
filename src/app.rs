@@ -61,6 +61,7 @@ pub struct App {
     /// Which of the made-up states of the search the picture tour shows.
     search_state: usize,
     update: pages::update::Page,
+    cards: pages::cards::Page,
     contact: pages::contact::Page,
     island: pages::island::Page,
     wallpaper: pages::wallpaper::Page,
@@ -164,6 +165,7 @@ impl App {
             search: pages::search::Page::default(),
             search_state: 0,
             update: Default::default(),
+            cards: Default::default(),
             contact: Default::default(),
             island: pages::island::Page::default(),
             wallpaper: Default::default(),
@@ -666,7 +668,15 @@ impl eframe::App for App {
             self.archives.windows(&ctx);
         }
         if !covering {
-            self.update.show(&ctx, self.nav == Nav::Video && self.video.playing());
+            let film = self.nav == Nav::Video && self.video.playing();
+            self.update.show(&ctx, film);
+            // Never in a tour, but for the one that shows it, nor in a second window.
+            if self.tour.as_ref().map_or(!tray::is_guest(), |t| t.cards)
+                && self.cards.show(&ctx, film || self.update.is_open() || crate::update::news().is_some())
+            {
+                // The settings look it up again.
+                self.file_settings = Default::default();
+            }
         }
         let play = self.downloads.lock().windows(&ctx);
         if let Some(link) = play {
@@ -965,6 +975,7 @@ impl App {
                     Nav::Downloads if stop.start => self.downloads.lock().tour_step(ctx),
                     Nav::Archives if stop.start => self.archives.tour_step(ctx),
                     Nav::Viewer if stop.start => self.viewer.tour_step(ctx),
+                    Nav::Settings if stop.start && tour.cards => self.cards.tour_step(),
                     Nav::Settings if stop.start => self.update.tour_step(),
                     Nav::Search if stop.start => self.search_state += 1,
                     Nav::Island if stop.start => self.island_state += 1,

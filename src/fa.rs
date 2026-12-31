@@ -1975,6 +1975,15 @@ pub const TEXT: &[(&str, &str)] = &[
     ("Power Explorer on GitHub", "Power Explorer در GitHub"),
     ("It is open source. If you like it, give it a star at the top of the page, so that others find it too.", "متن‌باز است. اگر آن را دوست دارید، بالای صفحه به آن ستاره بدهید تا دیگران هم پیدایش کنند."),
     ("Give it a star", "ستاره دادن"),
+    ("Make Power Explorer yours", "Power Explorer را مال خود کنید"),
+    ("You can change this at any time.", "هر وقت بخواهید می‌توانید عوضش کنید."),
+    ("Folders and drives open here, also with Windows+E.", "پوشه‌ها و درایوها اینجا باز می‌شوند، با Windows+E هم."),
+    ("Show the Island", "نمایش جزیره"),
+    ("Done", "تمام"),
+    ("Do you like Power Explorer?", "Power Explorer را دوست دارید؟"),
+    ("It is free and open source.", "رایگان و متن‌باز است."),
+    ("A star on GitHub helps others find it.", "ستارهٔ شما در GitHub کمک می‌کند دیگران هم پیدایش کنند."),
+    ("No, thanks", "نه، ممنون"),
     ("Ask on GitHub", "پرسیدن در GitHub"),
     ("Everybody can read the question and the answer there.", "آنجا همه می‌توانند پرسش و پاسخ را بخوانند."),
     ("The name and the logo belong to Anthropic, which has no part in this program", "نام و نشان آن از Anthropic است که نقشی در این برنامه ندارد"),
@@ -2576,7 +2585,7 @@ pub const NOT_SHOWN: &[&str] = &[
     "Photos of the lake.rar", "Holiday budget.xlsx", "Report final.docx", "گزارش سفر.docx", "The Garden of Words (2013) 1080p.mkv",
     "The files of the program could not be changed: Access is denied",
     // The name of a picture of a film, names in the program, and headings of the list of changes.
-    "{} ({}).png", "update card", "Power Explorer {}", "new features",
+    "{} ({}).png", "update card", "card", "Power Explorer {}", "new features",
     // Emails to the developer, who reads English, and a name.
     "A new app", "A Claude for the developer", "Claude", crate::pages::contact::OWN_APP.trim_ascii_end(), crate::pages::contact::CLAUDE.trim_ascii_end(),
     // The languages by their own names, and the order of day and month in each.

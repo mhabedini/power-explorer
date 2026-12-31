@@ -31,6 +31,8 @@ pub struct Tour {
     pub size: Option<[f32; 2]>,
     /// Only Watch Together, with made-up friends.
     pub rooms: bool,
+    /// The cards in the corner are shown.
+    pub cards: bool,
     /// The mouse, held at one place of the window for pictures of what it brings up: `TOOLBOX_POINT=x,y`.
     pub pointer: Option<egui::Pos2>,
     /// The list of downloads opens in a window beside the film.
@@ -147,6 +149,11 @@ impl Tour {
             stops = vec![look(Nav::Home)];
             stops.extend([Stop { start: true, ..look(Nav::Settings) }; 9]);
         }
+        // `cards`: the cards that come once, with help to set it up and for a star on GitHub.
+        if words.contains(&"cards") {
+            stops = vec![look(Nav::Home)];
+            stops.extend([Stop { start: true, ..look(Nav::Settings) }; 3]);
+        }
         // `explorer`: Home, then a folder of `TOOLBOX_FILES` in all its views, with its menus, then the settings.
         if words.contains(&"explorer") {
             stops = vec![look(Nav::Files)];
@@ -161,6 +168,7 @@ impl Tour {
             },
             size: numbers.try_into().ok(),
             rooms: words.contains(&"together"),
+            cards: words.contains(&"cards"),
             pointer: std::env::var("TOOLBOX_POINT").ok().and_then(|at| {
                 let (x, y) = at.split_once(',')?;
                 Some(egui::pos2(x.trim().parse().ok()?, y.trim().parse().ok()?))

@@ -17,6 +17,7 @@ pub mod search;
 mod sound;
 mod touch;
 pub mod contact;
+pub mod cards;
 pub mod update;
 pub mod viewer;
 pub mod wallpaper;

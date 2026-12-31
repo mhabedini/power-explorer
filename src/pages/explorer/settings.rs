@@ -22,7 +22,7 @@ pub struct Section {
 }
 
 /// Beside the window, which waits a moment for it. What went wrong comes back.
-fn done(change: impl FnOnce() -> Result<(), String> + Send + 'static) -> Option<String> {
+pub fn done(change: impl FnOnce() -> Result<(), String> + Send + 'static) -> Option<String> {
     let (tell, news) = std::sync::mpsc::channel();
     std::thread::spawn(move || tell.send(change()));
     news.recv_timeout(std::time::Duration::from_secs(5)).ok()?.err()
