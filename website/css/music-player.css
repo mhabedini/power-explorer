@@ -101,3 +101,9 @@
   .app { transition: none; }
   .disc, .playing #queue i u { animation: none; }
 }
+
+/* Time runs to the right in every player, and so do its buttons. */
+[dir="rtl"] .controls { direction: ltr; }
+[dir="rtl"] .disc { translate: -24% 0; }
+[dir="rtl"] .playing .disc { translate: -38% 0; }
+[dir="rtl"] #left { direction: rtl; unicode-bidi: isolate; }

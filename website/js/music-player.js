@@ -12,7 +12,7 @@ const albums = [
 
 const deck = document.getElementById('deck'), queue = document.getElementById('queue');
 const [place, volume, much, song, left] = ['place', 'volume', 'much', 'song', 'left'].map(id => document.getElementById(id));
-const clock = seconds => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
+const clock = seconds => N(`${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`);
 let album = 0, number = 0, at = 0, playing = false, shuffle = false, repeat = false, last = 0, timer;
 
 // --- The sound ---
@@ -66,22 +66,22 @@ const fill = input => input.style.setProperty('--at', `${(input.value - input.mi
 function tell() {
   const long = albums[album].songs[number][1];
   place.value = at;
-  place.setAttribute('aria-valuetext', `${clock(at)} of ${clock(long)}`);
-  left.textContent = `${clock(at)} of ${clock(long)}`;
+  place.setAttribute('aria-valuetext', T('{} of {}', clock(at), clock(long)));
+  left.textContent = T('{} of {}', clock(at), clock(long));
   fill(place);
 }
 function draw() {
   const { name, artist, cover, songs } = albums[album];
   document.body.dataset.album = album;
   for (const picture of deck.querySelectorAll('.record img')) picture.src = `${SITE}img/cover-${cover}.webp`;
-  deck.querySelector('.cover').alt = `Cover of the album ${name}`;
+  deck.querySelector('.cover').alt = T('Cover of the album {}', name);
   document.getElementById('album').textContent = name;
   document.getElementById('artist').textContent = artist;
   deck.querySelectorAll('[data-album]').forEach((button, i) => button.setAttribute('aria-pressed', i === album));
   queue.replaceChildren(...songs.map(([title, long], i) => {
     const row = document.createElement('li'), button = document.createElement('button');
     button.type = 'button';
-    button.innerHTML = `${i === number ? '<i aria-hidden="true"><u></u><u></u><u></u></i>' : `<span>${i + 1}</span>`}<span>${title}</span><span>${clock(long)}</span>`;
+    button.innerHTML = `${i === number ? '<i aria-hidden="true"><u></u><u></u><u></u></i>' : `<span>${N(i + 1)}</span>`}<span>${title}</span><span>${clock(long)}</span>`;
     if (i === number) button.setAttribute('aria-current', 'true');
     button.onclick = () => { const same = i === number; choose(album, i, !same || !playing); queue.children[i].firstChild.focus({ preventScroll: true }); };
     row.append(button);
@@ -110,7 +110,7 @@ function run(on) {
     }, 250);
   } else audio?.suspend();
   deck.classList.toggle('playing', on);
-  deck.querySelector('.play').setAttribute('aria-label', on ? 'Pause' : 'Play');
+  deck.querySelector('.play').setAttribute('aria-label', on ? T('Pause') : T('Play'));
 }
 function choose(to, track, on = playing) {
   if (to !== album || track !== number) { [album, number, at, step] = [to, track, 0, 0]; }
@@ -140,7 +140,7 @@ deck.addEventListener('click', event => {
   else if (button.dataset.album) choose(+button.dataset.album, +button.dataset.album === album ? number : 0);
 });
 place.addEventListener('input', () => { at = +place.value; tell(); });
-volume.addEventListener('input', () => { much.textContent = `${volume.value}%`; fill(volume); loud(); });
+volume.addEventListener('input', () => { much.textContent = T('{}%', volume.value); fill(volume); loud(); });
 // The keys of the app, while one is at the player.
 deck.addEventListener('keydown', event => {
   if (event.target.type === 'range' || event.ctrlKey || event.altKey) return;

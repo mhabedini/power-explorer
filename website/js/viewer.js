@@ -117,31 +117,31 @@ new IntersectionObserver(([one]) => { seen = one.isIntersecting; before = perfor
 // --- Can it open my file? ---
 
 const kinds = [
-  ['a photo or picture', 'jpg jpeg jpe jfif png apng gif webp bmp dib tif tiff ico cur avif jxl jp2 j2k j2c jpc jpf jpx jxr wdp hdp psd tga dds exr hdr qoi pcx pnm pbm pgm ppm pam pfm sgi ras xbm xpm'],
-  ['a photo of a phone', 'heic heif hif', 'It needs the codecs of Windows for it.'],
-  ['a RAW photo of a camera', 'cr2 cr3 crw nef nrw arw srf sr2 dng raf orf rw2 rwl pef srw x3f erf mrw 3fr fff iiq mos mef dcr kdc gpr', 'Most of them hold a JPG that the camera made, and that one is shown when Windows lacks the codec.'],
-  ['a drawing', 'svg svgz'],
-  ['a PDF', 'pdf', 'With small pages, chapters and search. It opens where you stopped.'],
-  ['a drawing of Illustrator', 'ai', 'Unless it is very old.'],
-  ['a letter of Word or LibreOffice', 'docx docm dotx dotm odt ott rtf', 'For reading. A button opens the real program.'],
-  ['a table of Excel or LibreOffice', 'xlsx xlsm xltx xltm xlsb xls ods ots', 'With all its sheets. You can sort, search and copy.'],
-  ['slides', 'pptx pptm ppsx ppsm potx potm odp otp', 'As one long page with headings, pictures and notes.'],
-  ['an old Office file', 'doc dot ppt pps pot', 'Only its text is shown.'],
-  ['a book', 'epub kepub fb2 fbz mobi azw azw3 prc', 'Unless it is protected against copying.'],
-  ['a comic', 'cbz cbr cb7 cbt', 'Page by page, and strips are rolled down.'],
-  ['a web page', 'html htm xhtml xht shtml mhtml mht', 'No script in it runs.'],
-  ['a mail', 'eml msg', 'Nothing in it is fetched, so nobody learns that you read it.'],
-  ['a font', 'ttf otf ttc otc woff woff2', 'With all its signs. You can also install it.'],
-  ['a 3D model', 'stl obj glb gltf ply 3mf', 'You can turn it like the lighthouse above.'],
-  ['a database of SQLite', 'db db3 sqlite sqlite3 s3db', 'Its tables open for reading only.'],
-  ['a table', 'csv tsv tab', 'A click on the name of a column sorts it.'],
-  ['a text to read', 'txt text log md markdown mdown mkd mdx rst'],
-  ['a text or code', 'nfo diz asc ans ini cfg conf config cnf properties prefs env editorconfig gitignore gitattributes gitmodules dockerignore npmrc reg inf url desktop service sfv md5 sha1 sha256 sha512 adoc org tex bib json jsonc json5 jsonl ndjson geojson webmanifest map ipynb xml xsd xsl xslt xaml resx csproj vbproj vcxproj props targets sln slnx plist rss atom opml gpx kml yml yaml toml lock srt vtt ass ssa lrc sub m3u m3u8 pls cue css scss sass less js mjs cjs jsx tsx cts vue svelte astro rs py pyw pyi c h cc cpp cxx hh hpp hxx ino cs csx vb fs fsx java kt kts scala groovy gradle go swift dart m mm rb php pl pm lua r jl hs ml clj ex exs erl zig nim pas asm s sh bash zsh fish bat cmd ps1 psm1 psd1 vbs ahk sql graphql gql proto tf cmake mk diff patch'],
+  [T('a photo or picture'), 'jpg jpeg jpe jfif png apng gif webp bmp dib tif tiff ico cur avif jxl jp2 j2k j2c jpc jpf jpx jxr wdp hdp psd tga dds exr hdr qoi pcx pnm pbm pgm ppm pam pfm sgi ras xbm xpm'],
+  [T('a photo of a phone'), 'heic heif hif', T('It needs the codecs of Windows for it.')],
+  [T('a RAW photo of a camera'), 'cr2 cr3 crw nef nrw arw srf sr2 dng raf orf rw2 rwl pef srw x3f erf mrw 3fr fff iiq mos mef dcr kdc gpr', T('Most of them hold a JPG that the camera made, and that one is shown when Windows lacks the codec.')],
+  [T('a drawing'), 'svg svgz'],
+  [T('a PDF'), 'pdf', T('With small pages, chapters and search. It opens where you stopped.')],
+  [T('a drawing of Illustrator'), 'ai', T('Unless it is very old.')],
+  [T('a letter of Word or LibreOffice'), 'docx docm dotx dotm odt ott rtf', T('For reading. A button opens the real program.')],
+  [T('a table of Excel or LibreOffice'), 'xlsx xlsm xltx xltm xlsb xls ods ots', T('With all its sheets. You can sort, search and copy.')],
+  [T('slides'), 'pptx pptm ppsx ppsm potx potm odp otp', T('As one long page with headings, pictures and notes.')],
+  [T('an old Office file'), 'doc dot ppt pps pot', T('Only its text is shown.')],
+  [T('a book'), 'epub kepub fb2 fbz mobi azw azw3 prc', T('Unless it is protected against copying.')],
+  [T('a comic'), 'cbz cbr cb7 cbt', T('Page by page, and strips are rolled down.')],
+  [T('a web page'), 'html htm xhtml xht shtml mhtml mht', T('No script in it runs.')],
+  [T('a mail'), 'eml msg', T('Nothing in it is fetched, so nobody learns that you read it.')],
+  [T('a font'), 'ttf otf ttc otc woff woff2', T('With all its signs. You can also install it.')],
+  [T('a 3D model'), 'stl obj glb gltf ply 3mf', T('You can turn it like the lighthouse above.')],
+  [T('a database of SQLite'), 'db db3 sqlite sqlite3 s3db', T('Its tables open for reading only.')],
+  [T('a table'), 'csv tsv tab', T('A click on the name of a column sorts it.')],
+  [T('a text to read'), 'txt text log md markdown mdown mkd mdx rst'],
+  [T('a text or code'), 'nfo diz asc ans ini cfg conf config cnf properties prefs env editorconfig gitignore gitattributes gitmodules dockerignore npmrc reg inf url desktop service sfv md5 sha1 sha256 sha512 adoc org tex bib json jsonc json5 jsonl ndjson geojson webmanifest map ipynb xml xsd xsl xslt xaml resx csproj vbproj vcxproj props targets sln slnx plist rss atom opml gpx kml yml yaml toml lock srt vtt ass ssa lrc sub m3u m3u8 pls cue css scss sass less js mjs cjs jsx tsx cts vue svelte astro rs py pyw pyi c h cc cpp cxx hh hpp hxx ino cs csx vb fs fsx java kt kts scala groovy gradle go swift dart m mm rb php pl pm lua r jl hs ml clj ex exs erl zig nim pas asm s sh bash zsh fish bat cmd ps1 psm1 psd1 vbs ahk sql graphql gql proto tf cmake mk diff patch'],
 ];
 const elsewhere = [
-  ['video-player', 'Video player', 'mp4 m4v mov mkv webm wmv avi 3gp 3g2 ts m2ts mts mpg mpeg mpe m1v m2v mpv vob evo vro tp trp m2t flv f4v ogv ogm asf rm rmvb divx xvid dv mxf nut mk3d wtv qt nsv amv bik smk roq ivf y4m mjpeg h264 h265 hevc obu insv lrv'],
-  ['music-player', 'Music player', 'mp3 m4a aac flac wav wma ogg opus alac aiff aif ac3 m4b m4r mka oga spx weba ape wv tta tak mpc mp2 mp1 mpa eac3 ec3 dts dtshd thd truehd mlp amr awb au snd ra caf w64 rf64 dsf dff aifc aa3 oma at3 shn voc gsm xwma mod xm s3m it'],
-  ['archive-manager', 'Archives', '7z zip zipx rar tar gz tgz bz2 tbz tbz2 xz txz zst tzst lz4 tlz4 br lzma tlz cab iso wim esd arj lzh lha cpio deb rpm dmg vhd vhdx jar apk xpi cbz cbr cb7 cbt z taz ar xar pkg squashfs swm'],
+  ['video-player', T('Video player'), 'mp4 m4v mov mkv webm wmv avi 3gp 3g2 ts m2ts mts mpg mpeg mpe m1v m2v mpv vob evo vro tp trp m2t flv f4v ogv ogm asf rm rmvb divx xvid dv mxf nut mk3d wtv qt nsv amv bik smk roq ivf y4m mjpeg h264 h265 hevc obu insv lrv'],
+  ['music-player', T('Music player'), 'mp3 m4a aac flac wav wma ogg opus alac aiff aif ac3 m4b m4r mka oga spx weba ape wv tta tak mpc mp2 mp1 mpa eac3 ec3 dts dtshd thd truehd mlp amr awb au snd ra caf w64 rf64 dsf dff aifc aa3 oma at3 shn voc gsm xwma mod xm s3m it'],
+  ['archive-manager', T('Archives'), '7z zip zipx rar tar gz tgz bz2 tbz tbz2 xz txz zst tzst lz4 tlz4 br lzma tlz cab iso wim esd arj lzh lha cpio deb rpm dmg vhd vhdx jar apk xpi cbz cbr cb7 cbt z taz ar xar pkg squashfs swm'],
 ];
 const form = document.getElementById('ask'), field = document.getElementById('ending'), out = document.getElementById('answer');
 const holds = end => ([, ends]) => ends.split(' ').includes(end);
@@ -153,11 +153,12 @@ function answer(name) {
   const say = (words, more, no) => out.append(Object.assign(document.createElement('b'), { textContent: words, className: no ? 'no' : '' }), more ?? '');
   const kind = kinds.find(holds(end));
   const other = elsewhere.find(([, , ends]) => ends.split(' ').includes(end));
-  if (kind) say(`Yes. .${end} is ${kind[0]}.`, kind[2]);
+  if (kind) say(T('Yes. .{} is {}.', end, kind[0]), kind[2]);
   else if (other) {
-    say(`Yes, .${end} opens in another tab.`, 'It belongs to the app ');
-    out.append(Object.assign(document.createElement('a'), { href: `${SITE}${other[0]}/`, textContent: other[1] }), ', which comes with it.');
-  } else say(`I do not know .${end} on this page.`, 'If it is a text, the Viewer shows it anyway.', true);
+    const [before, after] = T('It belongs to the app {}, which comes with it.', '\n').split('\n');
+    say(T('Yes, .{} opens in another tab.', end), before);
+    out.append(Object.assign(document.createElement('a'), { href: `${SITE}${HOME}${other[0]}/`, textContent: other[1] }), after);
+  } else say(T('I do not know .{} on this page.', end), T('If it is a text, the Viewer shows it anyway.'), true);
 }
 form.addEventListener('submit', event => { event.preventDefault(); answer(field.value || field.placeholder); });
 out.addEventListener('click', event => { if (event.target.type === 'button') { field.value = event.target.textContent; answer(field.value); } });

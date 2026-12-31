@@ -49,3 +49,6 @@
   .tries li > div { flex-basis: 100%; }
   .tries .go { flex: 1 1 0; white-space: nowrap; padding-inline: .5rem; }
 }
+
+/* A keyboard and a touchpad are not mirrored. */
+.board, .pad { direction: ltr; }

@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="de" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download-Manager mit Torrents für Windows | Power Explorer</title>
+<meta name="description" content="Ein Download-Manager für Windows, der Links, Magnet-Links und Torrents über mehrere Verbindungen lädt und nach Pause, Abbruch oder Neustart weitermacht.">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://mhabedini.github.io/power-explorer/de/download-manager/">
+<link rel="alternate" hreflang="en" href="https://mhabedini.github.io/power-explorer/download-manager/">
+<link rel="alternate" hreflang="de" href="https://mhabedini.github.io/power-explorer/de/download-manager/">
+<link rel="alternate" hreflang="fa" href="https://mhabedini.github.io/power-explorer/fa/download-manager/">
+<link rel="alternate" hreflang="x-default" href="https://mhabedini.github.io/power-explorer/download-manager/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Power Explorer">
+<meta property="og:title" content="Download-Manager mit Torrents für Windows | Power Explorer">
+<meta property="og:description" content="Ein Download-Manager für Windows, der Links, Magnet-Links und Torrents über mehrere Verbindungen lädt und nach Pause, Abbruch oder Neustart weitermacht.">
+<meta property="og:locale" content="de_DE">
+<meta property="og:url" content="https://mhabedini.github.io/power-explorer/de/download-manager/">
+<meta property="og:image" content="https://mhabedini.github.io/power-explorer/img/preview-download-manager.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../../icons/app-downloads.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..800&display=swap">
+<link rel="stylesheet" href="../../css/site.css">
+<link rel="stylesheet" href="../../css/app.css">
+<link rel="stylesheet" href="../../css/downloads.css">
+<script src="../texts.js" defer></script>
+<script src="../../js/site.js" defer></script>
+<script src="../../js/app.js" defer></script>
+<script src="../../js/downloads.js" defer></script>
+<script type="application/ld+json">
+{
+ "@context" : "https://schema.org",
+ "@graph" : [
+  {
+   "@id" : "https://mhabedini.github.io/power-explorer/de/download-manager/",
+   "@type" : "WebPage",
+   "about" : {
+    "@id" : "https://mhabedini.github.io/power-explorer/de/#app"
+   },
+   "description" : "Ein Download-Manager für Windows, der Links, Magnet-Links und Torrents über mehrere Verbindungen lädt und nach Pause, Abbruch oder Neustart weitermacht.",
+   "inLanguage" : "de",
+   "isPartOf" : {
+    "@id" : "https://mhabedini.github.io/power-explorer/de/#website"
+   },
+   "name" : "Download-Manager mit Torrents für Windows | Power Explorer",
+   "primaryImageOfPage" : {
+    "@type" : "ImageObject",
+    "url" : "https://mhabedini.github.io/power-explorer/img/preview-download-manager.jpg"
+   },
+   "url" : "https://mhabedini.github.io/power-explorer/de/download-manager/"
+  },
+  {
+   "@type" : "BreadcrumbList",
+   "itemListElement" : [
+    {
+     "@type" : "ListItem",
+     "item" : "https://mhabedini.github.io/power-explorer/de/",
+     "name" : "Power Explorer",
+     "position" : 1
+    },
+    {
+     "@type" : "ListItem",
+     "item" : "https://mhabedini.github.io/power-explorer/de/download-manager/",
+     "name" : "Download-Manager",
+     "position" : 2
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body class="app">
+<a class="skip" href="#main">Zum Inhalt springen</a>
+
+<header class="bar" id="top">
+  <div class="bar-in">
+    <a class="name home" href="../"><img src="../../icons/logo.svg" width="34" height="34" alt=""><span>Power Explorer</span></a>
+    <a class="name here" href="./" aria-current="page"><img src="../../icons/app-downloads.svg" width="30" height="30" alt="">Download-Manager</a>
+    <nav aria-label="Seiten">
+      <button class="apps-open" popovertarget="apps-menu">Apps<svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4.2 4 4 4-4"/></svg></button>
+      <a href="../privacy/">Datenschutz</a>
+      <a href="../install/">Installieren</a>
+      <a href="../contact/">Kontakt</a>
+      <a class="yours" href="../contact/#your-app">App bauen lassen</a>
+      <a class="treat-me" href="../contact/#buy-me-a-claude"><img src="../../icons/cup.svg" width="30" height="30" alt=""><span>Claude spendieren</span></a>
+    </nav>
+    <div class="apps-menu" id="apps-menu" popover><div class="apps-in">
+      <section><p>Finden</p><ul>
+        <li><a href="../file-explorer/"><img src="../../icons/app-files.svg" width="34" height="34" alt="">Dateien</a></li>
+        <li><a href="../file-search/"><img src="../../icons/app-search.svg" width="34" height="34" alt="">Suchen</a></li>
+        <li><a href="../file-viewer/"><img src="../../icons/app-viewer.svg" width="34" height="34" alt="">Betrachter</a></li>
+      </ul></section>
+      <section><p>Abspielen</p><ul>
+        <li><a href="../video-player/"><img src="../../icons/app-video.svg" width="34" height="34" alt="">Videoplayer</a></li>
+        <li><a href="../music-player/"><img src="../../icons/app-music.svg" width="34" height="34" alt="">Musikplayer</a></li>
+        <li><a href="../desktop-island/"><img src="../../icons/app-island.svg" width="34" height="34" alt="">Insel</a></li>
+      </ul></section>
+      <section><p>Holen</p><ul>
+        <li><a href="./" aria-current="page"><img src="../../icons/app-downloads.svg" width="34" height="34" alt="">Download-Manager</a></li>
+        <li><a href="../archive-manager/"><img src="../../icons/app-archives.svg" width="34" height="34" alt="">Archive</a></li>
+        <li><a href="../daily-wallpapers/"><img src="../../icons/app-wallpaper.svg" width="34" height="34" alt="">Hintergrundbilder</a></li>
+      </ul></section>
+      <section><p>Aufräumen</p><ul>
+        <li><a href="../free-up-space/"><img src="../../icons/app-space.svg" width="34" height="34" alt="">Platz schaffen</a></li>
+        <li><a href="../used-laptop-check/"><img src="../../icons/app-check.svg" width="34" height="34" alt="">PC-Prüfung</a></li>
+      </ul></section>
+      <a class="menu-yours" href="../contact/#your-app"><img src="../../icons/page-contact.svg" width="34" height="34" alt=""><span><b>Eine eigene App bauen lassen</b> Schreiben Sie, was sie können soll</span></a>
+      <a class="menu-yours menu-treat" href="../contact/#buy-me-a-claude"><img src="../../icons/cup.svg" width="34" height="34" alt=""><span><b>Einen Claude spendieren</b> Wenn Ihnen Power Explorer gefällt</span></a>
+    </div></div>
+    <!--languages--><button class="langs-open" popovertarget="langs-menu" aria-label="Sprachen"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.5 5 12.5 0 18M12 3c-5 5.5-5 12.5 0 18"/></svg><span aria-hidden="true">DE</span></button><div class="apps-menu langs-menu" id="langs-menu" popover><ul><li><a href="../../download-manager/" lang="en" hreflang="en">English</a></li><li><a href="../../de/download-manager/" lang="de" hreflang="de" aria-current="true">Deutsch</a></li><li><a href="../../fa/download-manager/" lang="fa" hreflang="fa">فارسی</a></li></ul></div><!--/languages-->
+    <a class="button small" href="https://github.com/mhabedini/power-explorer/releases/latest/download/PowerExplorerSetup.exe">Download</a>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="show">
+  <div class="wrap show-top">
+    <h1>Kommt in vielen Stücken und beginnt nie von vorn</h1>
+    <div>
+      <p class="lead">Ein Download-Manager für Links, Magnet-Links und Torrents. Nach einer Pause, einer verlorenen Verbindung oder einem Neustart geht ein Download dort weiter, wo er war.</p>
+      <div class="get">
+        <a class="button light" href="https://github.com/mhabedini/power-explorer/releases/latest/download/PowerExplorerSetup.exe">Für Windows herunterladen</a>
+        <p>Gehört zu Power Explorer, 95 MB zum Herunterladen<br>Windows 10 und 11</p>
+      </div>
+    </div>
+  </div>
+  <div class="wrap load" id="load">
+    <div class="load-top">
+      <p><b>Nordlichter in 4K.mp4</b><span id="tell">0 MB von 420 MB</span></p>
+      <p class="percent" id="percent">0%</p>
+    </div>
+    <canvas id="map" role="img" aria-label="Eine Karte der 480 Stücke der Datei. Die Stücke, die schon da sind, sind gelb."></canvas>
+    <div class="load-foot">
+      <ul class="legend"><li class="is-here">Schon da</li><li class="is-coming">Kommt gerade</li><li>Noch nicht da</li></ul>
+      <div class="load-do">
+        <button class="go light" id="pause">Pause</button>
+        <button class="go light" id="cut">Verbindung trennen</button>
+        <button class="go light" id="again" hidden>Noch einmal</button>
+      </div>
+    </div>
+    <p class="hint">Das ist nur gezeichnet, nichts wird heruntergeladen. Klicken Sie auf die Karte: Diese Stelle kommt als nächste, so wie wenn Sie in einem Film springen, der noch unterwegs ist.</p>
+  </div>
+</section>
+
+<section class="part wrap">
+  <div class="side">
+    <h2>Eine Liste für alles, was kommt</h2>
+    <p class="soft">Die Liste ist auch die Warteschlange: Ziehen ändert die Reihenfolge. Was die Player holen, steht ebenfalls darin, und darunter sehen Sie jede Verbindung bei der Arbeit.</p>
+  </div>
+  <div class="list-shot"><img class="shot pair-shot" loading="lazy" width="1920" height="1200" src="../../img/app-downloads-960.webp" srcset="../../img/app-downloads-960.webp 960w, ../../img/app-downloads.webp 1920w" sizes="(min-width: 1320px) 1240px, 94vw" alt="Die Liste der Downloads mit Größe, Fortschritt, Tempo und Restzeit, darunter die Karte der Stücke und acht Verbindungen"></div>
+  <dl class="facts four">
+    <div><dt>Schnell hinzugefügt</dt><dd>Legen Sie Links auf der Seite ab, oder fügen Sie viele auf einmal ein. Kopieren Sie irgendwo einen Link, fragt er nach.</dd></div>
+    <div><dt>Gruppen</dt><dd>Was zusammengehört, bleibt zusammen, auf Wunsch in einem eigenen Ordner. Eine Gruppe zeigt, wie weit alles zusammen ist.</dd></div>
+    <div><dt>Wirklich dieselbe Datei</dt><dd>Vergleichen Sie sie mit der Prüfsumme, die die Website angibt.</dd></div>
+    <div><dt>Geschlossen heißt nicht beendet</dt><dd>Schließen Sie das Fenster, und es geht weiter. Das Symbol neben der Uhr holt es zurück.</dd></div>
+  </dl>
+</section>
+
+<section class="allow">
+  <div class="wrap pair turned">
+    <img class="pair-shot" loading="lazy" width="1920" height="1200" src="../../img/downloads-speed-960.webp" srcset="../../img/downloads-speed-960.webp 960w, ../../img/downloads-speed.webp 1920w" sizes="(min-width: 1000px) 820px, 95vw" alt="Dieselbe Liste, darunter eine Kurve des Tempos">
+    <div class="pair-text">
+      <h2>So schnell, wie Sie erlauben</h2>
+      <p>Setzen Sie eine Grenze, und eine zweite für die Stunden, in denen Sie die Leitung selbst brauchen. Die Warteschlange kann eigene Zeiten haben, zum Beispiel nur nachts.</p>
+      <p>Jede Art von Datei hat ihren Ordner. Ein Proxy ist möglich, und Sie bestimmen, was geschieht, wenn alles fertig ist.</p>
+    </div>
+  </div>
+</section>
+
+<section class="part wrap half top">
+  <div>
+    <h2>Aus Ihrem Browser</h2>
+    <p class="soft tale">Eine Erweiterung für <b>Chrome, Edge, Brave und Firefox</b> übergibt, was Sie dort herunterladen, auch von Seiten, auf denen Sie angemeldet sind. Im Rechtsklickmenü steht dann <b>Mit Power Explorer herunterladen</b>.</p>
+    <p class="soft tale">In den Stores der Browser gibt es sie nicht. Sie fügen sie einmal von Hand hinzu, die Einstellungen zeigen die Schritte. Firefox vergisst sie, wenn es geschlossen wird.</p>
+    <p class="soft tale">Filme mit Kopierschutz, wie die von Netflix, lassen sich nicht herunterladen.</p>
+  </div>
+  <div>
+    <h2>Torrents</h2>
+    <dl class="rows">
+      <div><dt>Auswählen</dt><dd>Nehmen Sie nur die Dateien, die Sie möchten.</dd></div>
+      <div><dt>Sofort ansehen</dt><dd>Ein Film läuft schon, während er kommt, der Teil zuerst, den Sie gerade sehen.</dd></div>
+      <div><dt>Niemand da</dt><dd>Er wartet in der Liste und beginnt, sobald jemand die Datei hat.</dd></div>
+      <div><dt>Zurückgeben</dt><dd>Ist er fertig, wird er an andere gesendet, bis so viel gesendet wurde, wie er groß ist, oder 24 Stunden lang.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="install others">
+  <div class="wrap">
+    <div class="others-top">
+      <h2>Es bringt weitere Apps mit</h2>
+      <div class="install-get">
+        <a class="button" href="https://github.com/mhabedini/power-explorer/releases/latest/download/PowerExplorerSetup.exe">Für Windows herunterladen</a>
+        <p>PowerExplorerSetup.exe, 95 MB</p>
+      </div>
+    </div>
+    <ul>
+      <li><a href="../file-explorer/"><img src="../../icons/app-files.svg" width="48" height="48" alt="" loading="lazy">Dateien</a></li>
+      <li><a href="../file-search/"><img src="../../icons/app-search.svg" width="48" height="48" alt="" loading="lazy">Suchen</a></li>
+      <li><a href="../file-viewer/"><img src="../../icons/app-viewer.svg" width="48" height="48" alt="" loading="lazy">Betrachter</a></li>
+      <li><a href="../video-player/"><img src="../../icons/app-video.svg" width="48" height="48" alt="" loading="lazy">Videoplayer</a></li>
+      <li><a href="../music-player/"><img src="../../icons/app-music.svg" width="48" height="48" alt="" loading="lazy">Musikplayer</a></li>
+      <li><a href="../desktop-island/"><img src="../../icons/app-island.svg" width="48" height="48" alt="" loading="lazy">Insel</a></li>
+      <li><a href="../archive-manager/"><img src="../../icons/app-archives.svg" width="48" height="48" alt="" loading="lazy">Archive</a></li>
+      <li><a href="../daily-wallpapers/"><img src="../../icons/app-wallpaper.svg" width="48" height="48" alt="" loading="lazy">Hintergrundbilder</a></li>
+      <li><a href="../free-up-space/"><img src="../../icons/app-space.svg" width="48" height="48" alt="" loading="lazy">Platz schaffen</a></li>
+      <li><a href="../used-laptop-check/"><img src="../../icons/app-check.svg" width="48" height="48" alt="" loading="lazy">PC-Prüfung</a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-about">
+        <a class="foot-name" href="../"><img src="../../icons/logo.svg" width="40" height="40" alt="">Power Explorer</a>
+        <p>Ein Dateimanager für Windows, mit weiteren Apps in seinen Tabs. Quelloffen <a href="https://github.com/mhabedini/power-explorer">auf GitHub</a>, unter der <a href="https://github.com/mhabedini/power-explorer/blob/main/LICENSE">GPL 3</a>. Wenn er Ihnen gefällt, <a href="https://github.com/mhabedini/power-explorer">geben Sie ihm einen Stern</a>.</p>
+        <a class="button" href="https://github.com/mhabedini/power-explorer/releases/latest/download/PowerExplorerSetup.exe">Für Windows herunterladen</a>
+      </div>
+      <nav aria-label="Alle Seiten">
+      <section><p>Finden</p><ul><li><a href="../file-explorer/">Dateien</a></li><li><a href="../file-search/">Suchen</a></li><li><a href="../file-viewer/">Betrachter</a></li></ul></section>
+      <section><p>Abspielen</p><ul><li><a href="../video-player/">Videoplayer</a></li><li><a href="../music-player/">Musikplayer</a></li><li><a href="../desktop-island/">Insel</a></li></ul></section>
+      <section><p>Holen</p><ul><li><a href="./" aria-current="page">Download-Manager</a></li><li><a href="../archive-manager/">Archive</a></li><li><a href="../daily-wallpapers/">Hintergrundbilder</a></li></ul></section>
+      <section><p>Aufräumen</p><ul><li><a href="../free-up-space/">Platz schaffen</a></li><li><a href="../used-laptop-check/">PC-Prüfung</a></li></ul></section>
+      <section><p>Mehr</p><ul><li><a href="../">Startseite</a></li><li><a href="../privacy/">Datenschutz</a></li><li><a href="../install/">Installieren</a></li><li><a href="../contact/">Kontakt</a></li><li><a href="../contact/#your-app">App bauen lassen</a></li><li><a href="../contact/#buy-me-a-claude">Claude spendieren</a></li></ul></section>
+      </nav>
+    </div>
+    <!--languages--><nav class="foot-langs" aria-label="Sprachen"><ul><li><a href="../../download-manager/" lang="en" hreflang="en">English</a></li><li><a href="../../de/download-manager/" lang="de" hreflang="de" aria-current="true">Deutsch</a></li><li><a href="../../fa/download-manager/" lang="fa" hreflang="fa">فارسی</a></li></ul></nav><!--/languages-->
+    <p class="foot-note">Torrents kommen über librqbit (Apache 2.0). Die Dateien in den Bildern auf dieser Seite sind erfunden. Claude und sein Logo gehören Anthropic, das mit dieser Website nichts zu tun hat.</p>
+  </div>
+</footer>
+</body>
+</html>

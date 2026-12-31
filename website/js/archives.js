@@ -29,7 +29,7 @@ function draw() {
   pull.setAttribute('transform', `translate(${at} ${middle})`);
   bag.style.setProperty('--middle', `${middle}px`);
   bag.classList.toggle('open', part === 1);
-  zip.setAttribute('aria-valuetext', part === 1 ? 'Open' : part ? `${Math.round(part * 100)}% open` : 'Closed');
+  zip.setAttribute('aria-valuetext', part === 1 ? T('Open') : part ? T('{}% open', Math.round(part * 100)) : T('Closed'));
 }
 
 let hand = false;

@@ -78,3 +78,10 @@
   .timeline { padding-inline: .9rem; gap: .7rem; }
   .timeline li { flex: 1; min-width: 24px; }
 }
+
+/* From right to left */
+[dir="rtl"] .pause { left: 50%; right: auto; }
+[dir="rtl"] .pause::after, [dir="rtl"] .timeline li a span { translate: 50% 0; }
+[dir="rtl"] .pause::after { translate: 50% -50%; }
+[dir="rtl"] .timeline li:first-child a span, [dir="rtl"] .timeline li:last-child a span { translate: 0; }
+[dir="rtl"] .timeline i::before { transform-origin: 100% 50%; }

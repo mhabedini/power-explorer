@@ -81,3 +81,4 @@
   .ex-tools button { flex: 1; justify-content: center; }
   .ex-path { flex: 1 0 100%; order: -1; }
 }
+@media (min-width: 761px) { :lang(fa) .ex-list li { grid-template-columns: 24px minmax(0, 1fr) 6.4rem 6.2rem; } }

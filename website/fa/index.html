@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power Explorer: مدیریت فایل ویندوز با تب و برنامه‌های همراه</title>
+<meta name="description" content="مدیریت فایل تب‌دار برای ویندوز ۱۰ و ۱۱، نوشته‌شده با Rust، همراه با برنامه‌های دیگر: نمایشگر فایل، پخش ویدیو و موسیقی، دانلود، فایل‌های فشرده و جست‌وجو.">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://mhabedini.github.io/power-explorer/fa/">
+<link rel="alternate" hreflang="en" href="https://mhabedini.github.io/power-explorer/">
+<link rel="alternate" hreflang="de" href="https://mhabedini.github.io/power-explorer/de/">
+<link rel="alternate" hreflang="fa" href="https://mhabedini.github.io/power-explorer/fa/">
+<link rel="alternate" hreflang="x-default" href="https://mhabedini.github.io/power-explorer/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Power Explorer">
+<meta property="og:title" content="Power Explorer: مدیریت فایل ویندوز با تب و برنامه‌های همراه">
+<meta property="og:description" content="مدیریت فایل تب‌دار برای ویندوز ۱۰ و ۱۱، نوشته‌شده با Rust، همراه با برنامه‌های دیگر: نمایشگر فایل، پخش ویدیو و موسیقی، دانلود، فایل‌های فشرده و جست‌وجو.">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:url" content="https://mhabedini.github.io/power-explorer/fa/">
+<meta property="og:image" content="https://mhabedini.github.io/power-explorer/img/preview-home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../icons/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..800&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<script src="texts.js" defer></script>
+<script src="../js/site.js" defer></script>
+<script type="application/ld+json">
+{
+ "@context" : "https://schema.org",
+ "@graph" : [
+  {
+   "@id" : "https://mhabedini.github.io/power-explorer/fa/#website",
+   "@type" : "WebSite",
+   "inLanguage" : "fa",
+   "name" : "Power Explorer",
+   "url" : "https://mhabedini.github.io/power-explorer/fa/"
+  },
+  {
+   "@id" : "https://mhabedini.github.io/power-explorer/fa/#app",
+   "@type" : "SoftwareApplication",
+   "applicationCategory" : "UtilitiesApplication",
+   "author" : {
+    "@type" : "Person",
+    "name" : "Mohammad Hosein Abedini"
+   },
+   "description" : "مدیریت فایل تب‌دار برای ویندوز ۱۰ و ۱۱، نوشته‌شده با Rust، همراه با برنامه‌های دیگر: نمایشگر فایل، پخش ویدیو و موسیقی، دانلود، فایل‌های فشرده و جست‌وجو.",
+   "downloadUrl" : "https://github.com/mhabedini/power-explorer/releases/latest/download/PowerExplorerSetup.exe",
+   "featureList" : [
+    "فایل‌های فشرده",
+    "کاغذدیواری‌ها",
+    "جزیره",
+    "مدیریت دانلود",
+    "فایل‌ها",
+    "جست‌وجو",
+    "نمایشگر",
+    "آزاد کردن فضا",
+    "پخش‌کننده موسیقی",
+    "بررسی رایانه",
+    "پخش‌کننده ویدیو"
+   ],
+   "image" : "https://mhabedini.github.io/power-explorer/img/preview-home.jpg",
+   "license" : "https://www.gnu.org/licenses/gpl-3.0.html",
+   "name" : "Power Explorer",
+   "operatingSystem" : "Windows 10, Windows 11",
+   "url" : "https://mhabedini.github.io/power-explorer/fa/"
+  },
+  {
+   "@id" : "https://mhabedini.github.io/power-explorer/fa/#film",
+   "@type" : "VideoObject",
+   "contentUrl" : "https://mhabedini.github.io/power-explorer/film/power-explorer.mp4",
+   "description" : "همهٔ برنامه‌های Power Explorer برای ویندوز در حدود یک دقیقه، همراه با موسیقی.",
+   "duration" : "PT1M6S",
+   "name" : "Power Explorer: مدیریت فایل ویندوز با تب و برنامه‌های همراه",
+   "thumbnailUrl" : "https://mhabedini.github.io/power-explorer/img/film.webp",
+   "uploadDate" : "2026-12-30"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">رفتن به محتوا</a>
+
+<header class="bar" id="top">
+  <div class="bar-in">
+    <a class="name" href="./"><img src="../icons/logo.svg" width="34" height="34" alt="">Power Explorer</a>
+    <nav aria-label="صفحه‌ها">
+      <button class="apps-open" popovertarget="apps-menu">برنامه‌ها<svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4.2 4 4 4-4"/></svg></button>
+      <a href="privacy/">حریم خصوصی</a>
+      <a href="install/">نصب</a>
+      <a href="contact/">تماس</a>
+      <a class="yours" href="contact/#your-app">سفارش برنامه</a>
+      <a class="treat-me" href="contact/#buy-me-a-claude"><img src="../icons/cup.svg" width="30" height="30" alt=""><span>مهمانی یک Claude</span></a>
+    </nav>
+    <div class="apps-menu" id="apps-menu" popover><div class="apps-in">
+      <section><p>یافتن</p><ul>
+        <li><a href="file-explorer/"><img src="../icons/app-files.svg" width="34" height="34" alt="">فایل‌ها</a></li>
+        <li><a href="file-search/"><img src="../icons/app-search.svg" width="34" height="34" alt="">جست‌وجو</a></li>
+        <li><a href="file-viewer/"><img src="../icons/app-viewer.svg" width="34" height="34" alt="">نمایشگر</a></li>
+      </ul></section>
+      <section><p>پخش</p><ul>
+        <li><a href="video-player/"><img src="../icons/app-video.svg" width="34" height="34" alt="">پخش‌کننده ویدیو</a></li>
+        <li><a href="music-player/"><img src="../icons/app-music.svg" width="34" height="34" alt="">پخش‌کننده موسیقی</a></li>
+        <li><a href="desktop-island/"><img src="../icons/app-island.svg" width="34" height="34" alt="">جزیره</a></li>
+      </ul></section>
+      <section><p>دریافت</p><ul>
+        <li><a href="download-manager/"><img src="../icons/app-downloads.svg" width="34" height="34" alt="">مدیریت دانلود</a></li>
+        <li><a href="archive-manager/"><img src="../icons/app-archives.svg" width="34" height="34" alt="">فایل‌های فشرده</a></li>
+        <li><a href="daily-wallpapers/"><img src="../icons/app-wallpaper.svg" width="34" height="34" alt="">کاغذدیواری‌ها</a></li>
+      </ul></section>
+      <section><p>مرتب‌سازی</p><ul>
+        <li><a href="free-up-space/"><img src="../icons/app-space.svg" width="34" height="34" alt="">آزاد کردن فضا</a></li>
+        <li><a href="used-laptop-check/"><img src="../icons/app-check.svg" width="34" height="34" alt="">بررسی رایانه</a></li>
+      </ul></section>
+      <a class="menu-yours" href="contact/#your-app"><img src="../icons/page-contact.svg" width="34" height="34" alt=""><span><b>برنامهٔ خودتان را سفارش دهید</b> بنویسید چه کاری باید بکند</span></a>
+      <a class="menu-yours menu-treat" href="contact/#buy-me-a-claude"><img src="../icons/cup.svg" width="34" height="34" alt=""><span><b>مرا به یک Claude مهمان کنید</b> اگر Power Explorer را دوست دارید</span></a>
+    </div></div>
+    <!--languages--><button class="langs-open" popovertarget="langs-menu" aria-label="زبان‌ها"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.5 5 12.5 0 18M12 3c-5 5.5-5 12.5 0 18"/></svg><span aria-hidden="true">FA</span></button><div class="apps-menu langs-menu" id="langs-menu" popover><ul><li><a href="../" lang="en" hreflang="en">English</a></li><li><a href="../de/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../fa/" lang="fa" hreflang="fa" aria-current="true">فارسی</a></li></ul></div><!--/languages-->
+    <a class="button small" href="https://github.com/mhabedini/power-explorer/releases/latest/download/PowerExplorerSetup.exe" data-launch>دانلود</a>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero">
+  <div class="wrap hero-top">
+    <div>
+      <h1>فایل‌های شما، و هرچه برای باز کردنشان لازم است</h1>
+      <p class="lead">Power Explorer یک مدیریت فایل با زبانه (تب) برای ویندوز است. برنامه‌های دیگر هم در همان زبانه‌ها، درست کنار پوشه‌هایتان باز می‌شوند: یک نمایشگر، دو پخش‌کننده، دانلود، فایل‌های فشرده، جست‌وجو و چند برنامهٔ دیگر.</p>
+      <div class="get">
+        <a class="button" href="https://github.com/mhabedini/power-explorer/releases/latest/download/PowerExplorerSetup.exe" data-launch>دانلود برای ویندوز</a>
+        <a class="button watch" href="#film"><svg viewBox="0 0 20 22" width="20" height="22" aria-hidden="true"><path d="M3 3.5 16.5 11 3 18.5Z"/></svg>تماشای فیلم</a>
+        <p>ویندوز ۱۰ و ۱۱، حجم دانلود ۹۵ مگابایت<br>به ۱۴ زبان، روشن و تیره<br>نوشته‌شده با <a href="#rust">Rust</a>، کد آن <a href="https://github.com/mhabedini/power-explorer">در GitHub</a> است</p>
+      </div>
+    </div>
+    <div class="rocket" aria-hidden="true">
+      <svg viewBox="4 6 56 64" width="300" height="343">
+        <defs>
+          <linearGradient id="r0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7C66FF"/><stop offset="1" stop-color="#3A1FC0"/></linearGradient>
+          <linearGradient id="r1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8A2E"/><stop offset="1" stop-color="#FF4B4B"/></linearGradient>
+          <linearGradient id="r2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0800F"/><stop offset="1" stop-color="#C95F06"/></linearGradient>
+          <linearGradient id="r3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF0B8"/><stop offset="1" stop-color="#FFD25E"/></linearGradient>
+        </defs>
+        <g class="flame"><path d="M14 43 H27 C28 51 24 54 20.5 61.5 C17 54 13 51 14 43Z" fill="url(#r1)"/><path d="M17 43 H24 C24.5 48 22.5 50 20.5 54 C18.5 50 16.5 48 17 43Z" fill="#FFF0A8"/></g>
+        <g class="flame late"><path d="M37 43 H50 C51 51 47 54 43.5 61.5 C40 54 36 51 37 43Z" fill="url(#r1)"/><path d="M40 43 H47 C47.5 48 45.5 50 43.5 54 C41.5 50 39.5 48 40 43Z" fill="#FFF0A8"/></g>
+        <rect x="13" y="38" width="15" height="7.5" rx="2.5" fill="url(#r0)"/><rect x="36" y="38" width="15" height="7.5" rx="2.5" fill="url(#r0)"/>
+        <path d="M9 13 a6 6 0 0 1 6 -6 H24 a5 5 0 0 1 3.6 1.5 L30.5 11.5 H49 a6 6 0 0 1 6 6 V34 H9Z" fill="url(#r2)"/>
+        <rect x="6.5" y="16.5" width="51" height="24.5" rx="6.5" fill="url(#r3)"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="wrap window" id="window" data-tabs>
+    <div class="dock" role="tablist" aria-label="برنامه‌ها">
+      <button role="tab" id="t-files" aria-selected="true" data-img="app-files" data-alt="پوشه‌ای در Power Explorer که مدل سه‌بعدی یک فانوس دریایی کنار فهرستش دیده می‌شود" data-text="پوشه‌ها در زبانه، پیش‌نمایش کنار فهرست، بازگرداندن، و همان منوی راست‌کلیک ویندوز. می‌تواند جای File Explorer را بگیرد." data-page="file-explorer/" data-more="بیشتر دربارهٔ فایل‌ها"><img src="../icons/app-files.svg" width="44" height="44" alt=""><span>فایل‌ها</span></button>
+      <button role="tab" id="t-search" data-img="app-search" data-alt="نوار جست‌وجو روی دسکتاپ، با فایل‌هایی که برای واژهٔ holiday پیدا شده‌اند" data-text="هر جا که هستید Alt+Space را بزنید و بخشی از یک نام را بنویسید. Enter فایل یا برنامه را باز می‌کند. حساب هم می‌کند و واحدها را هم تبدیل می‌کند." data-page="file-search/" data-more="بیشتر دربارهٔ جست‌وجو"><img src="../icons/app-search.svg" width="44" height="44" alt=""><span>جست‌وجو</span></button>
+      <button role="tab" id="t-viewer" data-img="app-viewer" data-alt="مدل سه‌بعدی یک فانوس دریایی در نمایشگر" data-text="عکس، PDF، فایل‌های آفیس، کتاب، کمیک، مدل سه‌بعدی، فونت، ایمیل و پایگاه داده. فقط نگاه می‌کند و چیزی را تغییر نمی‌دهد." data-page="file-viewer/" data-more="بیشتر دربارهٔ نمایشگر"><img src="../icons/app-viewer.svg" width="44" height="44" alt=""><span>نمایشگر</span></button>
+      <button role="tab" id="t-video" data-img="app-video" data-alt="فیلمی با زیرنویس در پخش‌کننده ویدیو که از همان جای توقف ادامه یافته است" data-text="تقریباً هر قالبی را با زیرنویس پخش می‌کند. از همان جایی که ماندید ادامه می‌دهد، حتی اگر فایل جابه‌جا شده یا نامش عوض شده باشد." data-page="video-player/" data-more="بیشتر دربارهٔ پخش‌کننده ویدیو"><img src="../icons/app-video.svg" width="44" height="44" alt=""><span>پخش‌کننده ویدیو</span></button>
+      <button role="tab" id="t-music" data-img="app-music" data-alt="آهنگی با کاور و صف پخش در پخش‌کننده موسیقی" data-text="آهنگ‌ها با کاورشان، یک صف و فهرست‌های پخش. وقتی در زبانه‌های دیگر کار می‌کنید، موسیقی ادامه دارد." data-page="music-player/" data-more="بیشتر دربارهٔ پخش‌کننده موسیقی"><img src="../icons/app-music.svg" width="44" height="44" alt=""><span>پخش‌کننده موسیقی</span></button>
+      <button role="tab" id="t-island" data-img="app-island" data-alt="جزیره در بالای صفحه، آهنگ در حال پخش را نشان می‌دهد" data-text="نواری کوچک بالای صفحه با آهنگ، دانلودها، زمان‌سنج و باتری. وقتی اتفاقی می‌افتد، بزرگ می‌شود." data-page="desktop-island/" data-more="بیشتر دربارهٔ جزیره"><img src="../icons/app-island.svg" width="44" height="44" alt=""><span>جزیره</span></button>
+      <button role="tab" id="t-downloads" data-img="app-downloads" data-alt="چند دانلود، یکی از آن‌ها با هشت اتصالش" data-text="لینک، لینک مگنت و تورنت. هر فایل از چند اتصال می‌آید و پس از مکث یا راه‌اندازی دوباره ادامه پیدا می‌کند." data-page="download-manager/" data-more="بیشتر دربارهٔ مدیریت دانلود"><img src="../icons/app-downloads.svg" width="44" height="44" alt=""><span>مدیریت دانلود</span></button>
+      <button role="tab" id="t-archives" data-img="app-archives" data-alt="یک فایل ZIP که مثل پوشه باز شده و عکسی از داخل آن در کنار دیده می‌شود" data-text="RAR، 7z، ZIP و بسیاری دیگر را مثل پوشه باز می‌کند. یک فایل را ببینید بی‌آنکه بقیه را استخراج کنید، و فایل‌های خودتان را فشرده کنید." data-page="archive-manager/" data-more="بیشتر دربارهٔ فایل‌های فشرده"><img src="../icons/app-archives.svg" width="44" height="44" alt=""><span>فایل‌های فشرده</span></button>
+      <button role="tab" id="t-wallpaper" data-img="app-wallpaper" data-alt="عکس‌های فضا از ناسا در برنامهٔ کاغذدیواری‌ها" data-text="عکس‌های رایگان از Bing، ویکی‌مدیا کامنز، ناسا و موزهٔ هنر کلیولند. اگر بخواهید، هر ساعت یا هر روز یک عکس تازه." data-page="daily-wallpapers/" data-more="بیشتر دربارهٔ کاغذدیواری‌ها"><img src="../icons/app-wallpaper.svg" width="44" height="44" alt=""><span>کاغذدیواری‌ها</span></button>
+      <button role="tab" id="t-space" data-img="app-space" data-alt="برنامهٔ آزاد کردن فضا نشان می‌دهد درایو چقدر پر است و دنبال چه بگردد" data-text="بزرگ‌ترین فایل‌های درایو و فایل‌های تکراری را پیدا می‌کند. همیشه یک نسخه از هر فایل می‌ماند و بقیه به سطل بازیافت می‌رود." data-page="free-up-space/" data-more="بیشتر دربارهٔ آزاد کردن فضا"><img src="../icons/app-space.svg" width="44" height="44" alt=""><span>آزاد کردن فضا</span></button>
+      <button role="tab" id="t-check" data-img="app-check" data-alt="بررسی رایانه می‌پرسد رایانه مال خودتان است یا می‌خواهید آن را بخرید یا بفروشید" data-text="رایانهٔ شما سالم است؟ تا هجده بررسی جواب را می‌دهند، برای رایانه‌ای که می‌خواهید بخرید یا بفروشید هم." data-page="used-laptop-check/" data-more="بیشتر دربارهٔ بررسی رایانه"><img src="../icons/app-check.svg" width="44" height="44" alt=""><span>بررسی رایانه</span></button>
+    </div>
+    <div class="frame" role="tabpanel" aria-labelledby="t-files" tabindex="0">
+      <img class="shot" width="1920" height="1200" src="../img/app-files-960.webp" srcset="../img/app-files-960.webp 960w, ../img/app-files.webp 1920w" sizes="(min-width: 1300px) 1220px, 95vw" alt="پوشه‌ای در Power Explorer که مدل سه‌بعدی یک فانوس دریایی کنار فهرستش دیده می‌شود" fetchpriority="high">
+      <p class="cap">پوشه‌ها در زبانه، پیش‌نمایش کنار فهرست، بازگرداندن، و همان منوی راست‌کلیک ویندوز. می‌تواند جای File Explorer را بگیرد. <a href="file-explorer/">بیشتر دربارهٔ فایل‌ها</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="film wrap">
+  <div class="film-head">
+    <h2>همهٔ برنامه‌ها در یک فیلم کوتاه</h2>
+    <p>حدود یک دقیقه است و موسیقی دارد. نام هر برنامه را بزنید تا به بخش آن بروید.</p>
+  </div>
+  <div class="cinema" id="film">
+  <div class="screen">
+    <canvas width="32" height="18" aria-hidden="true"></canvas>
+    <video src="../film/power-explorer.mp4" controls playsinline preload="none" width="1280" height="720" poster="../img/film.webp" aria-label="Power Explorer در حدود یک دقیقه، فیلمی همراه با موسیقی"></video>
+    <button class="play" type="button" hidden><svg viewBox="0 0 20 22" width="40" height="44" aria-hidden="true"><path d="M3 3.5 16.5 11 3 18.5Z"/></svg><span>پخش فیلم<small>۱:۰۶، با موسیقی</small></span></button>
+  </div>
+  <div class="scenes" role="group" aria-label="رفتن به یک برنامه در فیلم">
+    <button type="button" data-at="10"><img src="../icons/app-files.svg" width="32" height="32" alt=""><span>فایل‌ها</span></button>
+    <button type="button" data-at="16"><img src="../icons/app-video.svg" width="32" height="32" alt=""><span>پخش‌کننده ویدیو</span></button>
+    <button type="button" data-at="22"><img src="../icons/app-music.svg" width="32" height="32" alt=""><span>پخش‌کننده موسیقی</span></button>
+    <button type="button" data-at="26"><img src="../icons/app-island.svg" width="32" height="32" alt=""><span>جزیره</span></button>
+    <button type="button" data-at="30"><img src="../icons/app-search.svg" width="32" height="32" alt=""><span>جست‌وجو</span></button>
+    <button type="button" data-at="34"><img src="../icons/app-downloads.svg" width="32" height="32" alt=""><span>مدیریت دانلود</span></button>
+    <button type="button" data-at="38"><img src="../icons/app-archives.svg" width="32" height="32" alt=""><span>فایل‌های فشرده</span></button>
+    <button type="button" data-at="41"><img src="../icons/app-viewer.svg" width="32" height="32" alt=""><span>نمایشگر</span></button>
+    <button type="button" data-at="44"><img src="../icons/app-wallpaper.svg" width="32" height="32" alt=""><span>کاغذدیواری‌ها</span></button>
+    <button type="button" data-at="46"><img src="../icons/app-space.svg" width="32" height="32" alt=""><span>آزاد کردن فضا</span></button>
+    <button type="button" data-at="49" data-to="51"><img src="../icons/app-check.svg" width="32" height="32" alt=""><span>بررسی رایانه</span></button>
+  </div>
+  </div>
+</section>
+
+<section class="opens wrap" data-tabs data-base="view">
+  <div class="opens-text">
+    <h2>فایلی را باز می‌کند که برنامه‌اش را ندارید</h2>
+    <p>کسی برایتان مدل سه‌بعدی، عکس آیفون یا جدولی می‌فرستد و فقط می‌خواهید آن را ببینید. نمایشگر همه را بدون آفیس نشان می‌دهد. هیچ چیز فایل عوض نمی‌شود و هیچ چیز در آن اجرا نمی‌شود.</p>
+    <div class="files" role="tablist" aria-label="فایل‌هایی برای دیدن" aria-orientation="vertical">
+      <button role="tab" id="f-photo" aria-selected="true" style="--kind:#0f8f80" data-img="view-photo" data-alt="عکسی از شفق قطبی بر فراز خلیج در نمایشگر"><svg aria-hidden="true"><use href="#page"/></svg>Aurora over the bay.jpg</button>
+      <button role="tab" id="f-pdf" style="--kind:#d9341f" data-img="view-pdf" data-alt="یک PDF با صفحه‌های کوچک در کنار آن"><svg aria-hidden="true"><use href="#page"/></svg>Northern route.pdf</button>
+      <button role="tab" id="f-model" style="--kind:#5b3fe0" data-img="app-viewer" data-alt="مدل سه‌بعدی یک فانوس دریایی که می‌توان آن را چرخاند"><svg aria-hidden="true"><use href="#page"/></svg>Tower model.ply</button>
+      <button role="tab" id="f-sheet" style="--kind:#2c8a1f" data-img="view-sheet" data-alt="یک جدول اکسل با هزینه‌های سفر"><svg aria-hidden="true"><use href="#page"/></svg>Budget.xlsx</button>
+      <button role="tab" id="f-letter" style="--kind:#1a62ee" data-img="view-letter" data-alt="نامه‌ای در Word با سرتیترها، به شکل یک صفحهٔ بلند"><svg aria-hidden="true"><use href="#page"/></svg>Trip plan.docx</button>
+      <button role="tab" id="f-list" style="--kind:#6b6380" data-img="view-list" data-alt="یک فایل Markdown به شکل صفحه، با یک فهرست و یک جدول"><svg aria-hidden="true"><use href="#page"/></svg>Packing list.md</button>
+    </div>
+    <p class="quiet">کتاب، کمیک، ایمیل، فونت، پایگاه داده و کد به حدود ۲۰۰ زبان را هم نشان می‌دهد. در هر پوشه <kbd>Space</kbd> را بزنید تا فایل را بدون باز کردن ببینید.</p>
+  </div>
+  <div class="opens-shot" role="tabpanel" aria-labelledby="f-photo" tabindex="0">
+    <img class="shot" loading="lazy" width="1920" height="1200" src="../img/view-photo-960.webp" srcset="../img/view-photo-960.webp 960w, ../img/view-photo.webp 1920w" sizes="(min-width: 1000px) 820px, 95vw" alt="عکسی از شفق قطبی بر فراز خلیج در نمایشگر">
+  </div>
+</section>
+
+<section class="reach" aria-labelledby="reach-h">
+  <h2 class="wrap" id="reach-h">دم دست، هر پنجره‌ای که باز باشد</h2>
+  <div class="reach-two">
+    <article data-tabs>
+      <div class="reach-text">
+        <h3>جزیره</h3>
+        <p>نواری کوچک و زنده روی صفحهٔ شما، بالای صفحه یا هر جا که آن را بکشید. آهنگ هر برنامه‌ای، دانلودها، زمان‌سنج و باتری را نشان می‌دهد. فایل‌ها را روی آن بکشید تا وقتی لازمشان دارید دم دست بمانند.</p>
+        <div class="chips" role="tablist" aria-label="جزیره چه نشان می‌دهد">
+          <button role="tab" id="i-song" aria-selected="true" data-img="island-song" data-size="780x509" data-alt="جزیره با یک آهنگ، کاور و دکمه‌هایش">آهنگ</button>
+          <button role="tab" id="i-loads" data-img="island-downloads" data-size="780x629" data-alt="جزیره با سه دانلود و سرعتشان">دانلودها</button>
+          <button role="tab" id="i-timer" data-img="island-timer" data-size="780x368" data-alt="جزیره با دکمه‌هایی برای زمان‌سنج ۱ تا ۴۵ دقیقه‌ای">زمان‌سنج</button>
+          <button role="tab" id="i-battery" data-img="island-battery" data-size="414x152" data-alt="جزیره می‌گوید باتری در حال شارژ است و ۷۶ درصد دارد">باتری</button>
+        </div>
+      </div>
+      <div class="scene left" role="tabpanel" aria-labelledby="i-song" tabindex="0">
+        <img class="shot island" loading="lazy" width="780" height="509" src="../img/island-song.webp" alt="جزیره با یک آهنگ، کاور و دکمه‌هایش">
+      </div>
+    </article>
+    <article data-tabs>
+      <div class="reach-text">
+        <h3>جست‌وجو با <kbd>Alt</kbd><kbd>Space</kbd></h3>
+        <p>بخشی از نام را با هر ترتیبی از واژه‌ها بنویسید و Enter را بزنید. برنامه‌ها، فایل‌ها و پوشه‌های همهٔ درایوهای ثابت را پیدا می‌کند و آنچه زیاد باز می‌کنید معمولاً اول می‌آید. حساب، تبدیل واحد و خاموش کردن هم همان‌جا انجام می‌شود.</p>
+        <div class="chips" role="tablist" aria-label="در جست‌وجو چه بنویسید">
+          <button role="tab" id="s-file" aria-selected="true" data-img="search-file" data-size="1080x732" data-alt="نوار جست‌وجو با فایل‌هایی که برای واژهٔ holiday پیدا شده‌اند">holiday</button>
+          <button role="tab" id="s-sum" data-img="search-sum" data-size="1080x732" data-alt="نوار جست‌وجو با ۱۵۰ به‌عنوان جواب یک حساب">۱۲۵۰ * ۱۲%</button>
+          <button role="tab" id="s-shut" data-img="search-shut" data-size="1080x732" data-alt="نوار جست‌وجو پیش از خاموش کردن رایانه یک بار دیگر می‌پرسد">shut down</button>
+          <button role="tab" id="s-farsi" lang="fa" data-img="search-farsi" data-size="1080x732" data-alt="نوار جست‌وجو با فایل‌هایی که برای یک واژهٔ فارسی پیدا شده‌اند">گزارش</button>
+        </div>
+      </div>
+      <div class="scene right" role="tabpanel" aria-labelledby="s-file" tabindex="0">
+        <img class="shot search" loading="lazy" width="1080" height="732" src="../img/search-file.webp" alt="نوار جست‌وجو با فایل‌هایی که برای واژهٔ holiday پیدا شده‌اند">
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="together">
+  <div class="together-in wrap">
+    <div class="together-text">
+      <h2>یک فیلم را هم‌زمان با هم ببینید</h2>
+      <p>برای دوستانی که در یک شبکه‌اند، هر کدام با دستگاه خودش. در پخش‌کننده ویدیو یک اتاق باز کنید و لینکش را برایشان بفرستید. پخش، مکث و پرش برای همه انجام می‌شود. دوربین را روشن کنید تا چهره‌ها پایین فیلم دیده شوند.</p>
+      <ul>
+        <li>تا هشت نفر در یک اتاق</li>
+        <li>بدون سرور و بدون حساب کاربری: رمزنگاری‌شده در شبکهٔ خودتان می‌ماند</li>
+        <li>اگر دانلود کسی عقب باشد، فیلم منتظرش می‌ماند</li>
+        <li>میکروفون و دوربین خاموش‌اند تا وقتی خودتان روشنشان کنید</li>
+      </ul>
+    </div>
+    <img class="together-shot" loading="lazy" width="1920" height="1200" src="../img/together-960.webp" srcset="../img/together-960.webp 960w, ../img/together.webp 1920w" sizes="(min-width: 1000px) 900px, 95vw" alt="فیلمی در اتاقی با سه دوست: دو چهره روی فیلم و گفت‌وگو در کنار آن">
+  </div>
+</section>
+
+<section class="check wrap">
+  <div class="check-head">
+    <h2>پیش از پول دادن برای لپ‌تاپ کارکرده</h2>
+    <div>
+      <p>Power Explorer را روی لپ‌تاپی که می‌خواهید بخرید بگذارید و بررسی گام‌به‌گام را شروع کنید. از هجده بررسی، دوازده تا خودشان انجام می‌شوند. برای شش تای دیگر می‌گوید چه را نگاه کنید، فشار دهید یا وصل کنید.</p>
+      <p>در پایان یک نتیجه می‌گیرید و گزارشی برای نگه داشتن. رایانهٔ خودتان را هم بررسی می‌کند، یا رایانه‌ای را که می‌خواهید <a href="used-laptop-check/#yours">بفروشید</a>.</p>
+      <ul class="verdicts" aria-label="نتیجه‌ها">
+        <li class="good">مناسب خرید</li>
+        <li class="talk">چانه بزنید</li>
+        <li class="leave">از خیرش بگذرید</li>
+      </ul>
+    </div>
+  </div>
+  <dl class="checks">
+    <div><dt>در شروع</dt><dd><span><img src="../icons/check-specs.svg" alt="" width="32" height="32" loading="lazy">مشخصات</span><span><img src="../icons/check-battery.svg" alt="" width="32" height="32" loading="lazy">فرسودگی باتری</span><span><img src="../icons/check-storage.svg" alt="" width="32" height="32" loading="lazy">سلامت درایو</span><span><img src="../icons/check-ownership.svg" alt="" width="32" height="32" loading="lazy">قفل‌های مالکیت</span></dd></div>
+    <div><dt>با یک کلیک</dt><dd><span><img src="../icons/check-wireless.svg" alt="" width="32" height="32" loading="lazy">وای‌فای و بلوتوث</span><span><img src="../icons/check-speakers.svg" alt="" width="32" height="32" loading="lazy">بلندگوها</span><span><img src="../icons/check-microphone.svg" alt="" width="32" height="32" loading="lazy">میکروفون</span><span><img src="../icons/check-camera.svg" alt="" width="32" height="32" loading="lazy">دوربین</span></dd></div>
+    <div><dt>زیر فشار</dt><dd><span><img src="../icons/check-processor.svg" alt="" width="32" height="32" loading="lazy">پردازنده</span><span><img src="../icons/check-graphics.svg" alt="" width="32" height="32" loading="lazy">گرافیک</span><span><img src="../icons/check-memory.svg" alt="" width="32" height="32" loading="lazy">حافظه رم</span><span><img src="../icons/check-drivespeed.svg" alt="" width="32" height="32" loading="lazy">سرعت درایو</span></dd></div>
+    <div><dt>با کمک شما</dt><dd><span><img src="../icons/check-screen.svg" alt="" width="32" height="32" loading="lazy">صفحه‌نمایش</span><span><img src="../icons/check-keyboard.svg" alt="" width="32" height="32" loading="lazy">کیبورد</span><span><img src="../icons/check-touchpad.svg" alt="" width="32" height="32" loading="lazy">تاچ‌پد</span><span><img src="../icons/check-touchscreen.svg" alt="" width="32" height="32" loading="lazy">صفحه لمسی</span><span><img src="../icons/check-ports.svg" alt="" width="32" height="32" loading="lazy">پورت‌ها</span><span><img src="../icons/check-body.svg" alt="" width="32" height="32" loading="lazy">بدنه</span></dd></div>
+  </dl>
+</section>
+
+<section class="all" id="apps">
+  <div class="wrap">
+    <div class="all-head">
+      <h2>همهٔ برنامه‌ها</h2>
+      <p>هر برنامه جای خودش را نگه می‌دارد تا با دیگری کار کنید. جست‌وجو ادامه دارد، دانلود می‌رسد و موسیقی پخش می‌شود.</p>
+    </div>
+    <div class="folders">
+      <section class="folder"><h3>یافتن</h3><ul>
+        <li><a href="file-explorer/"><img src="../icons/app-files.svg" width="48" height="48" alt="" loading="lazy"><span><b>فایل‌ها</b> پوشه‌ها در زبانه، با پیش‌نمایش و بازگرداندن</span></a></li>
+        <li><a href="file-search/"><img src="../icons/app-search.svg" width="48" height="48" alt="" loading="lazy"><span><b>جست‌وجو</b> هر فایل یا برنامه‌ای با بخشی از نامش</span></a></li>
+        <li><a href="file-viewer/"><img src="../icons/app-viewer.svg" width="48" height="48" alt="" loading="lazy"><span><b>نمایشگر</b> عکس، سند، کتاب و مدل سه‌بعدی</span></a></li>
+      </ul></section>
+      <section class="folder"><h3>پخش</h3><ul>
+        <li><a href="video-player/"><img src="../icons/app-video.svg" width="48" height="48" alt="" loading="lazy"><span><b>پخش‌کننده ویدیو</b> فیلم، زیرنویس و اتاق با دوستان</span></a></li>
+        <li><a href="music-player/"><img src="../icons/app-music.svg" width="48" height="48" alt="" loading="lazy"><span><b>پخش‌کننده موسیقی</b> آهنگ، آلبوم و فهرست پخش</span></a></li>
+        <li><a href="desktop-island/"><img src="../icons/app-island.svg" width="48" height="48" alt="" loading="lazy"><span><b>جزیره</b> هرچه در جریان است، همیشه جلوی چشم</span></a></li>
+      </ul></section>
+      <section class="folder"><h3>دریافت</h3><ul>
+        <li><a href="download-manager/"><img src="../icons/app-downloads.svg" width="48" height="48" alt="" loading="lazy"><span><b>مدیریت دانلود</b> لینک و تورنت، با پخش در حین دانلود</span></a></li>
+        <li><a href="archive-manager/"><img src="../icons/app-archives.svg" width="48" height="48" alt="" loading="lazy"><span><b>فایل‌های فشرده</b> باز کردن و ساختن RAR، 7z، ZIP و بیشتر</span></a></li>
+        <li><a href="daily-wallpapers/"><img src="../icons/app-wallpaper.svg" width="48" height="48" alt="" loading="lazy"><span><b>کاغذدیواری‌ها</b> هر روز یک عکس تازه روی دسکتاپ</span></a></li>
+      </ul></section>
+      <section class="folder"><h3>مرتب‌سازی</h3><ul>
+        <li><a href="free-up-space/"><img src="../icons/app-space.svg" width="48" height="48" alt="" loading="lazy"><span><b>آزاد کردن فضا</b> فایل‌های بزرگ و فایل‌های تکراری</span></a></li>
+        <li><a href="used-laptop-check/"><img src="../icons/app-check.svg" width="48" height="48" alt="" loading="lazy"><span><b>بررسی رایانه</b> مال شما سالم است؟ کارکرده‌اش به قیمتش می‌ارزد؟</span></a></li>
+      </ul></section>
+    </div>
+  </div>
+</section>
+
+<section class="rust" id="rust" aria-labelledby="rust-h">
+  <div class="wrap">
+    <div class="rust-top">
+      <div>
+        <h2 id="rust-h">نوشته‌شده<br>با <b>Rust</b></h2>
+        <p class="rust-lead">همهٔ برنامه‌ها، نصب‌کننده و سرویس پس‌زمینه یک برنامهٔ واحدند، با بیش از ۱۰۰٬۰۰۰ خط Rust. FFmpeg و 7-Zip برای فیلم، آهنگ و فایل‌های فشرده کنار آن‌اند. کد آن با مجوز GPL 3 باز است: می‌توانید آن را بخوانید، تغییر دهید و به دیگران بدهید. <a href="https://github.com/mhabedini/power-explorer">خواندن کد در GitHub</a></p>
+      </div>
+      <svg class="ferris" viewBox="2 -16 106 98" role="img" aria-label="Ferris، خرچنگ Rust، از لوگوی Power Explorer بیرون می‌آید، روی لبه‌اش راه می‌رود، سُر می‌خورد و با یک چنگک از آن آویزان می‌ماند">
+        <defs><linearGradient id="r4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a1c"/><stop offset="1" stop-color="#f03c00"/></linearGradient></defs>
+        <g class="fly">
+        <g class="flame"><path d="M14 43 H27 C28 51 24 54 20.5 61.5 C17 54 13 51 14 43Z" fill="url(#r1)"/><path d="M17 43 H24 C24.5 48 22.5 50 20.5 54 C18.5 50 16.5 48 17 43Z" fill="#FFF0A8"/></g>
+        <g class="flame late"><path d="M37 43 H50 C51 51 47 54 43.5 61.5 C40 54 36 51 37 43Z" fill="url(#r1)"/><path d="M40 43 H47 C47.5 48 45.5 50 43.5 54 C41.5 50 39.5 48 40 43Z" fill="#FFF0A8"/></g>
+        <rect x="13" y="38" width="15" height="7.5" rx="2.5" fill="url(#r0)"/><rect x="36" y="38" width="15" height="7.5" rx="2.5" fill="url(#r0)"/>
+        <path d="M9 13 a6 6 0 0 1 6 -6 H24 a5 5 0 0 1 3.6 1.5 L30.5 11.5 H49 a6 6 0 0 1 6 6 V34 H9Z" fill="url(#r2)"/>
+        <g class="swing"><path class="shell grip" transform="translate(61.5 34) rotate(-78) scale(.4)" d="M1 3C15 -2 19 -18 8 -31C8 -23 4 -17 -2 -13L-3 3Z"/></g>
+        <rect x="6.5" y="16.5" width="51" height="24.5" rx="6.5" fill="url(#r3)"/>
+        <g class="walk"><g class="step"><g class="swing">
+          <path class="arm hold grip" d="M61.5 34Q69.5 37 67 50.5"/>
+          <g transform="translate(67 49.5)"><g class="body"><g transform="scale(.34) translate(35 9)">
+            <g transform="scale(-1 1)"><path class="kick dark" d="M26 8L45 13Q48 15 47 18L41 40L38 21L22 17Z"/></g><path class="kick dark late" d="M26 8L45 13Q48 15 47 18L41 40L38 21L22 17Z"/>
+            <g class="left" transform="scale(-1 1)"><g class="wave"><path d="M34 -4Q50 -4 53 -20" class="arm"/><g transform="translate(53.5 -20) rotate(14)"><path class="shell snap" d="M-1 3C-15 -1 -20 -20 -7 -35C-8 -24 -4 -17 2 -13L3 3Z"/><path class="shell snap other" d="M1 3C15 -2 19 -18 8 -31C8 -23 4 -17 -2 -13L-3 3Z"/></g></g></g>
+            <g class="wave"><path d="M34 -4Q50 -4 53 -20" class="arm"/><g transform="translate(53.5 -20) rotate(14)"><path class="shell snap" d="M-1 3C-15 -1 -20 -20 -7 -35C-8 -24 -4 -17 2 -13L3 3Z"/><path class="shell snap other" d="M1 3C15 -2 19 -18 8 -31C8 -23 4 -17 -2 -13L-3 3Z"/></g></g>
+            <path d="M-41 4Q0 34 41 4Z" class="dark"/>
+            <g transform="scale(-1 1)"><path class="kick shell late" d="M30 0L57 5Q61 7 60 11L51 38L50 17L32 14Z"/></g><path class="kick shell" d="M30 0L57 5Q61 7 60 11L51 38L50 17L32 14Z"/>
+            <path class="shell tooth" d="M-43 4L-50 -0.3 L-42.1 -3.3L-47.8 -8.7 L-39.3 -10.2L-43.6 -16.5 L-34.8 -16.6L-37.4 -23.4 L-28.8 -22L-29.6 -29.1 L-21.5 -26.3L-20.5 -33.4 L-13.3 -29.3L-10.5 -36.1 L-4.5 -30.8L0 -36.9 L4.5 -30.8L10.5 -36.1 L13.3 -29.3L20.5 -33.4 L21.5 -26.3L29.6 -29.1 L28.8 -22L37.4 -23.4 L34.8 -16.6L43.6 -16.5 L39.3 -10.2L47.8 -8.7 L42.1 -3.3L50 -0.3 L43 4Q26 17 0 17Q-26 17 -43 4Z"/>
+            <g class="eyes"><ellipse cx="-10" cy="-3" rx="6.4" ry="8"/><ellipse cx="10" cy="-3" rx="6.4" ry="8"/><ellipse class="light" cx="-12.2" cy="-6.5" rx="2.5" ry="3.5"/><ellipse class="light" cx="7.8" cy="-6.5" rx="2.5" ry="3.5"/></g>
+            <path d="M-5.5 8.5H5.5C5 13.5 -5 13.5 -5.5 8.5Z" fill="#1d0a05"/>
+          </g></g></g>
+          <path class="shell grip" transform="translate(61.5 34) rotate(-78) scale(.4)" d="M-1 3C-15 -1 -20 -20 -7 -35C-8 -24 -4 -17 2 -13L3 3Z"/>
+        </g></g></g>
+        <rect class="lid" x="6.5" y="16.5" width="51" height="24.5" rx="6.5" fill="url(#r3)"/>
+        </g>
+      </svg>
+    </div>
+    <dl>
+      <div><dt>مرورگری در لباس مبدل نیست</dt><dd>خیلی از برنامه‌های امروز یک صفحهٔ وب با یک مرورگر کامل دورش هستند. این یکی پنجره‌اش را خودش می‌کشد، مستقیم روی کارت گرافیک.</dd></div>
+      <div><dt>چیز دیگری لازم نیست نصب کنید</dt><dd>نه .NET، نه جاوا، نه هیچ همراه دیگری. روی ویندوزی که همین یک دقیقه پیش نصب شده هم اجرا می‌شود.</dd></div>
+      <div><dt>مراقب حافظه</dt><dd>Rust جلوی بیشتر خطاهای حافظه را می‌گیرد که پشت بسیاری از حفره‌های امنیتی‌اند. این وقتی مهم است که فایلی از یک غریبه می‌رسد.</dd></div>
+      <div><dt>بیش از ۶۰۰ آزمون</dt><dd>همراه کد هستند و فایل‌های فشردهٔ خراب، نام‌های عجیب، قطع اتصال و خیلی چیزهای دیگر را امتحان می‌کنند.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="private wrap" id="private">
+  <h2>آنچه مال شماست، روی رایانهٔ شما می‌ماند</h2>
+  <dl>
+    <div><dt>بدون حساب کاربری</dt><dd>نه ثبت‌نامی لازم است و نه ورودی. <a href="privacy/">هر برنامه چه نگه می‌دارد و چه می‌فرستد</a></dd></div>
+    <div><dt>جست‌وجو فقط نام‌ها را می‌داند</dt><dd>هیچ‌وقت فایلی را باز نمی‌کند. فهرست نام‌ها روی همین رایانه می‌ماند و با خاموش کردن جست‌وجو پاک می‌شود.</dd></div>
+    <div><dt>کسی نمی‌فهمد ایمیلی را خوانده‌اید</dt><dd>نمایشگر خودش چیزی از اینترنت نمی‌گیرد. عکس‌های اینترنتی منتظر می‌مانند تا دکمه‌شان را بزنید.</dd></div>
+    <div><dt>فایل خراب آسیبی نمی‌زند</dt><dd>هر فایل در پردازه‌ای جدا با دسترسی کم خوانده می‌شود، پس فایل خراب نمی‌تواند فایل‌های شما را تغییر دهد یا برنامه را از کار بیندازد.</dd></div>
+    <div><dt>چیزی اشتباهی از دست نمی‌رود</dt><dd>بازگرداندن آخرین کاری را که با فایل‌ها کردید پس می‌گیرد، حتی پاک کردن را. از فایل‌های تکراری همیشه یک نسخه می‌ماند.</dd></div>
+  </dl>
+</section>
+
+<section class="install" id="install">
+  <div class="wrap install-in">
+    <div class="install-get">
+      <img src="../icons/logo.svg" width="112" height="112" alt="" loading="lazy">
+      <h2>یک بار نصب، برای همهٔ کاربران رایانه</h2>
+      <a class="button" href="https://github.com/mhabedini/power-explorer/releases/latest/download/PowerExplorerSetup.exe">دانلود برای ویندوز</a>
+      <p>PowerExplorerSetup.exe، ۹۵ مگابایت. <a href="install/">به‌روزرسانی، حذف، یا امتحان بدون نصب</a></p>
+    </div>
+    <ol>
+      <li><b>فایل دانلودشده را اجرا کنید</b> هنوز امضای دیجیتال ندارد، پس شاید ویندوز بگوید «Windows protected your PC». روی More info و بعد Run anyway بزنید.</li>
+      <li><b>دکمهٔ نصب را بزنید</b> ویندوز اجازهٔ مدیر رایانه را می‌خواهد.</li>
+      <li><b>Power Explorer را از منوی استارت باز کنید</b> جست‌وجو، جزیره و امکانات جانبی دیگر خاموش‌اند تا خودتان روشنشان کنید.</li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-about">
+        <a class="foot-name" href="./"><img src="../icons/logo.svg" width="40" height="40" alt="">Power Explorer</a>
+        <p>مدیریت فایل برای ویندوز، با برنامه‌های دیگر در زبانه‌هایش. متن‌باز <a href="https://github.com/mhabedini/power-explorer">در GitHub</a>، با مجوز <a href="https://github.com/mhabedini/power-explorer/blob/main/LICENSE">GPL 3</a>. اگر دوستش دارید، <a href="https://github.com/mhabedini/power-explorer">به آن ستاره بدهید</a>.</p>
+        <a class="button" href="https://github.com/mhabedini/power-explorer/releases/latest/download/PowerExplorerSetup.exe">دانلود برای ویندوز</a>
+      </div>
+      <nav aria-label="همهٔ صفحه‌ها">
+      <section><p>یافتن</p><ul><li><a href="file-explorer/">فایل‌ها</a></li><li><a href="file-search/">جست‌وجو</a></li><li><a href="file-viewer/">نمایشگر</a></li></ul></section>
+      <section><p>پخش</p><ul><li><a href="video-player/">پخش‌کننده ویدیو</a></li><li><a href="music-player/">پخش‌کننده موسیقی</a></li><li><a href="desktop-island/">جزیره</a></li></ul></section>
+      <section><p>دریافت</p><ul><li><a href="download-manager/">مدیریت دانلود</a></li><li><a href="archive-manager/">فایل‌های فشرده</a></li><li><a href="daily-wallpapers/">کاغذدیواری‌ها</a></li></ul></section>
+      <section><p>مرتب‌سازی</p><ul><li><a href="free-up-space/">آزاد کردن فضا</a></li><li><a href="used-laptop-check/">بررسی رایانه</a></li></ul></section>
+      <section><p>بیشتر</p><ul><li><a href="./" aria-current="page">خانه</a></li><li><a href="privacy/">حریم خصوصی</a></li><li><a href="install/">نصب</a></li><li><a href="contact/">تماس</a></li><li><a href="contact/#your-app">سفارش برنامه</a></li><li><a href="contact/#buy-me-a-claude">مهمانی یک Claude</a></li></ul></section>
+      </nav>
+    </div>
+    <!--languages--><nav class="foot-langs" aria-label="زبان‌ها"><ul><li><a href="../" lang="en" hreflang="en">English</a></li><li><a href="../de/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../fa/" lang="fa" hreflang="fa" aria-current="true">فارسی</a></li></ul></nav><!--/languages-->
+    <p class="foot-note">فیلم و موسیقی با FFmpeg (LGPL 3) پخش می‌شوند، فایل‌های فشرده با 7-Zip (LGPL 2.1، با محدودیت unRAR) باز می‌شوند و تورنت‌ها با librqbit (Apache 2.0) می‌آیند. عکس‌های فضا در پنجرهٔ کاغذدیواری‌ها از ناسا هستند. بقیهٔ عکس‌ها، فیلم‌ها و آهنگ‌های این صفحه برای همین صفحه ساخته شده‌اند. دو دوستِ داخل اتاق را رایانه کشیده است و وجود ندارند. Ferris، خرچنگ Rust، ایدهٔ Karen Rustad Tölva و برای همه آزاد است. Claude و لوگویش متعلق به Anthropic است که هیچ ارتباطی با این وب‌سایت ندارد.</p>
+  </div>
+</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="page" viewBox="0 0 20 24"><path d="M3 0h9l8 8v13a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3V3a3 3 0 0 1 3-3Z" fill="var(--kind)"/><path d="M12 0l8 8h-5a3 3 0 0 1-3-3Z" fill="#fff" fill-opacity=".55"/></symbol></svg>
+</body>
+</html>

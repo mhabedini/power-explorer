@@ -1,0 +1,2388 @@
+# Farsi. A line of English, and behind a tab its translation; "=" stays as it is. How it works: tools/website/make.pl.
+name: فارسی
+dir: rtl
+locale: fa_IR
+digits: ۰۱۲۳۴۵۶۷۸۹
+marks: ٫٬
+
+[everywhere]
+Skip to the content
+	رفتن به محتوا
+Power Explorer
+	=
+Pages
+	صفحه‌ها
+Apps
+	برنامه‌ها
+Privacy
+	حریم خصوصی
+Install
+	نصب
+Contact
+	تماس
+Have an app built
+	سفارش برنامه
+Buy me a Claude
+	مهمانی یک Claude
+Find
+	یافتن
+Files
+	فایل‌ها
+Search
+	جست‌وجو
+Viewer
+	نمایشگر
+Play
+	پخش
+Video player
+	پخش‌کننده ویدیو
+Music player
+	پخش‌کننده موسیقی
+Island
+	جزیره
+Get
+	دریافت
+Download manager
+	مدیریت دانلود
+Archives
+	فایل‌های فشرده
+Wallpapers
+	کاغذدیواری‌ها
+Tidy up
+	مرتب‌سازی
+Free up space
+	آزاد کردن فضا
+PC check
+	بررسی رایانه
+<b>Have your own app built</b> Write what it should do
+	<b>برنامهٔ خودتان را سفارش دهید</b> بنویسید چه کاری باید بکند
+<b>Buy me a Claude</b> If you like Power Explorer
+	<b>مرا به یک Claude مهمان کنید</b> اگر Power Explorer را دوست دارید
+Download
+	دانلود
+Download for Windows
+	دانلود برای ویندوز
+A folder in Power Explorer, with a 3D model of a lighthouse shown beside the list
+	پوشه‌ای در Power Explorer که مدل سه‌بعدی یک فانوس دریایی کنار فهرستش دیده می‌شود
+Files to look at
+	فایل‌هایی برای دیدن
+A picture of northern lights over a bay in the Viewer
+	عکسی از شفق قطبی بر فراز خلیج در نمایشگر
+A PDF with small pages at the side
+	یک PDF با صفحه‌های کوچک در کنار آن
+A 3D model of a lighthouse that can be turned
+	مدل سه‌بعدی یک فانوس دریایی که می‌توان آن را چرخاند
+An Excel table with the costs of a trip
+	یک جدول اکسل با هزینه‌های سفر
+Budget.xlsx
+	=
+A Word letter with headings, shown as one long page
+	نامه‌ای در Word با سرتیترها، به شکل یک صفحهٔ بلند
+Trip plan.docx
+	=
+A Markdown file shown as a page, with a list and a table
+	یک فایل Markdown به شکل صفحه، با یک فهرست و یک جدول
+Downloads
+	دانلودها
+What to type in the search
+	در جست‌وجو چه بنویسید
+The search bar with files found for the word holiday
+	نوار جست‌وجو با فایل‌هایی که برای واژهٔ holiday پیدا شده‌اند
+holiday
+	=
+The search bar with 150 as the answer of a sum
+	نوار جست‌وجو با ۱۵۰ به‌عنوان جواب یک حساب
+The search bar asking once more before the computer is shut down
+	نوار جست‌وجو پیش از خاموش کردن رایانه یک بار دیگر می‌پرسد
+shut down
+	خاموش کردن
+The search bar with files found for a Farsi word
+	نوار جست‌وجو با فایل‌هایی که برای یک واژهٔ فارسی پیدا شده‌اند
+گزارش
+	=
+Good to buy
+	مناسب خرید
+Under load
+	زیر فشار
+Screen
+	صفحه‌نمایش
+Keyboard
+	کیبورد
+Touchpad
+	تاچ‌پد
+All the apps
+	همهٔ برنامه‌ها
+Nothing else to install
+	چیز دیگری لازم نیست نصب کنید
+A bad file stays harmless
+	فایل خراب آسیبی نمی‌زند
+A file explorer for Windows, with more apps in its tabs. Open source <1>on GitHub</1>, under the <2>GPL 3</2>. If you like it, <3>give it a star</3>.
+	مدیریت فایل برای ویندوز، با برنامه‌های دیگر در زبانه‌هایش. متن‌باز <1>در GitHub</1>، با مجوز <2>GPL 3</2>. اگر دوستش دارید، <3>به آن ستاره بدهید</3>.
+All pages
+	همهٔ صفحه‌ها
+More
+	بیشتر
+Home
+	خانه
+Languages
+	زبان‌ها
+Comes with Power Explorer, a 95 MB download<br>Windows 10 and 11
+	همراه Power Explorer، حجم دانلود ۹۵ مگابایت<br>ویندوز ۱۰ و ۱۱
+By itself
+	خودبازشو
+It comes with more apps
+	همراه با برنامه‌های دیگر
+PowerExplorerSetup.exe, 95 MB
+	PowerExplorerSetup.exe، ۹۵ مگابایت
+North shore
+	ساحل شمالی
+Change by itself
+	تغییر خودکار
+Pause
+	مکث
+Stop
+	توقف
+Timer
+	زمان‌سنج
+Groups
+	گروه‌ها
+Ctrl
+	=
+T
+	=
+Space
+	=
+Enter
+	=
+Alt
+	=
+L
+	=
+F
+	=
+F5
+	=
+Things to do
+	کارها
+Full screen
+	تمام‌صفحه
+Nothing chosen yet
+	هنوز چیزی انتخاب نشده
+Move to the Recycle Bin
+	انتقال به سطل بازیافت
+Claude and its logo belong to Anthropic, which has no connection to this website.
+	Claude و لوگویش متعلق به Anthropic است که هیچ ارتباطی با این وب‌سایت ندارد.
+Links and torrents
+	لینک و تورنت
+Play or pause
+	پخش یا مکث
+5 seconds back or on, with <b>Ctrl</b> 30, with <b>Shift</b> a minute
+	۵ ثانیه عقب یا جلو، با <b>Ctrl</b> سی ثانیه، با <b>Shift</b> یک دقیقه
+Louder or quieter
+	بلندتر یا آرام‌تر
+V
+	=
+Keep the window above the others
+	نگه داشتن پنجره روی بقیه
+F1
+	=
+All the others
+	همهٔ کلیدهای دیگر
+Not finished yet
+	هنوز تمام نشده
+Pause the film
+	مکث فیلم
+
+[home]
+Power Explorer: a file explorer for Windows with apps in its tabs
+	Power Explorer: مدیریت فایل ویندوز با تب و برنامه‌های همراه
+A file explorer with tabs for Windows 10 and 11, written in Rust, with more apps inside: file viewer, video and music player, downloads, archives and search.
+	مدیریت فایل تب‌دار برای ویندوز ۱۰ و ۱۱، نوشته‌شده با Rust، همراه با برنامه‌های دیگر: نمایشگر فایل، پخش ویدیو و موسیقی، دانلود، فایل‌های فشرده و جست‌وجو.
+Your files, and everything they open with
+	فایل‌های شما، و هرچه برای باز کردنشان لازم است
+Power Explorer is a file explorer for Windows with tabs. More apps open in those tabs, right beside your folders: a viewer, two players, downloads, archives, search and others.
+	Power Explorer یک مدیریت فایل با زبانه (تب) برای ویندوز است. برنامه‌های دیگر هم در همان زبانه‌ها، درست کنار پوشه‌هایتان باز می‌شوند: یک نمایشگر، دو پخش‌کننده، دانلود، فایل‌های فشرده، جست‌وجو و چند برنامهٔ دیگر.
+Watch the film
+	تماشای فیلم
+Windows 10 and 11, a 95 MB download<br>In 14 languages, light and dark<br>Written in <1>Rust</1>, with the code <2>on GitHub</2>
+	ویندوز ۱۰ و ۱۱، حجم دانلود ۹۵ مگابایت<br>به ۱۴ زبان، روشن و تیره<br>نوشته‌شده با <1>Rust</1>، کد آن <2>در GitHub</2> است
+The apps
+	برنامه‌ها
+Folders in tabs, a preview beside the list, undo, and the right-click menu of Windows. It can take the place of File Explorer.
+	پوشه‌ها در زبانه، پیش‌نمایش کنار فهرست، بازگرداندن، و همان منوی راست‌کلیک ویندوز. می‌تواند جای File Explorer را بگیرد.
+More about Files
+	بیشتر دربارهٔ فایل‌ها
+The search bar over the desktop, with files found for the word holiday
+	نوار جست‌وجو روی دسکتاپ، با فایل‌هایی که برای واژهٔ holiday پیدا شده‌اند
+Press Alt+Space anywhere and type part of a name. Enter opens the file or app. It also does sums and changes units.
+	هر جا که هستید Alt+Space را بزنید و بخشی از یک نام را بنویسید. Enter فایل یا برنامه را باز می‌کند. حساب هم می‌کند و واحدها را هم تبدیل می‌کند.
+More about the Search
+	بیشتر دربارهٔ جست‌وجو
+A 3D model of a lighthouse in the Viewer
+	مدل سه‌بعدی یک فانوس دریایی در نمایشگر
+Photos, PDFs, Office files, books, comics, 3D models, fonts, mails and databases. It only looks, and changes nothing.
+	عکس، PDF، فایل‌های آفیس، کتاب، کمیک، مدل سه‌بعدی، فونت، ایمیل و پایگاه داده. فقط نگاه می‌کند و چیزی را تغییر نمی‌دهد.
+More about the Viewer
+	بیشتر دربارهٔ نمایشگر
+A film with subtitles in the Video player, taken up again where it was stopped
+	فیلمی با زیرنویس در پخش‌کننده ویدیو که از همان جای توقف ادامه یافته است
+Plays nearly every format, with subtitles. It goes on where you stopped, even after the file was moved or renamed.
+	تقریباً هر قالبی را با زیرنویس پخش می‌کند. از همان جایی که ماندید ادامه می‌دهد، حتی اگر فایل جابه‌جا شده یا نامش عوض شده باشد.
+More about the Video player
+	بیشتر دربارهٔ پخش‌کننده ویدیو
+A song with its cover and the queue in the Music player
+	آهنگی با کاور و صف پخش در پخش‌کننده موسیقی
+Songs with their covers, a queue and playlists. The music keeps playing while you use the other tabs.
+	آهنگ‌ها با کاورشان، یک صف و فهرست‌های پخش. وقتی در زبانه‌های دیگر کار می‌کنید، موسیقی ادامه دارد.
+More about the Music player
+	بیشتر دربارهٔ پخش‌کننده موسیقی
+The Island at the top of the screen, showing the song that plays
+	جزیره در بالای صفحه، آهنگ در حال پخش را نشان می‌دهد
+A small bar at the top of the screen with your song, downloads, a timer and the battery. It grows when something happens.
+	نواری کوچک بالای صفحه با آهنگ، دانلودها، زمان‌سنج و باتری. وقتی اتفاقی می‌افتد، بزرگ می‌شود.
+More about the Island
+	بیشتر دربارهٔ جزیره
+Several downloads, one of them with its eight connections
+	چند دانلود، یکی از آن‌ها با هشت اتصالش
+Links, magnet links and torrents. A file comes over several connections, and goes on after a pause or a restart.
+	لینک، لینک مگنت و تورنت. هر فایل از چند اتصال می‌آید و پس از مکث یا راه‌اندازی دوباره ادامه پیدا می‌کند.
+More about the Download manager
+	بیشتر دربارهٔ مدیریت دانلود
+A ZIP file open like a folder, with a picture inside it shown at the side
+	یک فایل ZIP که مثل پوشه باز شده و عکسی از داخل آن در کنار دیده می‌شود
+Opens RAR, 7z, ZIP and many more like a folder. Look at one file without unpacking the rest, and pack your own.
+	RAR، 7z، ZIP و بسیاری دیگر را مثل پوشه باز می‌کند. یک فایل را ببینید بی‌آنکه بقیه را استخراج کنید، و فایل‌های خودتان را فشرده کنید.
+More about Archives
+	بیشتر دربارهٔ فایل‌های فشرده
+Pictures of space from NASA in the Wallpapers app
+	عکس‌های فضا از ناسا در برنامهٔ کاغذدیواری‌ها
+Free pictures from Bing, Wikimedia Commons, NASA and the Cleveland Museum of Art. A new one every hour or every day, if you like.
+	عکس‌های رایگان از Bing، ویکی‌مدیا کامنز، ناسا و موزهٔ هنر کلیولند. اگر بخواهید، هر ساعت یا هر روز یک عکس تازه.
+More about Wallpapers
+	بیشتر دربارهٔ کاغذدیواری‌ها
+The Free up space app, with how full the drive is and what to look for
+	برنامهٔ آزاد کردن فضا نشان می‌دهد درایو چقدر پر است و دنبال چه بگردد
+Finds the biggest files on a drive, and files that are on it twice. One copy of each always stays, and the rest goes to the Recycle Bin.
+	بزرگ‌ترین فایل‌های درایو و فایل‌های تکراری را پیدا می‌کند. همیشه یک نسخه از هر فایل می‌ماند و بقیه به سطل بازیافت می‌رود.
+More about Free up space
+	بیشتر دربارهٔ آزاد کردن فضا
+The PC check, asking whether it is your computer, one to buy or one to sell
+	بررسی رایانه می‌پرسد رایانه مال خودتان است یا می‌خواهید آن را بخرید یا بفروشید
+Is your computer healthy? Up to eighteen checks tell, also for one you want to buy or sell.
+	رایانهٔ شما سالم است؟ تا هجده بررسی جواب را می‌دهند، برای رایانه‌ای که می‌خواهید بخرید یا بفروشید هم.
+More about the PC check
+	بیشتر دربارهٔ بررسی رایانه
+Folders in tabs, a preview beside the list, undo, and the right-click menu of Windows. It can take the place of File Explorer. <1>More about Files</1>
+	پوشه‌ها در زبانه، پیش‌نمایش کنار فهرست، بازگرداندن، و همان منوی راست‌کلیک ویندوز. می‌تواند جای File Explorer را بگیرد. <1>بیشتر دربارهٔ فایل‌ها</1>
+All the apps in one short film
+	همهٔ برنامه‌ها در یک فیلم کوتاه
+It takes about a minute and has music. Press the name of an app to jump to it.
+	حدود یک دقیقه است و موسیقی دارد. نام هر برنامه را بزنید تا به بخش آن بروید.
+Power Explorer in about a minute, a film with music
+	Power Explorer در حدود یک دقیقه، فیلمی همراه با موسیقی
+Play the film<small>1:06, with music</small>
+	پخش فیلم<small>۱:۰۶، با موسیقی</small>
+Jump to an app in the film
+	رفتن به یک برنامه در فیلم
+Opens the file you have no program for
+	فایلی را باز می‌کند که برنامه‌اش را ندارید
+Someone sends you a 3D model, a photo from an iPhone or a spreadsheet, and you just want to see it. The Viewer shows them all, without Office. Nothing in a file is changed, and nothing in it is run.
+	کسی برایتان مدل سه‌بعدی، عکس آیفون یا جدولی می‌فرستد و فقط می‌خواهید آن را ببینید. نمایشگر همه را بدون آفیس نشان می‌دهد. هیچ چیز فایل عوض نمی‌شود و هیچ چیز در آن اجرا نمی‌شود.
+Aurora over the bay.jpg
+	=
+Northern route.pdf
+	=
+Tower model.ply
+	=
+Packing list.md
+	=
+Also books, comics, mails, fonts, databases, and code in about 200 languages. In a folder, press <kbd>Space</kbd> to look at a file without opening it.
+	کتاب، کمیک، ایمیل، فونت، پایگاه داده و کد به حدود ۲۰۰ زبان را هم نشان می‌دهد. در هر پوشه <kbd>Space</kbd> را بزنید تا فایل را بدون باز کردن ببینید.
+Within reach, whatever window is open
+	دم دست، هر پنجره‌ای که باز باشد
+The Island
+	جزیره
+A small live bar on your screen, at the top or wherever you pull it. It shows the song from any program, your downloads, a timer and the battery. Drag files onto it to keep them at hand until you need them.
+	نواری کوچک و زنده روی صفحهٔ شما، بالای صفحه یا هر جا که آن را بکشید. آهنگ هر برنامه‌ای، دانلودها، زمان‌سنج و باتری را نشان می‌دهد. فایل‌ها را روی آن بکشید تا وقتی لازمشان دارید دم دست بمانند.
+What the Island shows
+	جزیره چه نشان می‌دهد
+The Island with a song, its cover and its buttons
+	جزیره با یک آهنگ، کاور و دکمه‌هایش
+A song
+	آهنگ
+The Island with three downloads and their speed
+	جزیره با سه دانلود و سرعتشان
+The Island with buttons for a timer of 1 to 45 minutes
+	جزیره با دکمه‌هایی برای زمان‌سنج ۱ تا ۴۵ دقیقه‌ای
+A timer
+	زمان‌سنج
+The Island telling that the battery is charging, at 76 percent
+	جزیره می‌گوید باتری در حال شارژ است و ۷۶ درصد دارد
+The battery
+	باتری
+Search with <kbd>Alt</kbd><kbd>Space</kbd>
+	جست‌وجو با <kbd>Alt</kbd><kbd>Space</kbd>
+Type part of a name, in any order of words, and press Enter. It finds apps, files and folders on all fixed drives, and what you open often comes first. Sums, units and shutting down work in the same place.
+	بخشی از نام را با هر ترتیبی از واژه‌ها بنویسید و Enter را بزنید. برنامه‌ها، فایل‌ها و پوشه‌های همهٔ درایوهای ثابت را پیدا می‌کند و آنچه زیاد باز می‌کنید معمولاً اول می‌آید. حساب، تبدیل واحد و خاموش کردن هم همان‌جا انجام می‌شود.
+shut down
+	=
+Watch the same film at the same moment
+	یک فیلم را هم‌زمان با هم ببینید
+For friends in the same network, each on their own device. Open a room in the Video player and send them the link. Play, pause and jumps go to everyone. Turn on a camera, and the faces sit at the bottom of the film.
+	برای دوستانی که در یک شبکه‌اند، هر کدام با دستگاه خودش. در پخش‌کننده ویدیو یک اتاق باز کنید و لینکش را برایشان بفرستید. پخش، مکث و پرش برای همه انجام می‌شود. دوربین را روشن کنید تا چهره‌ها پایین فیلم دیده شوند.
+Up to eight people in a room
+	تا هشت نفر در یک اتاق
+No server and no account: it stays in your network, encrypted
+	بدون سرور و بدون حساب کاربری: رمزنگاری‌شده در شبکهٔ خودتان می‌ماند
+If someone’s download is behind, the film waits for them
+	اگر دانلود کسی عقب باشد، فیلم منتظرش می‌ماند
+Microphone and camera are off until you turn them on
+	میکروفون و دوربین خاموش‌اند تا وقتی خودتان روشنشان کنید
+A film in a room with three friends: two faces over the film, and the chat at the side
+	فیلمی در اتاقی با سه دوست: دو چهره روی فیلم و گفت‌وگو در کنار آن
+Before you pay for a used laptop
+	پیش از پول دادن برای لپ‌تاپ کارکرده
+Put Power Explorer on the laptop you want to buy and start the guided check. Twelve of its eighteen checks run by themselves. For the other six it tells you what to look at, press or plug in.
+	Power Explorer را روی لپ‌تاپی که می‌خواهید بخرید بگذارید و بررسی گام‌به‌گام را شروع کنید. از هجده بررسی، دوازده تا خودشان انجام می‌شوند. برای شش تای دیگر می‌گوید چه را نگاه کنید، فشار دهید یا وصل کنید.
+At the end there is a verdict, and a report to keep. It also looks after your own computer, or one that you want to <1>sell</1>.
+	در پایان یک نتیجه می‌گیرید و گزارشی برای نگه داشتن. رایانهٔ خودتان را هم بررسی می‌کند، یا رایانه‌ای را که می‌خواهید <1>بفروشید</1>.
+The verdicts
+	نتیجه‌ها
+Negotiate
+	چانه بزنید
+Walk away
+	از خیرش بگذرید
+At the start
+	در شروع
+Specs
+	مشخصات
+Battery wear
+	فرسودگی باتری
+Drive health
+	سلامت درایو
+Ownership locks
+	قفل‌های مالکیت
+After a click
+	با یک کلیک
+Wi-Fi and Bluetooth
+	وای‌فای و بلوتوث
+Speakers
+	بلندگوها
+Microphone
+	میکروفون
+Camera
+	دوربین
+Processor
+	پردازنده
+Graphics
+	گرافیک
+Memory
+	حافظه رم
+Drive speed
+	سرعت درایو
+With your help
+	با کمک شما
+Touchscreen
+	صفحه لمسی
+Ports
+	پورت‌ها
+Body
+	بدنه
+Each one keeps its place while you use another. A search goes on, a download comes in, and the music keeps playing.
+	هر برنامه جای خودش را نگه می‌دارد تا با دیگری کار کنید. جست‌وجو ادامه دارد، دانلود می‌رسد و موسیقی پخش می‌شود.
+<b>Files</b> Folders in tabs, with previews and undo
+	<b>فایل‌ها</b> پوشه‌ها در زبانه، با پیش‌نمایش و بازگرداندن
+<b>Search</b> Any file or app by a part of its name
+	<b>جست‌وجو</b> هر فایل یا برنامه‌ای با بخشی از نامش
+<b>Viewer</b> Photos, documents, books and 3D models
+	<b>نمایشگر</b> عکس، سند، کتاب و مدل سه‌بعدی
+<b>Video player</b> Films, subtitles, and rooms with friends
+	<b>پخش‌کننده ویدیو</b> فیلم، زیرنویس و اتاق با دوستان
+<b>Music player</b> Songs, albums and playlists
+	<b>پخش‌کننده موسیقی</b> آهنگ، آلبوم و فهرست پخش
+<b>Island</b> What goes on, always in sight
+	<b>جزیره</b> هرچه در جریان است، همیشه جلوی چشم
+<b>Download manager</b> Links and torrents, also played while they come
+	<b>مدیریت دانلود</b> لینک و تورنت، با پخش در حین دانلود
+<b>Archives</b> Opens and packs RAR, 7z, ZIP and more
+	<b>فایل‌های فشرده</b> باز کردن و ساختن RAR، 7z، ZIP و بیشتر
+<b>Wallpapers</b> A new picture on your desktop every day
+	<b>کاغذدیواری‌ها</b> هر روز یک عکس تازه روی دسکتاپ
+<b>Free up space</b> Big files, and files that are there twice
+	<b>آزاد کردن فضا</b> فایل‌های بزرگ و فایل‌های تکراری
+<b>PC check</b> Is yours healthy? Is a used one worth its price?
+	<b>بررسی رایانه</b> مال شما سالم است؟ کارکرده‌اش به قیمتش می‌ارزد؟
+Written<br>in <b>Rust</b>
+	نوشته‌شده<br>با <b>Rust</b>
+All the apps, the setup and the service in the background are one program, made of over 100,000 lines of Rust. FFmpeg and 7-Zip stand beside it for films, songs and archives. The code is open under the GPL 3: you may read it, change it and pass it on. <1>Read the code on GitHub</1>
+	همهٔ برنامه‌ها، نصب‌کننده و سرویس پس‌زمینه یک برنامهٔ واحدند، با بیش از ۱۰۰٬۰۰۰ خط Rust. FFmpeg و 7-Zip برای فیلم، آهنگ و فایل‌های فشرده کنار آن‌اند. کد آن با مجوز GPL 3 باز است: می‌توانید آن را بخوانید، تغییر دهید و به دیگران بدهید. <1>خواندن کد در GitHub</1>
+Ferris, the crab of Rust, climbs out of the logo of Power Explorer, walks along its edge, slips and dangles from it by one claw
+	Ferris، خرچنگ Rust، از لوگوی Power Explorer بیرون می‌آید، روی لبه‌اش راه می‌رود، سُر می‌خورد و با یک چنگک از آن آویزان می‌ماند
+No browser in disguise
+	مرورگری در لباس مبدل نیست
+Many programs today are a web page with a whole browser around it. This one draws its own window, straight on the graphics card.
+	خیلی از برنامه‌های امروز یک صفحهٔ وب با یک مرورگر کامل دورش هستند. این یکی پنجره‌اش را خودش می‌کشد، مستقیم روی کارت گرافیک.
+No .NET, no Java, no other helper. It also starts on a Windows that was set up a minute ago.
+	نه .NET، نه جاوا، نه هیچ همراه دیگری. روی ویندوزی که همین یک دقیقه پیش نصب شده هم اجرا می‌شود.
+Careful with memory
+	مراقب حافظه
+Rust refuses most of the mistakes with memory that are behind many security holes. That counts when a file comes from a stranger.
+	Rust جلوی بیشتر خطاهای حافظه را می‌گیرد که پشت بسیاری از حفره‌های امنیتی‌اند. این وقتی مهم است که فایلی از یک غریبه می‌رسد.
+Over 600 tests
+	بیش از ۶۰۰ آزمون
+They come with the code, and try broken archives, odd file names, lost connections and much more.
+	همراه کد هستند و فایل‌های فشردهٔ خراب، نام‌های عجیب، قطع اتصال و خیلی چیزهای دیگر را امتحان می‌کنند.
+What is yours stays on your computer
+	آنچه مال شماست، روی رایانهٔ شما می‌ماند
+No account
+	بدون حساب کاربری
+There is nothing to sign up for, and nothing to sign in to. <1>What each app keeps and sends</1>
+	نه ثبت‌نامی لازم است و نه ورودی. <1>هر برنامه چه نگه می‌دارد و چه می‌فرستد</1>
+The search only knows names
+	جست‌وجو فقط نام‌ها را می‌داند
+It never opens a file. The list of names stays on this computer, and turning the search off deletes it.
+	هیچ‌وقت فایلی را باز نمی‌کند. فهرست نام‌ها روی همین رایانه می‌ماند و با خاموش کردن جست‌وجو پاک می‌شود.
+Nobody learns that you read a mail
+	کسی نمی‌فهمد ایمیلی را خوانده‌اید
+The Viewer fetches nothing from the internet by itself. Pictures from the web wait until you press the button for them.
+	نمایشگر خودش چیزی از اینترنت نمی‌گیرد. عکس‌های اینترنتی منتظر می‌مانند تا دکمه‌شان را بزنید.
+Each file is read in a separate process with few rights, so a damaged one cannot change your files or stop the program.
+	هر فایل در پردازه‌ای جدا با دسترسی کم خوانده می‌شود، پس فایل خراب نمی‌تواند فایل‌های شما را تغییر دهد یا برنامه را از کار بیندازد.
+Nothing is lost by mistake
+	چیزی اشتباهی از دست نمی‌رود
+Undo takes back the last thing you did with your files, also a delete. Of repeated files, one copy is always kept.
+	بازگرداندن آخرین کاری را که با فایل‌ها کردید پس می‌گیرد، حتی پاک کردن را. از فایل‌های تکراری همیشه یک نسخه می‌ماند.
+Install it once, for everyone at the computer
+	یک بار نصب، برای همهٔ کاربران رایانه
+PowerExplorerSetup.exe, 95 MB. <1>Update, remove, or try it without installing</1>
+	PowerExplorerSetup.exe، ۹۵ مگابایت. <1>به‌روزرسانی، حذف، یا امتحان بدون نصب</1>
+<b>Run the file you downloaded</b> It is not signed yet, so Windows may say “Windows protected your PC”. Choose More info, then Run anyway.
+	<b>فایل دانلودشده را اجرا کنید</b> هنوز امضای دیجیتال ندارد، پس شاید ویندوز بگوید «Windows protected your PC». روی More info و بعد Run anyway بزنید.
+<b>Press Install</b> Windows asks for the permission of an administrator.
+	<b>دکمهٔ نصب را بزنید</b> ویندوز اجازهٔ مدیر رایانه را می‌خواهد.
+<b>Open Power Explorer from the Start menu</b> Search, the Island and the other extras stay off until you turn them on.
+	<b>Power Explorer را از منوی استارت باز کنید</b> جست‌وجو، جزیره و امکانات جانبی دیگر خاموش‌اند تا خودتان روشنشان کنید.
+Films and music play through FFmpeg (LGPL 3), archives open with 7-Zip (LGPL 2.1, with the unRAR restriction), and torrents come through librqbit (Apache 2.0). The space pictures in the Wallpapers window are by NASA. The other pictures, films and songs on this page were made for it. The two friends in the room were drawn by a computer, and do not exist. Ferris, the crab of Rust, is an idea of Karen Rustad Tölva, free for everyone. Claude and its logo belong to Anthropic, which has no connection to this website.
+	فیلم و موسیقی با FFmpeg (LGPL 3) پخش می‌شوند، فایل‌های فشرده با 7-Zip (LGPL 2.1، با محدودیت unRAR) باز می‌شوند و تورنت‌ها با librqbit (Apache 2.0) می‌آیند. عکس‌های فضا در پنجرهٔ کاغذدیواری‌ها از ناسا هستند. بقیهٔ عکس‌ها، فیلم‌ها و آهنگ‌های این صفحه برای همین صفحه ساخته شده‌اند. دو دوستِ داخل اتاق را رایانه کشیده است و وجود ندارند. Ferris، خرچنگ Rust، ایدهٔ Karen Rustad Tölva و برای همه آزاد است. Claude و لوگویش متعلق به Anthropic است که هیچ ارتباطی با این وب‌سایت ندارد.
+All the apps of Power Explorer for Windows in about a minute, with music.
+	همهٔ برنامه‌های Power Explorer برای ویندوز در حدود یک دقیقه، همراه با موسیقی.
+
+[archive-manager]
+Open RAR, 7z and ZIP files on Windows | Power Explorer
+	باز کردن فایل RAR، 7z و ZIP در ویندوز | Power Explorer
+An archive manager for Windows that opens RAR, 7z, ZIP, TAR, ISO and more like a folder, and packs 7z, ZIP, TAR and others. Take out just the file you need.
+	برنامهٔ فایل فشرده برای ویندوز که RAR، 7z، ZIP، TAR، ISO و بیشتر را مثل پوشه باز می‌کند و 7z، ZIP، TAR و چند قالب دیگر می‌سازد. فقط فایلی را که لازم دارید بردارید.
+Opens RAR, 7z, ZIP and nearly every other
+	RAR، 7z، ZIP و تقریباً هر قالب دیگری را باز می‌کند
+An archive manager that shows a RAR, 7z or ZIP file like a folder: look into it, search, and take out the one file you need. Pull the zip.
+	برنامه‌ای که فایل RAR، 7z یا ZIP را مثل یک پوشه نشان می‌دهد: داخلش را ببینید، بگردید و همان یک فایل لازم را بردارید. زیپ را بکشید.
+An opened ZIP file in the program: its folders and pictures in a list, and the chosen picture beside it
+	یک فایل ZIP بازشده در برنامه: پوشه‌ها و عکس‌هایش در فهرست، و عکس انتخاب‌شده کنار آن
+The zip of the bag
+	زیپ کیف
+What goes in and out
+	چه وارد می‌شود و چه خارج
+Opens
+	باز می‌کند
+RAR, 7z, ZIP, ZIPX, TAR, GZ, BZ2, XZ, ZST, LZ4, BR, LZMA, CAB, ISO, WIM, ARJ, LZH, CPIO, DEB, RPM, DMG, VHD, JAR, APK, comic books
+	RAR، 7z، ZIP، ZIPX، TAR، GZ، BZ2، XZ، ZST، LZ4، BR، LZMA، CAB، ISO، WIM، ARJ، LZH، CPIO، DEB، RPM، DMG، VHD، JAR، APK و کتاب‌های کمیک
+Packs
+	می‌سازد
+7z, ZIP, TAR, GZ, BZ2, XZ, ZST, WIM
+	7z، ZIP، TAR، GZ، BZ2، XZ، ZST، WIM
+Changes
+	تغییر می‌دهد
+7z, ZIP, TAR and WIM: add, replace, rename and delete files
+	7z، ZIP، TAR و WIM: افزودن، جایگزینی، تغییر نام و پاک کردن فایل‌ها
+<b>About RAR:</b> only WinRAR may make or change these. When you have it, the choice RAR shows, and WinRAR does the work.
+	<b>دربارهٔ RAR:</b> فقط WinRAR اجازهٔ ساختن یا تغییر آن را دارد. اگر آن را داشته باشید، گزینهٔ RAR پیدا می‌شود و کار را WinRAR انجام می‌دهد.
+Pack it your way
+	به روش خودتان فشرده کنید
+Strength
+	میزان فشردگی
+From only storing to as small as possible.
+	از ذخیرهٔ ساده تا کوچک‌ترین اندازهٔ ممکن.
+Password
+	گذرواژه
+In a 7z it can hide the names of the files, too.
+	در 7z می‌تواند نام فایل‌ها را هم پنهان کند.
+In parts
+	چندتکه
+For mails and sticks that take only so much.
+	برای ایمیل و فلش‌هایی که جای محدودی دارند.
+As a program that unpacks itself, for people without one.
+	به شکل برنامه‌ای که خودش باز می‌شود، برای کسی که برنامه‌اش را ندارد.
+Presets
+	الگوها
+Options that you use often get a name.
+	گزینه‌هایی که زیاد به کار می‌برید، یک نام می‌گیرند.
+The form to pack files, with preset, name, folder, format, strength, password and more options
+	فرم فشرده کردن فایل‌ها، با الگو، نام، پوشه، قالب، میزان فشردگی، گذرواژه و گزینه‌های بیشتر
+A list of work in progress: one archive is packed, one is paused, one waits, one has two damaged files, one lacks a part, and one is unpacked
+	فهرست کارهای در جریان: یک آرشیو ساخته می‌شود، یکی مکث شده، یکی منتظر است، یکی دو فایل خراب دارد، یکی تکه‌ای کم دارد و یکی استخراج می‌شود
+Several at once, and plain words
+	چند کار هم‌زمان، با زبانی ساده
+Each one shows its speed and the time left, and can be paused. If something is damaged or a part is missing, you read which file it is.
+	هر کار سرعت و زمان مانده‌اش را نشان می‌دهد و می‌توان آن را متوقف کرد. اگر چیزی خراب باشد یا تکه‌ای کم باشد، می‌خوانید کدام فایل است.
+Passwords that you saved are tried by themselves, and no others.
+	گذرواژه‌هایی که ذخیره کرده‌اید خودبه‌خود امتحان می‌شوند، و نه هیچ گذرواژهٔ دیگری.
+Careful with your files
+	مراقب فایل‌های شما
+Archives often come from strangers. The program does not trust them more than it must.
+	فایل‌های فشرده اغلب از غریبه‌ها می‌رسند. برنامه بیش از آنچه لازم است به آن‌ها اعتماد نمی‌کند.
+Stays in the folder
+	داخل پوشه می‌ماند
+What you unpack lands inside the folder you chose, whatever the archive says.
+	هرچه استخراج می‌کنید در همان پوشهٔ انتخابی می‌نشیند، هرچه هم که آرشیو بگوید.
+Asks about giants
+	دربارهٔ غول‌ها می‌پرسد
+A small archive that becomes very large asks first.
+	اگر آرشیوی کوچک خیلی بزرگ شود، اول می‌پرسد.
+Keeps the mark
+	نشان را نگه می‌دارد
+Files from the internet stay marked, so that Windows still warns you.
+	فایل‌های اینترنتی نشان‌دار می‌مانند تا ویندوز همچنان هشدار دهد.
+Changes at the end
+	تغییر در پایان کار
+A changed archive takes its place only when it is whole. The old one goes to the Recycle Bin.
+	آرشیو تغییرکرده فقط وقتی کامل شد جای قبلی را می‌گیرد. قبلی به سطل بازیافت می‌رود.
+With a right click
+	با راست‌کلیک
+In Windows Explorer, the menu of the right mouse button packs and unpacks. One small window asks how, shows how far it is, and closes by itself. What is done in a moment needs no window at all.
+	در اکسپلورر ویندوز، منوی راست‌کلیک فشرده و استخراج می‌کند. پنجره‌ای کوچک می‌پرسد چطور، پیشرفت را نشان می‌دهد و خودش بسته می‌شود. کاری که در یک لحظه تمام شود، اصلاً پنجره نمی‌خواهد.
+Off until you turn it on
+	خاموش، تا وقتی روشنش کنید
+<b>Entries in the right-click menu.</b> For the first part of the menu of Windows 11, Windows asks an administrator. Without it, they are under “Show more options”.
+	<b>گزینه‌ها در منوی راست‌کلیک.</b> برای بخش اول منوی ویندوز ۱۱، ویندوز اجازهٔ مدیر را می‌خواهد. بدون آن، گزینه‌ها زیر «Show more options» هستند.
+<b>This program for archives.</b> Windows then asks you which program opens them.
+	<b>این برنامه برای فایل‌های فشرده.</b> بعد ویندوز از شما می‌پرسد کدام برنامه آن‌ها را باز کند.
+Unpack finished downloads.
+	استخراج دانلودهای پایان‌یافته.
+Archives open with 7-Zip (LGPL 2.1, with the unRAR restriction). The files in the pictures on this page were made up for it. Claude and its logo belong to Anthropic, which has no connection to this website.
+	فایل‌های فشرده با 7-Zip (LGPL 2.1، با محدودیت unRAR) باز می‌شوند. فایل‌هایی که در عکس‌های این صفحه می‌بینید ساختگی‌اند. Claude و لوگویش متعلق به Anthropic است که هیچ ارتباطی با این وب‌سایت ندارد.
+
+[contact]
+Contact the developer, or have an app built | Power Explorer
+	تماس با سازنده و سفارش برنامه | Power Explorer
+Write to the developer of Power Explorer: have an app built for you, report a mistake or send an idea. The address, and a letter that is half written.
+	به سازندهٔ Power Explorer بنویسید: سفارش یک برنامه، گزارش یک اشکال یا یک ایده. نشانی و نامه‌ای که نیمی از آن نوشته شده، همین‌جاست.
+Write to the developer
+	به سازنده بنویسید
+Do you need an app of your own? Mohammad Hosein Abedini, who makes Power Explorer, builds it for you as paid work. Mistakes, ideas and questions about Power Explorer are welcome, too.
+	برنامه‌ای مخصوص خودتان لازم دارید؟ محمدحسین عابدینی، سازندهٔ Power Explorer، آن را به‌صورت کار سفارشی و در برابر دستمزد برایتان می‌سازد. گزارش اشکال، ایده و پرسش دربارهٔ Power Explorer هم خوش آمده است.
+mhaabedini@gmail.com
+	=
+Copy the address
+	کپی نشانی
+Copy
+	کپی
+What is it about?
+	دربارهٔ چیست؟
+New app
+	برنامهٔ تازه
+Mistake
+	اشکال
+Idea
+	ایده
+Question
+	پرسش
+A new app
+	یک برنامهٔ تازه
+What the app should do
+	برنامه چه کاری باید بکند
+in a few words
+	در چند کلمه
+Who will use it
+	چه کسی از آن استفاده می‌کند
+me, my company, everybody
+	خودم، شرکتم، همه
+Where it should run
+	کجا باید اجرا شود
+for example on Windows, or in the browser
+	مثلاً روی ویندوز یا در مرورگر
+When I need it
+	تا کی لازمش دارم
+What I can spend
+	چقدر می‌توانم هزینه کنم
+a rough sum is enough
+	مبلغ تقریبی کافی است
+Hello,
+	سلام،
+What the app should do:
+	برنامه چه کاری باید بکند:
+Who will use it:
+	چه کسی از آن استفاده می‌کند:
+Where it should run:
+	کجا باید اجرا شود:
+When I need it:
+	تا کی لازمش دارم:
+What I can spend:
+	چقدر می‌توانم هزینه کنم:
+Write this email
+	نوشتن این ایمیل
+Copy the text
+	کپی متن
+It opens in your mail program, where you fill in the rest. This page sends nothing itself.
+	در برنامهٔ ایمیل خودتان باز می‌شود و بقیه را همان‌جا پر می‌کنید. این صفحه خودش چیزی نمی‌فرستد.
+Power Explorer: a mistake
+	Power Explorer: یک اشکال
+Which app
+	کدام برنامه
+for example Video player
+	مثلاً پخش‌کننده ویدیو
+What I did
+	چه کردم
+step by step
+	مرحله به مرحله
+What happened
+	چه شد
+with the words of the message, if there was one
+	با متن پیام، اگر پیامی بود
+What should have happened
+	چه باید می‌شد
+Version of Power Explorer
+	نسخهٔ Power Explorer
+it stands in Settings, under About
+	در تنظیمات، زیر «درباره» است
+Windows
+	ویندوز
+10 or 11
+	۱۰ یا ۱۱
+Which app:
+	کدام برنامه:
+What I did:
+	چه کردم:
+What happened:
+	چه شد:
+What should have happened:
+	چه باید می‌شد:
+Version of Power Explorer (in Settings, under About):
+	نسخهٔ Power Explorer (در تنظیمات، زیر «درباره»):
+Windows:
+	ویندوز:
+Power Explorer: an idea
+	Power Explorer: یک ایده
+or one that is still missing
+	یا برنامه‌ای که هنوز نیست
+What I would like to do
+	چه کاری می‌خواهم بکنم
+How I do it today
+	امروز چطور انجامش می‌دهم
+What I would like to do:
+	چه کاری می‌خواهم بکنم:
+How I do it today:
+	امروز چطور انجامش می‌دهم:
+Power Explorer: a question
+	Power Explorer: یک پرسش
+if it is about one
+	اگر دربارهٔ یکی از آن‌هاست
+My question
+	پرسش من
+My question:
+	پرسش من:
+Have your own app built
+	برنامهٔ خودتان را سفارش دهید
+A program for Windows, a website, or an extension for the browser. Something else? Just ask. Power Explorer shows what to expect: a whole set of apps, over 100,000 lines of code and over 600 tests. <1>How it is built</1>
+	برنامه‌ای برای ویندوز، یک وب‌سایت، یا افزونه‌ای برای مرورگر. چیز دیگری در نظر دارید؟ فقط بپرسید. Power Explorer نشان می‌دهد چه انتظاری داشته باشید: مجموعه‌ای کامل از برنامه‌ها، بیش از ۱۰۰٬۰۰۰ خط کد و بیش از ۶۰۰ آزمون. <1>چطور ساخته شده است</1>
+You write
+	شما می‌نویسید
+What it should do, who will use it, by when, and what you can spend
+	چه کاری باید بکند، چه کسی از آن استفاده می‌کند، تا کی، و چقدر می‌توانید هزینه کنید
+You agree
+	توافق می‌کنید
+On what is built, the price and the day, before any work begins
+	روی آنچه ساخته می‌شود، قیمت و زمان تحویل، پیش از آنکه کار شروع شود
+You get it
+	تحویل می‌گیرید
+The finished app, made for what you need and nothing else
+	برنامهٔ آماده، ساخته‌شده فقط برای آنچه شما لازم دارید
+Write about your app
+	دربارهٔ برنامه‌تان بنویسید
+Power Explorer costs nothing. If you like it, you can buy the developer a Claude, the way others buy a coffee.
+	Power Explorer رایگان است. اگر آن را دوست دارید، می‌توانید سازنده را به یک Claude مهمان کنید، همان‌طور که دیگران به قهوه مهمان می‌کنند.
+Claude and its logo belong to Anthropic. This page has no connection to Anthropic.
+	Claude و لوگویش متعلق به Anthropic است. این صفحه هیچ ارتباطی با Anthropic ندارد.
+A Claude for the developer
+	یک Claude برای سازنده
+I like Power Explorer and would like to buy you a Claude. How can I pay?
+	Power Explorer را دوست دارم و می‌خواهم شما را به یک Claude مهمان کنم. چطور پرداخت کنم؟
+It opens an email. In the answer you read how to pay.
+	یک ایمیل باز می‌شود. روش پرداخت را در جواب آن می‌خوانید.
+Before you send it
+	پیش از فرستادن
+Leave out what is private
+	چیزهای خصوصی را ننویسید
+A picture of your screen may show the names of your files. The report of <1>PC check</1> has the serial number of the computer in it, unless it was made for a buyer.
+	در عکسی از صفحهٔ شما شاید نام فایل‌هایتان دیده شود. گزارش <1>بررسی رایانه</1> شماره سریال رایانه را در خود دارد، مگر آنکه برای خریدار ساخته شده باشد.
+Or ask where others can read it
+	یا جایی بپرسید که دیگران هم بخوانند
+On GitHub, everybody sees the question and the answer. <1>Open an issue on GitHub</1>
+	در GitHub همه پرسش و جواب را می‌بینند. <1>ثبت یک Issue در GitHub</1>
+A hole in the safety of the app?
+	حفرهٔ امنیتی در برنامه؟
+Please write an email and no public issue, so that it can be closed before others know of it.
+	لطفاً ایمیل بفرستید و آن را عمومی ثبت نکنید، تا پیش از آنکه دیگران باخبر شوند برطرف شود.
+
+[daily-wallpapers]
+Daily wallpaper changer for Windows | Power Explorer
+	تغییر خودکار کاغذدیواری (والپیپر) ویندوز | Power Explorer
+Free wallpapers for Windows from Bing, Wikimedia Commons, NASA and the Cleveland Museum of Art, with a new one on your desktop every hour or every day.
+	والپیپر رایگان ویندوز از Bing، ویکی‌مدیا کامنز، ناسا و موزهٔ هنر کلیولند، با کاغذدیواری تازه روی دسکتاپ در هر ساعت یا هر روز.
+A new view on your desktop, every day
+	هر روز منظره‌ای تازه روی دسکتاپ شما
+Free wallpapers from the internet: photos, space and paintings. Choose one, or let a new one come by itself. This page changes with it, too.
+	کاغذدیواری رایگان از اینترنت: عکس، فضا و نقاشی. یکی را انتخاب کنید یا بگذارید خودش عوض شود. این صفحه هم با آن تغییر می‌کند.
+Choose the wallpaper of this page
+	انتخاب کاغذدیواری این صفحه
+My own one back
+	برگشت به عکس خودم
+Wallpapers for this page
+	کاغذدیواری‌های این صفحه
+From four places, all free
+	از چهار جا، همه رایگان
+Below each picture you read who made it. Nothing is shown that you may not have on your desktop.
+	زیر هر عکس می‌خوانید کار کیست. چیزی نشان داده نمی‌شود که اجازهٔ گذاشتنش روی دسکتاپ را نداشته باشید.
+Bing
+	=
+The pictures of the day
+	عکس‌های روز
+Wikimedia
+	ویکی‌مدیا
+The best photos of Wikimedia Commons: nature and cities
+	بهترین عکس‌های ویکی‌مدیا کامنز: طبیعت و شهرها
+NASA
+	ناسا
+Nebulas, galaxies, planets, the Moon, Mars and the Earth
+	سحابی‌ها، کهکشان‌ها، سیاره‌ها، ماه، مریخ و زمین
+Cleveland
+	کلیولند
+Paintings from the Cleveland Museum of Art
+	نقاشی‌هایی از موزهٔ هنر کلیولند
+The Wallpapers page of the program with twelve pictures of space, buttons for nebulas, galaxies and planets, and a switch for a new picture every hour or every day
+	صفحهٔ کاغذدیواری‌ها در برنامه با دوازده عکس فضا، دکمه‌هایی برای سحابی‌ها، کهکشان‌ها و سیاره‌ها، و کلیدی برای عکس تازه در هر ساعت یا هر روز
+A new one every hour, every six hours or every day. It stops when you choose another wallpaper in Windows.
+	هر ساعت، هر شش ساعت یا هر روز یکی تازه. وقتی در ویندوز کاغذدیواری دیگری انتخاب کنید، متوقف می‌شود.
+The heart
+	قلب
+Keeps a picture in a list of your own.
+	عکس را در فهرست خودتان نگه می‌دارد.
+The wallpaper that you had before is not lost. One press brings it back.
+	کاغذدیواری قبلی شما گم نمی‌شود. با یک کلیک برمی‌گردد.
+Type what you would like to see, in English.
+	آنچه را می‌خواهید ببینید به انگلیسی بنویسید.
+The pictures in the Wallpapers window are by NASA and its partners. The eight landscapes at the top were made for this page. Claude and its logo belong to Anthropic, which has no connection to this website.
+	عکس‌های پنجرهٔ کاغذدیواری‌ها از ناسا و همکارانش است. هشت منظرهٔ بالای صفحه برای همین صفحه ساخته شده‌اند. Claude و لوگویش متعلق به Anthropic است که هیچ ارتباطی با این وب‌سایت ندارد.
+
+[desktop-island]
+Desktop island for Windows: music and timer | Power Explorer
+	جزیرهٔ دسکتاپ برای ویندوز: موسیقی و زمان‌سنج | Power Explorer
+A small island at the top of your Windows screen with the song that plays, downloads, a timer and the battery. It grows when something happens.
+	جزیره‌ای کوچک بالای صفحهٔ ویندوز با آهنگ در حال پخش، دانلودها، زمان‌سنج و باتری. وقتی اتفاقی می‌افتد، بزرگ می‌شود.
+The Island of this page
+	جزیرهٔ این صفحه
+Clear
+	خالی کردن
+One minute more
+	یک دقیقه بیشتر
+1 min
+	۱ دقیقه
+5 min
+	۵ دقیقه
+15 min
+	۱۵ دقیقه
+From the Island
+	از جزیره
+Music
+	موسیقی
+What goes on, at the top of your screen
+	هرچه در جریان است، بالای صفحهٔ شما
+A song, a download, a timer, the battery: the Island shows them at the top of your Windows desktop, and grows for a moment when something happens. This page has one. Point at it, or scroll and watch it.
+	آهنگ، دانلود، زمان‌سنج، باتری: جزیره آن‌ها را بالای دسکتاپ ویندوز نشان می‌دهد و وقتی اتفاقی می‌افتد لحظه‌ای بزرگ می‌شود. این صفحه هم یکی دارد. نشانگر را روی آن ببرید، یا صفحه را پایین ببرید و تماشایش کنید.
+The song of any program
+	آهنگ هر برنامه‌ای
+It shows what plays, also in your browser or another player. Pause and skip from wherever you are.
+	هرچه پخش شود نشان می‌دهد، در مرورگر یا هر پخش‌کنندهٔ دیگر هم. هر جا که هستید مکث کنید و به آهنگ بعدی بروید.
+A film in the <1>Video player</1> even moves in it, while its window is minimized.
+	فیلمِ <1>پخش‌کننده ویدیو</1> حتی وقتی پنجره‌اش کوچک شده، در آن حرکت می‌کند.
+The open Island with a song, its time bar, buttons to pause and skip, and below them Search, Timer, Downloads and Explorer
+	جزیرهٔ باز با یک آهنگ، نوار زمان، دکمه‌های مکث و بعدی، و زیر آن‌ها جست‌وجو، زمان‌سنج، دانلودها و اکسپلورر
+The open Island with three downloads, how far they are and their speed
+	جزیرهٔ باز با سه دانلود، پیشرفت و سرعتشان
+A circle for each download
+	یک دایره برای هر دانلود
+You see how far each one is without opening a window. Archives that are packed or unpacked show there, too.
+	بدون باز کردن پنجره می‌بینید هر کدام چقدر پیش رفته است. فایل‌هایی که فشرده یا استخراج می‌شوند هم آنجا دیده می‌شوند.
+The small Island with a song, and three circles beside it for three downloads
+	جزیرهٔ کوچک با یک آهنگ، و سه دایره کنارش برای سه دانلود
+The Island says that a download is finished
+	جزیره می‌گوید یک دانلود تمام شده است
+A timer that stays in sight
+	زمان‌سنجی که جلوی چشم می‌ماند
+For the tea, or for a break from the screen. Start one here, and it runs at the top of this page.
+	برای چای، یا استراحت از صفحه. یکی را همین‌جا شروع کنید تا بالای این صفحه کار کند.
+1 minute
+	۱ دقیقه
+5 minutes
+	۵ دقیقه
+15 minutes
+	۱۵ دقیقه
+The open Island with the time, the battery, and timers from 1 to 45 minutes
+	جزیرهٔ باز با ساعت، باتری و زمان‌سنج‌های ۱ تا ۴۵ دقیقه‌ای
+The Island while a file is dragged onto it, with the two places Play and Keep here
+	جزیره وقتی فایلی روی آن کشیده می‌شود، با دو جای پخش و نگه داشتن
+A place to put files down
+	جایی برای گذاشتن فایل‌ها
+Drag files onto it, open the folder where they should go, and drag them out again. Links that you drop on it are played or downloaded.
+	فایل‌ها را روی آن بکشید، پوشهٔ مقصد را باز کنید و دوباره بیرون بکشید. لینک‌هایی که روی آن رها کنید پخش یا دانلود می‌شوند.
+Drop some on the Island of this page. It keeps only their names, until you leave.
+	چند فایل روی جزیرهٔ همین صفحه رها کنید. فقط نامشان را نگه می‌دارد، تا وقتی از صفحه بروید.
+Put three on it for me
+	سه تا برایم بگذار
+Says it before it is dark
+	پیش از خاموشی خبر می‌دهد
+When the charger goes in or out, and when the battery is almost empty, the Island grows for a moment and tells you.
+	وقتی شارژر وصل یا جدا می‌شود و وقتی باتری رو به پایان است، جزیره لحظه‌ای بزرگ می‌شود و خبر می‌دهد.
+The Island says: charging, 76% charged
+	جزیره می‌گوید: در حال شارژ، ۷۶٪
+The Island says: the battery is almost empty, 14% charged
+	جزیره می‌گوید: باتری رو به پایان است، ۱۴٪
+And it knows when to be quiet
+	و می‌داند کی ساکت بماند
+The Island is off until you turn it on, and one switch takes it away again.
+	جزیره خاموش است تا روشنش کنید، و با یک کلید دوباره می‌رود.
+Over a window
+	روی یک پنجره
+When a window lies under it at the edge of the screen, the Island is only a thin line.
+	وقتی پنجره‌ای لبهٔ صفحه زیر آن باشد، جزیره فقط یک خط نازک است.
+In full screen
+	در تمام‌صفحه
+Over a film it is a thin line at the edge, which only a click opens. Over a game it is gone.
+	روی فیلم، خطی نازک در لبه است که فقط با کلیک باز می‌شود. روی بازی، اصلاً نیست.
+Where you want it
+	هر جا که بخواهید
+Pull it to any place on any of your monitors, and it stays there. The one here can be pulled, too.
+	آن را به هر جای هر مانیتوری بکشید، همان‌جا می‌ماند. جزیرهٔ این صفحه را هم می‌توان کشید.
+Several at once
+	چند کار با هم
+It shows what you started last, and a button goes to the others.
+	آخرین چیزی را که شروع کرده‌اید نشان می‌دهد، و دکمه‌ای شما را به بقیه می‌برد.
+The songs, films and files in the pictures on this page were made up for it. Claude and its logo belong to Anthropic, which has no connection to this website.
+	آهنگ‌ها، فیلم‌ها و فایل‌هایی که در عکس‌های این صفحه می‌بینید ساختگی‌اند. Claude و لوگویش متعلق به Anthropic است که هیچ ارتباطی با این وب‌سایت ندارد.
+
+[download-manager]
+Download manager with torrents for Windows | Power Explorer
+	دانلود منیجر ویندوز با تورنت | Power Explorer
+A download manager for Windows that takes links, magnet links and torrents over several connections, and goes on after a pause, a lost connection or a restart.
+	برنامهٔ مدیریت دانلود برای ویندوز که لینک، لینک مگنت و تورنت را با چند اتصال می‌گیرد و پس از مکث، قطع اتصال یا راه‌اندازی دوباره ادامه می‌دهد.
+Comes in many pieces, and never starts over
+	تکه‌تکه می‌آید و هیچ‌وقت از نو شروع نمی‌شود
+A download manager for links, magnet links and torrents. After a pause, a lost connection or a restart, a download goes on where it was.
+	مدیریت دانلود برای لینک، لینک مگنت و تورنت. پس از مکث، قطع اتصال یا راه‌اندازی دوباره، دانلود از همان‌جا که بود ادامه پیدا می‌کند.
+Northern lights in 4K.mp4
+	شفق قطبی 4K.mp4
+0 MB of 420 MB
+	۰ از ۴۲۰ مگابایت
+A map of the 480 pieces of the file. The pieces that are here are yellow.
+	نقشهٔ ۴۸۰ تکهٔ فایل. تکه‌هایی که رسیده‌اند زردند.
+Here
+	رسیده
+Coming now
+	در راه
+Not here yet
+	هنوز نرسیده
+Cut the connection
+	قطع اتصال
+Once more
+	یک بار دیگر
+This is only drawn, nothing is downloaded. Click on the map: that place comes next, as when you jump in a film that is still on its way.
+	این فقط نقاشی است و چیزی دانلود نمی‌شود. روی نقشه کلیک کنید: همان‌جا بعدی می‌شود، درست مثل وقتی که در فیلمی که هنوز در راه است به جلو می‌پرید.
+One list for everything that comes
+	یک فهرست برای هرچه می‌رسد
+The list is also the queue: drag to change the order. What the players fetch is in it as well, and below you see each connection at work.
+	این فهرست همان صف است: برای تغییر ترتیب، بکشید. آنچه پخش‌کننده‌ها می‌گیرند هم در آن است، و پایین‌تر هر اتصال را در حال کار می‌بینید.
+The list of downloads with their size, progress, speed and time left, and below it the map of the pieces and eight connections
+	فهرست دانلودها با اندازه، پیشرفت، سرعت و زمان مانده، و زیر آن نقشهٔ تکه‌ها و هشت اتصال
+Easy to add
+	افزودنش آسان است
+Drop links on the page or paste many at once. Copy a link anywhere, and it asks.
+	لینک‌ها را روی صفحه رها کنید یا چندتا را با هم بچسبانید. هر جا لینکی کپی کنید، می‌پرسد.
+What belongs together stays together, in a folder of its own if you like. A group shows how far all of it is.
+	آنچه به هم مربوط است کنار هم می‌ماند، و اگر بخواهید در پوشهٔ خودش. گروه نشان می‌دهد همه با هم چقدر پیش رفته‌اند.
+Really the same file
+	واقعاً همان فایل
+Compare it with the checksum that the website gives.
+	آن را با کد درستی که وب‌سایت داده مقایسه کنید.
+Closed is not stopped
+	بستن، متوقف کردن نیست
+Close the window, and it goes on. The icon near the clock brings it back.
+	پنجره را ببندید، کار ادامه دارد. نماد کنار ساعت آن را برمی‌گرداند.
+The same list with a curve of the speed below it
+	همان فهرست با نمودار سرعت در زیر آن
+As fast as you allow
+	با سرعتی که شما اجازه دهید
+Set a limit, and another one for the hours when you need the line yourself. The queue can have its own hours, for example only at night.
+	یک حد سرعت تعیین کنید، و یکی دیگر برای ساعت‌هایی که اینترنت را خودتان لازم دارید. صف می‌تواند ساعت‌های خودش را داشته باشد، مثلاً فقط شب‌ها.
+Each kind of file has its folder. A proxy is possible, and you choose what happens when all is done.
+	هر نوع فایل پوشهٔ خودش را دارد. پروکسی هم ممکن است، و شما تعیین می‌کنید وقتی همه تمام شد چه شود.
+From your browser
+	از مرورگر شما
+An extension for <b>Chrome, Edge, Brave and Firefox</b> hands over what you download there, also from sites where you are signed in. <b>Download with Power Explorer</b> is then in the menu of the right mouse button.
+	افزونه‌ای برای <b>Chrome، Edge، Brave و Firefox</b> آنچه را آنجا دانلود می‌کنید به برنامه می‌سپارد، از سایت‌هایی که واردشان شده‌اید هم. بعد <b>دانلود با Power Explorer</b> در منوی راست‌کلیک است.
+It is not in the stores of the browsers. You add it once by hand, and the settings show the steps. Firefox forgets it when it closes.
+	در فروشگاه مرورگرها نیست. یک بار با دست اضافه‌اش می‌کنید و تنظیمات مرحله‌ها را نشان می‌دهد. Firefox با بسته شدن فراموشش می‌کند.
+Films with copy protection, as those of Netflix, cannot be downloaded.
+	فیلم‌هایی که قفل کپی دارند، مثل فیلم‌های Netflix، دانلود نمی‌شوند.
+Torrents
+	تورنت
+Choose
+	انتخاب
+Take only the files you want.
+	فقط فایل‌هایی را که می‌خواهید بگیرید.
+Watch at once
+	تماشای فوری
+A film plays while it comes, the part that you are watching first.
+	فیلم در حین دانلود پخش می‌شود، اول همان بخشی که می‌بینید.
+Nobody there
+	کسی نیست
+It waits in the list, and begins when somebody has it.
+	در فهرست منتظر می‌ماند و وقتی کسی آن را داشته باشد شروع می‌شود.
+Give back
+	پس دادن
+When it is finished, it is sent to others until as much was sent as it is large, or for 24 hours.
+	وقتی تمام شد، برای دیگران فرستاده می‌شود، تا به اندازهٔ حجم خودش یا تا ۲۴ ساعت.
+Torrents come through librqbit (Apache 2.0). The files in the pictures on this page were made up for it. Claude and its logo belong to Anthropic, which has no connection to this website.
+	تورنت‌ها با librqbit (Apache 2.0) می‌آیند. فایل‌هایی که در عکس‌های این صفحه می‌بینید ساختگی‌اند. Claude و لوگویش متعلق به Anthropic است که هیچ ارتباطی با این وب‌سایت ندارد.
+
+[file-explorer]
+File explorer with tabs for Windows | Power Explorer
+	مدیریت فایل ویندوز با تب (زبانه) | Power Explorer
+A file explorer for Windows with tabs, a preview beside the list, a quick look with Space, and undo for a delete. It can take the place of File Explorer.
+	فایل منیجر تب‌دار برای ویندوز، با پیش‌نمایش کنار فهرست، نگاه سریع با Space و بازگرداندن فایل پاک‌شده. می‌تواند جای File Explorer را بگیرد.
+Your folders, now with tabs
+	پوشه‌های شما، حالا با زبانه
+A file explorer for Windows with tabs. Copy, drag, rename and delete work as you are used to. Beside the list you see what is in a file, and undo takes back a delete, too.
+	مدیریت فایل با زبانه (تب) برای ویندوز. کپی، کشیدن، تغییر نام و پاک کردن همان‌طور است که عادت دارید. کنار فهرست می‌بینید در فایل چیست، و بازگرداندن حتی پاک کردن را هم پس می‌گیرد.
+This folder works. Click a file, or use the arrow keys, <kbd>Space</kbd>, <kbd>Del</kbd> and <kbd>Ctrl</kbd> <kbd>Z</kbd>.
+	این پوشه کار می‌کند. روی فایلی کلیک کنید، یا از کلیدهای جهت‌نما، <kbd>Space</kbd>، <kbd>Del</kbd> و <kbd>Ctrl</kbd> <kbd>Z</kbd> استفاده کنید.
+Look, without opening
+	دیدن، بدون باز کردن
+Press <kbd>Space</kbd>, and the chosen file shows large over the window. The arrow keys go on to the next one, and <kbd>Space</kbd> closes it again.
+	<kbd>Space</kbd> را بزنید تا فایل انتخاب‌شده بزرگ روی پنجره دیده شود. کلیدهای جهت‌نما به بعدی می‌روند و <kbd>Space</kbd> دوباره آن را می‌بندد.
+Films and music play right there. A film stays silent until you press play, and begins where you left it. An archive shows what is in it, and nothing is unpacked.
+	فیلم و موسیقی همان‌جا پخش می‌شوند. فیلم بی‌صداست تا پخش را بزنید، و از جایی که رهایش کرده‌اید شروع می‌شود. فایل فشرده محتوایش را نشان می‌دهد و چیزی استخراج نمی‌شود.
+<kbd>Alt</kbd> <kbd>P</kbd> keeps the preview beside the list.
+	<kbd>Alt</kbd> <kbd>P</kbd> پیش‌نمایش را کنار فهرست نگه می‌دارد.
+A picture of northern lights, shown large over the folder it lies in
+	عکسی از شفق قطبی، بزرگ روی پوشه‌ای که در آن است
+Every folder keeps its view
+	هر پوشه نمای خودش را نگه می‌دارد
+Details, a list, or pictures in four sizes, sorted and in groups as you like. <kbd>Ctrl</kbd> and the wheel go from one size to the next.
+	جزئیات، فهرست، یا عکس در چهار اندازه، مرتب و گروه‌بندی‌شده به دلخواه شما. <kbd>Ctrl</kbd> و چرخ ماوس از یک اندازه به بعدی می‌روند.
+Ways to see a folder
+	نماهای یک پوشه
+A folder as a list with details, and a 3D model of a lighthouse shown beside it
+	پوشه‌ای به شکل فهرست با جزئیات، و مدل سه‌بعدی یک فانوس دریایی کنار آن
+Details
+	جزئیات
+The same folder as large pictures, with one name being changed
+	همان پوشه با عکس‌های بزرگ، در حالی که یک نام عوض می‌شود
+Pictures
+	عکس‌ها
+The same folder in groups by the kind of file
+	همان پوشه، گروه‌بندی‌شده بر اساس نوع فایل
+The same folder as a short list in four columns
+	همان پوشه به شکل فهرستی کوتاه در چهار ستون
+List
+	فهرست
+Columns of your own
+	ستون‌های دلخواه
+Add the length of a film, the points of a picture, when it was taken, title, artist or album.
+	مدت فیلم، ابعاد عکس، زمان گرفتن آن، عنوان، خواننده یا آلبوم را اضافه کنید.
+Many names at once
+	چند نام با هم
+Rename several files together, and they get numbers.
+	نام چند فایل را با هم عوض کنید، شماره می‌گیرند.
+Find in a folder
+	جست‌وجو در یک پوشه
+Type in the field at the top. It looks in the folder and all below it.
+	در کادر بالا بنویسید. در همان پوشه و هرچه زیر آن است می‌گردد.
+Hold over a tab
+	نگه داشتن روی زبانه
+Drag files onto a tab, wait a moment, and let them go in that folder.
+	فایل‌ها را روی یک زبانه بکشید، لحظه‌ای صبر کنید و در آن پوشه رها کنید.
+The menu of the right mouse button over two chosen files, with entries of Windows and of other programs
+	منوی راست‌کلیک روی دو فایل انتخاب‌شده، با گزینه‌های ویندوز و برنامه‌های دیگر
+The right-click menu you already have
+	همان منوی راست‌کلیکی که دارید
+The entries of all your programs are in it. <kbd>Shift</kbd> <kbd>F10</kbd> shows the one that Windows draws itself.
+	گزینه‌های همهٔ برنامه‌هایتان در آن است. <kbd>Shift</kbd> <kbd>F10</kbd> منویی را نشان می‌دهد که خود ویندوز می‌کشد.
+Windows also does the work when you copy or move, with its own windows for progress and questions. So files, the Recycle Bin and other programs fit together as before.
+	کپی و جابه‌جایی را هم خود ویندوز انجام می‌دهد، با پنجره‌های خودش برای پیشرفت و پرسش. پس فایل‌ها، سطل بازیافت و برنامه‌های دیگر مثل قبل با هم جورند.
+In the place of File Explorer
+	به جای File Explorer
+One switch in the settings, and folders and drives open here, also from the desktop and with <kbd>Windows</kbd> <kbd>E</kbd>. It counts only for your own user. Turn it off or remove the program, and everything is as it was.
+	با یک کلید در تنظیمات، پوشه‌ها و درایوها اینجا باز می‌شوند، از دسکتاپ و با <kbd>Windows</kbd> <kbd>E</kbd> هم. فقط برای کاربر خودتان است. خاموشش کنید یا برنامه را حذف کنید، همه چیز مثل قبل می‌شود.
+Another switch shows Office files, Markdown, books, 3D models and more in the preview pane of File Explorer itself.
+	کلید دیگری فایل‌های آفیس، Markdown، کتاب، مدل سه‌بعدی و بیشتر را در پیش‌نمایش خود File Explorer نشان می‌دهد.
+What stays with File Explorer
+	آنچه نزد File Explorer می‌ماند
+Windows lets no program take these over:
+	ویندوز نمی‌گذارد هیچ برنامه‌ای این‌ها را به دست بگیرد:
+The desktop and the taskbar
+	دسکتاپ و نوار وظیفه
+The windows in which other programs open or save a file
+	پنجره‌هایی که برنامه‌های دیگر با آن فایل باز یا ذخیره می‌کنند
+Programs that ask for File Explorer by its name, such as “Show in folder” in some browsers
+	برنامه‌هایی که File Explorer را با نامش صدا می‌زنند، مثل «نمایش در پوشه» در بعضی مرورگرها
+And one thing is not there: two folders side by side in one tab.
+	و یک چیز هم نیست: دو پوشه کنار هم در یک زبانه.
+Keys you may know already
+	کلیدهایی که شاید از قبل بلدید
+A new tab
+	زبانهٔ تازه
+W
+	=
+Close the tab, with <b>Shift</b> and <b>T</b> it comes back
+	بستن زبانه، با <b>Shift</b> و <b>T</b> برمی‌گردد
+Tab
+	=
+The next tab
+	زبانهٔ بعدی
+Show the file large
+	نمایش بزرگ فایل
+Open it, with <b>Ctrl</b> in a new tab
+	باز کردن، با <b>Ctrl</b> در زبانهٔ تازه
+Z
+	=
+Take back the last thing
+	پس گرفتن آخرین کار
+F2
+	=
+Rename
+	تغییر نام
+Del
+	=
+To the Recycle Bin, with <b>Shift</b> for good
+	به سطل بازیافت، با <b>Shift</b> برای همیشه
+One folder up
+	یک پوشه بالاتر
+Type an address
+	نوشتن یک نشانی
+Search in this folder
+	جست‌وجو در این پوشه
+Look again
+	خواندن دوبارهٔ پوشه
+The pictures and files on this page were made for it. Claude and its logo belong to Anthropic, which has no connection to this website.
+	عکس‌ها و فایل‌های این صفحه برای همین صفحه ساخته شده‌اند. Claude و لوگویش متعلق به Anthropic است که هیچ ارتباطی با این وب‌سایت ندارد.
+
+[file-search]
+File search for Windows with Alt+Space | Power Explorer
+	جست‌وجوی سریع فایل در ویندوز با Alt+Space | Power Explorer
+Find any file, folder or app on Windows by a part of its name. Alt+Space opens the search over any window. It also does sums and changes units.
+	هر فایل، پوشه یا برنامه‌ای را در ویندوز با بخشی از نامش پیدا کنید. Alt+Space جست‌وجو را روی هر پنجره‌ای باز می‌کند. حساب و تبدیل واحد هم بلد است.
+Any file or app, from a part of its name
+	هر فایل یا برنامه، با بخشی از نامش
+<kbd>Alt</kbd> <kbd>Space</kbd> opens the file search over whatever you do in Windows. Type a few letters, press Enter, and you are there.
+	<kbd>Alt</kbd> <kbd>Space</kbd> جست‌وجوی فایل را روی هر کاری که در ویندوز می‌کنید باز می‌کند. چند حرف بنویسید، Enter را بزنید و رسیده‌اید.
+Try the search on this website
+	جست‌وجو را روی این وب‌سایت امتحان کنید
+Try it here
+	همین‌جا امتحان کنید
+What was found
+	آنچه پیدا شد
+<kbd>Enter</kbd> Open
+	<kbd>Enter</kbd> باز کردن
+<kbd>↑</kbd><kbd>↓</kbd> Choose
+	<kbd>↑</kbd><kbd>↓</kbd> انتخاب
+<kbd>Esc</kbd> Clear
+	<kbd>Esc</kbd> خالی کردن
+This one searches the website. Try:
+	این یکی در وب‌سایت می‌گردد. امتحان کنید:
+pl vid
+	پخش وید
+1250 * 12%
+	=
+25 km to mi
+	25 km به mi
+100 f
+	=
+موزیک
+	=
+What it finds
+	چه پیدا می‌کند
+The words may come in any order, and a part of each is enough. What you open often comes first.
+	واژه‌ها با هر ترتیبی می‌آیند و بخشی از هر کدام کافی است. آنچه زیاد باز می‌کنید معمولاً اول می‌آید.
+Files, folders and apps
+	فایل‌ها، پوشه‌ها و برنامه‌ها
+On all fixed drives of the computer, and all at once.
+	روی همهٔ درایوهای ثابت رایانه، و همه با هم.
+Sums
+	حساب
+With brackets, powers and percent. <kbd>Enter</kbd> copies the answer.
+	با پرانتز، توان و درصد. <kbd>Enter</kbd> جواب را کپی می‌کند.
+Units
+	واحدها
+Length, weight, volume, speed, time, temperature and file sizes.
+	طول، وزن، حجم، سرعت، زمان، دما و اندازهٔ فایل.
+Shut down, restart, sleep, lock, take a screenshot, switch between light and dark. What cannot be taken back is asked once more.
+	خاموش کردن، راه‌اندازی دوباره، خواب، قفل، عکس گرفتن از صفحه، رفت‌وآمد بین روشن و تیره. آنچه برگشت ندارد یک بار دیگر پرسیده می‌شود.
+Farsi, too
+	فارسی هم
+File names, units and numbers may be in Farsi.
+	نام فایل‌ها، واحدها و عددها می‌توانند فارسی باشند.
+Another key, if you like
+	کلیدی دیگر، اگر دوست دارید
+<kbd>Ctrl</kbd> <kbd>Space</kbd> or <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>Space</kbd> can open it as well.
+	<kbd>Ctrl</kbd> <kbd>Space</kbd> یا <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>Space</kbd> هم می‌تواند آن را باز کند.
+In the app it looks like this
+	در برنامه این شکلی است
+It lies over every window, and goes away with <kbd>Esc</kbd> or a click beside it.
+	روی هر پنجره‌ای می‌آید و با <kbd>Esc</kbd> یا کلیکی در کنارش می‌رود.
+It knows the names, and nothing else
+	نام‌ها را می‌داند، و دیگر هیچ
+The search is off until you turn it on. Then a service reads the names on your drives once, and afterwards only what changes. It never opens a file.
+	جست‌وجو خاموش است تا روشنش کنید. بعد سرویسی یک بار نام‌های روی درایوهایتان را می‌خواند و از آن پس فقط تغییرها را. هیچ‌وقت فایلی را باز نمی‌کند.
+They stay here
+	همین‌جا می‌مانند
+The names lie on this computer, in a folder that only Windows and administrators can open.
+	نام‌ها روی همین رایانه‌اند، در پوشه‌ای که فقط ویندوز و مدیران رایانه می‌توانند باز کنند.
+Each to their own
+	هر کس سهم خودش
+Everyone at the computer finds only what they may open themselves.
+	هر کاربر رایانه فقط چیزهایی را پیدا می‌کند که خودش اجازهٔ باز کردنشان را دارد.
+Why a service
+	چرا یک سرویس
+Windows gives the names of a drive only to itself. So this part runs with the rights of Windows, and the rest of the program does not.
+	ویندوز نام‌های یک درایو را فقط به خودش می‌دهد. پس این بخش با دسترسی ویندوز کار می‌کند و بقیهٔ برنامه نه.
+Off means gone
+	خاموش یعنی پاک
+Turning the search off deletes the names, for everyone at the computer.
+	با خاموش کردن جست‌وجو نام‌ها پاک می‌شوند، برای همهٔ کاربران رایانه.
+Keys in the bar
+	کلیدهای نوار
+Open the bar, from anywhere
+	باز کردن نوار، از هر جا
+Open what is chosen
+	باز کردن مورد انتخاب‌شده
+Show the file in its folder
+	نمایش فایل در پوشه‌اش
+C
+	=
+Copy its path
+	کپی مسیر آن
+K
+	=
+More to do with it
+	کارهای دیگر با آن
+Esc
+	=
+Close the bar
+	بستن نوار
+The files in the pictures on this page were made up for it. Claude and its logo belong to Anthropic, which has no connection to this website.
+	فایل‌هایی که در عکس‌های این صفحه می‌بینید ساختگی‌اند. Claude و لوگویش متعلق به Anthropic است که هیچ ارتباطی با این وب‌سایت ندارد.
+
+[file-viewer]
+File viewer for PDF, Office, HEIC and 3D | Power Explorer
+	نمایشگر فایل PDF، آفیس، HEIC و سه‌بعدی | Power Explorer
+Open photos, PDFs, Word and Excel files, e-books, comics, mails, fonts and 3D models on Windows without Office. The viewer only looks and changes nothing.
+	عکس، PDF، فایل Word و Excel، کتاب الکترونیکی، کمیک، ایمیل، فونت و مدل سه‌بعدی را در ویندوز بدون آفیس باز کنید. فقط نگاه می‌کند و چیزی عوض نمی‌شود.
+Shows nearly every file, and changes none
+	تقریباً هر فایلی را نشان می‌دهد و هیچ‌کدام را تغییر نمی‌دهد
+A file viewer for photos, PDFs, Office files, books, comics, fonts, mails and 3D models like this one. You need no other program for them.
+	نمایشگری برای عکس، PDF، فایل‌های آفیس، کتاب، کمیک، فونت، ایمیل و مدل‌های سه‌بعدی مثل همین یکی. برای آن‌ها برنامهٔ دیگری لازم ندارید.
+A 3D model of a red and white lighthouse on a rock. The arrow keys turn it.
+	مدل سه‌بعدی یک فانوس دریایی سرخ و سفید روی صخره. کلیدهای جهت‌نما آن را می‌چرخانند.
+Front
+	جلو
+Left
+	چپ
+Above
+	بالا
+Edges
+	لبه‌ها
+All of it
+	همهٔ آن
+Drag to turn it, as in the Viewer.
+	برای چرخاندن بکشید، مثل خود نمایشگر.
+Can it open my file?
+	فایل مرا باز می‌کند؟
+Type an ending, or drop a file here. Only its name is read, on this page.
+	پسوندی بنویسید یا فایلی را اینجا رها کنید. فقط نامش خوانده می‌شود، در همین صفحه.
+.heic
+	=
+Look it up
+	ببین
+For example <1>.heic</1><2>.docx</2><3>.psd</3><4>.epub</4><5>.stl</5><6>.msg</6>
+	مثلاً <1>.heic</1><2>.docx</2><3>.psd</3><4>.epub</4><5>.stl</5><6>.msg</6>
+Every kind in its own way
+	هر نوع به روش خودش
+A letter is a page to read, a table can be sorted, a model can be turned, and a strip of a comic is rolled down.
+	نامه صفحه‌ای برای خواندن است، جدول را می‌توان مرتب کرد، مدل را می‌توان چرخاند و نوار کمیک پایین می‌رود.
+A photo
+	عکس
+A PDF
+	PDF
+A letter
+	نامه
+A table
+	جدول
+Markdown
+	=
+A 3D model
+	مدل سه‌بعدی
+It only looks
+	فقط نگاه می‌کند
+Open what a stranger sent you, and nothing happens but that you see it.
+	آنچه را غریبه‌ای برایتان فرستاده باز کنید؛ هیچ اتفاقی نمی‌افتد جز اینکه آن را می‌بینید.
+Nothing runs
+	چیزی اجرا نمی‌شود
+No macro in a document, no script in a web page, no program behind a link.
+	نه ماکرویی در سند، نه اسکریپتی در صفحهٔ وب، نه برنامه‌ای پشت یک لینک.
+Nothing changes
+	چیزی عوض نمی‌شود
+Turning and mirroring a photo is only for your eyes. The file stays as it is.
+	چرخاندن و آینه‌ای کردن عکس فقط برای چشم شماست. فایل همان‌طور که هست می‌ماند.
+Nothing is fetched
+	چیزی از اینترنت گرفته نمی‌شود
+Pictures from the web wait for a button, so nobody learns that you read the mail.
+	عکس‌های اینترنتی منتظر یک دکمه می‌مانند، پس کسی نمی‌فهمد ایمیل را خوانده‌اید.
+Bad files stay apart
+	فایل خراب جدا می‌ماند
+Each file is read in a separate process with few rights. A damaged one cannot stop the program.
+	هر فایل در پردازه‌ای جدا با دسترسی کم خوانده می‌شود. فایل خراب نمی‌تواند برنامه را از کار بیندازد.
+For long evenings, too
+	برای شب‌های بلند هم
+Books
+	کتاب
+Letters in your size, on paper that is light, sepia or dark. The bar tells how much you have read.
+	حروف به اندازهٔ دلخواه، روی کاغذ روشن، کاهی یا تیره. نوار می‌گوید چقدر خوانده‌اید.
+Your page
+	صفحهٔ شما
+PDFs and books open where you stopped.
+	PDF و کتاب از همان‌جا که مانده بودید باز می‌شوند.
+Huge texts
+	متن‌های غول‌آسا
+A file of several GB opens at once, as only the part in view is read.
+	فایلی چند گیگابایتی فوری باز می‌شود، چون فقط بخشی که دیده می‌شود خوانده می‌شود.
+Code
+	کد
+About 200 languages in colour, with parts that fold.
+	حدود ۲۰۰ زبان با رنگ، و بخش‌هایی که جمع می‌شوند.
+Fonts
+	فونت
+A text in seven sizes, and all signs below. A click copies one.
+	یک متن در هفت اندازه، و همهٔ نشانه‌ها در زیر آن. با کلیک یکی را کپی می‌کنید.
+What it does not do
+	چه کاری نمی‌کند
+Office files are for reading. The exact places and line breaks are not those of Office, and a button opens the real program.
+	فایل‌های آفیس برای خواندن‌اند. جای دقیق چیزها و شکست خط‌ها مثل خود آفیس نیست، و دکمه‌ای برنامهٔ اصلی را باز می‌کند.
+Old DOC and PPT files show only their text.
+	فایل‌های قدیمی DOC و PPT فقط متنشان را نشان می‌دهند.
+Books with copy protection, and Office files with a password, stay closed.
+	کتاب‌هایی که قفل کپی دارند و فایل‌های آفیس گذرواژه‌دار بسته می‌مانند.
+HEIC photos and some RAW files need the codecs of Windows.
+	عکس‌های HEIC و بعضی فایل‌های RAW به کدک‌های ویندوز نیاز دارند.
+Books and 3D models are not printed.
+	کتاب و مدل سه‌بعدی چاپ نمی‌شوند.
+Keys for looking
+	کلیدهای تماشا
+The next file of the folder, the one before
+	فایل بعدی پوشه، فایل قبلی
+Larger, smaller, also with the wheel
+	بزرگ‌تر، کوچک‌تر، با چرخ ماوس هم
+In its own size, as large as fits
+	در اندازهٔ خودش، به بزرگی پنجره
+R
+	=
+Turn right, with <b>Shift</b> left
+	چرخاندن به راست، با <b>Shift</b> به چپ
+M
+	=
+Change left and right
+	جابه‌جا کردن چپ و راست
+Slide show
+	نمایش اسلاید
+F11
+	=
+I
+	=
+About this file
+	دربارهٔ این فایل
+Find words
+	یافتن واژه‌ها
+PDFs are drawn with PDFium. The lighthouse and the files on this page were made for it. Claude and its logo belong to Anthropic, which has no connection to this website.
+	PDFها با PDFium کشیده می‌شوند. فانوس دریایی و فایل‌های این صفحه برای همین صفحه ساخته شده‌اند. Claude و لوگویش متعلق به Anthropic است که هیچ ارتباطی با این وب‌سایت ندارد.
+
+[free-up-space]
+Free up space: find large and duplicate files | Power Explorer
+	یافتن فایل‌های بزرگ و تکراری و آزاد کردن فضا | Power Explorer
+Free up disk space on Windows. Find the largest files on a drive and files that are there twice, and move what you choose to the Recycle Bin. One copy always stays.
+	آزاد کردن فضای دیسک در ویندوز: بزرگ‌ترین فایل‌های درایو و فایل‌های تکراری را پیدا کنید و به سطل بازیافت بفرستید. همیشه یک نسخه می‌ماند.
+Make room on a full drive
+	روی درایو پر، جا باز کنید
+Finds the largest files on a drive, and <1>files that are there twice</1>. Here each name is as large as its file. Tick what you would throw away.
+	بزرگ‌ترین فایل‌های درایو و <1>فایل‌هایی را که دو بار هستند</1> پیدا می‌کند. اینجا هر نام به بزرگی فایلش است. هرچه را دور می‌ریختید تیک بزنید.
+9 GB free of 200 GB
+	۹ گیگابایت از ۲۰۰ گیگابایت خالی است
+The real one, at work
+	خود برنامه، در حال کار
+Open <b>Free up space</b> and press <b>Search</b> beside a drive. Every file is listed with its folder, and the button at its end shows it there.
+	<b>آزاد کردن فضا</b> را باز کنید و کنار یک درایو <b>جست‌وجو</b> را بزنید. هر فایل با پوشه‌اش در فهرست می‌آید و دکمهٔ انتهای آن، فایل را همان‌جا نشان می‌دهد.
+You see how much the chosen ones take before you decide.
+	پیش از تصمیم می‌بینید فایل‌های انتخابی چقدر جا گرفته‌اند.
+Big files in the program: the largest files of a drive with their folders, three of them chosen, and a button to move 74 GB to the Recycle Bin
+	فایل‌های بزرگ در برنامه: بزرگ‌ترین فایل‌های یک درایو با پوشه‌هایشان، سه تا انتخاب‌شده، و دکمه‌ای برای انتقال ۷۴ گیگابایت به سطل بازیافت
+And what is there twice
+	و آنچه دو بار هست
+Photos saved two times, or a film in two folders. You choose how closely it looks before it calls two files the same.
+	عکس‌هایی که دو بار ذخیره شده‌اند، یا فیلمی در دو پوشه. شما تعیین می‌کنید چقدر دقیق نگاه کند تا دو فایل را یکی بداند.
+Are these two the same?
+	این دو یکی هستند؟
+Each square is a piece of a film. In the second one, a single piece is different. Which way of looking finds it?
+	هر مربع یک تکه از فیلم است. در دومی فقط یک تکه فرق دارد. کدام روش آن را پیدا می‌کند؟
+How to compare
+	روش مقایسه
+<b>Name and size</b>Seconds
+	<b>نام و اندازه</b>چند ثانیه
+<b>Start and end</b>Minutes
+	<b>ابتدا و انتها</b>چند دقیقه
+<b>Spot checks</b>A little longer
+	<b>بررسی نقطه‌ای</b>کمی بیشتر
+<b>Every byte</b>Up to an hour
+	<b>تک‌تک بایت‌ها</b>تا یک ساعت
+Not compared yet
+	هنوز مقایسه نشده
+Choose one of the four above.
+	یکی از چهار روش بالا را انتخاب کنید.
+Aurora timelapse.mp4
+	تایم‌لپس شفق.mp4
+D:\Pictures\2024, 1.5 GB
+	⁦D:\Pictures\2024⁩، ۱٫۵ گیگابایت
+The first file as 480 squares
+	فایل اول به شکل ۴۸۰ مربع
+D:\Backups\Old phone, 1.5 GB
+	⁦D:\Backups\Old phone⁩، ۱٫۵ گیگابایت
+The second file. One of its 480 squares is different
+	فایل دوم. یکی از ۴۸۰ مربعش فرق دارد
+Click on a square of the second film to change that one instead.
+	روی یک مربع از فیلم دوم کلیک کنید تا به جای آن، همان یکی عوض شود.
+As sure as you need it
+	به همان اطمینانی که لازم دارید
+<b>Name and size</b> reads no file at all. <b>Every byte</b> is proof, and may take an hour on a big hard disk.
+	<b>نام و اندازه</b> اصلاً فایلی را نمی‌خواند. <b>تک‌تک بایت‌ها</b> اثبات است و روی هارددیسک بزرگ شاید یک ساعت طول بکشد.
+Or go <b>step by step</b>: it begins with the quick way, shows what it found, and you decide whether to look closer.
+	یا <b>گام‌به‌گام</b> پیش بروید: با روش سریع شروع می‌کند، یافته‌ها را نشان می‌دهد و شما تصمیم می‌گیرید دقیق‌تر نگاه کند یا نه.
+Small files can be left out: below 100 KB, 1 MB or 10 MB.
+	فایل‌های کوچک را می‌توان کنار گذاشت: کمتر از ۱۰۰ کیلوبایت، ۱ مگابایت یا ۱۰ مگابایت.
+The four ways to find repeated files and the choice Step by step, the smallest file to compare, and the drives
+	چهار روش یافتن فایل‌های تکراری و گزینهٔ گام‌به‌گام، کوچک‌ترین فایل برای مقایسه، و درایوها
+Two copies of a film were found. One is ticked, and the other one has a lock, since one copy is always kept
+	دو نسخه از یک فیلم پیدا شده است. یکی تیک دارد و دیگری قفل، چون همیشه یک نسخه نگه داشته می‌شود
+One of each always stays
+	همیشه یکی از هر کدام می‌ماند
+Tick all copies but one, and the last one gets a lock. You cannot delete them all by mistake.
+	همهٔ نسخه‌ها جز یکی را تیک بزنید، آخری قفل می‌شود. نمی‌توانید همه را اشتباهی پاک کنید.
+<b>Choose extra copies</b> ticks them for you, and keeps the one with the shortest path. Everything goes to the Recycle Bin in one go.
+	<b>انتخاب نسخه‌های اضافه</b> آن‌ها را برایتان تیک می‌زند و نسخه‌ای را که کوتاه‌ترین مسیر دارد نگه می‌دارد. همه با هم به سطل بازیافت می‌روند.
+It cannot do much harm
+	آسیب چندانی نمی‌تواند بزند
+A tool that deletes should be careful. This one is.
+	ابزاری که پاک می‌کند باید محتاط باشد. این یکی هست.
+It only reads
+	فقط می‌خواند
+To list large files, only names and sizes are read. Comparing copies reads them, and nothing is ever written to the drive.
+	برای فهرست فایل‌های بزرگ فقط نام و اندازه خوانده می‌شود. برای مقایسه خود نسخه‌ها خوانده می‌شوند، و هیچ‌وقت چیزی روی درایو نوشته نمی‌شود.
+Others go first
+	اول دیگران
+It works at low priority, so your other programs stay quick.
+	با اولویت پایین کار می‌کند تا برنامه‌های دیگرتان سریع بمانند.
+Windows is locked
+	ویندوز قفل است
+Files of Windows and of programs are shown with a lock. They cannot be deleted here.
+	فایل‌های ویندوز و برنامه‌ها با قفل نشان داده می‌شوند. اینجا نمی‌توان آن‌ها را پاک کرد.
+There is a way back
+	راه برگشت هست
+What you choose goes to the Recycle Bin. The room is free when you empty it.
+	آنچه انتخاب کنید به سطل بازیافت می‌رود. وقتی آن را خالی کنید، فضا آزاد می‌شود.
+The files on this page and in its pictures were made up for it. Claude and its logo belong to Anthropic, which has no connection to this website.
+	فایل‌های این صفحه و عکس‌هایش ساختگی‌اند. Claude و لوگویش متعلق به Anthropic است که هیچ ارتباطی با این وب‌سایت ندارد.
+
+[install]
+Download and install on Windows 10 and 11 | Power Explorer
+	دانلود و نصب روی ویندوز ۱۰ و ۱۱ | Power Explorer
+Download Power Explorer for Windows 10 and 11 (95 MB) and install it in three steps. How to update it, remove it, or try it without installing.
+	دانلود Power Explorer برای ویندوز ۱۰ و ۱۱ (۹۵ مگابایت) و نصب در سه مرحله. روش به‌روزرسانی، حذف و امتحان کردن بدون نصب.
+Install Power Explorer on Windows
+	نصب Power Explorer روی ویندوز
+One setup brings all the apps, for everyone at the computer. You need Windows 10 or 11, and the permission of an administrator.
+	یک نصب‌کننده همهٔ برنامه‌ها را می‌آورد، برای همهٔ کاربران رایانه. ویندوز ۱۰ یا ۱۱ و اجازهٔ مدیر رایانه لازم است.
+PowerExplorerSetup.exe<br>95 MB to download, about 180 MB installed<br>In 14 languages
+	PowerExplorerSetup.exe<br>۹۵ مگابایت برای دانلود، حدود ۱۸۰ مگابایت پس از نصب<br>به ۱۴ زبان
+Run the file you downloaded
+	فایل دانلودشده را اجرا کنید
+It is not signed yet, so Windows may stop it with a blue window. Choose <b>More info</b>, then <b>Run anyway</b>.
+	هنوز امضای دیجیتال ندارد، پس شاید ویندوز با پنجره‌ای آبی جلویش را بگیرد. <b>More info</b> و بعد <b>Run anyway</b> را بزنید.
+Press Install
+	دکمهٔ نصب را بزنید
+Accept the terms first: the free GPL 3 licence, without any warranty. Windows then asks for the permission of an administrator.
+	اول شرایط را بپذیرید: مجوز آزاد GPL 3، بدون هیچ ضمانتی. بعد ویندوز اجازهٔ مدیر رایانه را می‌خواهد.
+Open it from the Start menu
+	از منوی استارت بازش کنید
+Search, the Island and the other extras stay off until you turn them on.
+	جست‌وجو، جزیره و امکانات جانبی دیگر خاموش‌اند تا خودتان روشنشان کنید.
+What the setup adds
+	نصب‌کننده چه اضافه می‌کند
+What opens your files stays your choice, in the settings of Windows.
+	اینکه فایل‌هایتان با چه باز شوند، همچنان انتخاب شماست، در تنظیمات ویندوز.
+The program
+	برنامه
+In C:\Program Files\Windows Toolbox, its former name
+	در ⁦C:\Program Files\Windows Toolbox⁩، که نام قبلی آن است
+Open with
+	باز کردن با
+The music and the video player, and the Viewer and Archives when you turn that on
+	پخش‌کننده موسیقی و ویدیو، و نمایشگر و فایل‌های فشرده اگر آن را روشن کنید
+Links
+	لینک‌ها
+Power Download Manager is offered for magnet links and torrent files
+	Power Download Manager برای لینک‌های مگنت و فایل‌های تورنت پیشنهاد می‌شود
+In the background
+	در پس‌زمینه
+A small service. It keeps the names of files once the search is on, and only waits otherwise
+	یک سرویس کوچک. وقتی جست‌وجو روشن باشد نام فایل‌ها را نگه می‌دارد، و وگرنه فقط منتظر است
+Update, remove, or only try it
+	به‌روزرسانی، حذف، یا فقط امتحان
+Update
+	به‌روزرسانی
+Power Explorer tells you when there is a new version and what is new in it. Press Update now, and it does the rest. Your settings, playlists and choices stay.
+	Power Explorer خبر می‌دهد که نسخهٔ تازه‌ای آمده و چه چیز آن تازه است. «همین حالا به‌روز کن» را بزنید تا بقیه را خودش انجام دهد. تنظیمات، فهرست‌های پخش و انتخاب‌هایتان می‌مانند.
+Remove
+	حذف
+Use Installed apps in the settings of Windows. It asks whether your settings and history should go, too.
+	از Installed apps در تنظیمات ویندوز استفاده کنید. می‌پرسد که تنظیمات و سابقه‌تان هم پاک شود یا نه.
+Try it without installing
+	امتحان بدون نصب
+Start the setup as <kbd>PowerExplorerSetup.exe --run</kbd> and the program just opens. This is also how you <1>check a computer</1> that is not yours.
+	فایل نصب را به شکل <kbd>PowerExplorerSetup.exe --run</kbd> اجرا کنید تا برنامه فقط باز شود. <1>رایانه‌ای را که مال شما نیست</1> هم همین‌طور بررسی می‌کنید.
+
+[music-player]
+Music player for Windows, MP3 and FLAC | Power Explorer
+	پخش‌کننده موسیقی ویندوز، MP3 و FLAC | Power Explorer
+A music player for Windows that plays MP3, FLAC and nearly every other song, with covers, a queue and playlists. Try it on the page with three albums.
+	موزیک پلیر ویندوز که MP3، FLAC و تقریباً هر آهنگ دیگری را با کاور، صف و فهرست پخش اجرا می‌کند. همین‌جا با سه آلبوم امتحانش کنید.
+Plays every song you have
+	هر آهنگی را که دارید پخش می‌کند
+A music player for MP3, FLAC and nearly everything else, with covers, a queue and playlists. Press play: this page has three albums of its own.
+	پخش‌کننده موسیقی برای MP3، FLAC و تقریباً هر چیز دیگر، با کاور، صف و فهرست پخش. پخش را بزنید: این صفحه سه آلبوم مخصوص خودش دارد.
+A small music player
+	یک پخش‌کننده موسیقی کوچک
+Cover of the album Evening by the Sea
+	کاور آلبوم Evening by the Sea
+Albums
+	آلبوم‌ها
+Evening by the Sea
+	=
+Winter Radio
+	=
+Ridge Songs
+	=
+The Lighthouse Trio, 2025
+	=
+0:00 of 4:07
+	۰:۰۰ از ۴:۰۷
+Place in the song
+	جای پخش در آهنگ
+Shuffle
+	درهم
+The song before
+	آهنگ قبلی
+The next song
+	آهنگ بعدی
+Repeat this song
+	تکرار این آهنگ
+Volume
+	بلندی صدا
+The queue beside the cover
+	صف، کنار کاور
+Drop files or a whole folder on the window, or open a song from Explorer. The queue can be shuffled and repeated, and kept as a playlist. <b>M3U</b> lists of other programs open here, too.
+	فایل‌ها یا یک پوشهٔ کامل را روی پنجره رها کنید، یا آهنگی را از اکسپلورر باز کنید. صف را می‌توان درهم کرد، تکرار کرد و به شکل فهرست پخش نگه داشت. فهرست‌های <b>M3U</b> برنامه‌های دیگر هم اینجا باز می‌شوند.
+The music goes on while you work in other tabs. The pin keeps the window above the others.
+	وقتی در زبانه‌های دیگر کار می‌کنید، موسیقی ادامه دارد. سنجاق، پنجره را روی بقیه نگه می‌دارد.
+The Music player with the cover of the album at the left, eleven songs in the queue, and the controls below
+	پخش‌کننده موسیقی با کاور آلبوم در سمت چپ، یازده آهنگ در صف، و دکمه‌ها در پایین
+What you would otherwise look for
+	آنچه وگرنه باید دنبالش می‌گشتید
+It knows where you stopped
+	می‌داند کجا ماندید
+For each file, also after you moved or renamed it. Good for long recordings and spoken books.
+	برای هر فایل، حتی پس از جابه‌جا کردن یا تغییر نام. مناسب ضبط‌های طولانی و کتاب‌های صوتی.
+Up to 200% loud
+	تا ۲۰۰٪ بلندتر
+And quiet sound is made louder by itself. A switch under the three dots turns that off.
+	و صدای آرام خودبه‌خود بلندتر می‌شود. کلیدی زیر سه نقطه آن را خاموش می‌کند.
+Paste the link of a song or a stream. It plays while it downloads, and in the end you have the file.
+	لینک یک آهنگ یا پخش زنده را بچسبانید. در حین دانلود پخش می‌شود و در پایان فایلش را دارید.
+A part again and again
+	تکرار یک بخش
+Mark where it begins and where it ends, for practising a hard passage.
+	ابتدا و انتهایش را علامت بزنید، برای تمرین یک قطعهٔ سخت.
+One at a time
+	هر بار یکی
+When a film starts in the Video player, the music stops, and the other way round.
+	وقتی فیلمی در پخش‌کننده ویدیو شروع شود، موسیقی می‌ایستد، و برعکس.
+Forgets when you say so
+	وقتی بگویید فراموش می‌کند
+<b>Clear history</b> is under the three dots. The memory lies on your computer only.
+	<b>پاک کردن سابقه</b> زیر سه نقطه است. این سابقه فقط روی رایانهٔ خودتان است.
+The Island at the top of the screen, with the song Evening by the Sea, its time bar and the buttons to pause and skip
+	جزیره در بالای صفحه، با آهنگ Evening by the Sea، نوار زمان و دکمه‌های مکث و بعدی
+The song at the top of the screen
+	آهنگ، بالای صفحه
+With the <1>Island</1> turned on, you pause and skip from any program. It also shows the songs of other players.
+	با روشن بودن <1>جزیره</1>، از هر برنامه‌ای مکث می‌کنید و به آهنگ بعدی می‌روید. آهنگ پخش‌کننده‌های دیگر را هم نشان می‌دهد.
+Every kind of sound
+	هر نوع صدایی
+All it needs comes with it, and nothing from the Microsoft Store.
+	هرچه لازم دارد همراهش است، و چیزی از فروشگاه مایکروسافت نمی‌خواهد.
+MP3
+	=
+AAC
+	=
+FLAC
+	=
+Opus
+	=
+Ogg
+	=
+WMA
+	=
+ALAC
+	=
+WavPack
+	=
+Dolby
+	=
+DTS
+	=
+WAV
+	=
+and more
+	و بیشتر
+Keys for the music
+	کلیدهای موسیقی
+Play the link that you copied
+	پخش لینکی که کپی کرده‌اید
+Music plays through FFmpeg (LGPL 3), and torrents come through librqbit (Apache 2.0). The albums, covers and tunes on this page were made for it. Claude and its logo belong to Anthropic, which has no connection to this website.
+	موسیقی با FFmpeg (LGPL 3) پخش می‌شود و تورنت‌ها با librqbit (Apache 2.0) می‌آیند. آلبوم‌ها، کاورها و آهنگ‌های این صفحه برای همین صفحه ساخته شده‌اند. Claude و لوگویش متعلق به Anthropic است که هیچ ارتباطی با این وب‌سایت ندارد.
+
+[privacy]
+Privacy: what stays on your computer | Power Explorer
+	حریم خصوصی: چه روی رایانهٔ شما می‌ماند | Power Explorer
+What each app in Power Explorer keeps on your computer and what goes over the internet. No account, and the search never opens a file.
+	هر برنامهٔ Power Explorer چه روی رایانهٔ شما نگه می‌دارد و چه از اینترنت رد می‌شود. بدون حساب کاربری، و جست‌وجو هیچ‌وقت فایلی را باز نمی‌کند.
+What stays with you, and what goes out
+	چه نزد شما می‌ماند و چه بیرون می‌رود
+Power Explorer has no account and no server of its own. Your files stay on your computer. Some apps need the internet for what they do, and here you see which, when and for what.
+	Power Explorer نه حساب کاربری دارد و نه سروری از خودش. فایل‌هایتان روی رایانهٔ خودتان می‌مانند. بعضی برنامه‌ها برای کارشان اینترنت لازم دارند، و اینجا می‌بینید کدام، کی و برای چه.
+Stays on your computer
+	روی رایانهٔ شما می‌ماند
+Goes over the internet
+	از اینترنت رد می‌شود
+<b>Stays here</b>The names of your files, in a folder that only Windows and administrators can open. It never opens a file. Turning the search off deletes the names.
+	<b>اینجا می‌ماند</b>نام فایل‌هایتان، در پوشه‌ای که فقط ویندوز و مدیران رایانه می‌توانند باز کنند. هیچ‌وقت فایلی را باز نمی‌کند. با خاموش کردن جست‌وجو نام‌ها پاک می‌شوند.
+<b>Goes out</b>Nothing, unless you choose to look for your words on the web. Then your browser opens Google with them.
+	<b>بیرون می‌رود</b>هیچ چیز، مگر اینکه بخواهید واژه‌هایتان را در وب بجویید. آن وقت مرورگرتان Google را با آن‌ها باز می‌کند.
+<b>Stays here</b>Every file you look at.
+	<b>اینجا می‌ماند</b>هر فایلی که نگاه می‌کنید.
+<b>Goes out</b>Nothing by itself. Pictures from the web, as in a mail, wait until you press the button for them.
+	<b>بیرون می‌رود</b>خودبه‌خود هیچ چیز. عکس‌های اینترنتی، مثلاً در یک ایمیل، منتظر می‌مانند تا دکمه‌شان را بزنید.
+<1>Video</1> and <2>music</2>
+	<1>ویدیو</1> و <2>موسیقی</2>
+<b>Stays here</b>Where you stopped, your playlists and what you played. You can turn this off or clear it.
+	<b>اینجا می‌ماند</b>جایی که ماندید، فهرست‌های پخش و آنچه پخش کرده‌اید. می‌توانید آن را خاموش یا پاک کنید.
+<b>Goes out</b>Only what a link or torrent needs that you open. While a torrent is open, a part of it is sent to others.
+	<b>بیرون می‌رود</b>فقط آنچه لینک یا تورنتی که باز می‌کنید لازم دارد. تا وقتی تورنتی باز است، بخشی از آن برای دیگران فرستاده می‌شود.
+Watch together
+	تماشای باهم
+<b>Stays here</b>The film. It is not sent, unless you pass it to devices in your own home.
+	<b>اینجا می‌ماند</b>فیلم. فرستاده نمی‌شود، مگر آنکه خودتان آن را به دستگاه‌های خانه‌تان بدهید.
+<b>Goes out</b>Nothing. Play and pause, the chat, and your voice and face if you turn them on go only to your friends in the same network, encrypted.
+	<b>بیرون می‌رود</b>هیچ چیز. پخش و مکث، گفت‌وگو، و صدا و چهرهٔ شما اگر روشنشان کنید، فقط به دوستانتان در همان شبکه می‌رسد، رمزنگاری‌شده.
+<b>Stays here</b>The list of what you downloaded.
+	<b>اینجا می‌ماند</b>فهرست آنچه دانلود کرده‌اید.
+<b>Goes out</b>The request to the site you download from. A torrent is also sent on to others, until as much was sent as it is large, or for 24 hours. The others can see your internet address.
+	<b>بیرون می‌رود</b>درخواست به سایتی که از آن دانلود می‌کنید. تورنت برای دیگران هم فرستاده می‌شود، تا به اندازهٔ حجم خودش یا تا ۲۴ ساعت. دیگران می‌توانند نشانی اینترنتی (IP) شما را ببینند.
+<b>Stays here</b>The pictures you kept.
+	<b>اینجا می‌ماند</b>عکس‌هایی که نگه داشته‌اید.
+<b>Goes out</b>What you search for, and which pictures it fetches, to Bing, Wikimedia Commons, NASA or the Cleveland Museum of Art.
+	<b>بیرون می‌رود</b>آنچه جست‌وجو می‌کنید و اینکه چه عکس‌هایی گرفته می‌شود، به Bing، ویکی‌مدیا کامنز، ناسا یا موزهٔ هنر کلیولند.
+<b>Stays here</b>The report, in your Documents. It has the serial number of the computer, so share it with care. A report for a buyer leaves it out. Nothing of the camera is saved.
+	<b>اینجا می‌ماند</b>گزارش، در پوشهٔ Documents شما. شماره سریال رایانه در آن است، پس با احتیاط به دیگران بدهید. در گزارش خریدار این شماره نیست. از دوربین چیزی ذخیره نمی‌شود.
+<b>Goes out</b>Nothing.
+	<b>بیرون می‌رود</b>هیچ چیز.
+<1>Files</1>, <2>Archives</2>, <3>Island</3>, <4>Free up space</4>
+	<1>فایل‌ها</1>، <2>فایل‌های فشرده</2>، <3>جزیره</3>، <4>آزاد کردن فضا</4>
+<b>Stays here</b>Everything.
+	<b>اینجا می‌ماند</b>همه چیز.
+Updates
+	به‌روزرسانی‌ها
+<b>Stays here</b>Which version you have, and everything else about you and the computer.
+	<b>اینجا می‌ماند</b>اینکه چه نسخه‌ای دارید و هر چیز دیگری دربارهٔ شما و رایانه.
+<b>Goes out</b>Once a day the question which versions there are, to GitHub, which sees your internet address. One switch in the settings turns this off.
+	<b>بیرون می‌رود</b>روزی یک بار این پرسش که چه نسخه‌هایی هست، به GitHub، که نشانی اینترنتی (IP) شما را می‌بیند. کلیدی در تنظیمات آن را خاموش می‌کند.
+And your safety
+	و امنیت شما
+What is on your computer should also stay whole.
+	آنچه روی رایانهٔ شماست باید سالم هم بماند.
+The Viewer reads each file in a separate process with few rights, so a damaged one cannot change your files.
+	نمایشگر هر فایل را در پردازه‌ای جدا با دسترسی کم می‌خواند، پس فایل خراب نمی‌تواند فایل‌های شما را تغییر دهد.
+Deleting has a way back
+	پاک کردن راه برگشت دارد
+What you delete goes to the Recycle Bin, and undo brings it back.
+	آنچه پاک می‌کنید به سطل بازیافت می‌رود و بازگرداندن آن را برمی‌گرداند.
+You can take it all away
+	می‌توانید همه را بردارید
+When you remove the program, it asks whether your settings and history should go, too.
+	وقتی برنامه را حذف می‌کنید، می‌پرسد که تنظیمات و سابقه‌تان هم پاک شود یا نه.
+This website
+	این وب‌سایت
+It sets no cookies and does not count its visitors. What you type or drop into its examples stays on the page. Its letters come from Google Fonts, so Google sees your internet address when you open a page.
+	کوکی نمی‌گذارد و بازدیدکننده‌هایش را نمی‌شمارد. آنچه در نمونه‌هایش می‌نویسید یا رها می‌کنید در همان صفحه می‌ماند. فونتش از Google Fonts می‌آید، پس با باز کردن هر صفحه Google نشانی اینترنتی (IP) شما را می‌بیند.
+
+[used-laptop-check]
+Check a used laptop before you buy | Power Explorer
+	تست لپ‌تاپ دست دوم پیش از خرید | Power Explorer
+Test a used Windows laptop in 18 steps, from battery and drive health to screen, keyboard and ports, and get a plain verdict. Try three checks on this page.
+	لپ‌تاپ کارکردهٔ ویندوزی را در ۱۸ مرحله تست کنید، از سلامت باتری و درایو تا صفحه، کیبورد و پورت‌ها، و نتیجه‌ای روشن بگیرید. سه بررسی همین‌جاست.
+Check a used laptop before you pay
+	لپ‌تاپ کارکرده را پیش از پول دادن بررسی کنید
+Eighteen checks for a used Windows laptop, step by step, and a plain answer at the end. Three of them work right here, on the one in front of you.
+	هجده بررسی گام‌به‌گام برای لپ‌تاپ ویندوزی کارکرده، و جوابی روشن در پایان. سه تای آن‌ها همین‌جا کار می‌کنند، روی همان دستگاهی که جلوی شماست.
+3 checks to go.
+	۳ بررسی مانده است.
+Nine colours and patterns, to find dead pixels
+	نُه رنگ و طرح برای پیدا کردن پیکسل‌های مرده
+Show them
+	نشانشان بده
+Keyboard. Press every key once. The Tab key leads out of it
+	کیبورد. هر کلید را یک بار بزنید. کلید Tab از آن بیرون می‌برد
+Touchpad. Draw over all of it
+	تاچ‌پد. روی همهٔ آن بکشید
+Screen test
+	آزمون صفحه‌نمایش
+From the battery to the last screw
+	از باتری تا آخرین پیچ
+The first four are done as soon as you open it. For the rest, the guide takes you by the hand.
+	چهار تای اول همین که برنامه را باز کنید انجام شده‌اند. در بقیه، راهنما دستتان را می‌گیرد.
+Specs, battery wear, drive health, company locks
+	مشخصات، فرسودگی باتری، سلامت درایو، قفل‌های شرکتی
+One click
+	یک کلیک
+Wi-Fi and Bluetooth, speakers, microphone, camera
+	وای‌فای و بلوتوث، بلندگوها، میکروفون، دوربین
+Processor, graphics, memory, drive speed
+	پردازنده، گرافیک، حافظه رم، سرعت درایو
+By hand
+	با دست
+Screen, keyboard, touchpad, touchscreen, ports, body
+	صفحه‌نمایش، کیبورد، تاچ‌پد، صفحه لمسی، پورت‌ها، بدنه
+It tells you what to bring
+	می‌گوید چه با خودتان ببرید
+A USB stick, headphones, and an HDMI cable if there is a screen to plug into.
+	فلش USB، هدفون، و کابل HDMI اگر صفحه‌ای برای وصل کردن هست.
+Then it goes through everything in thirteen steps. You can leave the guide and open any check from the list whenever you like.
+	بعد در سیزده مرحله همه چیز را بررسی می‌کند. هر وقت بخواهید می‌توانید از راهنما بیرون بروید و هر بررسی را از فهرست باز کنید.
+The step Get ready of the guided check: plug in the charger, unplug headphones, close other programs, wipe the screen, have a USB stick at hand
+	مرحلهٔ آماده‌سازی در بررسی گام‌به‌گام: شارژر را وصل کنید، هدفون را جدا کنید، برنامه‌های دیگر را ببندید، صفحه را پاک کنید، فلش USB دم دست باشد
+The check of the body: flat case, hinges, cracks, screws, charger, fan and liquid, each with the buttons Good and Problem
+	بررسی بدنه: صاف بودن بدنه، لولاها، ترک، پیچ‌ها، شارژر، فن و مایعات، هر کدام با دکمه‌های سالم و مشکل
+What no software can see
+	آنچه هیچ نرم‌افزاری نمی‌بیند
+Does it rock on the table? Do the hinges hold? Are the heads of the screws chewed up?
+	روی میز لق می‌زند؟ لولاها محکم‌اند؟ سر پیچ‌ها خراب شده؟
+It reminds you to look, and counts what you found.
+	یادتان می‌اندازد که نگاه کنید، و آنچه پیدا کردید حساب می‌شود.
+Made for the seller's kitchen table
+	ساخته‌شده برای میز آشپزخانهٔ فروشنده
+No need to install
+	نصب لازم نیست
+Is there no administrator password? Start the setup as <kbd>PowerExplorerSetup.exe --run</kbd> and the program just opens.
+	گذرواژهٔ مدیر رایانه را ندارید؟ فایل نصب را به شکل <kbd>PowerExplorerSetup.exe --run</kbd> اجرا کنید تا برنامه فقط باز شود.
+A report to keep
+	گزارشی برای نگه داشتن
+One file with every result. It can be read on any phone.
+	یک فایل با همهٔ نتیجه‌ها. روی هر گوشی خوانده می‌شود.
+Leaves it as it was
+	همه چیز را مثل قبل می‌گذارد
+The camera is watched for a few seconds, and nothing of it is saved. The volume goes back to where it was.
+	تصویر دوربین چند ثانیه دیده می‌شود و چیزی از آن ذخیره نمی‌شود. بلندی صدا به جای قبلی‌اش برمی‌گردد.
+What it cannot tell you
+	چه را نمی‌تواند بگوید
+No program can know everything about a laptop. So look at these yourself.
+	هیچ برنامه‌ای همه چیز را دربارهٔ یک لپ‌تاپ نمی‌داند. پس این‌ها را خودتان نگاه کنید.
+A lock hidden by a reinstall
+	قفلی که با نصب دوباره پنهان شده
+It shows what this Windows knows of a company lock. Ask for the invoice as well.
+	آنچه را همین ویندوز از قفل شرکتی می‌داند نشان می‌دهد. فاکتور خرید را هم بخواهید.
+Rattling and scratches
+	صدای لق و خراش
+It hears that the speakers play and sees that the camera works. Whether they are good is for you to judge.
+	می‌شنود که بلندگوها پخش می‌کنند و می‌بیند که دوربین کار می‌کند. خوب بودنشان را شما قضاوت می‌کنید.
+Fans and temperature
+	فن و دما
+It cannot read them, but it measures how much speed the laptop loses when it gets hot.
+	نمی‌تواند آن‌ها را بخواند، ولی اندازه می‌گیرد لپ‌تاپ وقتی داغ می‌شود چقدر کند می‌شود.
+All of the memory
+	همهٔ حافظهٔ رم
+Only the free part can be tested. Close other programs first. The result says how much it was.
+	فقط بخش خالی را می‌توان آزمود. اول برنامه‌های دیگر را ببندید. نتیجه می‌گوید چقدر بوده است.
+Also for the computer you have
+	برای رایانه‌ای که دارید هم
+Is mine healthy?
+	مال من سالم است؟
+Choose <b>My computer</b>, and the checks that need nobody tell you in a few minutes, for a desktop as well.
+	<b>رایانه خودم</b> را انتخاب کنید تا بررسی‌هایی که به کسی نیاز ندارند در چند دقیقه جواب بدهند، برای رایانهٔ رومیزی هم.
+I want to sell mine
+	می‌خواهم مال خودم را بفروشم
+The same eighteen checks, and a report for the buyer. The serial number is left out, a fault never is.
+	همان هجده بررسی، و گزارشی برای خریدار. شماره سریال در آن نمی‌آید، ولی هیچ ایرادی جا نمی‌افتد.
+You can change your mind
+	می‌توانید نظرتان را عوض کنید
+What was checked already stays when you choose something else.
+	آنچه بررسی شده می‌ماند، حتی اگر گزینهٔ دیگری انتخاب کنید.
+
+[video-player]
+Windows video player with watch together | Power Explorer
+	پخش‌کننده ویدیو ویندوز با تماشای گروهی | Power Explorer
+A video player for Windows that plays nearly every format, with subtitles. It goes on where you stopped, and up to eight friends in one network can watch the same film in step.
+	ویدیو پلیر ویندوز که تقریباً هر قالبی را با زیرنویس پخش می‌کند و از جای توقف ادامه می‌دهد. تا هشت دوست در یک شبکه می‌توانند هم‌زمان یک فیلم ببینند.
+Plays nearly everything, and knows where you stopped
+	تقریباً همه چیز را پخش می‌کند و می‌داند کجا ماندید
+A video player for films from your drive, from a link or from a torrent. Alone, or in step with friends in the same network.
+	پخش‌کننده ویدیو برای فیلم‌های روی درایو، از یک لینک یا از تورنت. تنها، یا هماهنگ با دوستانی که در همان شبکه‌اند.
+The Video player with a film, a subtitle and its buttons. A note says: Taken up again at 26:44
+	پخش‌کننده ویدیو با یک فیلم، زیرنویس و دکمه‌هایش. یادداشتی می‌گوید: ادامه از ۲۶:۴۴
+Paste a link, and watch while it comes
+	لینک را بچسبانید و در حین دانلود ببینید
+A film, a live stream, a magnet link or a torrent file. The part you are watching comes first. When you jump, that part is next. In the end you have the whole file.
+	یک فیلم، پخش زنده، لینک مگنت یا فایل تورنت. اول همان بخشی می‌آید که می‌بینید. اگر بپرید، آن بخش بعدی است. در پایان همهٔ فایل را دارید.
+The time bar of a film that is still downloading: blue up to 26:46, then solid grey, then dashed
+	نوار زمان فیلمی که هنوز دانلود می‌شود: تا ۲۶:۴۶ آبی، بعد خاکستری یکدست، بعد خط‌چین
+What you have watched
+	آنچه دیده‌اید
+Here already, jump as you like
+	رسیده، هر جا خواستید بپرید
+Still to come
+	هنوز در راه
+Stop half way
+	وسط کار رها کنید
+It goes on from there the next time, and nothing is downloaded twice.
+	دفعهٔ بعد از همان‌جا ادامه می‌دهد و چیزی دو بار دانلود نمی‌شود.
+Look before you jump
+	اول ببینید، بعد بپرید
+A small picture shows above the time bar where you point, for every part that is here.
+	بالای نوار زمان، عکس کوچکی از جایی که نشان می‌دهید دیده می‌شود، برای هر بخشی که رسیده است.
+What a torrent sends
+	تورنت چه می‌فرستد
+Up to 100 KB a second goes to others while the film is open. It stops when you close it.
+	تا وقتی فیلم باز است، حداکثر ۱۰۰ کیلوبایت در ثانیه برای دیگران فرستاده می‌شود. با بستن آن تمام می‌شود.
+Friends
+	دوستان
+Invite friends to the film
+	دوستان را به فیلم دعوت کنید
+Press <kbd>W</kbd>, open a room and send the link to friends in the same network, such as your Wi-Fi. Up to eight people see the same film at the same moment. Play, pause, jumps and speed go to everyone.
+	<kbd>W</kbd> را بزنید، یک اتاق باز کنید و لینک را برای دوستانی بفرستید که در همان شبکه‌اند، مثلاً وای‌فای شما. تا هشت نفر یک فیلم را هم‌زمان می‌بینند. پخش، مکث، پرش و سرعت برای همه یکی است.
+How a room looks
+	شکل یک اتاق
+A film in a room: two faces over the film, and at the side the friends and the chat
+	فیلمی در یک اتاق: دو چهره روی فیلم، و در کنارش دوستان و گفت‌وگو
+Friends and chat
+	دوستان و گفت‌وگو
+The film over the whole window, with two small faces and the last messages over it
+	فیلم روی تمام پنجره، با دو چهرهٔ کوچک و آخرین پیام‌ها روی آن
+Mostly film
+	بیشتر فیلم
+The film at the left, and two large faces beside it
+	فیلم در سمت چپ و دو چهرهٔ بزرگ کنار آن
+Faces beside it
+	چهره‌ها کنار فیلم
+One face over the whole window, with the film as a small picture in the corner
+	یک چهره روی تمام پنجره، و فیلم به شکل عکسی کوچک در گوشه
+One face in large
+	یک چهرهٔ بزرگ
+It waits
+	منتظر می‌ماند
+If someone’s download is behind, the film waits for them, or you go on without them.
+	اگر دانلود کسی عقب باشد، فیلم منتظرش می‌ماند، یا بدون او ادامه می‌دهید.
+Everyone has the film
+	همه فیلم را دارند
+For a file, each person needs a copy. A link is opened by each, and a torrent comes to all.
+	برای فایل، هر نفر یک نسخه لازم دارد. لینک را هر کس خودش باز می‌کند، و تورنت به همه می‌رسد.
+Without a copy
+	بدون نسخه
+Send the film to the other devices in your network. They need no copy and no internet.
+	فیلم را برای دستگاه‌های دیگر شبکه‌تان بفرستید. نه نسخه‌ای لازم دارند و نه اینترنت.
+Stays in your network
+	در شبکهٔ شما می‌ماند
+There is no server and no account. The computers speak directly, encrypted. It does not work over the internet.
+	نه سروری هست و نه حساب کاربری. رایانه‌ها مستقیم و رمزنگاری‌شده با هم حرف می‌زنند. از راه اینترنت کار نمی‌کند.
+Continue watching
+	ادامه تماشا
+Back to the very second
+	درست به همان ثانیه
+For each film, the player keeps the place, the audio track, the subtitles and the speed. It still knows them after you move or rename the file.
+	پخش‌کننده برای هر فیلم جای پخش، ترک صدا، زیرنویس و سرعت را نگه می‌دارد. پس از جابه‌جا کردن یا تغییر نام فایل هم آن‌ها را می‌داند.
+What you stopped half way waits under <b>Continue watching</b>.
+	آنچه وسطش رها کرده‌اید زیر <b>ادامه تماشا</b> منتظر است.
+You can turn this off, or clear the history, under the three dots.
+	زیر سه نقطه می‌توانید این را خاموش کنید یا سابقه را پاک کنید.
+The start page of the Video player, with a film to continue and two more that were stopped half way
+	صفحهٔ شروع پخش‌کننده ویدیو، با فیلمی برای ادامه دادن و دو فیلم دیگر که وسطشان رها شده‌اند
+Picture and sound
+	تصویر و صدا
+Looks and sounds right by itself
+	خودش خوب دیده و شنیده می‌شود
+Quiet voices
+	صداهای آرام
+Quiet sound is made louder, and loud scenes are not cut off. The volume goes up to 200%.
+	صدای آرام بلندتر می‌شود و صحنه‌های بلند بریده نمی‌شوند. بلندی صدا تا ۲۰۰٪ می‌رود.
+HDR films
+	فیلم‌های HDR
+Fitted to an ordinary screen.
+	برای صفحه‌های معمولی تنظیم می‌شوند.
+Films from a phone
+	فیلم‌های گوشی
+They stand upright.
+	راست و ایستاده دیده می‌شوند.
+Old recordings
+	ضبط‌های قدیمی
+Interlaced pictures are smoothed.
+	تصویرهای درهم‌تنیده (interlaced) صاف می‌شوند.
+Large films
+	فیلم‌های بزرگ
+The graphics card does the work where it can.
+	هر جا بشود، کارت گرافیک کار را انجام می‌دهد.
+The menu for subtitles: off, a file beside the film, choose a file, and half a second earlier or later
+	منوی زیرنویس: خاموش، فایلی کنار فیلم، انتخاب فایل، و نیم ثانیه زودتر یا دیرتر
+Subtitles that fit
+	زیرنویسی که هماهنگ است
+From inside the film, or from SRT, VTT, ASS and other files beside it. If they come too early or too late, shift them with <kbd>G</kbd> and <kbd>H</kbd>.
+	از داخل خود فیلم، یا از SRT، VTT، ASS و فایل‌های دیگر کنار آن. اگر زود یا دیر می‌آیند، با <kbd>G</kbd> و <kbd>H</kbd> جابه‌جایشان کنید.
+Formats
+	قالب‌ها
+All it needs comes with it, and nothing from the Microsoft Store. Films that a shop or a disc protects against copying do not play.
+	هرچه لازم دارد همراهش است، و چیزی از فروشگاه مایکروسافت نمی‌خواهد. فیلم‌هایی که فروشگاه یا دیسک قفل کپی روی آن‌ها گذاشته پخش نمی‌شوند.
+MP4, MKV, WebM, MOV, AVI, WMV, FLV, TS, DVD and Blu-ray files, RealMedia
+	MP4، MKV، WebM، MOV، AVI، WMV، FLV، TS، فایل‌های DVD و Blu-ray، RealMedia
+Video
+	ویدیو
+H.264, HEVC, AV1, VP9, VP8, <1>MPEG-2</1>, <2>MPEG-4</2>, ProRes, and hundreds of older kinds
+	H.264، HEVC، AV1، VP9، VP8، <1>MPEG-2</1>، <2>MPEG-4</2>، ProRes و صدها نوع قدیمی‌تر
+Sound
+	صدا
+AAC, MP3, FLAC, Opus, Ogg, WMA, ALAC, Dolby, DTS
+	AAC، MP3، FLAC، Opus، Ogg، WMA، ALAC، Dolby، DTS
+Keys
+	کلیدها
+A key for everything
+	کلیدی برای هر کار
+Subtitles off or on
+	خاموش یا روشن کردن زیرنویس
+Slower or faster
+	آهسته‌تر یا تندتر
+B
+	=
+Repeat a part
+	تکرار یک بخش
+S
+	=
+Save this picture
+	ذخیرهٔ این تصویر
+A
+	=
+Next audio track
+	ترک صدای بعدی
+Queue and library
+	صف و کتابخانه
+Parts of this page
+	بخش‌های این صفحه
+Films and music play through FFmpeg (LGPL 3), archives open with 7-Zip (LGPL 2.1, with the unRAR restriction), and torrents come through librqbit (Apache 2.0). The films on this page were made for it, and so were the two friends: a computer drew them, and they do not exist. Claude and its logo belong to Anthropic, which has no connection to this website.
+	فیلم و موسیقی با FFmpeg (LGPL 3) پخش می‌شوند، فایل‌های فشرده با 7-Zip (LGPL 2.1، با محدودیت unRAR) باز می‌شوند و تورنت‌ها با librqbit (Apache 2.0) می‌آیند. فیلم‌های این صفحه برای همین صفحه ساخته شده‌اند، دو دوست هم همین‌طور: رایانه آن‌ها را کشیده است و وجود ندارند. Claude و لوگویش متعلق به Anthropic است که هیچ ارتباطی با این وب‌سایت ندارد.
+
+[scripts]
+{}, {}
+	{}، {}
+Budget.xlsx
+	هزینه‌ها.xlsx
+Trip plan.docx
+	برنامهٔ سفر.docx
+Open
+	باز
+{}% open
+	{}٪ باز
+Closed
+	بسته
+Copied
+	کپی شد
+Not copied
+	کپی نشد
+The text is copied.
+	متن کپی شد.
+The address is copied.
+	نشانی کپی شد.
+Your browser did not allow it. Mark the text and copy it by hand.
+	مرورگر شما اجازه نداد. متن را انتخاب کنید و با دست کپی کنید.
+{}%
+	{}٪
+{} MB of {} MB, {} MB/s, {} s left
+	{} از {} مگابایت، {} مگابایت در ثانیه، {} ثانیه مانده
+{} MB of {} MB, paused
+	{} از {} مگابایت، مکث شده
+{} MB of {} MB, no connection. It tries again by itself
+	{} از {} مگابایت، اتصال قطع است. خودش دوباره تلاش می‌کند
+All {} MB are here
+	هر {} مگابایت رسیده است
+Go on
+	ادامه
+{} KB
+	{} کیلوبایت
+{} file
+	فایل {}
+North trip
+	سفر شمال
+From Jonas
+	از یوناس
+From Sara
+	از سارا
+Aurora over the bay
+	شفق بر فراز خلیج
+Autumn ridge
+	یال پاییزی
+Budget
+	هزینه‌ها
+What
+	چه
+Who paid
+	چه کسی پرداخت
+Total
+	جمع
+Cabin by the harbour
+	کلبهٔ کنار بندر
+Mina
+	مینا
+Ferry, both ways
+	کشتی، رفت و برگشت
+Jonas
+	یوناس
+Rental car
+	خودروی کرایه‌ای
+Lighthouse tour
+	بازدید از فانوس دریایی
+Sara
+	سارا
+Food
+	غذا
+All
+	همه
+Lighthouse at dusk
+	فانوس دریایی در غروب
+Northern route
+	مسیر شمال
+Packing list
+	فهرست وسایل
+For <b>six days</b> in the north, with one bag each.
+	برای <b>شش روز</b> در شمال، هر نفر با یک کیف.
+Rain jacket and wool hat
+	بارانی و کلاه پشمی
+Head torch, for the lamp room
+	چراغ پیشانی، برای اتاق چراغ
+Binoculars
+	دوربین دوچشمی
+Charger and a long cable
+	شارژر و یک کابل بلند
+Tower model
+	مدل برج
+Trip plan
+	برنامهٔ سفر
+Six days in the north
+	شش روز در شمال
+We take the evening ferry on Friday and reach the harbour at dawn. The cabin is the second red one, and the key is under the blue boat.
+	جمعه با کشتی عصر می‌رویم و سپیده‌دم به بندر می‌رسیم. کلبهٔ ما دومین کلبهٔ سرخ است و کلید زیر قایق آبی است.
+Day one: the lighthouse
+	روز اول: فانوس دریایی
+The keeper opens the tower at ten. It is 142 steps to the lamp room.
+	نگهبان ساعت ده برج را باز می‌کند. تا اتاق چراغ ۱۴۲ پله است.
+Last ferry
+	آخرین کشتی
+Red cabins
+	کلبه‌های سرخ
+Fog on the water
+	مه روی آب
+Harbour at dawn
+	بندر در سپیده‌دم
+Up
+	بالا
+Look
+	نگاه
+Delete
+	پاک کردن
+Undo
+	بازگرداندن
+The files in this folder
+	فایل‌های این پوشه
+Close {}
+	بستن {}
+This PC
+	این رایانه
+File folder
+	پوشه
+{} pictures
+	{} عکس
+Nothing is left here. Undo brings it back.
+	اینجا چیزی نمانده است. بازگرداندن آن را برمی‌گرداند.
+{} things
+	{} مورد
+1 chosen
+	۱ انتخاب‌شده
+Close
+	بستن
+Summer by the lake, uncut.mov
+	تابستان کنار دریاچه، کامل.mov
+Old phone, March 2023.zip
+	گوشی قدیمی، مارس ۲۰۲۳.zip
+Screen recording, 14 May.mov
+	ضبط صفحه، ۱۴ مه.mov
+Test Windows.vhdx
+	ویندوز آزمایشی.vhdx
+Old laptop, documents.7z
+	لپ‌تاپ قدیمی، سندها.7z
+Northern lights, 4K.mp4
+	شفق قطبی، 4K.mp4
+{} GB
+	{} گیگابایت
+Belongs to Windows, so it is locked
+	مال ویندوز است، پس قفل است
+{} free of {}
+	{} از {} خالی است
+1 file thrown away, and the Recycle Bin is empty
+	۱ فایل دور ریخته شد و سطل بازیافت خالی است
+{} files thrown away, and the Recycle Bin is empty
+	{} فایل دور ریخته شد و سطل بازیافت خالی است
+1 file chosen, {}
+	۱ فایل انتخاب شده، {}
+{} files chosen, {}
+	{} فایل انتخاب شده، {}
+Bring them back
+	برگرداندن آن‌ها
+Move to the Recycle Bin ({})
+	انتقال به سطل بازیافت ({})
+They count as the same
+	یکی به حساب می‌آیند
+Both have the same name and size. Nothing was read to prove it.
+	هر دو یک نام و یک اندازه دارند. برای اثباتش چیزی خوانده نشد.
+They look the same
+	مثل هم به نظر می‌رسند
+The first and the last 4 KB are alike. What lies between was not read.
+	چهار کیلوبایت اول و آخر یکسان است. آنچه بین آن‌هاست خوانده نشد.
+They still look the same
+	هنوز مثل هم به نظر می‌رسند
+16 pieces from all over the film are alike, too. The odd one lies between them.
+	۱۶ تکه از سراسر فیلم هم یکسان‌اند. تکهٔ متفاوت بین آن‌هاست.
+No, they differ
+	نه، فرق دارند
+It read all of both, and here is the piece that is not the same.
+	هر دو را کامل خواند، و این همان تکه‌ای است که یکسان نیست.
+It is looking …
+	در حال نگاه کردن …
+The bright squares were read.
+	مربع‌های روشن خوانده شده‌اند.
+The odd piece lies just where this way looks. That is luck.
+	تکهٔ متفاوت درست همان‌جاست که این روش نگاه می‌کند. این شانس است.
+Your screen begins here
+	صفحهٔ شما از اینجا شروع می‌شود
+Holiday film 2160p.mkv
+	فیلم تعطیلات 2160p.mkv
+Point here to start one
+	برای شروع، نشانگر را اینجا بیاورید
+Drop files here
+	فایل‌ها را اینجا رها کنید
+Only their names are kept
+	فقط نامشان نگه داشته می‌شود
+The battery is almost empty
+	باتری رو به پایان است
+Good night
+	شب به‌خیر
+Timer, paused
+	زمان‌سنج، مکث شده
+1 file
+	۱ فایل
+{} files
+	{} فایل
+Kept at hand
+	دم دست
+Time is up
+	زمان تمام شد
+Click to stop
+	برای توقف کلیک کنید
+Lighthouse at dusk.jpg
+	فانوس دریایی در غروب.jpg
+The Island keeps {}
+	جزیره {} را نگه می‌دارد
+Keep here
+	نگه داشتن
+Let go to put them down
+	رها کنید تا بمانند
+It works
+	سالم است
+Problem
+	مشکل
+1 point
+	۱ مورد
+{} points
+	{} مورد
+Do not buy it as it is
+	با این وضع نخرید
+It has a fault that is costly or impossible to repair.
+	ایرادی دارد که تعمیرش گران یا ناممکن است.
+1 check to go.
+	۱ بررسی مانده است.
+{} checks to go.
+	{} بررسی مانده است.
+{} to discuss so far.
+	تا اینجا {} برای گفت‌وگو.
+Agree on the price first
+	اول روی قیمت توافق کنید
+It works, with {} to discuss.
+	کار می‌کند، با {} برای گفت‌وگو.
+Nothing wrong was found in these three. In the program, fifteen more follow.
+	در این سه تا ایرادی پیدا نشد. در برنامه پانزده بررسی دیگر هم هست.
+All {} keys work
+	هر {} کلید کار می‌کنند
+{} of {} keys. Press each one once
+	{} از {} کلید. هر کدام را یک بار بزنید
+Press every key once, all {} of them
+	هر کلید را یک بار بزنید، همهٔ {} کلید را
+It feels every spot
+	همه جا را حس می‌کند
+{}% coloured
+	{}٪ رنگ شد
+Colour in the pad with your finger or the mouse
+	با انگشت یا ماوس روی صفحهٔ تاچ‌پد را رنگ کنید
+Black: look for bright dots, and light leaking in at the edges. Click for the next one, Esc to stop
+	سیاه: دنبال نقطه‌های روشن و نوری که از لبه‌ها بیرون می‌زند بگردید. کلیک برای بعدی، Esc برای پایان
+White: look for dark dots, stains and dim corners
+	سفید: دنبال نقطه‌های تیره، لکه و گوشه‌های کم‌نور بگردید
+Red: look for dots of another colour
+	سرخ: دنبال نقطه‌هایی با رنگ دیگر بگردید
+Green: look for dots of another colour
+	سبز: دنبال نقطه‌هایی با رنگ دیگر بگردید
+Blue: look for dots of another colour
+	آبی: دنبال نقطه‌هایی با رنگ دیگر بگردید
+Grey: look for burnt-in shapes and blotches
+	خاکستری: دنبال شکل‌های سوخته و لکه‌ها بگردید
+Gradients: each should be smooth, without steps or tint
+	طیف‌ها: هر کدام باید نرم باشد، بدون پله یا ته‌رنگ
+Grid: lines should be straight, sharp and complete to every edge
+	شبکه: خط‌ها باید راست، تیز و تا هر لبه کامل باشند
+Text: should be sharp in the middle and in all corners
+	متن: باید در وسط و در همهٔ گوشه‌ها تیز باشد
+The quick brown fox 0123
+	هر روز ورزش ۰۱۲۳
+The quick brown fox jumps over the lazy dog 0123456789
+	نوشته‌ای برای سنجیدن تیزی صفحه، از الف تا ی ۰۱۲۳۴۵۶۷۸۹
+You saw all nine. Were they clean?
+	هر نُه تا را دیدید. تمیز بودند؟
+Show again
+	نمایش دوباره
+{} of {}
+	{} از {}
+Cover of the album {}
+	کاور آلبوم {}
+On this website
+	در این وب‌سایت
+Folders in tabs, with previews and undo
+	پوشه‌ها در زبانه، با پیش‌نمایش و بازگرداندن
+explorer folders drives tabs undo فایل پوشه
+	فایل پوشه درایو زبانه تب بازگرداندن مدیریت explorer files folders
+You are here
+	همین‌جا هستید
+find names جستجو
+	یافتن نام جستجو search
+Photos, documents, books and 3D models
+	عکس، سند، کتاب و مدل سه‌بعدی
+pdf photo picture heic office word excel book epub comic font mail 3d model نمایش عکس
+	نمایش عکس سند کتاب کمیک فونت ایمیل سه‌بعدی آفیس pdf heic word excel epub viewer
+Films, subtitles, and rooms with friends
+	فیلم، زیرنویس و اتاق با دوستان
+films movies subtitles watch together friends mkv فیلم ویدیو
+	فیلم ویدیو زیرنویس تماشا باهم دوستان mkv video player
+Songs, albums and playlists
+	آهنگ، آلبوم و فهرست پخش
+songs audio albums mp3 flac موزیک آهنگ
+	موزیک آهنگ صدا آلبوم mp3 flac music player
+What goes on, always in sight
+	هرچه در جریان است، همیشه جلوی چشم
+timer battery bar جزیره
+	زمان‌سنج باتری نوار island
+Links and torrents, also played while they come
+	لینک و تورنت، با پخش در حین دانلود
+torrent magnet downloads دانلود
+	تورنت مگنت دانلود torrent download manager
+Opens and packs RAR, 7z, ZIP and more
+	باز کردن و ساختن RAR، 7z، ZIP و بیشتر
+zip rar 7z unpack winrar فشرده
+	فشرده استخراج زیپ zip rar 7z winrar archives
+A new picture on your desktop every day
+	هر روز یک عکس تازه روی دسکتاپ
+background desktop picture nasa bing پس‌زمینه
+	پس‌زمینه والپیپر دسکتاپ عکس ناسا nasa bing wallpaper
+Big files, and files that are there twice
+	فایل‌های بزرگ و فایل‌های تکراری
+big large space drive full clean حجیم
+	حجیم بزرگ فضا درایو پر پاکسازی space
+Is yours healthy? Is a used one worth its price?
+	مال شما سالم است؟ کارکرده‌اش به قیمتش می‌ارزد؟
+laptop computer hardware battery health test used buy sell لپتاپ
+	لپتاپ لپ‌تاپ کامپیوتر سخت‌افزار باتری تست دست دوم خرید فروش laptop
+Download Power Explorer
+	دانلود Power Explorer
+setup install get
+	نصب دریافت setup install
+How to install it
+	روش نصب
+Three steps, and how to update or remove it
+	سه مرحله، و روش به‌روزرسانی یا حذف
+setup windows protected
+	نصب ویندوز setup install
+What stays on your computer, and what goes out
+	چه روی رایانهٔ شما می‌ماند و چه بیرون می‌رود
+private account data safe
+	خصوصی حساب داده امن privacy
+Find duplicate files
+	یافتن فایل‌های تکراری
+A part of Free up space
+	بخشی از آزاد کردن فضا
+repeated copies twice same تکراری
+	تکراری کپی دو بار یکسان duplicate
+On the home page
+	در صفحهٔ خانه
+list
+	فهرست
+What the search finds
+	جست‌وجو چه پیدا می‌کند
+On this page
+	در همین صفحه
+files folders sums units
+	فایل پوشه حساب واحد
+Shut down the computer
+	خاموش کردن رایانه
+Asks once more first
+	اول یک بار دیگر می‌پرسد
+turn power off خاموش
+	خاموش برق shut down
+Answer
+	جواب
+All apps
+	همه برنامه‌ها
+Best match
+	بهترین نتیجه
+This page cannot do that. In the app, the second Enter would.
+	این صفحه نمی‌تواند. در برنامه، Enter دوم این کار را می‌کرد.
+Nothing here has that name. On your computer it would look through all your drives.
+	اینجا چیزی با این نام نیست. روی رایانهٔ شما همهٔ درایوها را می‌گشت.
+files
+	فایل
+Play the film
+	پخش فیلم
+a photo or picture
+	یک عکس یا تصویر
+a photo of a phone
+	عکس گوشی
+It needs the codecs of Windows for it.
+	برای آن به کدک‌های ویندوز نیاز دارد.
+a RAW photo of a camera
+	عکس خام (RAW) دوربین
+Most of them hold a JPG that the camera made, and that one is shown when Windows lacks the codec.
+	بیشترشان یک JPG در خود دارند که دوربین ساخته، و اگر ویندوز کدکش را نداشته باشد همان نشان داده می‌شود.
+a drawing
+	یک طرح
+a PDF
+	PDF
+With small pages, chapters and search. It opens where you stopped.
+	با صفحه‌های کوچک، فصل‌ها و جست‌وجو. از همان‌جا که مانده بودید باز می‌شود.
+a drawing of Illustrator
+	طرح Illustrator
+Unless it is very old.
+	مگر آنکه خیلی قدیمی باشد.
+a letter of Word or LibreOffice
+	نامهٔ Word یا LibreOffice
+For reading. A button opens the real program.
+	برای خواندن. دکمه‌ای برنامهٔ اصلی را باز می‌کند.
+a table of Excel or LibreOffice
+	جدول Excel یا LibreOffice
+With all its sheets. You can sort, search and copy.
+	با همهٔ برگه‌هایش. می‌توانید مرتب کنید، بگردید و کپی کنید.
+slides
+	اسلاید
+As one long page with headings, pictures and notes.
+	به شکل یک صفحهٔ بلند با سرتیترها، عکس‌ها و یادداشت‌ها.
+an old Office file
+	فایل قدیمی آفیس
+Only its text is shown.
+	فقط متنش نشان داده می‌شود.
+a book
+	کتاب
+Unless it is protected against copying.
+	مگر آنکه قفل کپی داشته باشد.
+a comic
+	کمیک
+Page by page, and strips are rolled down.
+	صفحه به صفحه، و نوارهای بلند پایین می‌روند.
+a web page
+	صفحهٔ وب
+No script in it runs.
+	هیچ اسکریپتی در آن اجرا نمی‌شود.
+a mail
+	ایمیل
+Nothing in it is fetched, so nobody learns that you read it.
+	چیزی در آن از اینترنت گرفته نمی‌شود، پس کسی نمی‌فهمد آن را خوانده‌اید.
+a font
+	فونت
+With all its signs. You can also install it.
+	با همهٔ نشانه‌هایش. می‌توانید نصبش هم بکنید.
+a 3D model
+	مدل سه‌بعدی
+You can turn it like the lighthouse above.
+	می‌توانید آن را مثل فانوس دریایی بالا بچرخانید.
+a database of SQLite
+	پایگاه دادهٔ SQLite
+Its tables open for reading only.
+	جدول‌هایش فقط برای خواندن باز می‌شوند.
+a table
+	جدول
+A click on the name of a column sorts it.
+	کلیک روی نام هر ستون، آن را مرتب می‌کند.
+a text to read
+	متنی برای خواندن
+a text or code
+	متن یا کد
+Yes. .{} is {}.
+	بله. ⁦.{}⁩: {}.
+It belongs to the app {}, which comes with it.
+	مربوط به برنامهٔ {} است که همراه آن می‌آید.
+Yes, .{} opens in another tab.
+	بله، ⁦.{}⁩ در زبانه‌ای دیگر باز می‌شود.
+I do not know .{} on this page.
+	⁦.{}⁩ را در این صفحه نمی‌شناسم.
+If it is a text, the Viewer shows it anyway.
+	اگر متن باشد، نمایشگر به هر حال نشانش می‌دهد.
+The last ferry
+	آخرین کشتی
+Set as wallpaper of this page
+	کاغذدیواری این صفحه شد
+The one that you had before
+	همانی که قبلاً داشتید
+Here every 5 seconds. In the program every hour, 6 hours or day
+	اینجا هر ۵ ثانیه. در برنامه هر ساعت، ۶ ساعت یا روز
+It is {} now, and this one fits the hour
+	حالا ساعت {} است و این یکی به این ساعت می‌آید

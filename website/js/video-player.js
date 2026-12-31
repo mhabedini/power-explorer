@@ -9,7 +9,7 @@ let seen = false;
 function follow() {
   if (wanted && seen) film.play().catch(() => {}); else film.pause();
   pause.classList.toggle('still', !wanted);
-  pause.setAttribute('aria-label', wanted ? 'Pause the film' : 'Play the film');
+  pause.setAttribute('aria-label', wanted ? T('Pause the film') : T('Play the film'));
   pause.innerHTML = `<svg viewBox="0 0 10 10" fill="#0b0b12"><path d="${wanted ? 'M1.6.6h2.2v8.8H1.6zM6.2.6h2.2v8.8H6.2z' : 'M2.2.5v9L9.4 5z'}"/></svg>`;
 }
 pause.addEventListener('click', () => { wanted = !wanted; follow(); });

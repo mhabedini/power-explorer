@@ -31,7 +31,7 @@ for (const row of rows) {
 }
 const cells = Array.from({ length: 98 }, () => pad.appendChild(document.createElement('i')));
 
-for (const row of tries.children) for (const [say, text] of [['yes', 'It works'], ['no', 'Problem']]) {
+for (const row of tries.children) for (const [say, text] of [['yes', T('It works')], ['no', T('Problem')]]) {
   const button = document.createElement('button');
   button.className = 'go pale';
   button.textContent = text;
@@ -47,11 +47,11 @@ function judge(what, say) {
   said[what] = say;
   for (const button of tries.querySelectorAll(`[data-try="${what}"] [data-say]`)) button.setAttribute('aria-pressed', button.dataset.say === say);
   const all = ['keys', 'pad', 'screen'].map(name => said[name]), left = all.filter(one => !one).length, bad = all.filter(one => one === 'no').length;
-  const points = bad === 1 ? '1 point' : `${bad} points`;
-  const [kind, title, more] = said.screen === 'no' ? ['is-bad', 'Do not buy it as it is', 'It has a fault that is costly or impossible to repair.']
-    : left ? ['', 'Not finished yet', `${left === 1 ? '1 check' : `${left} checks`} to go.${bad ? ` ${points} to discuss so far.` : ''}`]
-    : bad ? ['is-fair', 'Agree on the price first', `It works, with ${points} to discuss.`]
-    : ['is-good', 'Good to buy', 'Nothing wrong was found in these three. In the program, fifteen more follow.'];
+  const points = bad === 1 ? T('1 point') : T('{} points', bad);
+  const [kind, title, more] = said.screen === 'no' ? ['is-bad', T('Do not buy it as it is'), T('It has a fault that is costly or impossible to repair.')]
+    : left ? ['', T('Not finished yet'), `${left === 1 ? T('1 check to go.') : T('{} checks to go.', left)}${bad ? ` ${T('{} to discuss so far.', points)}` : ''}`]
+    : bad ? ['is-fair', T('Agree on the price first'), T('It works, with {} to discuss.', points)]
+    : ['is-good', T('Good to buy'), T('Nothing wrong was found in these three. In the program, fifteen more follow.')];
   answer.className = `answer ${kind}`.trim();
   answer.firstElementChild.textContent = title;
   answer.lastElementChild.textContent = more;
@@ -59,8 +59,8 @@ function judge(what, say) {
 
 function tell() {
   const seen = board.querySelectorAll('.seen').length, part = Math.floor(pad.querySelectorAll('.on').length / cells.length * 100);
-  $('keys-told').textContent = seen === keys.size ? `All ${seen} keys work` : seen ? `${seen} of ${keys.size} keys. Press each one once` : `Press every key once, all ${keys.size} of them`;
-  $('pad-told').textContent = part === 100 ? 'It feels every spot' : part ? `${part}% coloured` : 'Colour in the pad with your finger or the mouse';
+  $('keys-told').textContent = seen === keys.size ? T('All {} keys work', seen) : seen ? T('{} of {} keys. Press each one once', seen, keys.size) : T('Press every key once, all {} of them', keys.size);
+  $('pad-told').textContent = part === 100 ? T('It feels every spot') : part ? T('{}% coloured', part) : T('Colour in the pad with your finger or the mouse');
   if (seen === keys.size && !said.keys) judge('keys', 'yes');
   if (part === 100 && !said.pad) judge('pad', 'yes');
 }
@@ -101,15 +101,15 @@ function colour(event) {
 }
 
 const steps = [
-  ['#000', 'Black: look for bright dots, and light leaking in at the edges. Click for the next one, Esc to stop'],
-  ['#fff', 'White: look for dark dots, stains and dim corners'],
-  ['#f00', 'Red: look for dots of another colour'],
-  ['#0f0', 'Green: look for dots of another colour'],
-  ['#00f', 'Blue: look for dots of another colour'],
-  ['#808080', 'Grey: look for burnt-in shapes and blotches'],
-  ['bands', 'Gradients: each should be smooth, without steps or tint'],
-  ['grid', 'Grid: lines should be straight, sharp and complete to every edge'],
-  ['text', 'Text: should be sharp in the middle and in all corners'],
+  ['#000', T('Black: look for bright dots, and light leaking in at the edges. Click for the next one, Esc to stop')],
+  ['#fff', T('White: look for dark dots, stains and dim corners')],
+  ['#f00', T('Red: look for dots of another colour')],
+  ['#0f0', T('Green: look for dots of another colour')],
+  ['#00f', T('Blue: look for dots of another colour')],
+  ['#808080', T('Grey: look for burnt-in shapes and blotches')],
+  ['bands', T('Gradients: each should be smooth, without steps or tint')],
+  ['grid', T('Grid: lines should be straight, sharp and complete to every edge')],
+  ['text', T('Text: should be sharp in the middle and in all corners')],
 ];
 let step = 0, away;
 function paint() {
@@ -131,7 +131,7 @@ function paint() {
   }
   if (kind === 'text') {
     pen.fillStyle = '#000';
-    const edge = 24 * devicePixelRatio, short = colours.clientWidth < 1000, words = short ? 'The quick brown fox 0123' : 'The quick brown fox jumps over the lazy dog 0123456789';
+    const edge = 24 * devicePixelRatio, short = colours.clientWidth < 1000, words = short ? T('The quick brown fox 0123') : T('The quick brown fox jumps over the lazy dog 0123456789');
     for (const [side, x, y, down] of [['left', edge, edge, 1], ['right', w - edge, edge, 1], ['center', w / 2, h / 2, 1], ['left', edge, h - edge, -1], ['right', w - edge, h - edge, -1]]) {
       pen.textAlign = side;
       pen.textBaseline = down > 0 ? 'top' : 'bottom';
@@ -155,8 +155,8 @@ function close(done) {
   if (colours.hidden) return;
   colours.hidden = true;
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
-  if (done) $('screen-told').textContent = 'You saw all nine. Were they clean?';
-  $('show').textContent = 'Show again';
+  if (done) $('screen-told').textContent = T('You saw all nine. Were they clean?');
+  $('show').textContent = T('Show again');
   $('show').focus({ preventScroll: true });
 }
 const next = () => step + 1 < steps.length ? go(step + 1) : close(true);

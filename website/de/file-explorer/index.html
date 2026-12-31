@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="de" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dateimanager mit Tabs für Windows | Power Explorer</title>
+<meta name="description" content="Ein Dateimanager für Windows mit Tabs, Vorschau neben der Liste, schnellem Blick per Leertaste und Rückgängig beim Löschen. Kann den Datei-Explorer ersetzen.">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://mhabedini.github.io/power-explorer/de/file-explorer/">
+<link rel="alternate" hreflang="en" href="https://mhabedini.github.io/power-explorer/file-explorer/">
+<link rel="alternate" hreflang="de" href="https://mhabedini.github.io/power-explorer/de/file-explorer/">
+<link rel="alternate" hreflang="fa" href="https://mhabedini.github.io/power-explorer/fa/file-explorer/">
+<link rel="alternate" hreflang="x-default" href="https://mhabedini.github.io/power-explorer/file-explorer/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Power Explorer">
+<meta property="og:title" content="Dateimanager mit Tabs für Windows | Power Explorer">
+<meta property="og:description" content="Ein Dateimanager für Windows mit Tabs, Vorschau neben der Liste, schnellem Blick per Leertaste und Rückgängig beim Löschen. Kann den Datei-Explorer ersetzen.">
+<meta property="og:locale" content="de_DE">
+<meta property="og:url" content="https://mhabedini.github.io/power-explorer/de/file-explorer/">
+<meta property="og:image" content="https://mhabedini.github.io/power-explorer/img/preview-file-explorer.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../../icons/app-files.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..800&display=swap">
+<link rel="stylesheet" href="../../css/site.css">
+<link rel="stylesheet" href="../../css/app.css">
+<link rel="stylesheet" href="../../css/files.css">
+<script src="../texts.js" defer></script>
+<script src="../../js/site.js" defer></script>
+<script src="../../js/app.js" defer></script>
+<script src="../../js/files.js" defer></script>
+<script type="application/ld+json">
+{
+ "@context" : "https://schema.org",
+ "@graph" : [
+  {
+   "@id" : "https://mhabedini.github.io/power-explorer/de/file-explorer/",
+   "@type" : "WebPage",
+   "about" : {
+    "@id" : "https://mhabedini.github.io/power-explorer/de/#app"
+   },
+   "description" : "Ein Dateimanager für Windows mit Tabs, Vorschau neben der Liste, schnellem Blick per Leertaste und Rückgängig beim Löschen. Kann den Datei-Explorer ersetzen.",
+   "inLanguage" : "de",
+   "isPartOf" : {
+    "@id" : "https://mhabedini.github.io/power-explorer/de/#website"
+   },
+   "name" : "Dateimanager mit Tabs für Windows | Power Explorer",
+   "primaryImageOfPage" : {
+    "@type" : "ImageObject",
+    "url" : "https://mhabedini.github.io/power-explorer/img/preview-file-explorer.jpg"
+   },
+   "url" : "https://mhabedini.github.io/power-explorer/de/file-explorer/"
+  },
+  {
+   "@type" : "BreadcrumbList",
+   "itemListElement" : [
+    {
+     "@type" : "ListItem",
+     "item" : "https://mhabedini.github.io/power-explorer/de/",
+     "name" : "Power Explorer",
+     "position" : 1
+    },
+    {
+     "@type" : "ListItem",
+     "item" : "https://mhabedini.github.io/power-explorer/de/file-explorer/",
+     "name" : "Dateien",
+     "position" : 2
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body class="app">
+<a class="skip" href="#main">Zum Inhalt springen</a>
+
+<header class="bar" id="top">
+  <div class="bar-in">
+    <a class="name home" href="../"><img src="../../icons/logo.svg" width="34" height="34" alt=""><span>Power Explorer</span></a>
+    <a class="name here" href="./" aria-current="page"><img src="../../icons/app-files.svg" width="30" height="30" alt="">Dateien</a>
+    <nav aria-label="Seiten">
+      <button class="apps-open" popovertarget="apps-menu">Apps<svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4.2 4 4 4-4"/></svg></button>
+      <a href="../privacy/">Datenschutz</a>
+      <a href="../install/">Installieren</a>
+      <a href="../contact/">Kontakt</a>
+      <a class="yours" href="../contact/#your-app">App bauen lassen</a>
+      <a class="treat-me" href="../contact/#buy-me-a-claude"><img src="../../icons/cup.svg" width="30" height="30" alt=""><span>Claude spendieren</span></a>
+    </nav>
+    <div class="apps-menu" id="apps-menu" popover><div class="apps-in">
+      <section><p>Finden</p><ul>
+        <li><a href="./" aria-current="page"><img src="../../icons/app-files.svg" width="34" height="34" alt="">Dateien</a></li>
+        <li><a href="../file-search/"><img src="../../icons/app-search.svg" width="34" height="34" alt="">Suchen</a></li>
+        <li><a href="../file-viewer/"><img src="../../icons/app-viewer.svg" width="34" height="34" alt="">Betrachter</a></li>
+      </ul></section>
+      <section><p>Abspielen</p><ul>
+        <li><a href="../video-player/"><img src="../../icons/app-video.svg" width="34" height="34" alt="">Videoplayer</a></li>
+        <li><a href="../music-player/"><img src="../../icons/app-music.svg" width="34" height="34" alt="">Musikplayer</a></li>
+        <li><a href="../desktop-island/"><img src="../../icons/app-island.svg" width="34" height="34" alt="">Insel</a></li>
+      </ul></section>
+      <section><p>Holen</p><ul>
+        <li><a href="../download-manager/"><img src="../../icons/app-downloads.svg" width="34" height="34" alt="">Download-Manager</a></li>
+        <li><a href="../archive-manager/"><img src="../../icons/app-archives.svg" width="34" height="34" alt="">Archive</a></li>
+        <li><a href="../daily-wallpapers/"><img src="../../icons/app-wallpaper.svg" width="34" height="34" alt="">Hintergrundbilder</a></li>
+      </ul></section>
+      <section><p>Aufräumen</p><ul>
+        <li><a href="../free-up-space/"><img src="../../icons/app-space.svg" width="34" height="34" alt="">Platz schaffen</a></li>
+        <li><a href="../used-laptop-check/"><img src="../../icons/app-check.svg" width="34" height="34" alt="">PC-Prüfung</a></li>
+      </ul></section>
+      <a class="menu-yours" href="../contact/#your-app"><img src="../../icons/page-contact.svg" width="34" height="34" alt=""><span><b>Eine eigene App bauen lassen</b> Schreiben Sie, was sie können soll</span></a>
+      <a class="menu-yours menu-treat" href="../contact/#buy-me-a-claude"><img src="../../icons/cup.svg" width="34" height="34" alt=""><span><b>Einen Claude spendieren</b> Wenn Ihnen Power Explorer gefällt</span></a>
+    </div></div>
+    <!--languages--><button class="langs-open" popovertarget="langs-menu" aria-label="Sprachen"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.5 5 12.5 0 18M12 3c-5 5.5-5 12.5 0 18"/></svg><span aria-hidden="true">DE</span></button><div class="apps-menu langs-menu" id="langs-menu" popover><ul><li><a href="../../file-explorer/" lang="en" hreflang="en">English</a></li><li><a href="../../de/file-explorer/" lang="de" hreflang="de" aria-current="true">Deutsch</a></li><li><a href="../../fa/file-explorer/" lang="fa" hreflang="fa">فارسی</a></li></ul></div><!--/languages-->
+    <a class="button small" href="https://github.com/mhabedini/power-explorer/releases/latest/download/PowerExplorerSetup.exe">Download</a>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="show">
+  <div class="wrap show-top">
+    <h1>Ihre Ordner, jetzt mit Tabs</h1>
+    <div>
+      <p class="lead">Ein Dateimanager für Windows mit Tabs. Kopieren, Ziehen, Umbenennen und Löschen funktionieren wie gewohnt. Neben der Liste sehen Sie, was in einer Datei ist, und Rückgängig nimmt auch das Löschen zurück.</p>
+      <div class="get">
+        <a class="button light" href="https://github.com/mhabedini/power-explorer/releases/latest/download/PowerExplorerSetup.exe">Für Windows herunterladen</a>
+        <p>Gehört zu Power Explorer, 95 MB zum Herunterladen<br>Windows 10 und 11</p>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="ex" id="ex"><noscript><img src="../../img/app-files.webp" width="1920" height="1200" alt="Ein Ordner in Power Explorer, neben der Liste das 3D-Modell eines Leuchtturms"></noscript></div>
+    <p class="ex-note">Dieser Ordner funktioniert. Klicken Sie auf eine Datei, oder nehmen Sie die Pfeiltasten, <kbd>Leertaste</kbd>, <kbd>Entf</kbd> und <kbd>Strg</kbd> <kbd>Z</kbd>.</p>
+  </div>
+</section>
+
+<section class="part wrap pair">
+  <div class="pair-text">
+    <h2>Ansehen, ohne zu öffnen</h2>
+    <p>Drücken Sie die <kbd>Leertaste</kbd>, und die gewählte Datei erscheint groß über dem Fenster. Die Pfeiltasten führen zur nächsten, und die <kbd>Leertaste</kbd> schließt sie wieder.</p>
+    <p>Filme und Musik laufen gleich dort. Ein Film bleibt stumm, bis Sie auf Abspielen drücken, und beginnt, wo Sie aufgehört haben. Ein Archiv zeigt seinen Inhalt, ohne dass etwas entpackt wird.</p>
+    <p><kbd>Alt</kbd> <kbd>P</kbd> hält die Vorschau neben der Liste offen.</p>
+  </div>
+  <img class="pair-shot" loading="lazy" width="1920" height="1200" src="../../img/quick-look-960.webp" srcset="../../img/quick-look-960.webp 960w, ../../img/quick-look.webp 1920w" sizes="(min-width: 1000px) 820px, 95vw" alt="Ein Bild von Nordlichtern, groß über dem Ordner gezeigt, in dem es liegt">
+</section>
+
+<section class="part band">
+  <div class="wrap" data-tabs>
+    <div class="side">
+      <h2>Jeder Ordner behält seine Ansicht</h2>
+      <p class="soft">Details, eine Liste oder Bilder in vier Größen, sortiert und gruppiert, wie Sie möchten. <kbd>Strg</kbd> und das Mausrad führen von einer Größe zur nächsten.</p>
+    </div>
+    <div class="chips view-chips" role="tablist" aria-label="Ansichten eines Ordners">
+      <button role="tab" id="v-details" aria-selected="true" data-img="app-files" data-alt="Ein Ordner als Liste mit Details, daneben das 3D-Modell eines Leuchtturms">Details</button>
+      <button role="tab" id="v-pictures" data-img="files-pictures" data-alt="Derselbe Ordner mit großen Bildern, ein Name wird gerade geändert">Bilder</button>
+      <button role="tab" id="v-groups" data-img="files-groups" data-alt="Derselbe Ordner, gruppiert nach der Art der Datei">Gruppen</button>
+      <button role="tab" id="v-list" data-img="files-list" data-alt="Derselbe Ordner als kurze Liste in vier Spalten">Liste</button>
+    </div>
+    <div role="tabpanel" aria-labelledby="v-details" tabindex="0">
+      <img class="shot pair-shot" loading="lazy" width="1920" height="1200" src="../../img/app-files-960.webp" srcset="../../img/app-files-960.webp 960w, ../../img/app-files.webp 1920w" sizes="(min-width: 1320px) 1240px, 94vw" alt="Ein Ordner als Liste mit Details, daneben das 3D-Modell eines Leuchtturms">
+    </div>
+    <dl class="facts four">
+      <div><dt>Eigene Spalten</dt><dd>Fügen Sie die Länge eines Films hinzu, die Pixel eines Bildes, das Aufnahmedatum, Titel, Interpret oder Album.</dd></div>
+      <div><dt>Viele Namen auf einmal</dt><dd>Benennen Sie mehrere Dateien zusammen um, und sie bekommen Nummern.</dd></div>
+      <div><dt>In einem Ordner suchen</dt><dd>Tippen Sie in das Feld oben. Gesucht wird in dem Ordner und in allem darunter.</dd></div>
+      <div><dt>Über einem Tab halten</dt><dd>Ziehen Sie Dateien auf einen Tab, warten Sie kurz, und lassen Sie sie in diesem Ordner los.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="part wrap half menu">
+  <img class="menu-shot" loading="lazy" width="374" height="775" src="../../img/files-menu.webp" alt="Das Rechtsklickmenü über zwei gewählten Dateien, mit Einträgen von Windows und von anderen Programmen">
+  <div>
+    <h2>Das Rechtsklickmenü, das Sie schon haben</h2>
+    <p class="soft">Die Einträge all Ihrer Programme stehen darin. <kbd>Umschalt</kbd> <kbd>F10</kbd> zeigt das Menü, das Windows selbst zeichnet.</p>
+    <p class="soft">Auch beim Kopieren und Verschieben macht Windows die Arbeit, mit seinen eigenen Fenstern für Fortschritt und Fragen. So passen Dateien, Papierkorb und andere Programme zusammen wie bisher.</p>
+  </div>
+</section>
+
+<section class="part low wrap half top">
+  <div>
+    <h2>An der Stelle des Datei-Explorers</h2>
+    <p class="soft lines">Ein Schalter in den Einstellungen, und Ordner und Laufwerke öffnen sich hier, auch vom Desktop und mit <kbd>Windows</kbd> <kbd>E</kbd>. Er gilt nur für Ihr Benutzerkonto. Schalten Sie ihn aus oder entfernen Sie das Programm, ist alles wie vorher.</p>
+    <p class="soft lines">Ein weiterer Schalter zeigt Office-Dateien, Markdown, Bücher, 3D-Modelle und mehr in der Vorschau des Datei-Explorers selbst.</p>
+  </div>
+  <div class="stays">
+    <h3>Was beim Datei-Explorer bleibt</h3>
+    <p>Diese Dinge lässt Windows kein Programm übernehmen:</p>
+    <ul>
+      <li>Den Desktop und die Taskleiste</li>
+      <li>Die Fenster, in denen andere Programme eine Datei öffnen oder speichern</li>
+      <li>Programme, die den Datei-Explorer beim Namen rufen, etwa „Im Ordner anzeigen“ in manchen Browsern</li>
+    </ul>
+    <p>Und eines fehlt: zwei Ordner nebeneinander in einem Tab.</p>
+  </div>
+</section>
+
+<section class="keys part low wrap">
+  <h2>Tasten, die Sie vielleicht schon kennen</h2>
+  <ul>
+    <li><span><kbd>Strg</kbd><kbd>T</kbd></span><p>Ein neuer Tab</p></li>
+    <li><span><kbd>Strg</kbd><kbd>W</kbd></span><p>Tab schließen, mit <b>Umschalt</b> und <b>T</b> kommt er zurück</p></li>
+    <li><span><kbd>Strg</kbd><kbd>Tab</kbd></span><p>Der nächste Tab</p></li>
+    <li><span><kbd>Leertaste</kbd></span><p>Datei groß zeigen</p></li>
+    <li><span><kbd>Eingabe</kbd></span><p>Öffnen, mit <b>Strg</b> in einem neuen Tab</p></li>
+    <li><span><kbd>Strg</kbd><kbd>Z</kbd></span><p>Den letzten Schritt zurücknehmen</p></li>
+    <li><span><kbd>F2</kbd></span><p>Umbenennen</p></li>
+    <li><span><kbd>Entf</kbd></span><p>In den Papierkorb, mit <b>Umschalt</b> endgültig</p></li>
+    <li><span><kbd>Alt</kbd><kbd>↑</kbd></span><p>Einen Ordner hinauf</p></li>
+    <li><span><kbd>Strg</kbd><kbd>L</kbd></span><p>Eine Adresse eintippen</p></li>
+    <li><span><kbd>Strg</kbd><kbd>F</kbd></span><p>In diesem Ordner suchen</p></li>
+    <li><span><kbd>F5</kbd></span><p>Neu einlesen</p></li>
+  </ul>
+</section>
+
+<section class="install others">
+  <div class="wrap">
+    <div class="others-top">
+      <h2>Es bringt weitere Apps mit</h2>
+      <div class="install-get">
+        <a class="button" href="https://github.com/mhabedini/power-explorer/releases/latest/download/PowerExplorerSetup.exe">Für Windows herunterladen</a>
+        <p>PowerExplorerSetup.exe, 95 MB</p>
+      </div>
+    </div>
+    <ul>
+      <li><a href="../file-search/"><img src="../../icons/app-search.svg" width="48" height="48" alt="" loading="lazy">Suchen</a></li>
+      <li><a href="../file-viewer/"><img src="../../icons/app-viewer.svg" width="48" height="48" alt="" loading="lazy">Betrachter</a></li>
+      <li><a href="../video-player/"><img src="../../icons/app-video.svg" width="48" height="48" alt="" loading="lazy">Videoplayer</a></li>
+      <li><a href="../music-player/"><img src="../../icons/app-music.svg" width="48" height="48" alt="" loading="lazy">Musikplayer</a></li>
+      <li><a href="../desktop-island/"><img src="../../icons/app-island.svg" width="48" height="48" alt="" loading="lazy">Insel</a></li>
+      <li><a href="../download-manager/"><img src="../../icons/app-downloads.svg" width="48" height="48" alt="" loading="lazy">Download-Manager</a></li>
+      <li><a href="../archive-manager/"><img src="../../icons/app-archives.svg" width="48" height="48" alt="" loading="lazy">Archive</a></li>
+      <li><a href="../daily-wallpapers/"><img src="../../icons/app-wallpaper.svg" width="48" height="48" alt="" loading="lazy">Hintergrundbilder</a></li>
+      <li><a href="../free-up-space/"><img src="../../icons/app-space.svg" width="48" height="48" alt="" loading="lazy">Platz schaffen</a></li>
+      <li><a href="../used-laptop-check/"><img src="../../icons/app-check.svg" width="48" height="48" alt="" loading="lazy">PC-Prüfung</a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-about">
+        <a class="foot-name" href="../"><img src="../../icons/logo.svg" width="40" height="40" alt="">Power Explorer</a>
+        <p>Ein Dateimanager für Windows, mit weiteren Apps in seinen Tabs. Quelloffen <a href="https://github.com/mhabedini/power-explorer">auf GitHub</a>, unter der <a href="https://github.com/mhabedini/power-explorer/blob/main/LICENSE">GPL 3</a>. Wenn er Ihnen gefällt, <a href="https://github.com/mhabedini/power-explorer">geben Sie ihm einen Stern</a>.</p>
+        <a class="button" href="https://github.com/mhabedini/power-explorer/releases/latest/download/PowerExplorerSetup.exe">Für Windows herunterladen</a>
+      </div>
+      <nav aria-label="Alle Seiten">
+      <section><p>Finden</p><ul><li><a href="./" aria-current="page">Dateien</a></li><li><a href="../file-search/">Suchen</a></li><li><a href="../file-viewer/">Betrachter</a></li></ul></section>
+      <section><p>Abspielen</p><ul><li><a href="../video-player/">Videoplayer</a></li><li><a href="../music-player/">Musikplayer</a></li><li><a href="../desktop-island/">Insel</a></li></ul></section>
+      <section><p>Holen</p><ul><li><a href="../download-manager/">Download-Manager</a></li><li><a href="../archive-manager/">Archive</a></li><li><a href="../daily-wallpapers/">Hintergrundbilder</a></li></ul></section>
+      <section><p>Aufräumen</p><ul><li><a href="../free-up-space/">Platz schaffen</a></li><li><a href="../used-laptop-check/">PC-Prüfung</a></li></ul></section>
+      <section><p>Mehr</p><ul><li><a href="../">Startseite</a></li><li><a href="../privacy/">Datenschutz</a></li><li><a href="../install/">Installieren</a></li><li><a href="../contact/">Kontakt</a></li><li><a href="../contact/#your-app">App bauen lassen</a></li><li><a href="../contact/#buy-me-a-claude">Claude spendieren</a></li></ul></section>
+      </nav>
+    </div>
+    <!--languages--><nav class="foot-langs" aria-label="Sprachen"><ul><li><a href="../../file-explorer/" lang="en" hreflang="en">English</a></li><li><a href="../../de/file-explorer/" lang="de" hreflang="de" aria-current="true">Deutsch</a></li><li><a href="../../fa/file-explorer/" lang="fa" hreflang="fa">فارسی</a></li></ul></nav><!--/languages-->
+    <p class="foot-note">Die Bilder und Dateien auf dieser Seite wurden für sie gemacht. Claude und sein Logo gehören Anthropic, das mit dieser Website nichts zu tun hat.</p>
+  </div>
+</footer>
+</body>
+</html>

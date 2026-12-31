@@ -1,29 +1,29 @@
 // A drive that was made up. What is ticked can be thrown away and brought back.
 
 (() => {
-const files = [['Summer by the lake, uncut.mov', 45], ['world.pak', 37], ['Old phone, March 2023.zip', 26], ['Screen recording, 14 May.mov', 20], ['Test Windows.vhdx', 17], ['pagefile.sys', 16, true], ['sounds.pak', 8.5], ['Old laptop, documents.7z', 7.2], ['Northern lights, 4K.mp4', 6]];
+const files = [[T('Summer by the lake, uncut.mov'), 45], ['world.pak', 37], [T('Old phone, March 2023.zip'), 26], [T('Screen recording, 14 May.mov'), 20], [T('Test Windows.vhdx'), 17], ['pagefile.sys', 16, true], ['sounds.pak', 8.5], [T('Old laptop, documents.7z'), 7.2], [T('Northern lights, 4K.mp4'), 6]];
 const all = 200, free = 9;
 const [heavy, full, room, told, bin] = ['heavy', 'full', 'room', 'told', 'bin'].map(id => document.getElementById(id));
 const lock = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h14v10H5zM8 11V7.5a4 4 0 0 1 8 0V11"/></svg>';
 let gone = [];
 
-heavy.innerHTML = files.map(([name, size, locked], i) => `<li class="${locked ? 'locked' : ''}"><label style="--part:${Math.sqrt(size / 45).toFixed(3)}">${locked ? lock : `<input type="checkbox" value="${i}" aria-label="${name}, ${size} GB">`}<b>${name}${locked ? '<small>Belongs to Windows, so it is locked</small>' : ''}</b><span>${size.toFixed(1)} GB</span></label></li>`).join('');
+heavy.innerHTML = files.map(([name, size, locked], i) => `<li class="${locked ? 'locked' : ''}"><label style="--part:${Math.sqrt(size / 45).toFixed(3)}">${locked ? lock : `<input type="checkbox" value="${i}" aria-label="${T('{}, {}', name, T('{} GB', size))}">`}<b><bdi>${name}</bdi>${locked ? `<small>${T('Belongs to Windows, so it is locked')}</small>` : ''}</b><span>${T('{} GB', size.toFixed(1))}</span></label></li>`).join('');
 const boxes = [...heavy.querySelectorAll('input')];
 const used = files.reduce((sum, [, size]) => sum + size, 0);
 full.innerHTML = `${files.map(([, size]) => `<i style="width:${size / all * 100}%"></i>`).join('')}<i class="rest" style="width:${(all - free - used) / all * 100}%"></i>`;
 
 const chosen = () => boxes.filter(box => box.checked && !gone.includes(+box.value)).map(box => +box.value);
 const sum = list => list.reduce((all, i) => all + files[i][1], 0);
-const gb = size => `${+size.toFixed(1)} GB`;
+const gb = size => T('{} GB', +size.toFixed(1));
 function draw() {
   const now = chosen();
   [...full.children].forEach((bar, i) => { if (files[i]) { bar.classList.toggle('chosen', now.includes(i)); bar.style.width = `${gone.includes(i) ? 0 : files[i][1] / all * 100}%`; } });
   [...heavy.children].forEach((row, i) => row.classList.toggle('gone', gone.includes(i)));
-  room.textContent = `${gb(free + sum(gone))} free of ${all} GB`;
-  told.textContent = gone.length ? `${gone.length === 1 ? '1 file' : `${gone.length} files`} thrown away, and the Recycle Bin is empty`
-    : now.length ? `${now.length === 1 ? '1 file' : `${now.length} files`} chosen, ${gb(sum(now))}` : 'Nothing chosen yet';
+  room.textContent = T('{} free of {}', gb(free + sum(gone)), gb(all));
+  told.textContent = gone.length ? gone.length === 1 ? T('1 file thrown away, and the Recycle Bin is empty') : T('{} files thrown away, and the Recycle Bin is empty', gone.length)
+    : now.length ? now.length === 1 ? T('1 file chosen, {}', gb(sum(now))) : T('{} files chosen, {}', now.length, gb(sum(now))) : T('Nothing chosen yet');
   bin.disabled = !now.length && !gone.length;
-  bin.textContent = gone.length ? 'Bring them back' : now.length ? `Move to the Recycle Bin (${gb(sum(now))})` : 'Move to the Recycle Bin';
+  bin.textContent = gone.length ? T('Bring them back') : now.length ? T('Move to the Recycle Bin ({})', gb(sum(now))) : T('Move to the Recycle Bin');
 }
 heavy.addEventListener('change', () => {
   // After something was thrown away, a new tick begins anew.
@@ -52,10 +52,10 @@ const film = Array.from({ length: many }, (_, i) => {
 const spots = Array.from({ length: 16 }, (_, i) => Math.round(8 + i * 30.9));
 const reads = [() => false, i => i < 4 || i >= many - 4, i => i < 4 || i >= many - 4 || spots.includes(i), () => true];
 const words = [
-  ['They count as the same', 'Both have the same name and size. Nothing was read to prove it.'],
-  ['They look the same', 'The first and the last 4 KB are alike. What lies between was not read.'],
-  ['They still look the same', '16 pieces from all over the film are alike, too. The odd one lies between them.'],
-  ['No, they differ', 'It read all of both, and here is the piece that is not the same.'],
+  [T('They count as the same'), T('Both have the same name and size. Nothing was read to prove it.')],
+  [T('They look the same'), T('The first and the last 4 KB are alike. What lies between was not read.')],
+  [T('They still look the same'), T('16 pieces from all over the film are alike, too. The odd one lies between them.')],
+  [T('No, they differ'), T('It read all of both, and here is the piece that is not the same.')],
 ];
 let odd = 250, way = -1, upto = 0, over = -1, frame;
 
@@ -82,7 +82,7 @@ const draw = () => { paint(one); paint(other, true); };
 
 const finds = () => way >= 0 && reads[way](odd);
 function tell(done) {
-  const [title, more] = !done ? ['It is looking …', 'The bright squares were read.'] : finds() ? [words[3][0], way === 3 ? words[3][1] : 'The odd piece lies just where this way looks. That is luck.'] : words[way];
+  const [title, more] = !done ? [T('It is looking …'), T('The bright squares were read.')] : finds() ? [words[3][0], way === 3 ? words[3][1] : T('The odd piece lies just where this way looks. That is luck.')] : words[way];
   verdict.firstElementChild.textContent = title;
   verdict.lastElementChild.textContent = more;
   verdict.classList.toggle('no', done && finds());

@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="de" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Große und doppelte Dateien finden: Platz schaffen | Power Explorer</title>
+<meta name="description" content="Speicherplatz unter Windows freigeben: die größten Dateien eines Laufwerks und doppelte Dateien finden und in den Papierkorb verschieben. Eine Kopie bleibt immer.">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://mhabedini.github.io/power-explorer/de/free-up-space/">
+<link rel="alternate" hreflang="en" href="https://mhabedini.github.io/power-explorer/free-up-space/">
+<link rel="alternate" hreflang="de" href="https://mhabedini.github.io/power-explorer/de/free-up-space/">
+<link rel="alternate" hreflang="fa" href="https://mhabedini.github.io/power-explorer/fa/free-up-space/">
+<link rel="alternate" hreflang="x-default" href="https://mhabedini.github.io/power-explorer/free-up-space/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Power Explorer">
+<meta property="og:title" content="Große und doppelte Dateien finden: Platz schaffen | Power Explorer">
+<meta property="og:description" content="Speicherplatz unter Windows freigeben: die größten Dateien eines Laufwerks und doppelte Dateien finden und in den Papierkorb verschieben. Eine Kopie bleibt immer.">
+<meta property="og:locale" content="de_DE">
+<meta property="og:url" content="https://mhabedini.github.io/power-explorer/de/free-up-space/">
+<meta property="og:image" content="https://mhabedini.github.io/power-explorer/img/preview-free-up-space.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../../icons/app-space.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..800&display=swap">
+<link rel="stylesheet" href="../../css/site.css">
+<link rel="stylesheet" href="../../css/app.css">
+<link rel="stylesheet" href="../../css/free-up-space.css">
+<script src="../texts.js" defer></script>
+<script src="../../js/site.js" defer></script>
+<script src="../../js/app.js" defer></script>
+<script src="../../js/free-up-space.js" defer></script>
+<script type="application/ld+json">
+{
+ "@context" : "https://schema.org",
+ "@graph" : [
+  {
+   "@id" : "https://mhabedini.github.io/power-explorer/de/free-up-space/",
+   "@type" : "WebPage",
+   "about" : {
+    "@id" : "https://mhabedini.github.io/power-explorer/de/#app"
+   },
+   "description" : "Speicherplatz unter Windows freigeben: die größten Dateien eines Laufwerks und doppelte Dateien finden und in den Papierkorb verschieben. Eine Kopie bleibt immer.",
+   "inLanguage" : "de",
+   "isPartOf" : {
+    "@id" : "https://mhabedini.github.io/power-explorer/de/#website"
+   },
+   "name" : "Große und doppelte Dateien finden: Platz schaffen | Power Explorer",
+   "primaryImageOfPage" : {
+    "@type" : "ImageObject",
+    "url" : "https://mhabedini.github.io/power-explorer/img/preview-free-up-space.jpg"
+   },
+   "url" : "https://mhabedini.github.io/power-explorer/de/free-up-space/"
+  },
+  {
+   "@type" : "BreadcrumbList",
+   "itemListElement" : [
+    {
+     "@type" : "ListItem",
+     "item" : "https://mhabedini.github.io/power-explorer/de/",
+     "name" : "Power Explorer",
+     "position" : 1
+    },
+    {
+     "@type" : "ListItem",
+     "item" : "https://mhabedini.github.io/power-explorer/de/free-up-space/",
+     "name" : "Platz schaffen",
+     "position" : 2
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body class="app">
+<a class="skip" href="#main">Zum Inhalt springen</a>
+
+<header class="bar" id="top">
+  <div class="bar-in">
+    <a class="name home" href="../"><img src="../../icons/logo.svg" width="34" height="34" alt=""><span>Power Explorer</span></a>
+    <a class="name here" href="./" aria-current="page"><img src="../../icons/app-space.svg" width="30" height="30" alt="">Platz schaffen</a>
+    <nav aria-label="Seiten">
+      <button class="apps-open" popovertarget="apps-menu">Apps<svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4.2 4 4 4-4"/></svg></button>
+      <a href="../privacy/">Datenschutz</a>
+      <a href="../install/">Installieren</a>
+      <a href="../contact/">Kontakt</a>
+      <a class="yours" href="../contact/#your-app">App bauen lassen</a>
+      <a class="treat-me" href="../contact/#buy-me-a-claude"><img src="../../icons/cup.svg" width="30" height="30" alt=""><span>Claude spendieren</span></a>
+    </nav>
+    <div class="apps-menu" id="apps-menu" popover><div class="apps-in">
+      <section><p>Finden</p><ul>
+        <li><a href="../file-explorer/"><img src="../../icons/app-files.svg" width="34" height="34" alt="">Dateien</a></li>
+        <li><a href="../file-search/"><img src="../../icons/app-search.svg" width="34" height="34" alt="">Suchen</a></li>
+        <li><a href="../file-viewer/"><img src="../../icons/app-viewer.svg" width="34" height="34" alt="">Betrachter</a></li>
+      </ul></section>
+      <section><p>Abspielen</p><ul>
+        <li><a href="../video-player/"><img src="../../icons/app-video.svg" width="34" height="34" alt="">Videoplayer</a></li>
+        <li><a href="../music-player/"><img src="../../icons/app-music.svg" width="34" height="34" alt="">Musikplayer</a></li>
+        <li><a href="../desktop-island/"><img src="../../icons/app-island.svg" width="34" height="34" alt="">Insel</a></li>
+      </ul></section>
+      <section><p>Holen</p><ul>
+        <li><a href="../download-manager/"><img src="../../icons/app-downloads.svg" width="34" height="34" alt="">Download-Manager</a></li>
+        <li><a href="../archive-manager/"><img src="../../icons/app-archives.svg" width="34" height="34" alt="">Archive</a></li>
+        <li><a href="../daily-wallpapers/"><img src="../../icons/app-wallpaper.svg" width="34" height="34" alt="">Hintergrundbilder</a></li>
+      </ul></section>
+      <section><p>Aufräumen</p><ul>
+        <li><a href="./" aria-current="page"><img src="../../icons/app-space.svg" width="34" height="34" alt="">Platz schaffen</a></li>
+        <li><a href="../used-laptop-check/"><img src="../../icons/app-check.svg" width="34" height="34" alt="">PC-Prüfung</a></li>
+      </ul></section>
+      <a class="menu-yours" href="../contact/#your-app"><img src="../../icons/page-contact.svg" width="34" height="34" alt=""><span><b>Eine eigene App bauen lassen</b> Schreiben Sie, was sie können soll</span></a>
+      <a class="menu-yours menu-treat" href="../contact/#buy-me-a-claude"><img src="../../icons/cup.svg" width="34" height="34" alt=""><span><b>Einen Claude spendieren</b> Wenn Ihnen Power Explorer gefällt</span></a>
+    </div></div>
+    <!--languages--><button class="langs-open" popovertarget="langs-menu" aria-label="Sprachen"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.5 5 12.5 0 18M12 3c-5 5.5-5 12.5 0 18"/></svg><span aria-hidden="true">DE</span></button><div class="apps-menu langs-menu" id="langs-menu" popover><ul><li><a href="../../free-up-space/" lang="en" hreflang="en">English</a></li><li><a href="../../de/free-up-space/" lang="de" hreflang="de" aria-current="true">Deutsch</a></li><li><a href="../../fa/free-up-space/" lang="fa" hreflang="fa">فارسی</a></li></ul></div><!--/languages-->
+    <a class="button small" href="https://github.com/mhabedini/power-explorer/releases/latest/download/PowerExplorerSetup.exe">Download</a>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="show">
+  <div class="wrap show-top">
+    <h1>Platz schaffen auf einem vollen Laufwerk</h1>
+    <div>
+      <p class="lead">Findet die größten Dateien auf einem Laufwerk und <a href="#twice">Dateien, die doppelt vorhanden sind</a>. Hier ist jeder Name so groß wie seine Datei. Haken Sie an, was Sie wegwerfen würden.</p>
+      <div class="get">
+        <a class="button" href="https://github.com/mhabedini/power-explorer/releases/latest/download/PowerExplorerSetup.exe">Für Windows herunterladen</a>
+        <p>Gehört zu Power Explorer, 95 MB zum Herunterladen<br>Windows 10 und 11</p>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <ul class="heavy" id="heavy"></ul>
+    <div class="drive" id="drive">
+      <div class="full" id="full" aria-hidden="true"></div>
+      <div class="drive-foot">
+        <p role="status"><b id="room">9 GB von 200 GB frei</b><span id="told">Noch nichts gewählt</span></p>
+        <button class="go" id="bin" disabled>In den Papierkorb verschieben</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="part wrap pair">
+  <div class="pair-text">
+    <h2>Die echte App bei der Arbeit</h2>
+    <p>Öffnen Sie <b>Platz schaffen</b>, und drücken Sie neben einem Laufwerk auf <b>Suchen</b>. Jede Datei steht mit ihrem Ordner in der Liste, und die Taste am Ende zeigt sie dort.</p>
+    <p>Sie sehen, wie viel die gewählten ausmachen, bevor Sie entscheiden.</p>
+  </div>
+  <img class="pair-shot" loading="lazy" width="1350" height="1080" src="../../img/big-found-960.webp" srcset="../../img/big-found-960.webp 960w, ../../img/big-found.webp 1350w" sizes="(min-width: 1000px) 820px, 95vw" alt="Große Dateien im Programm: die größten Dateien eines Laufwerks mit ihren Ordnern, drei davon gewählt, und eine Taste, um 74 GB in den Papierkorb zu verschieben">
+</section>
+
+<section class="twice" id="twice">
+  <div class="wrap">
+    <div class="side">
+      <h2>Und was doppelt da ist</h2>
+      <p>Fotos, die zweimal gespeichert sind, oder ein Film in zwei Ordnern. Sie bestimmen, wie genau verglichen wird, bevor zwei Dateien als gleich gelten.</p>
+    </div>
+    <h3>Sind diese beiden gleich?</h3>
+    <p class="same-lead">Jedes Quadrat ist ein Stück eines Films. Im zweiten ist ein einziges Stück anders. Welcher Weg findet es?</p>
+    <div class="ways" id="ways" role="group" aria-label="Wie verglichen wird">
+      <button data-way="0" aria-pressed="false"><b>Name und Größe</b>Sekunden</button>
+      <button data-way="1" aria-pressed="false"><b>Anfang und Ende</b>Minuten</button>
+      <button data-way="2" aria-pressed="false"><b>Stichproben</b>Etwas länger</button>
+      <button data-way="3" aria-pressed="false"><b>Jedes Byte</b>Bis zu einer Stunde</button>
+    </div>
+    <p class="verdict" id="verdict" role="status"><b>Noch nicht verglichen</b><span>Wählen Sie einen der vier Wege oben.</span></p>
+    <div class="two">
+      <figure><figcaption><b>Nordlicht im Zeitraffer.mp4</b><span>D:\Bilder\2024, 1,5 GB</span></figcaption><canvas id="one" role="img" aria-label="Die erste Datei als 480 Quadrate"></canvas></figure>
+      <figure><figcaption><b>Nordlicht im Zeitraffer.mp4</b><span>D:\Sicherungen\Altes Handy, 1,5 GB</span></figcaption><canvas id="other" role="img" aria-label="Die zweite Datei. Eines ihrer 480 Quadrate ist anders"></canvas></figure>
+    </div>
+    <p class="same-foot">Klicken Sie auf ein Quadrat des zweiten Films, um stattdessen dieses zu ändern.</p>
+  </div>
+</section>
+
+<section class="part wrap pair">
+  <div class="pair-text">
+    <h2>So sicher, wie Sie es brauchen</h2>
+    <p><b>Name und Größe</b> liest gar keine Datei. <b>Jedes Byte</b> ist der Beweis und kann auf einer großen Festplatte eine Stunde dauern.</p>
+    <p>Oder Sie gehen <b>Schritt für Schritt</b> vor: Es beginnt mit dem schnellen Weg, zeigt, was gefunden wurde, und Sie entscheiden, ob genauer verglichen wird.</p>
+    <p>Kleine Dateien lassen sich auslassen: unter 100 KB, 1 MB oder 10 MB.</p>
+  </div>
+  <img class="pair-shot" loading="lazy" width="1350" height="1080" src="../../img/copies-ways-960.webp" srcset="../../img/copies-ways-960.webp 960w, ../../img/copies-ways.webp 1350w" sizes="(min-width: 1000px) 820px, 95vw" alt="Die vier Wege, doppelte Dateien zu finden, und die Wahl Schritt für Schritt, die kleinste zu vergleichende Datei und die Laufwerke">
+</section>
+
+<section class="part low wrap pair turned">
+  <img class="pair-shot" loading="lazy" width="1350" height="1080" src="../../img/copies-found-960.webp" srcset="../../img/copies-found-960.webp 960w, ../../img/copies-found.webp 1350w" sizes="(min-width: 1000px) 820px, 95vw" alt="Zwei Kopien eines Films wurden gefunden. Eine ist angehakt, die andere hat ein Schloss, weil immer eine Kopie bleibt">
+  <div class="pair-text">
+    <h2>Von jeder bleibt immer eine</h2>
+    <p>Haken Sie alle Kopien bis auf eine an, und die letzte bekommt ein Schloss. Aus Versehen alle zu löschen, geht nicht.</p>
+    <p><b>Überzählige Kopien wählen</b> hakt sie für Sie an und behält die mit dem kürzesten Pfad. Alles kommt in einem Zug in den Papierkorb.</p>
+  </div>
+</section>
+
+<section class="calm">
+  <div class="wrap">
+    <div class="side">
+      <h2>Viel Schaden kann es nicht anrichten</h2>
+      <p>Ein Werkzeug, das löscht, sollte vorsichtig sein. Dieses ist es.</p>
+    </div>
+    <dl class="facts four">
+      <div><dt>Es liest nur</dt><dd>Für die Liste der großen Dateien werden nur Namen und Größen gelesen. Beim Vergleichen werden die Kopien gelesen, und auf das Laufwerk wird nie etwas geschrieben.</dd></div>
+      <div><dt>Andere gehen vor</dt><dd>Es arbeitet mit niedriger Priorität, damit Ihre anderen Programme schnell bleiben.</dd></div>
+      <div><dt>Windows ist gesperrt</dt><dd>Dateien von Windows und von Programmen erscheinen mit einem Schloss. Hier lassen sie sich nicht löschen.</dd></div>
+      <div><dt>Es gibt einen Weg zurück</dt><dd>Was Sie wählen, kommt in den Papierkorb. Der Platz ist frei, wenn Sie ihn leeren.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="install others">
+  <div class="wrap">
+    <div class="others-top">
+      <h2>Es bringt weitere Apps mit</h2>
+      <div class="install-get">
+        <a class="button" href="https://github.com/mhabedini/power-explorer/releases/latest/download/PowerExplorerSetup.exe">Für Windows herunterladen</a>
+        <p>PowerExplorerSetup.exe, 95 MB</p>
+      </div>
+    </div>
+    <ul>
+      <li><a href="../file-explorer/"><img src="../../icons/app-files.svg" width="48" height="48" alt="" loading="lazy">Dateien</a></li>
+      <li><a href="../file-search/"><img src="../../icons/app-search.svg" width="48" height="48" alt="" loading="lazy">Suchen</a></li>
+      <li><a href="../file-viewer/"><img src="../../icons/app-viewer.svg" width="48" height="48" alt="" loading="lazy">Betrachter</a></li>
+      <li><a href="../video-player/"><img src="../../icons/app-video.svg" width="48" height="48" alt="" loading="lazy">Videoplayer</a></li>
+      <li><a href="../music-player/"><img src="../../icons/app-music.svg" width="48" height="48" alt="" loading="lazy">Musikplayer</a></li>
+      <li><a href="../desktop-island/"><img src="../../icons/app-island.svg" width="48" height="48" alt="" loading="lazy">Insel</a></li>
+      <li><a href="../download-manager/"><img src="../../icons/app-downloads.svg" width="48" height="48" alt="" loading="lazy">Download-Manager</a></li>
+      <li><a href="../archive-manager/"><img src="../../icons/app-archives.svg" width="48" height="48" alt="" loading="lazy">Archive</a></li>
+      <li><a href="../daily-wallpapers/"><img src="../../icons/app-wallpaper.svg" width="48" height="48" alt="" loading="lazy">Hintergrundbilder</a></li>
+      <li><a href="../used-laptop-check/"><img src="../../icons/app-check.svg" width="48" height="48" alt="" loading="lazy">PC-Prüfung</a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-about">
+        <a class="foot-name" href="../"><img src="../../icons/logo.svg" width="40" height="40" alt="">Power Explorer</a>
+        <p>Ein Dateimanager für Windows, mit weiteren Apps in seinen Tabs. Quelloffen <a href="https://github.com/mhabedini/power-explorer">auf GitHub</a>, unter der <a href="https://github.com/mhabedini/power-explorer/blob/main/LICENSE">GPL 3</a>. Wenn er Ihnen gefällt, <a href="https://github.com/mhabedini/power-explorer">geben Sie ihm einen Stern</a>.</p>
+        <a class="button" href="https://github.com/mhabedini/power-explorer/releases/latest/download/PowerExplorerSetup.exe">Für Windows herunterladen</a>
+      </div>
+      <nav aria-label="Alle Seiten">
+      <section><p>Finden</p><ul><li><a href="../file-explorer/">Dateien</a></li><li><a href="../file-search/">Suchen</a></li><li><a href="../file-viewer/">Betrachter</a></li></ul></section>
+      <section><p>Abspielen</p><ul><li><a href="../video-player/">Videoplayer</a></li><li><a href="../music-player/">Musikplayer</a></li><li><a href="../desktop-island/">Insel</a></li></ul></section>
+      <section><p>Holen</p><ul><li><a href="../download-manager/">Download-Manager</a></li><li><a href="../archive-manager/">Archive</a></li><li><a href="../daily-wallpapers/">Hintergrundbilder</a></li></ul></section>
+      <section><p>Aufräumen</p><ul><li><a href="./" aria-current="page">Platz schaffen</a></li><li><a href="../used-laptop-check/">PC-Prüfung</a></li></ul></section>
+      <section><p>Mehr</p><ul><li><a href="../">Startseite</a></li><li><a href="../privacy/">Datenschutz</a></li><li><a href="../install/">Installieren</a></li><li><a href="../contact/">Kontakt</a></li><li><a href="../contact/#your-app">App bauen lassen</a></li><li><a href="../contact/#buy-me-a-claude">Claude spendieren</a></li></ul></section>
+      </nav>
+    </div>
+    <!--languages--><nav class="foot-langs" aria-label="Sprachen"><ul><li><a href="../../free-up-space/" lang="en" hreflang="en">English</a></li><li><a href="../../de/free-up-space/" lang="de" hreflang="de" aria-current="true">Deutsch</a></li><li><a href="../../fa/free-up-space/" lang="fa" hreflang="fa">فارسی</a></li></ul></nav><!--/languages-->
+    <p class="foot-note">Die Dateien auf dieser Seite und in ihren Bildern sind erfunden. Claude und sein Logo gehören Anthropic, das mit dieser Website nichts zu tun hat.</p>
+  </div>
+</footer>
+</body>
+</html>

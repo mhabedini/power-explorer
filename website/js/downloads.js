@@ -51,14 +51,14 @@ function draw() {
 function words() {
   const here = done.reduce((sum, one) => sum + one, 0) + (state === 'done' ? 0 : lines.reduce((sum, one) => sum + (one.at >= 0 ? one.part : 0), 0));
   const mb = Math.min(size, Math.round(here / many * size));
-  percent.textContent = `${Math.floor(here / many * 100)}%`;
+  percent.textContent = T('{}%', Math.floor(here / many * 100));
   tell.textContent = {
-    run: `${mb} MB of ${size} MB, ${speed} MB/s, ${Math.ceil((size - mb) / speed)} s left`,
-    pause: `${mb} MB of ${size} MB, paused`,
-    lost: `${mb} MB of ${size} MB, no connection. It tries again by itself`,
-    done: `All ${size} MB are here`,
+    run: T('{} MB of {} MB, {} MB/s, {} s left', mb, size, speed, Math.ceil((size - mb) / speed)),
+    pause: T('{} MB of {} MB, paused', mb, size),
+    lost: T('{} MB of {} MB, no connection. It tries again by itself', mb, size),
+    done: T('All {} MB are here', size),
   }[state];
-  pause.textContent = state === 'pause' ? 'Go on' : 'Pause';
+  pause.textContent = state === 'pause' ? T('Go on') : T('Pause');
   pause.hidden = cut.hidden = state === 'done';
   cut.disabled = state !== 'run';
   again.hidden = state !== 'done';

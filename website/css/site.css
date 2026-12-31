@@ -92,9 +92,9 @@ kbd {
 .bar.away .name::after { inset-block-end: 4px; }
 .bar nav { display: flex; margin-inline-start: auto; }
 .bar nav a, .apps-open { display: flex; align-items: center; min-height: 44px; padding-inline: 1rem; border-radius: 10px; font-weight: 500; text-decoration: none; transition: background var(--quick); }
-.bar nav a:hover, .apps-open:hover, .bar:has(:popover-open) .apps-open { background: var(--mist); }
+.bar nav a:hover, .apps-open:hover, .bar:has(#apps-menu:popover-open) .apps-open { background: var(--mist); }
 .apps-open svg { width: 12px; margin-inline-start: .5rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: rotate var(--quick); }
-.bar:has(:popover-open) .apps-open svg { rotate: 180deg; }
+.bar:has(#apps-menu:popover-open) .apps-open svg { rotate: 180deg; }
 /* All the apps, below the bar. It closes by itself on a click beside it or with Esc. */
 .apps-menu {
   position: fixed; inset: calc(var(--bar) + 6px) var(--side) auto auto; width: min(860px, calc(100vw - 2 * var(--side))); max-height: calc(100dvh - var(--bar) - 20px); margin: 0; padding: 1.3rem 1.1rem 1.1rem; overflow: auto;
@@ -113,6 +113,12 @@ kbd {
 .menu-yours:hover { background: #ffcdd8; }
 .menu-yours b { display: block; font-weight: 700; }
 .menu-yours span { line-height: 1.35; }
+/* The languages: a list of plain links, below its button and once more in the footer. */
+.langs-open { display: flex; align-items: center; gap: .45rem; min-height: 44px; padding-inline: .7rem; border-radius: 10px; font-weight: 500; transition: background var(--quick); }
+.langs-open:hover, .bar:has(#langs-menu:popover-open) .langs-open { background: var(--mist); }
+.langs-open svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+.langs-menu { width: max-content; min-width: 13rem; padding: .6rem; border-radius: 18px; }
+.langs-menu li a { min-height: 46px; }
 .bar nav .yours { background: #ffe0e7; margin-inline-start: .3rem; }
 .bar nav .yours:hover { background: #ffcdd8; }
 .bar nav .treat-me { gap: .5rem; margin-inline-start: .5rem; padding-inline: .7rem 1rem; background: var(--folder-pale); }
@@ -120,10 +126,13 @@ kbd {
 .menu-treat { background: var(--folder-pale); }
 .bar nav a { white-space: nowrap; }
 /* Where the bar is short, the footer still has the other pages. */
-@media (max-width: 1460px) { .bar nav a[href$="privacy/"], .app .bar nav a[href="./"] { display: none; } }
-@media (max-width: 1350px) { .bar nav a[href$="install/"] { display: none; } }
-@media (max-width: 1260px) { .bar nav .treat-me { padding-inline: .5rem; } .treat-me span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
-@media (max-width: 1120px) { .bar nav a:not(.yours, .treat-me) { display: none; } }
+@media (max-width: 1540px) { .bar nav a[href$="privacy/"], .app .bar nav a[href="./"] { display: none; } }
+@media (max-width: 1430px) { .bar nav a[href$="install/"] { display: none; } }
+@media (max-width: 1340px) { .bar nav .treat-me { padding-inline: .5rem; } .treat-me span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+@media (max-width: 1200px) { .bar nav a:not(.yours, .treat-me) { display: none; } }
+/* Words are longer in most other languages. */
+@media (max-width: 1720px) { :root:not(:lang(en)) .bar nav a[href$="privacy/"] { display: none; } }
+@media (max-width: 1560px) { :root:not(:lang(en)) .bar nav a[href$="install/"] { display: none; } }
 
 /* --- Hero --- */
 
@@ -429,7 +438,7 @@ kbd {
 .install ol { counter-reset: step; background: var(--white); border-radius: 24px; padding: 1rem clamp(1.2rem, 3vw, 2.2rem); }
 .install ol li { counter-increment: step; position: relative; padding: 1.4rem 0 1.4rem 3.6rem; padding-inline: 3.6rem 0; color: var(--ink-soft); }
 .install ol li + li { border-block-start: 1px solid var(--mist-line); }
-.install ol li::before { content: counter(step); position: absolute; inset-inline-start: 0; inset-block-start: 1.15rem; font-size: 2.4rem; font-weight: 800; line-height: 1; color: var(--engine); }
+.install ol li::before { content: counter(step, var(--digits, decimal)); position: absolute; inset-inline-start: 0; inset-block-start: 1.15rem; font-size: 2.4rem; font-weight: 800; line-height: 1; color: var(--engine); }
 .install b { display: block; font-size: 1.15rem; font-weight: 700; color: var(--ink); }
 
 /* --- The footer: evening comes over the hills --- */
@@ -452,7 +461,24 @@ footer a:hover { color: var(--folder); }
 footer li [aria-current] { color: var(--folder); }
 footer :focus-visible, .apps-menu :focus-visible { outline-color: var(--folder); }
 .apps-menu :focus-visible { outline-color: var(--engine); }
+footer .foot-langs { display: block; margin-block-start: 2.2rem; }
+.foot-langs ul { display: flex; flex-wrap: wrap; column-gap: 1.8rem; }
 .foot-note { max-width: 62em; margin-block-start: 3rem; font-size: .95rem; line-height: 1.55; color: #b5abd8; }
+
+/* --- From right to left --- */
+
+/* Letters that join must not be pulled apart, and they stand higher and deeper than Latin ones. */
+[dir="rtl"] body, [dir="rtl"] body * { letter-spacing: 0; }
+:root[dir="rtl"] body :is(h1, h2) { line-height: 1.28; }
+:lang(fa) { --digits: persian; }
+[dir="rtl"] :is(.name, .folder h3)::after, [dir="rtl"] .dock button::before, [dir="rtl"] .dock button::after { scale: -1 1; }
+[dir="rtl"] .hero::before { border-radius: 32px 0 32px 32px; }
+[dir="rtl"] .folder ul { border-radius: 24px 0 24px 24px; }
+/* Long names, as in German, get a little more room below the pictures. */
+@media (min-width: 1001px) { :lang(de) .dock { grid-template-columns: repeat(6, minmax(0, 1fr)) minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1.35fr) repeat(2, minmax(0, 1.05fr)); } }
+@media (min-width: 761px) and (max-width: 1140px) { :lang(de) .checks dd { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+:lang(de) :is(h1, h2, .others li a, .foot-top a) { hyphens: auto; hyphenate-limit-chars: 12 5 5; }
+[dir="rtl"] h1 { font-size: clamp(2.3rem, 1.2rem + 4.2vw, 4.3rem); }
 
 /* --- Smaller windows --- */
 
@@ -525,6 +551,9 @@ footer :focus-visible, .apps-menu :focus-visible { outline-color: var(--folder);
 }
 
 @media (max-width: 360px) { .checks dd { column-gap: .6rem; } .checks dd span { gap: .5rem; min-width: 0; } }
+/* Longer words in most other languages. */
+@media (max-width: 430px) { :root:not(:lang(en)) .checks dd { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: .6rem; } :root:not(:lang(en)) .checks dd span { gap: .5rem; } }
+@media (max-width: 360px) { :root:not(:lang(en)) .button { padding-inline: .7rem; } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -533,3 +562,10 @@ footer :focus-visible, .apps-menu :focus-visible { outline-color: var(--folder);
 
 /* On a phone the large button to download stands just below the bar. */
 @media (max-width: 520px) { .bar .button { display: none; } }
+/* On a narrow phone, the globe says enough. */
+@media (max-width: 440px) {
+  .bar-in { gap: .15rem; }
+  .langs-open { justify-content: center; min-width: 44px; padding-inline: 0; }
+  .langs-open span { display: none; }
+  .bar .apps-open { padding-inline: .4rem; }
+}

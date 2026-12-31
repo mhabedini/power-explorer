@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="de" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dateibetrachter für PDF, Office, HEIC und 3D | Power Explorer</title>
+<meta name="description" content="Fotos, PDFs, Word- und Excel-Dateien, E-Books, Comics, Mails, Schriften und 3D-Modelle unter Windows ohne Office öffnen. Der Betrachter ändert nichts.">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://mhabedini.github.io/power-explorer/de/file-viewer/">
+<link rel="alternate" hreflang="en" href="https://mhabedini.github.io/power-explorer/file-viewer/">
+<link rel="alternate" hreflang="de" href="https://mhabedini.github.io/power-explorer/de/file-viewer/">
+<link rel="alternate" hreflang="fa" href="https://mhabedini.github.io/power-explorer/fa/file-viewer/">
+<link rel="alternate" hreflang="x-default" href="https://mhabedini.github.io/power-explorer/file-viewer/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Power Explorer">
+<meta property="og:title" content="Dateibetrachter für PDF, Office, HEIC und 3D | Power Explorer">
+<meta property="og:description" content="Fotos, PDFs, Word- und Excel-Dateien, E-Books, Comics, Mails, Schriften und 3D-Modelle unter Windows ohne Office öffnen. Der Betrachter ändert nichts.">
+<meta property="og:locale" content="de_DE">
+<meta property="og:url" content="https://mhabedini.github.io/power-explorer/de/file-viewer/">
+<meta property="og:image" content="https://mhabedini.github.io/power-explorer/img/preview-file-viewer.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../../icons/app-viewer.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..800&display=swap">
+<link rel="stylesheet" href="../../css/site.css">
+<link rel="stylesheet" href="../../css/app.css">
+<link rel="stylesheet" href="../../css/viewer.css">
+<script src="../texts.js" defer></script>
+<script src="../../js/site.js" defer></script>
+<script src="../../js/app.js" defer></script>
+<script src="../../js/tower.js" defer></script>
+<script src="../../js/viewer.js" defer></script>
+<script type="application/ld+json">
+{
+ "@context" : "https://schema.org",
+ "@graph" : [
+  {
+   "@id" : "https://mhabedini.github.io/power-explorer/de/file-viewer/",
+   "@type" : "WebPage",
+   "about" : {
+    "@id" : "https://mhabedini.github.io/power-explorer/de/#app"
+   },
+   "description" : "Fotos, PDFs, Word- und Excel-Dateien, E-Books, Comics, Mails, Schriften und 3D-Modelle unter Windows ohne Office öffnen. Der Betrachter ändert nichts.",
+   "inLanguage" : "de",
+   "isPartOf" : {
+    "@id" : "https://mhabedini.github.io/power-explorer/de/#website"
+   },
+   "name" : "Dateibetrachter für PDF, Office, HEIC und 3D | Power Explorer",
+   "primaryImageOfPage" : {
+    "@type" : "ImageObject",
+    "url" : "https://mhabedini.github.io/power-explorer/img/preview-file-viewer.jpg"
+   },
+   "url" : "https://mhabedini.github.io/power-explorer/de/file-viewer/"
+  },
+  {
+   "@type" : "BreadcrumbList",
+   "itemListElement" : [
+    {
+     "@type" : "ListItem",
+     "item" : "https://mhabedini.github.io/power-explorer/de/",
+     "name" : "Power Explorer",
+     "position" : 1
+    },
+    {
+     "@type" : "ListItem",
+     "item" : "https://mhabedini.github.io/power-explorer/de/file-viewer/",
+     "name" : "Betrachter",
+     "position" : 2
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body class="app">
+<a class="skip" href="#main">Zum Inhalt springen</a>
+
+<header class="bar" id="top">
+  <div class="bar-in">
+    <a class="name home" href="../"><img src="../../icons/logo.svg" width="34" height="34" alt=""><span>Power Explorer</span></a>
+    <a class="name here" href="./" aria-current="page"><img src="../../icons/app-viewer.svg" width="30" height="30" alt="">Betrachter</a>
+    <nav aria-label="Seiten">
+      <button class="apps-open" popovertarget="apps-menu">Apps<svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4.2 4 4 4-4"/></svg></button>
+      <a href="../privacy/">Datenschutz</a>
+      <a href="../install/">Installieren</a>
+      <a href="../contact/">Kontakt</a>
+      <a class="yours" href="../contact/#your-app">App bauen lassen</a>
+      <a class="treat-me" href="../contact/#buy-me-a-claude"><img src="../../icons/cup.svg" width="30" height="30" alt=""><span>Claude spendieren</span></a>
+    </nav>
+    <div class="apps-menu" id="apps-menu" popover><div class="apps-in">
+      <section><p>Finden</p><ul>
+        <li><a href="../file-explorer/"><img src="../../icons/app-files.svg" width="34" height="34" alt="">Dateien</a></li>
+        <li><a href="../file-search/"><img src="../../icons/app-search.svg" width="34" height="34" alt="">Suchen</a></li>
+        <li><a href="./" aria-current="page"><img src="../../icons/app-viewer.svg" width="34" height="34" alt="">Betrachter</a></li>
+      </ul></section>
+      <section><p>Abspielen</p><ul>
+        <li><a href="../video-player/"><img src="../../icons/app-video.svg" width="34" height="34" alt="">Videoplayer</a></li>
+        <li><a href="../music-player/"><img src="../../icons/app-music.svg" width="34" height="34" alt="">Musikplayer</a></li>
+        <li><a href="../desktop-island/"><img src="../../icons/app-island.svg" width="34" height="34" alt="">Insel</a></li>
+      </ul></section>
+      <section><p>Holen</p><ul>
+        <li><a href="../download-manager/"><img src="../../icons/app-downloads.svg" width="34" height="34" alt="">Download-Manager</a></li>
+        <li><a href="../archive-manager/"><img src="../../icons/app-archives.svg" width="34" height="34" alt="">Archive</a></li>
+        <li><a href="../daily-wallpapers/"><img src="../../icons/app-wallpaper.svg" width="34" height="34" alt="">Hintergrundbilder</a></li>
+      </ul></section>
+      <section><p>Aufräumen</p><ul>
+        <li><a href="../free-up-space/"><img src="../../icons/app-space.svg" width="34" height="34" alt="">Platz schaffen</a></li>
+        <li><a href="../used-laptop-check/"><img src="../../icons/app-check.svg" width="34" height="34" alt="">PC-Prüfung</a></li>
+      </ul></section>
+      <a class="menu-yours" href="../contact/#your-app"><img src="../../icons/page-contact.svg" width="34" height="34" alt=""><span><b>Eine eigene App bauen lassen</b> Schreiben Sie, was sie können soll</span></a>
+      <a class="menu-yours menu-treat" href="../contact/#buy-me-a-claude"><img src="../../icons/cup.svg" width="34" height="34" alt=""><span><b>Einen Claude spendieren</b> Wenn Ihnen Power Explorer gefällt</span></a>
+    </div></div>
+    <!--languages--><button class="langs-open" popovertarget="langs-menu" aria-label="Sprachen"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.5 5 12.5 0 18M12 3c-5 5.5-5 12.5 0 18"/></svg><span aria-hidden="true">DE</span></button><div class="apps-menu langs-menu" id="langs-menu" popover><ul><li><a href="../../file-viewer/" lang="en" hreflang="en">English</a></li><li><a href="../../de/file-viewer/" lang="de" hreflang="de" aria-current="true">Deutsch</a></li><li><a href="../../fa/file-viewer/" lang="fa" hreflang="fa">فارسی</a></li></ul></div><!--/languages-->
+    <a class="button small" href="https://github.com/mhabedini/power-explorer/releases/latest/download/PowerExplorerSetup.exe">Download</a>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="show">
+  <div class="wrap stage">
+    <div class="stage-words">
+      <h1>Zeigt fast jede Datei und ändert keine</h1>
+      <p class="lead">Ein Betrachter für Fotos, PDFs, Office-Dateien, Bücher, Comics, Schriften, Mails und 3D-Modelle wie dieses hier. Sie brauchen kein anderes Programm dafür.</p>
+      <div class="get">
+        <a class="button light" href="https://github.com/mhabedini/power-explorer/releases/latest/download/PowerExplorerSetup.exe">Für Windows herunterladen</a>
+        <p>Gehört zu Power Explorer, 95 MB zum Herunterladen<br>Windows 10 und 11</p>
+      </div>
+    </div>
+    <div class="model">
+      <canvas id="model" tabindex="0" role="img" aria-label="Das 3D-Modell eines rot-weißen Leuchtturms auf einem Felsen. Die Pfeiltasten drehen es."></canvas>
+      <div class="model-tools">
+        <button data-view="1">Vorn</button><button data-view="3">Links</button><button data-view="5">Oben</button><button data-act="e" aria-pressed="false">Kanten</button><button data-act="0">Alles</button>
+      </div>
+      <p>Ziehen Sie, um es zu drehen, wie im Betrachter.</p>
+    </div>
+  </div>
+</section>
+
+<section class="part wrap ask">
+  <h2>Kann er meine Datei öffnen?</h2>
+  <form class="ask-in" id="ask">
+    <label for="ending">Tippen Sie eine Endung ein, oder legen Sie hier eine Datei ab. Nur ihr Name wird gelesen, auf dieser Seite.</label>
+    <div><input id="ending" type="text" placeholder=".heic" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80"><button class="go" type="submit">Nachsehen</button></div>
+  </form>
+  <p class="ask-out" id="answer" role="status">Zum Beispiel <button type="button">.heic</button><button type="button">.docx</button><button type="button">.psd</button><button type="button">.epub</button><button type="button">.stl</button><button type="button">.msg</button></p>
+</section>
+
+<section class="part low wrap opens-in" data-tabs>
+  <div class="side">
+    <h2>Jede Art auf ihre Weise</h2>
+    <p class="soft">Ein Brief ist eine Seite zum Lesen, eine Tabelle lässt sich sortieren, ein Modell drehen und ein Comicstreifen abrollen.</p>
+  </div>
+  <div class="chips" role="tablist" aria-label="Dateien zum Ansehen">
+    <button role="tab" id="f-photo" aria-selected="true" data-img="view-photo" data-alt="Ein Bild von Nordlichtern über einer Bucht im Betrachter">Ein Foto</button>
+    <button role="tab" id="f-pdf" data-img="view-pdf" data-alt="Ein PDF mit kleinen Seiten am Rand">Ein PDF</button>
+    <button role="tab" id="f-letter" data-img="view-letter" data-alt="Ein Word-Brief mit Überschriften, als eine lange Seite gezeigt">Ein Brief</button>
+    <button role="tab" id="f-sheet" data-img="view-sheet" data-alt="Eine Excel-Tabelle mit den Kosten einer Reise">Eine Tabelle</button>
+    <button role="tab" id="f-list" data-img="view-list" data-alt="Eine Markdown-Datei, als Seite gezeigt, mit einer Liste und einer Tabelle">Markdown</button>
+    <button role="tab" id="f-model" data-img="app-viewer" data-alt="Das 3D-Modell eines Leuchtturms, das sich drehen lässt">Ein 3D-Modell</button>
+  </div>
+  <div role="tabpanel" aria-labelledby="f-photo" tabindex="0">
+    <img class="shot pair-shot" loading="lazy" width="1920" height="1200" src="../../img/view-photo-960.webp" srcset="../../img/view-photo-960.webp 960w, ../../img/view-photo.webp 1920w" sizes="(min-width: 1320px) 1240px, 94vw" alt="Ein Bild von Nordlichtern über einer Bucht im Betrachter">
+  </div>
+</section>
+
+<section class="only">
+  <div class="wrap">
+    <div class="side">
+      <h2>Er sieht nur hin</h2>
+      <p>Öffnen Sie, was Ihnen Fremde geschickt haben, und es geschieht nichts, außer dass Sie es sehen.</p>
+    </div>
+    <dl class="facts four">
+      <div><dt>Nichts wird ausgeführt</dt><dd>Kein Makro in einem Dokument, kein Skript in einer Webseite, kein Programm hinter einem Link.</dd></div>
+      <div><dt>Nichts ändert sich</dt><dd>Drehen und Spiegeln eines Fotos ist nur für Ihre Augen. Die Datei bleibt, wie sie ist.</dd></div>
+      <div><dt>Nichts wird geholt</dt><dd>Bilder aus dem Netz warten auf einen Tastendruck, damit niemand erfährt, dass Sie die Mail lesen.</dd></div>
+      <div><dt>Schlechte Dateien bleiben für sich</dt><dd>Jede Datei wird in einem eigenen Prozess mit wenigen Rechten gelesen. Eine beschädigte kann das Programm nicht anhalten.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="part wrap half top">
+  <div>
+    <h2>Auch für lange Abende</h2>
+    <dl class="rows">
+      <div><dt>Bücher</dt><dd>Buchstaben in Ihrer Größe, auf hellem, sepiafarbenem oder dunklem Papier. Die Leiste sagt, wie viel Sie gelesen haben.</dd></div>
+      <div><dt>Ihre Seite</dt><dd>PDFs und Bücher öffnen sich dort, wo Sie aufgehört haben.</dd></div>
+      <div><dt>Riesige Texte</dt><dd>Eine Datei von mehreren GB öffnet sich sofort, weil nur der sichtbare Teil gelesen wird.</dd></div>
+      <div><dt>Code</dt><dd>Etwa 200 Sprachen in Farbe, mit Teilen, die sich einklappen lassen.</dd></div>
+      <div><dt>Schriften</dt><dd>Ein Text in sieben Größen und darunter alle Zeichen. Ein Klick kopiert eines.</dd></div>
+    </dl>
+  </div>
+  <div class="limits">
+    <h3>Was er nicht kann</h3>
+    <ul>
+      <li>Office-Dateien sind zum Lesen da. Die genauen Positionen und Zeilenumbrüche sind nicht die von Office, und eine Taste öffnet das richtige Programm.</li>
+      <li>Alte DOC- und PPT-Dateien zeigen nur ihren Text.</li>
+      <li>Bücher mit Kopierschutz und Office-Dateien mit Passwort bleiben geschlossen.</li>
+      <li>HEIC-Fotos und manche RAW-Dateien brauchen die Codecs von Windows.</li>
+      <li>Bücher und 3D-Modelle werden nicht gedruckt.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="keys part low wrap">
+  <h2>Tasten zum Ansehen</h2>
+  <ul>
+    <li><span><kbd>←</kbd><kbd>→</kbd></span><p>Die nächste Datei im Ordner, die vorige</p></li>
+    <li><span><kbd>+</kbd><kbd>-</kbd></span><p>Größer, kleiner, auch mit dem Mausrad</p></li>
+    <li><span><kbd>1</kbd><kbd>0</kbd></span><p>In Originalgröße, so groß wie es passt</p></li>
+    <li><span><kbd>R</kbd></span><p>Nach rechts drehen, mit <b>Umschalt</b> nach links</p></li>
+    <li><span><kbd>M</kbd></span><p>Links und rechts vertauschen</p></li>
+    <li><span><kbd>F5</kbd></span><p>Diashow</p></li>
+    <li><span><kbd>F11</kbd></span><p>Vollbild</p></li>
+    <li><span><kbd>I</kbd></span><p>Über diese Datei</p></li>
+    <li><span><kbd>Strg</kbd><kbd>F</kbd></span><p>Wörter finden</p></li>
+  </ul>
+</section>
+
+<section class="install others">
+  <div class="wrap">
+    <div class="others-top">
+      <h2>Es bringt weitere Apps mit</h2>
+      <div class="install-get">
+        <a class="button" href="https://github.com/mhabedini/power-explorer/releases/latest/download/PowerExplorerSetup.exe">Für Windows herunterladen</a>
+        <p>PowerExplorerSetup.exe, 95 MB</p>
+      </div>
+    </div>
+    <ul>
+      <li><a href="../file-explorer/"><img src="../../icons/app-files.svg" width="48" height="48" alt="" loading="lazy">Dateien</a></li>
+      <li><a href="../file-search/"><img src="../../icons/app-search.svg" width="48" height="48" alt="" loading="lazy">Suchen</a></li>
+      <li><a href="../video-player/"><img src="../../icons/app-video.svg" width="48" height="48" alt="" loading="lazy">Videoplayer</a></li>
+      <li><a href="../music-player/"><img src="../../icons/app-music.svg" width="48" height="48" alt="" loading="lazy">Musikplayer</a></li>
+      <li><a href="../desktop-island/"><img src="../../icons/app-island.svg" width="48" height="48" alt="" loading="lazy">Insel</a></li>
+      <li><a href="../download-manager/"><img src="../../icons/app-downloads.svg" width="48" height="48" alt="" loading="lazy">Download-Manager</a></li>
+      <li><a href="../archive-manager/"><img src="../../icons/app-archives.svg" width="48" height="48" alt="" loading="lazy">Archive</a></li>
+      <li><a href="../daily-wallpapers/"><img src="../../icons/app-wallpaper.svg" width="48" height="48" alt="" loading="lazy">Hintergrundbilder</a></li>
+      <li><a href="../free-up-space/"><img src="../../icons/app-space.svg" width="48" height="48" alt="" loading="lazy">Platz schaffen</a></li>
+      <li><a href="../used-laptop-check/"><img src="../../icons/app-check.svg" width="48" height="48" alt="" loading="lazy">PC-Prüfung</a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-about">
+        <a class="foot-name" href="../"><img src="../../icons/logo.svg" width="40" height="40" alt="">Power Explorer</a>
+        <p>Ein Dateimanager für Windows, mit weiteren Apps in seinen Tabs. Quelloffen <a href="https://github.com/mhabedini/power-explorer">auf GitHub</a>, unter der <a href="https://github.com/mhabedini/power-explorer/blob/main/LICENSE">GPL 3</a>. Wenn er Ihnen gefällt, <a href="https://github.com/mhabedini/power-explorer">geben Sie ihm einen Stern</a>.</p>
+        <a class="button" href="https://github.com/mhabedini/power-explorer/releases/latest/download/PowerExplorerSetup.exe">Für Windows herunterladen</a>
+      </div>
+      <nav aria-label="Alle Seiten">
+      <section><p>Finden</p><ul><li><a href="../file-explorer/">Dateien</a></li><li><a href="../file-search/">Suchen</a></li><li><a href="./" aria-current="page">Betrachter</a></li></ul></section>
+      <section><p>Abspielen</p><ul><li><a href="../video-player/">Videoplayer</a></li><li><a href="../music-player/">Musikplayer</a></li><li><a href="../desktop-island/">Insel</a></li></ul></section>
+      <section><p>Holen</p><ul><li><a href="../download-manager/">Download-Manager</a></li><li><a href="../archive-manager/">Archive</a></li><li><a href="../daily-wallpapers/">Hintergrundbilder</a></li></ul></section>
+      <section><p>Aufräumen</p><ul><li><a href="../free-up-space/">Platz schaffen</a></li><li><a href="../used-laptop-check/">PC-Prüfung</a></li></ul></section>
+      <section><p>Mehr</p><ul><li><a href="../">Startseite</a></li><li><a href="../privacy/">Datenschutz</a></li><li><a href="../install/">Installieren</a></li><li><a href="../contact/">Kontakt</a></li><li><a href="../contact/#your-app">App bauen lassen</a></li><li><a href="../contact/#buy-me-a-claude">Claude spendieren</a></li></ul></section>
+      </nav>
+    </div>
+    <!--languages--><nav class="foot-langs" aria-label="Sprachen"><ul><li><a href="../../file-viewer/" lang="en" hreflang="en">English</a></li><li><a href="../../de/file-viewer/" lang="de" hreflang="de" aria-current="true">Deutsch</a></li><li><a href="../../fa/file-viewer/" lang="fa" hreflang="fa">فارسی</a></li></ul></nav><!--/languages-->
+    <p class="foot-note">PDFs werden mit PDFium gezeichnet. Der Leuchtturm und die Dateien auf dieser Seite wurden für sie gemacht. Claude und sein Logo gehören Anthropic, das mit dieser Website nichts zu tun hat.</p>
+  </div>
+</footer>
+</body>
+</html>

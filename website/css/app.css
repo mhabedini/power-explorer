@@ -75,7 +75,9 @@
 .others .others-top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.4rem 3rem; }
 .others > .wrap { padding-block: clamp(2.6rem, 2rem + 3vw, 4.5rem); }
 .others h2 { margin: 0; max-width: 12ch; }
-.others ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(11.4rem, 1fr)); gap: 6px; margin-block-start: 2.2rem; padding: 10px; border-radius: 24px; background: var(--white); }
+.others ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--least, 11.4rem), 1fr)); gap: 6px; margin-block-start: 2.2rem; padding: 10px; border-radius: 24px; background: var(--white); }
+/* Long names, as in German, need wider places. */
+:lang(de) .others ul { --least: 13.2rem; }
 .others li a { display: flex; align-items: center; gap: .9rem; padding: .7rem .8rem; border-radius: var(--round); font-weight: 600; text-decoration: none; transition: background var(--quick); }
 .others li a:hover { background: var(--folder-pale); }
 
@@ -107,3 +109,8 @@
   .app .name.home { padding-inline: .5rem 1.3rem; }
   .app .bar .button { padding-inline: .8rem; }
 }
+
+/* From right to left: the hollow corners beside a tab look the other way. */
+[dir="rtl"] .app .name.here::before, [dir="rtl"] .app .name.here::after { scale: -1 1; }
+/* On a narrow phone the bar has room for the name and the apps; the languages are in the footer. */
+@media (max-width: 440px) { .app .langs-open { display: none; } .app .bar-in { gap: .5rem; } .app .bar .apps-open { padding-inline: .6rem; } }

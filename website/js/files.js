@@ -1,22 +1,24 @@
 // A folder that works: choose, open in a tab, look, delete and take back. Nothing outside this page is touched.
 
 (() => {
-const photo = (name, size, img) => ({ name, kind: 'JPG file', size, img: `photo-${img}`, icon: 'photo' });
+const kb = size => T('{} KB', size);
+const photo = (name, size, img) => ({ name, kind: T('{} file', 'JPG'), size: kb(size), img: `photo-${img}`, icon: 'photo' });
+const trip = T('North trip');
 const drive = {
-  'North trip': [
-    { name: 'From Jonas', folder: true },
-    { name: 'From Sara', folder: true },
-    photo('Aurora over the bay', '174 KB', 'aurora-bay'),
-    photo('Autumn ridge', '165 KB', 'autumn-ridge'),
-    { name: 'Budget', kind: 'XLSX file', size: '2 KB', page: '<table><tr><th>What<th>Who paid<th>Total<tr><td>Cabin by the harbour<td>Mina<td>590<tr><td>Ferry, both ways<td>Jonas<td>64<tr><td>Rental car<td>Mina<td>312<tr><td>Lighthouse tour<td>Sara<td>28<tr><td>Food<td>All<td>210</table>' },
-    photo('Lighthouse at dusk', '197 KB', 'lighthouse-dusk'),
-    { name: 'Northern route', kind: 'PDF file', size: '268 KB', img: 'view-pdf', at: '62% 40%' },
-    { name: 'Packing list', kind: 'MD file', size: '1 KB', page: '<h4>Packing list</h4><p>For <b>six days</b> in the north, with one bag each.</p><ul><li>☑ Rain jacket and wool hat<li>☑ Head torch, for the lamp room<li>☐ Binoculars<li>☐ Charger and a long cable</ul>' },
-    { name: 'Tower model', kind: 'PLY file', size: '90 KB', img: 'app-viewer', at: '50% 60%' },
-    { name: 'Trip plan', kind: 'DOCX file', size: '2 KB', page: '<h4>Six days in the north</h4><p>We take the evening ferry on Friday and reach the harbour at dawn. The cabin is the second red one, and the key is under the blue boat.</p><h4>Day one: the lighthouse</h4><p>The keeper opens the tower at ten. It is 142 steps to the lamp room.</p>' },
+  [trip]: [
+    { name: T('From Jonas'), folder: true },
+    { name: T('From Sara'), folder: true },
+    photo(T('Aurora over the bay'), 174, 'aurora-bay'),
+    photo(T('Autumn ridge'), 165, 'autumn-ridge'),
+    { name: T('Budget'), kind: T('{} file', 'XLSX'), size: kb(2), page: `<table><tr><th>${T('What')}<th>${T('Who paid')}<th>${T('Total')}<tr><td>${T('Cabin by the harbour')}<td>${T('Mina')}<td>${N(590)}<tr><td>${T('Ferry, both ways')}<td>${T('Jonas')}<td>${N(64)}<tr><td>${T('Rental car')}<td>${T('Mina')}<td>${N(312)}<tr><td>${T('Lighthouse tour')}<td>${T('Sara')}<td>${N(28)}<tr><td>${T('Food')}<td>${T('All')}<td>${N(210)}</table>` },
+    photo(T('Lighthouse at dusk'), 197, 'lighthouse-dusk'),
+    { name: T('Northern route'), kind: T('{} file', 'PDF'), size: kb(268), img: 'view-pdf', at: '62% 40%' },
+    { name: T('Packing list'), kind: T('{} file', 'MD'), size: kb(1), page: `<h4>${T('Packing list')}</h4><p>${T('For <b>six days</b> in the north, with one bag each.')}</p><ul><li>☑ ${T('Rain jacket and wool hat')}<li>☑ ${T('Head torch, for the lamp room')}<li>☐ ${T('Binoculars')}<li>☐ ${T('Charger and a long cable')}</ul>` },
+    { name: T('Tower model'), kind: T('{} file', 'PLY'), size: kb(90), img: 'app-viewer', at: '50% 60%' },
+    { name: T('Trip plan'), kind: T('{} file', 'DOCX'), size: kb(2), page: `<h4>${T('Six days in the north')}</h4><p>${T('We take the evening ferry on Friday and reach the harbour at dawn. The cabin is the second red one, and the key is under the blue boat.')}</p><h4>${T('Day one: the lighthouse')}</h4><p>${T('The keeper opens the tower at ten. It is 142 steps to the lamp room.')}</p>` },
   ],
-  'From Jonas': [photo('Last ferry', '208 KB', 'last-ferry'), photo('Red cabins', '178 KB', 'red-cabins')],
-  'From Sara': [photo('Fog on the water', '163 KB', 'fog-water'), photo('Harbour at dawn', '176 KB', 'harbour-dawn'), photo('North shore', '175 KB', 'north-shore')],
+  [T('From Jonas')]: [photo(T('Last ferry'), 208, 'last-ferry'), photo(T('Red cabins'), 178, 'red-cabins')],
+  [T('From Sara')]: [photo(T('Fog on the water'), 163, 'fog-water'), photo(T('Harbour at dawn'), 176, 'harbour-dawn'), photo(T('North shore'), 175, 'north-shore')],
 };
 const icons = {
   folder: '<path fill="#e8920f" d="M2 6a2 2 0 0 1 2-2h5l2 2.4h9a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/><path fill="#ffd25e" d="M2 10a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/>',
@@ -30,13 +32,13 @@ const root = document.getElementById('ex');
 root.innerHTML = `
   <div class="ex-tabs"></div>
   <div class="ex-tools">
-    <button data-do="up">${line('<path d="M12 20V4M5 11l7-7 7 7"/>')}Up</button>
+    <button data-do="up">${line('<path d="M12 20V4M5 11l7-7 7 7"/>')}${T('Up')}</button>
     <div class="ex-path"></div>
-    <button data-do="look">${line('<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>')}Look</button>
-    <button data-do="del">${line('<path d="M4 7h16M10 3h4M6 7l1 14h10l1-14M10 11v6M14 11v6"/>')}Delete</button>
-    <button data-do="undo">${line('<path d="M8 5L3 10l5 5M3 10h11a6 6 0 0 1 0 12h-3"/>')}Undo</button>
+    <button data-do="look">${line('<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>')}${T('Look')}</button>
+    <button data-do="del">${line('<path d="M4 7h16M10 3h4M6 7l1 14h10l1-14M10 11v6M14 11v6"/>')}${T('Delete')}</button>
+    <button data-do="undo">${line('<path d="M8 5L3 10l5 5M3 10h11a6 6 0 0 1 0 12h-3"/>')}${T('Undo')}</button>
   </div>
-  <ul class="ex-list" role="listbox" tabindex="0" aria-label="The files in this folder"></ul>
+  <ul class="ex-list" role="listbox" tabindex="0" aria-label="${T('The files in this folder')}"></ul>
   <div class="ex-side" aria-live="polite"></div>
   <div class="ex-foot"></div>`;
 const [tabRow, tools, list, side, foot] = root.children;
@@ -47,7 +49,7 @@ const look = document.createElement('dialog');
 look.className = 'look';
 document.body.append(look);
 
-let tabs = [{ folder: 'North trip', at: 5 }], now = 0;
+let tabs = [{ folder: trip, at: 5 }], now = 0;
 const bin = [];
 const here = () => tabs[now];
 const files = () => drive[here().folder];
@@ -61,14 +63,14 @@ function seen(file, large) {
 }
 
 function draw() {
-  tabRow.innerHTML = tabs.map((tab, i) => `<span class="${i === now ? 'on' : ''}"><button data-tab="${i}" ${i === now ? 'aria-current="true"' : ''}>${icon({ folder: true })}${tab.folder}</button>${tabs.length > 1 ? `<button data-close="${i}" aria-label="Close ${tab.folder}">✕</button>` : ''}</span>`).join('');
-  path.innerHTML = `This PC <i>›</i> D: ${here().folder === 'North trip' ? '' : '<i>›</i> North trip '}<i>›</i> <b>${here().folder}</b>`;
-  list.innerHTML = files().map((file, i) => `<li role="option" id="ex-${i}" aria-selected="${i === here().at}">${icon(file)}<span>${file.name}</span><span>${file.folder ? 'File folder' : file.kind}</span><span>${file.size ?? ''}</span></li>`).join('');
+  tabRow.innerHTML = tabs.map((tab, i) => `<span class="${i === now ? 'on' : ''}"><button data-tab="${i}" ${i === now ? 'aria-current="true"' : ''}>${icon({ folder: true })}${tab.folder}</button>${tabs.length > 1 ? `<button data-close="${i}" aria-label="${T('Close {}', tab.folder)}">✕</button>` : ''}</span>`).join('');
+  path.innerHTML = `${T('This PC')} <i>›</i> D: ${here().folder === trip ? '' : `<i>›</i> ${trip} `}<i>›</i> <b>${here().folder}</b>`;
+  list.innerHTML = files().map((file, i) => `<li role="option" id="ex-${i}" aria-selected="${i === here().at}">${icon(file)}<span>${file.name}</span><span>${file.folder ? T('File folder') : file.kind}</span><span>${file.size ?? ''}</span></li>`).join('');
   const file = chosen();
   if (file) list.setAttribute('aria-activedescendant', `ex-${here().at}`); else list.removeAttribute('aria-activedescendant');
-  side.innerHTML = file ? `${seen(file)}<b>${file.name}</b><small>${file.folder ? `${drive[file.name].length} pictures` : `${file.kind}, ${file.size}`}</small>` : '<small>Nothing is left here. Undo brings it back.</small>';
-  foot.innerHTML = `<span>${files().length} things</span>${file ? '<span>1 chosen</span>' : ''}`;
-  button('up').disabled = here().folder === 'North trip';
+  side.innerHTML = file ? `${seen(file)}<b>${file.name}</b><small>${file.folder ? T('{} pictures', drive[file.name].length) : T('{}, {}', file.kind, file.size)}</small>` : `<small>${T('Nothing is left here. Undo brings it back.')}</small>`;
+  foot.innerHTML = `<span>${T('{} things', files().length)}</span>${file ? `<span>${T('1 chosen')}</span>` : ''}`;
+  button('up').disabled = here().folder === trip;
   button('look').disabled = button('del').disabled = !file;
   button('undo').disabled = !bin.length;
 }
@@ -82,12 +84,12 @@ function choose(at) {
 function show() {
   const file = chosen();
   if (!file) return;
-  look.innerHTML = `<header><b>${file.name}</b><button aria-label="Close">${line('<path d="M5 5l14 14M19 5L5 19"/>')}</button></header>${seen(file, true)}`;
+  look.innerHTML = `<header><b>${file.name}</b><button aria-label="${T('Close')}">${line('<path d="M5 5l14 14M19 5L5 19"/>')}</button></header>${seen(file, true)}`;
   look.setAttribute('aria-label', file.name);
   if (!look.open) look.showModal();
 }
 const acts = {
-  up() { const from = here().folder; here().folder = 'North trip'; choose(files().findIndex(f => f.name === from)); },
+  up() { const from = here().folder; here().folder = trip; choose(files().findIndex(f => f.name === from)); },
   look: show,
   open(inTab) {
     const file = chosen();

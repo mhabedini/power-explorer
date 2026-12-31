@@ -36,3 +36,6 @@
 .off b { color: var(--ink); font-weight: 600; }
 
 @media (max-width: 1000px) { .form { justify-self: start; } }
+
+/* The zip is drawn from left to right in every language. */
+#zip { direction: ltr; }

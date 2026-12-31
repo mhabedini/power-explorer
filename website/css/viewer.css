@@ -54,3 +54,7 @@
   .ask-in > div { flex-direction: column; }
   .ask input { flex: none; }
 }
+
+/* The endings of files begin with a dot, also between words that run from right to left. */
+#ending, #answer button { direction: ltr; }
+[dir="rtl"] #ending { text-align: right; }

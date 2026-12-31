@@ -3,27 +3,27 @@
 (() => {
 // --- What there is to find ---
 
-const app = (name, page, icon, about, also) => ({ name, page: `${SITE}${page}/`, icon: `${SITE}icons/app-${icon}.svg`, about, also, group: 'Apps' });
-const part = (name, page, about, also = '') => ({ name, page: new URL(page, SITE).href, icon: `${SITE}icons/logo.svg`, about, also, group: 'On this website' });
+const app = (name, page, icon, about, also) => ({ name, page: `${SITE}${HOME}${page}/`, icon: `${SITE}icons/app-${icon}.svg`, about, also, group: T('Apps') });
+const part = (name, page, about, also = '') => ({ name, page: new URL(page, SITE + HOME).href, icon: `${SITE}icons/logo.svg`, about, also, group: T('On this website') });
 const things = [
-  app('Files', 'file-explorer', 'files', 'Folders in tabs, with previews and undo', 'explorer folders drives tabs undo فایل پوشه'),
-  app('Search', 'file-search', 'search', 'You are here', 'find names جستجو'),
-  app('Viewer', 'file-viewer', 'viewer', 'Photos, documents, books and 3D models', 'pdf photo picture heic office word excel book epub comic font mail 3d model نمایش عکس'),
-  app('Video player', 'video-player', 'video', 'Films, subtitles, and rooms with friends', 'films movies subtitles watch together friends mkv فیلم ویدیو'),
-  app('Music player', 'music-player', 'music', 'Songs, albums and playlists', 'songs audio albums mp3 flac موزیک آهنگ'),
-  app('Island', 'desktop-island', 'island', 'What goes on, always in sight', 'timer battery bar جزیره'),
-  app('Download manager', 'download-manager', 'downloads', 'Links and torrents, also played while they come', 'torrent magnet downloads دانلود'),
-  app('Archives', 'archive-manager', 'archives', 'Opens and packs RAR, 7z, ZIP and more', 'zip rar 7z unpack winrar فشرده'),
-  app('Wallpapers', 'daily-wallpapers', 'wallpaper', 'A new picture on your desktop every day', 'background desktop picture nasa bing پس‌زمینه'),
-  app('Free up space', 'free-up-space', 'space', 'Big files, and files that are there twice', 'big large space drive full clean حجیم'),
-  app('PC check', 'used-laptop-check', 'check', 'Is yours healthy? Is a used one worth its price?', 'laptop computer hardware battery health test used buy sell لپتاپ'),
-  part('Download Power Explorer', 'https://github.com/mhabedini/power-explorer/releases/latest/download/PowerExplorerSetup.exe', 'PowerExplorerSetup.exe, 95 MB', 'setup install get'),
-  part('How to install it', 'install/', 'Three steps, and how to update or remove it', 'setup windows protected'),
-  part('Privacy', 'privacy/', 'What stays on your computer, and what goes out', 'private account data safe'),
-  part('Find duplicate files', 'free-up-space/#twice', 'A part of Free up space', 'repeated copies twice same تکراری'),
-  part('All the apps', '#apps', 'On the home page', 'list'),
-  part('What the search finds', 'file-search/#finds', 'On this page', 'files folders sums units'),
-  { name: 'Shut down the computer', about: 'Asks once more first', also: 'turn power off خاموش', group: 'Things to do', sign: '⏻', grave: true },
+  app(T('Files'), 'file-explorer', 'files', T('Folders in tabs, with previews and undo'), T('explorer folders drives tabs undo فایل پوشه')),
+  app(T('Search'), 'file-search', 'search', T('You are here'), T('find names جستجو')),
+  app(T('Viewer'), 'file-viewer', 'viewer', T('Photos, documents, books and 3D models'), T('pdf photo picture heic office word excel book epub comic font mail 3d model نمایش عکس')),
+  app(T('Video player'), 'video-player', 'video', T('Films, subtitles, and rooms with friends'), T('films movies subtitles watch together friends mkv فیلم ویدیو')),
+  app(T('Music player'), 'music-player', 'music', T('Songs, albums and playlists'), T('songs audio albums mp3 flac موزیک آهنگ')),
+  app(T('Island'), 'desktop-island', 'island', T('What goes on, always in sight'), T('timer battery bar جزیره')),
+  app(T('Download manager'), 'download-manager', 'downloads', T('Links and torrents, also played while they come'), T('torrent magnet downloads دانلود')),
+  app(T('Archives'), 'archive-manager', 'archives', T('Opens and packs RAR, 7z, ZIP and more'), T('zip rar 7z unpack winrar فشرده')),
+  app(T('Wallpapers'), 'daily-wallpapers', 'wallpaper', T('A new picture on your desktop every day'), T('background desktop picture nasa bing پس‌زمینه')),
+  app(T('Free up space'), 'free-up-space', 'space', T('Big files, and files that are there twice'), T('big large space drive full clean حجیم')),
+  app(T('PC check'), 'used-laptop-check', 'check', T('Is yours healthy? Is a used one worth its price?'), T('laptop computer hardware battery health test used buy sell لپتاپ')),
+  part(T('Download Power Explorer'), 'https://github.com/mhabedini/power-explorer/releases/latest/download/PowerExplorerSetup.exe', T('PowerExplorerSetup.exe, 95 MB'), T('setup install get')),
+  part(T('How to install it'), 'install/', T('Three steps, and how to update or remove it'), T('setup windows protected')),
+  part(T('Privacy'), 'privacy/', T('What stays on your computer, and what goes out'), T('private account data safe')),
+  part(T('Find duplicate files'), 'free-up-space/#twice', T('A part of Free up space'), T('repeated copies twice same تکراری')),
+  part(T('All the apps'), '#apps', T('On the home page'), T('list')),
+  part(T('What the search finds'), 'file-search/#finds', T('On this page'), T('files folders sums units')),
+  { name: T('Shut down the computer'), about: T('Asks once more first'), also: T('turn power off خاموش'), group: T('Things to do'), sign: '⏻', grave: true },
 ];
 
 // --- Sums, as in the app: "200 + 10%" is 220 ---
@@ -127,13 +127,15 @@ function marked(name, words) {
 
 function look() {
   const typed = digits(input.value.trim()), words = typed.toLowerCase().split(/\s+/).filter(Boolean);
-  const answer = typed && (sum(typed) ?? unit(typed));
+  // Where a comma stands before the decimals, it is one here, too.
+  const figures = MARKS[0] === ',' ? typed.replace(/[.,]/g, sign => sign === ',' ? '.' : ',') : typed.replace(/٫/g, '.').replace(/٬/g, ',');
+  const answer = typed && (sum(figures) ?? unit(figures));
   const score = thing => {
     const name = thing.name.toLowerCase(), all = `${name} ${thing.also}`.toLowerCase();
     if (!words.every(word => all.includes(word))) return 0;
     return 1 + words.reduce((sum, word) => sum + (name.startsWith(word) ? 3 : name.includes(` ${word}`) ? 2 : name.includes(word) ? 1 : 0), 0);
   };
-  found = answer ? [{ name: answer, about: input.value.trim(), group: 'Answer', sign: '=', copy: answer }]
+  found = answer ? [{ name: N(answer), about: input.value.trim(), group: T('Answer'), sign: '=', copy: answer }]
     : things.map(thing => [score(thing), thing]).filter(([points]) => points).sort((a, b) => b[0] - a[0]).slice(0, words.length ? 6 : 5).map(([, thing]) => thing);
   at = 0;
   sure = false;
@@ -143,13 +145,13 @@ function look() {
 function draw(words = [], best) {
   let group = '';
   list.innerHTML = found.map((thing, i) => {
-    const title = !words.length && !thing.copy ? 'All apps' : best && !i && !thing.copy ? 'Best match' : thing.group;
+    const title = !words.length && !thing.copy ? T('All apps') : best && !i && !thing.copy ? T('Best match') : thing.group;
     const head = title === group ? '' : `<h4 role="presentation">${title}</h4>`;
     group = title;
     const sign = thing.icon ? `<img src="${thing.icon}" width="34" height="34" alt="">` : `<i aria-hidden="true">${thing.sign}</i>`;
-    const about = thing.grave && sure ? 'This page cannot do that. In the app, the second Enter would.' : thing.about;
+    const about = thing.grave && sure ? T('This page cannot do that. In the app, the second Enter would.') : thing.about;
     return `${head}<div role="option" id="find-${i}" aria-selected="${i === at}">${sign}<span class="${thing.copy ? 'big' : ''}" dir="auto">${marked(thing.name, words)}<small>${safe(about)}</small></span></div>`;
-  }).join('') || '<h4>Nothing here has that name. On your computer it would look through all your drives.</h4>';
+  }).join('') || `<h4>${T('Nothing here has that name. On your computer it would look through all your drives.')}</h4>`;
   if (found.length) input.setAttribute('aria-activedescendant', `find-${at}`); else input.removeAttribute('aria-activedescendant');
 }
 const typedWords = () => digits(input.value.trim()).toLowerCase().split(/\s+/).filter(Boolean);
@@ -166,7 +168,7 @@ function open() {
   if (!thing) return;
   if (thing.page) { location.href = address(thing.page); return; }
   if (thing.grave) { sure = true; draw(typedWords(), true); return; }
-  navigator.clipboard?.writeText(thing.copy.replaceAll(',', '')).then(() => { list.querySelector('small').textContent = 'Copied'; }, () => {});
+  navigator.clipboard?.writeText(thing.copy.replaceAll(',', '')).then(() => { list.querySelector('small').textContent = T('Copied'); }, () => {});
 }
 
 input.addEventListener('input', look);
@@ -203,5 +205,5 @@ document.querySelectorAll('[data-try]').forEach(button => button.addEventListene
   if (matchMedia('(pointer: fine)').matches) input.focus({ preventScroll: true });
 }));
 look();
-setTimeout(() => { if (!input.value && document.activeElement !== input) type('files'); }, 900);
+setTimeout(() => { if (!input.value && document.activeElement !== input) type(T('files')); }, 900);
 })();

@@ -1,0 +1,2384 @@
+# German. A line of English, and behind a tab its translation; "=" stays as it is. How it works: tools/website/make.pl.
+name: Deutsch
+locale: de_DE
+marks: ,.
+
+[everywhere]
+Skip to the content
+	Zum Inhalt springen
+Power Explorer
+	=
+Pages
+	Seiten
+Apps
+	=
+Privacy
+	Datenschutz
+Install
+	Installieren
+Contact
+	Kontakt
+Have an app built
+	App bauen lassen
+Buy me a Claude
+	Claude spendieren
+Find
+	Finden
+Files
+	Dateien
+Search
+	Suchen
+Viewer
+	Betrachter
+Play
+	Abspielen
+Video player
+	Videoplayer
+Music player
+	Musikplayer
+Island
+	Insel
+Get
+	Holen
+Download manager
+	Download-Manager
+Archives
+	Archive
+Wallpapers
+	Hintergrundbilder
+Tidy up
+	Aufräumen
+Free up space
+	Platz schaffen
+PC check
+	PC-Prüfung
+<b>Have your own app built</b> Write what it should do
+	<b>Eine eigene App bauen lassen</b> Schreiben Sie, was sie können soll
+<b>Buy me a Claude</b> If you like Power Explorer
+	<b>Einen Claude spendieren</b> Wenn Ihnen Power Explorer gefällt
+Download
+	=
+Download for Windows
+	Für Windows herunterladen
+A folder in Power Explorer, with a 3D model of a lighthouse shown beside the list
+	Ein Ordner in Power Explorer, neben der Liste das 3D-Modell eines Leuchtturms
+Files to look at
+	Dateien zum Ansehen
+A picture of northern lights over a bay in the Viewer
+	Ein Bild von Nordlichtern über einer Bucht im Betrachter
+A PDF with small pages at the side
+	Ein PDF mit kleinen Seiten am Rand
+A 3D model of a lighthouse that can be turned
+	Das 3D-Modell eines Leuchtturms, das sich drehen lässt
+An Excel table with the costs of a trip
+	Eine Excel-Tabelle mit den Kosten einer Reise
+Budget.xlsx
+	=
+A Word letter with headings, shown as one long page
+	Ein Word-Brief mit Überschriften, als eine lange Seite gezeigt
+Trip plan.docx
+	=
+A Markdown file shown as a page, with a list and a table
+	Eine Markdown-Datei, als Seite gezeigt, mit einer Liste und einer Tabelle
+Downloads
+	Downloads
+What to type in the search
+	Was man in die Suche tippen kann
+The search bar with files found for the word holiday
+	Die Suchleiste mit Dateien zum Wort „holiday“
+holiday
+	=
+The search bar with 150 as the answer of a sum
+	Die Suchleiste mit 150 als Ergebnis einer Rechnung
+The search bar asking once more before the computer is shut down
+	Die Suchleiste fragt noch einmal nach, bevor der Computer heruntergefahren wird
+shut down
+	herunterfahren
+The search bar with files found for a Farsi word
+	Die Suchleiste mit Dateien zu einem Wort auf Farsi
+گزارش
+	=
+Good to buy
+	Gut zu kaufen
+Under load
+	Unter Last
+Screen
+	Bildschirm
+Keyboard
+	Tastatur
+Touchpad
+	=
+All the apps
+	Alle Apps
+Nothing else to install
+	Sonst nichts zu installieren
+A bad file stays harmless
+	Eine schlechte Datei bleibt harmlos
+A file explorer for Windows, with more apps in its tabs. Open source <1>on GitHub</1>, under the <2>GPL 3</2>. If you like it, <3>give it a star</3>.
+	Ein Dateimanager für Windows, mit weiteren Apps in seinen Tabs. Quelloffen <1>auf GitHub</1>, unter der <2>GPL 3</2>. Wenn er Ihnen gefällt, <3>geben Sie ihm einen Stern</3>.
+All pages
+	Alle Seiten
+More
+	Mehr
+Home
+	Startseite
+Languages
+	Sprachen
+Comes with Power Explorer, a 95 MB download<br>Windows 10 and 11
+	Gehört zu Power Explorer, 95 MB zum Herunterladen<br>Windows 10 und 11
+By itself
+	Von selbst
+It comes with more apps
+	Es bringt weitere Apps mit
+PowerExplorerSetup.exe, 95 MB
+	=
+North shore
+	Nordküste
+Change by itself
+	Von selbst wechseln
+Pause
+	=
+Stop
+	Stopp
+Timer
+	=
+Groups
+	Gruppen
+Ctrl
+	Strg
+T
+	=
+Space
+	Leertaste
+Enter
+	Eingabe
+Alt
+	=
+L
+	=
+F
+	=
+F5
+	=
+Things to do
+	Zu erledigen
+Full screen
+	Vollbild
+Nothing chosen yet
+	Noch nichts gewählt
+Move to the Recycle Bin
+	In den Papierkorb verschieben
+Claude and its logo belong to Anthropic, which has no connection to this website.
+	Claude und sein Logo gehören Anthropic, das mit dieser Website nichts zu tun hat.
+Links and torrents
+	Links und Torrents
+Play or pause
+	Abspielen oder Pause
+5 seconds back or on, with <b>Ctrl</b> 30, with <b>Shift</b> a minute
+	5 Sekunden zurück oder vor, mit <b>Strg</b> 30, mit <b>Umschalt</b> eine Minute
+Louder or quieter
+	Lauter oder leiser
+V
+	=
+Keep the window above the others
+	Das Fenster über den anderen halten
+F1
+	=
+All the others
+	Alle übrigen
+Not finished yet
+	Noch nicht fertig
+Pause the film
+	Film anhalten
+
+[home]
+Power Explorer: a file explorer for Windows with apps in its tabs
+	Power Explorer: Dateimanager für Windows mit Apps in den Tabs
+A file explorer with tabs for Windows 10 and 11, written in Rust, with more apps inside: file viewer, video and music player, downloads, archives and search.
+	Ein Dateimanager mit Tabs für Windows 10 und 11, geschrieben in Rust, mit weiteren Apps: Betrachter, Video- und Musikplayer, Downloads, Archive und Suche.
+Your files, and everything they open with
+	Ihre Dateien und alles, was sie öffnet
+Power Explorer is a file explorer for Windows with tabs. More apps open in those tabs, right beside your folders: a viewer, two players, downloads, archives, search and others.
+	Power Explorer ist ein Dateimanager für Windows mit Tabs. In diesen Tabs öffnen sich weitere Apps, direkt neben Ihren Ordnern: ein Betrachter, zwei Player, Downloads, Archive, die Suche und andere.
+Watch the film
+	Film ansehen
+Windows 10 and 11, a 95 MB download<br>In 14 languages, light and dark<br>Written in <1>Rust</1>, with the code <2>on GitHub</2>
+	Windows 10 und 11, 95 MB zum Herunterladen<br>In 14 Sprachen, hell und dunkel<br>Geschrieben in <1>Rust</1>, der Code steht <2>auf GitHub</2>
+The apps
+	Die Apps
+Folders in tabs, a preview beside the list, undo, and the right-click menu of Windows. It can take the place of File Explorer.
+	Ordner in Tabs, eine Vorschau neben der Liste, Rückgängig und das Rechtsklickmenü von Windows. Die App kann an die Stelle des Datei-Explorers treten.
+More about Files
+	Mehr über Dateien
+The search bar over the desktop, with files found for the word holiday
+	Die Suchleiste über dem Desktop, mit Dateien zum Wort „holiday“
+Press Alt+Space anywhere and type part of a name. Enter opens the file or app. It also does sums and changes units.
+	Drücken Sie irgendwo Alt+Leertaste und tippen Sie einen Teil des Namens. Die Eingabetaste öffnet die Datei oder App. Die Suche rechnet auch und wandelt Einheiten um.
+More about the Search
+	Mehr über die Suche
+A 3D model of a lighthouse in the Viewer
+	Das 3D-Modell eines Leuchtturms im Betrachter
+Photos, PDFs, Office files, books, comics, 3D models, fonts, mails and databases. It only looks, and changes nothing.
+	Fotos, PDFs, Office-Dateien, Bücher, Comics, 3D-Modelle, Schriften, Mails und Datenbanken. Er sieht nur hin und ändert nichts.
+More about the Viewer
+	Mehr über den Betrachter
+A film with subtitles in the Video player, taken up again where it was stopped
+	Ein Film mit Untertiteln im Videoplayer, fortgesetzt an der Stelle, an der er angehalten wurde
+Plays nearly every format, with subtitles. It goes on where you stopped, even after the file was moved or renamed.
+	Spielt fast jedes Format, mit Untertiteln. Er macht dort weiter, wo Sie aufgehört haben, auch wenn die Datei verschoben oder umbenannt wurde.
+More about the Video player
+	Mehr über den Videoplayer
+A song with its cover and the queue in the Music player
+	Ein Lied mit seinem Cover und der Warteschlange im Musikplayer
+Songs with their covers, a queue and playlists. The music keeps playing while you use the other tabs.
+	Lieder mit ihren Covern, eine Warteschlange und Playlists. Die Musik läuft weiter, während Sie die anderen Tabs benutzen.
+More about the Music player
+	Mehr über den Musikplayer
+The Island at the top of the screen, showing the song that plays
+	Die Insel am oberen Bildschirmrand zeigt das Lied, das gerade läuft
+A small bar at the top of the screen with your song, downloads, a timer and the battery. It grows when something happens.
+	Eine kleine Leiste am oberen Bildschirmrand mit Ihrem Lied, Downloads, einem Timer und dem Akku. Sie wächst, wenn etwas passiert.
+More about the Island
+	Mehr über die Insel
+Several downloads, one of them with its eight connections
+	Mehrere Downloads, einer davon mit seinen acht Verbindungen
+Links, magnet links and torrents. A file comes over several connections, and goes on after a pause or a restart.
+	Links, Magnet-Links und Torrents. Eine Datei kommt über mehrere Verbindungen und geht nach einer Pause oder einem Neustart weiter.
+More about the Download manager
+	Mehr über den Download-Manager
+A ZIP file open like a folder, with a picture inside it shown at the side
+	Eine ZIP-Datei, geöffnet wie ein Ordner, daneben ein Bild aus ihrem Inhalt
+Opens RAR, 7z, ZIP and many more like a folder. Look at one file without unpacking the rest, and pack your own.
+	Öffnet RAR, 7z, ZIP und viele andere wie einen Ordner. Sehen Sie sich eine Datei an, ohne den Rest zu entpacken, und packen Sie eigene Archive.
+More about Archives
+	Mehr über Archive
+Pictures of space from NASA in the Wallpapers app
+	Bilder aus dem Weltraum von der NASA in der App Hintergrundbilder
+Free pictures from Bing, Wikimedia Commons, NASA and the Cleveland Museum of Art. A new one every hour or every day, if you like.
+	Kostenlose Bilder von Bing, Wikimedia Commons, der NASA und dem Cleveland Museum of Art. Auf Wunsch jede Stunde oder jeden Tag ein neues.
+More about Wallpapers
+	Mehr über Hintergrundbilder
+The Free up space app, with how full the drive is and what to look for
+	Die App Platz schaffen zeigt, wie voll das Laufwerk ist und wonach gesucht werden soll
+Finds the biggest files on a drive, and files that are on it twice. One copy of each always stays, and the rest goes to the Recycle Bin.
+	Findet die größten Dateien auf einem Laufwerk und Dateien, die doppelt vorhanden sind. Eine Kopie bleibt immer, der Rest kommt in den Papierkorb.
+More about Free up space
+	Mehr über Platz schaffen
+The PC check, asking whether it is your computer, one to buy or one to sell
+	Die PC-Prüfung fragt, ob es Ihr eigener Computer ist oder ob Sie ihn kaufen oder verkaufen möchten
+Is your computer healthy? Up to eighteen checks tell, also for one you want to buy or sell.
+	Ist Ihr Computer gesund? Bis zu achtzehn Prüfungen sagen es Ihnen, auch wenn Sie einen kaufen oder verkaufen möchten.
+More about the PC check
+	Mehr über die PC-Prüfung
+Folders in tabs, a preview beside the list, undo, and the right-click menu of Windows. It can take the place of File Explorer. <1>More about Files</1>
+	Ordner in Tabs, eine Vorschau neben der Liste, Rückgängig und das Rechtsklickmenü von Windows. Die App kann an die Stelle des Datei-Explorers treten. <1>Mehr über Dateien</1>
+All the apps in one short film
+	Alle Apps in einem kurzen Film
+It takes about a minute and has music. Press the name of an app to jump to it.
+	Er dauert etwa eine Minute und hat Musik. Klicken Sie auf den Namen einer App, um zu ihr zu springen.
+Power Explorer in about a minute, a film with music
+	Power Explorer in etwa einer Minute, ein Film mit Musik
+Play the film<small>1:06, with music</small>
+	Film abspielen<small>1:06, mit Musik</small>
+Jump to an app in the film
+	Im Film zu einer App springen
+Opens the file you have no program for
+	Öffnet die Datei, für die Sie kein Programm haben
+Someone sends you a 3D model, a photo from an iPhone or a spreadsheet, and you just want to see it. The Viewer shows them all, without Office. Nothing in a file is changed, and nothing in it is run.
+	Jemand schickt Ihnen ein 3D-Modell, ein Foto vom iPhone oder eine Tabelle, und Sie möchten es nur ansehen. Der Betrachter zeigt das alles, auch ohne Office. An der Datei wird nichts geändert, und nichts darin wird ausgeführt.
+Aurora over the bay.jpg
+	=
+Northern route.pdf
+	=
+Tower model.ply
+	=
+Packing list.md
+	=
+Also books, comics, mails, fonts, databases, and code in about 200 languages. In a folder, press <kbd>Space</kbd> to look at a file without opening it.
+	Auch Bücher, Comics, Mails, Schriften, Datenbanken und Code in etwa 200 Sprachen. In einem Ordner genügt die <kbd>Leertaste</kbd>, um eine Datei anzusehen, ohne sie zu öffnen.
+Within reach, whatever window is open
+	Immer zur Hand, egal welches Fenster offen ist
+The Island
+	Die Insel
+A small live bar on your screen, at the top or wherever you pull it. It shows the song from any program, your downloads, a timer and the battery. Drag files onto it to keep them at hand until you need them.
+	Eine kleine lebendige Leiste auf Ihrem Bildschirm, oben oder wohin Sie sie ziehen. Sie zeigt das Lied aus jedem Programm, Ihre Downloads, einen Timer und den Akku. Ziehen Sie Dateien darauf, um sie griffbereit zu halten, bis Sie sie brauchen.
+What the Island shows
+	Was die Insel zeigt
+The Island with a song, its cover and its buttons
+	Die Insel mit einem Lied, seinem Cover und seinen Tasten
+A song
+	Ein Lied
+The Island with three downloads and their speed
+	Die Insel mit drei Downloads und ihrem Tempo
+The Island with buttons for a timer of 1 to 45 minutes
+	Die Insel mit Tasten für einen Timer von 1 bis 45 Minuten
+A timer
+	Ein Timer
+The Island telling that the battery is charging, at 76 percent
+	Die Insel meldet, dass der Akku lädt, bei 76 Prozent
+The battery
+	Der Akku
+Search with <kbd>Alt</kbd><kbd>Space</kbd>
+	Suchen mit <kbd>Alt</kbd><kbd>Leertaste</kbd>
+Type part of a name, in any order of words, and press Enter. It finds apps, files and folders on all fixed drives, and what you open often comes first. Sums, units and shutting down work in the same place.
+	Tippen Sie einen Teil des Namens, die Wörter in beliebiger Reihenfolge, und drücken Sie die Eingabetaste. Gefunden werden Apps, Dateien und Ordner auf allen festen Laufwerken, und was Sie oft öffnen, steht meist oben. Rechnen, Einheiten umwandeln und Herunterfahren geht an derselben Stelle.
+shut down
+	=
+Watch the same film at the same moment
+	Denselben Film im selben Moment sehen
+For friends in the same network, each on their own device. Open a room in the Video player and send them the link. Play, pause and jumps go to everyone. Turn on a camera, and the faces sit at the bottom of the film.
+	Für Freunde im selben Netzwerk, jeder am eigenen Gerät. Öffnen Sie im Videoplayer einen Raum und schicken Sie ihnen den Link. Abspielen, Pause und Sprünge gelten für alle. Mit eingeschalteter Kamera erscheinen die Gesichter unten im Film.
+Up to eight people in a room
+	Bis zu acht Personen in einem Raum
+No server and no account: it stays in your network, encrypted
+	Kein Server und kein Konto: Alles bleibt verschlüsselt in Ihrem Netzwerk
+If someone’s download is behind, the film waits for them
+	Ist der Download bei jemandem noch nicht so weit, wartet der Film
+Microphone and camera are off until you turn them on
+	Mikrofon und Kamera sind aus, bis Sie sie einschalten
+A film in a room with three friends: two faces over the film, and the chat at the side
+	Ein Film in einem Raum mit drei Freunden: zwei Gesichter über dem Film und der Chat an der Seite
+Before you pay for a used laptop
+	Bevor Sie einen gebrauchten Laptop bezahlen
+Put Power Explorer on the laptop you want to buy and start the guided check. Twelve of its eighteen checks run by themselves. For the other six it tells you what to look at, press or plug in.
+	Bringen Sie Power Explorer auf den Laptop, den Sie kaufen möchten, und starten Sie die geführte Prüfung. Zwölf der achtzehn Prüfungen laufen von allein. Bei den anderen sechs sagt sie Ihnen, was Sie ansehen, drücken oder anschließen sollen.
+At the end there is a verdict, and a report to keep. It also looks after your own computer, or one that you want to <1>sell</1>.
+	Am Ende gibt es ein Urteil und einen Bericht zum Aufheben. Die App prüft auch Ihren eigenen Computer oder einen, den Sie <1>verkaufen</1> möchten.
+The verdicts
+	Die Urteile
+Negotiate
+	Verhandeln
+Walk away
+	Finger weg
+At the start
+	Gleich zu Beginn
+Specs
+	Technische Daten
+Battery wear
+	Akku&shy;verschleiß
+Drive health
+	Laufwerks&shy;zustand
+Ownership locks
+	Firmensperren
+After a click
+	Nach einem Klick
+Wi-Fi and Bluetooth
+	WLAN und Bluetooth
+Speakers
+	Lautsprecher
+Microphone
+	Mikrofon
+Camera
+	Kamera
+Processor
+	Prozessor
+Graphics
+	Grafik
+Memory
+	Arbeitsspeicher
+Drive speed
+	Laufwerks&shy;tempo
+With your help
+	Mit Ihrer Hilfe
+Touchscreen
+	=
+Ports
+	Anschlüsse
+Body
+	Gehäuse
+Each one keeps its place while you use another. A search goes on, a download comes in, and the music keeps playing.
+	Jede behält ihren Stand, während Sie eine andere benutzen. Die Suche läuft weiter, der Download kommt an, und die Musik spielt.
+<b>Files</b> Folders in tabs, with previews and undo
+	<b>Dateien</b> Ordner in Tabs, mit Vorschau und Rückgängig
+<b>Search</b> Any file or app by a part of its name
+	<b>Suchen</b> Jede Datei oder App über einen Teil ihres Namens
+<b>Viewer</b> Photos, documents, books and 3D models
+	<b>Betrachter</b> Fotos, Dokumente, Bücher und 3D-Modelle
+<b>Video player</b> Films, subtitles, and rooms with friends
+	<b>Videoplayer</b> Filme, Untertitel und Räume mit Freunden
+<b>Music player</b> Songs, albums and playlists
+	<b>Musikplayer</b> Lieder, Alben und Playlists
+<b>Island</b> What goes on, always in sight
+	<b>Insel</b> Was gerade läuft, immer im Blick
+<b>Download manager</b> Links and torrents, also played while they come
+	<b>Download-Manager</b> Links und Torrents, auch schon beim Laden abspielbar
+<b>Archives</b> Opens and packs RAR, 7z, ZIP and more
+	<b>Archive</b> Öffnet und packt RAR, 7z, ZIP und mehr
+<b>Wallpapers</b> A new picture on your desktop every day
+	<b>Hintergrundbilder</b> Jeden Tag ein neues Bild auf dem Desktop
+<b>Free up space</b> Big files, and files that are there twice
+	<b>Platz schaffen</b> Große Dateien und solche, die doppelt sind
+<b>PC check</b> Is yours healthy? Is a used one worth its price?
+	<b>PC-Prüfung</b> Ist Ihrer gesund? Ist ein gebrauchter seinen Preis wert?
+Written<br>in <b>Rust</b>
+	Gebaut<br>in <b>Rust</b>
+All the apps, the setup and the service in the background are one program, made of over 100,000 lines of Rust. FFmpeg and 7-Zip stand beside it for films, songs and archives. The code is open under the GPL 3: you may read it, change it and pass it on. <1>Read the code on GitHub</1>
+	Alle Apps, das Setup und der Dienst im Hintergrund sind ein einziges Programm aus über 100.000 Zeilen Rust. Für Filme, Lieder und Archive stehen ihm FFmpeg und 7-Zip zur Seite. Der Code ist offen unter der GPL 3: Sie dürfen ihn lesen, ändern und weitergeben. <1>Den Code auf GitHub lesen</1>
+Ferris, the crab of Rust, climbs out of the logo of Power Explorer, walks along its edge, slips and dangles from it by one claw
+	Ferris, die Krabbe von Rust, klettert aus dem Logo von Power Explorer, läuft an seinem Rand entlang, rutscht ab und baumelt an einer Schere
+No browser in disguise
+	Kein verkleideter Browser
+Many programs today are a web page with a whole browser around it. This one draws its own window, straight on the graphics card.
+	Viele Programme sind heute eine Webseite mit einem ganzen Browser darum herum. Dieses zeichnet sein Fenster selbst, direkt auf der Grafikkarte.
+No .NET, no Java, no other helper. It also starts on a Windows that was set up a minute ago.
+	Kein .NET, kein Java, kein anderer Helfer. Es startet auch auf einem Windows, das erst seit einer Minute eingerichtet ist.
+Careful with memory
+	Sorgsam mit dem Speicher
+Rust refuses most of the mistakes with memory that are behind many security holes. That counts when a file comes from a stranger.
+	Rust verhindert die meisten Speicherfehler, die hinter vielen Sicherheitslücken stecken. Das zählt, wenn eine Datei von Fremden kommt.
+Over 600 tests
+	Über 600 Tests
+They come with the code, and try broken archives, odd file names, lost connections and much more.
+	Sie gehören zum Code und erproben kaputte Archive, seltsame Dateinamen, abgebrochene Verbindungen und vieles mehr.
+What is yours stays on your computer
+	Was Ihnen gehört, bleibt auf Ihrem Computer
+No account
+	Kein Konto
+There is nothing to sign up for, and nothing to sign in to. <1>What each app keeps and sends</1>
+	Es gibt nichts, wofür Sie sich registrieren oder anmelden müssten. <1>Was jede App behält und sendet</1>
+The search only knows names
+	Die Suche kennt nur Namen
+It never opens a file. The list of names stays on this computer, and turning the search off deletes it.
+	Sie öffnet nie eine Datei. Die Liste der Namen bleibt auf diesem Computer und wird gelöscht, wenn Sie die Suche ausschalten.
+Nobody learns that you read a mail
+	Niemand erfährt, dass Sie eine Mail lesen
+The Viewer fetches nothing from the internet by itself. Pictures from the web wait until you press the button for them.
+	Der Betrachter holt von sich aus nichts aus dem Internet. Bilder aus dem Netz warten, bis Sie auf die Taste dafür drücken.
+Each file is read in a separate process with few rights, so a damaged one cannot change your files or stop the program.
+	Jede Datei wird in einem eigenen Prozess mit wenigen Rechten gelesen. Eine beschädigte kann also weder Ihre Dateien ändern noch das Programm anhalten.
+Nothing is lost by mistake
+	Nichts geht aus Versehen verloren
+Undo takes back the last thing you did with your files, also a delete. Of repeated files, one copy is always kept.
+	Rückgängig nimmt den letzten Schritt mit Ihren Dateien zurück, auch das Löschen. Von doppelten Dateien bleibt immer eine Kopie.
+Install it once, for everyone at the computer
+	Einmal installieren, für alle am Computer
+PowerExplorerSetup.exe, 95 MB. <1>Update, remove, or try it without installing</1>
+	PowerExplorerSetup.exe, 95 MB. <1>Aktualisieren, entfernen oder ohne Installation ausprobieren</1>
+<b>Run the file you downloaded</b> It is not signed yet, so Windows may say “Windows protected your PC”. Choose More info, then Run anyway.
+	<b>Starten Sie die heruntergeladene Datei</b> Sie ist noch nicht signiert, deshalb meldet Windows vielleicht „Der Computer wurde durch Windows geschützt“. Wählen Sie Weitere Informationen und dann Trotzdem ausführen.
+<b>Press Install</b> Windows asks for the permission of an administrator.
+	<b>Klicken Sie auf Installieren</b> Windows fragt nach der Erlaubnis eines Administrators.
+<b>Open Power Explorer from the Start menu</b> Search, the Island and the other extras stay off until you turn them on.
+	<b>Öffnen Sie Power Explorer im Startmenü</b> Die Suche, die Insel und die anderen Extras bleiben aus, bis Sie sie einschalten.
+Films and music play through FFmpeg (LGPL 3), archives open with 7-Zip (LGPL 2.1, with the unRAR restriction), and torrents come through librqbit (Apache 2.0). The space pictures in the Wallpapers window are by NASA. The other pictures, films and songs on this page were made for it. The two friends in the room were drawn by a computer, and do not exist. Ferris, the crab of Rust, is an idea of Karen Rustad Tölva, free for everyone. Claude and its logo belong to Anthropic, which has no connection to this website.
+	Filme und Musik laufen mit FFmpeg (LGPL 3), Archive öffnen sich mit 7-Zip (LGPL 2.1, mit der unRAR-Einschränkung), und Torrents kommen über librqbit (Apache 2.0). Die Weltraumbilder im Fenster der Hintergrundbilder sind von der NASA. Die übrigen Bilder, Filme und Lieder auf dieser Seite wurden für sie gemacht. Die beiden Freunde im Raum hat ein Computer gezeichnet, es gibt sie nicht. Ferris, die Krabbe von Rust, ist eine Idee von Karen Rustad Tölva und frei für alle. Claude und sein Logo gehören Anthropic, das mit dieser Website nichts zu tun hat.
+All the apps of Power Explorer for Windows in about a minute, with music.
+	Alle Apps von Power Explorer für Windows in etwa einer Minute, mit Musik.
+
+[archive-manager]
+Open RAR, 7z and ZIP files on Windows | Power Explorer
+	RAR, 7z und ZIP unter Windows öffnen | Power Explorer
+An archive manager for Windows that opens RAR, 7z, ZIP, TAR, ISO and more like a folder, and packs 7z, ZIP, TAR and others. Take out just the file you need.
+	Ein Archivprogramm für Windows, das RAR, 7z, ZIP, TAR, ISO und mehr wie einen Ordner öffnet und 7z, ZIP, TAR und andere packt. Entnehmen Sie nur die Datei, die Sie brauchen.
+Opens RAR, 7z, ZIP and nearly every other
+	Öffnet RAR, 7z, ZIP und fast jedes andere
+An archive manager that shows a RAR, 7z or ZIP file like a folder: look into it, search, and take out the one file you need. Pull the zip.
+	Ein Archivprogramm, das eine RAR-, 7z- oder ZIP-Datei wie einen Ordner zeigt: hineinsehen, suchen und genau die eine Datei herausnehmen. Ziehen Sie am Reißverschluss.
+An opened ZIP file in the program: its folders and pictures in a list, and the chosen picture beside it
+	Eine geöffnete ZIP-Datei im Programm: ihre Ordner und Bilder in einer Liste, daneben das gewählte Bild
+The zip of the bag
+	Der Reißverschluss der Tasche
+What goes in and out
+	Was hinein- und herausgeht
+Opens
+	Öffnet
+RAR, 7z, ZIP, ZIPX, TAR, GZ, BZ2, XZ, ZST, LZ4, BR, LZMA, CAB, ISO, WIM, ARJ, LZH, CPIO, DEB, RPM, DMG, VHD, JAR, APK, comic books
+	RAR, 7z, ZIP, ZIPX, TAR, GZ, BZ2, XZ, ZST, LZ4, BR, LZMA, CAB, ISO, WIM, ARJ, LZH, CPIO, DEB, RPM, DMG, VHD, JAR, APK, Comics
+Packs
+	Packt
+7z, ZIP, TAR, GZ, BZ2, XZ, ZST, WIM
+	=
+Changes
+	Ändert
+7z, ZIP, TAR and WIM: add, replace, rename and delete files
+	7z, ZIP, TAR und WIM: Dateien hinzufügen, ersetzen, umbenennen und löschen
+<b>About RAR:</b> only WinRAR may make or change these. When you have it, the choice RAR shows, and WinRAR does the work.
+	<b>Zu RAR:</b> Nur WinRAR darf solche Archive erstellen oder ändern. Wenn Sie es haben, erscheint RAR zur Auswahl, und WinRAR macht die Arbeit.
+Pack it your way
+	Packen, wie Sie es brauchen
+Strength
+	Stärke
+From only storing to as small as possible.
+	Vom bloßen Ablegen bis so klein wie möglich.
+Password
+	Passwort
+In a 7z it can hide the names of the files, too.
+	In einem 7z verbirgt es auf Wunsch auch die Namen der Dateien.
+In parts
+	In Teilen
+For mails and sticks that take only so much.
+	Für Mails und Sticks, auf die nur begrenzt viel passt.
+As a program that unpacks itself, for people without one.
+	Als Programm, das sich selbst entpackt, für alle, die keines haben.
+Presets
+	Vorlagen
+Options that you use often get a name.
+	Einstellungen, die Sie oft brauchen, bekommen einen Namen.
+The form to pack files, with preset, name, folder, format, strength, password and more options
+	Das Formular zum Packen, mit Vorlage, Name, Ordner, Format, Stärke, Passwort und weiteren Optionen
+A list of work in progress: one archive is packed, one is paused, one waits, one has two damaged files, one lacks a part, and one is unpacked
+	Eine Liste laufender Arbeiten: Ein Archiv wird gepackt, eines pausiert, eines wartet, eines hat zwei beschädigte Dateien, einem fehlt ein Teil, und eines wird entpackt
+Several at once, and plain words
+	Mehrere zugleich, in klaren Worten
+Each one shows its speed and the time left, and can be paused. If something is damaged or a part is missing, you read which file it is.
+	Jede Arbeit zeigt ihr Tempo und die Restzeit und lässt sich anhalten. Ist etwas beschädigt oder fehlt ein Teil, lesen Sie, welche Datei es ist.
+Passwords that you saved are tried by themselves, and no others.
+	Gespeicherte Passwörter werden von selbst ausprobiert, andere nicht.
+Careful with your files
+	Sorgsam mit Ihren Dateien
+Archives often come from strangers. The program does not trust them more than it must.
+	Archive kommen oft von Fremden. Das Programm traut ihnen nicht mehr als nötig.
+Stays in the folder
+	Bleibt im Ordner
+What you unpack lands inside the folder you chose, whatever the archive says.
+	Was Sie entpacken, landet im gewählten Ordner, egal was das Archiv sagt.
+Asks about giants
+	Fragt bei Riesen nach
+A small archive that becomes very large asks first.
+	Wird ein kleines Archiv sehr groß, kommt erst eine Frage.
+Keeps the mark
+	Behält die Markierung
+Files from the internet stay marked, so that Windows still warns you.
+	Dateien aus dem Internet bleiben markiert, damit Windows Sie weiterhin warnt.
+Changes at the end
+	Ändert erst am Ende
+A changed archive takes its place only when it is whole. The old one goes to the Recycle Bin.
+	Ein geändertes Archiv tritt erst an seinen Platz, wenn es vollständig ist. Das alte kommt in den Papierkorb.
+With a right click
+	Mit einem Rechtsklick
+In Windows Explorer, the menu of the right mouse button packs and unpacks. One small window asks how, shows how far it is, and closes by itself. What is done in a moment needs no window at all.
+	Im Windows-Explorer packt und entpackt das Rechtsklickmenü. Ein kleines Fenster fragt, wie, zeigt den Fortschritt und schließt sich von selbst. Was in einem Augenblick fertig ist, braucht gar kein Fenster.
+Off until you turn it on
+	Aus, bis Sie es einschalten
+<b>Entries in the right-click menu.</b> For the first part of the menu of Windows 11, Windows asks an administrator. Without it, they are under “Show more options”.
+	<b>Einträge im Rechtsklickmenü.</b> Für den ersten Teil des Menüs von Windows 11 fragt Windows einen Administrator. Ohne ihn stehen sie unter „Weitere Optionen anzeigen“.
+<b>This program for archives.</b> Windows then asks you which program opens them.
+	<b>Dieses Programm für Archive.</b> Windows fragt Sie dann, welches Programm sie öffnet.
+Unpack finished downloads.
+	Fertige Downloads entpacken.
+Archives open with 7-Zip (LGPL 2.1, with the unRAR restriction). The files in the pictures on this page were made up for it. Claude and its logo belong to Anthropic, which has no connection to this website.
+	Archive öffnen sich mit 7-Zip (LGPL 2.1, mit der unRAR-Einschränkung). Die Dateien in den Bildern auf dieser Seite sind erfunden. Claude und sein Logo gehören Anthropic, das mit dieser Website nichts zu tun hat.
+
+[contact]
+Contact the developer, or have an app built | Power Explorer
+	Kontakt zum Entwickler, App bauen lassen | Power Explorer
+Write to the developer of Power Explorer: have an app built for you, report a mistake or send an idea. The address, and a letter that is half written.
+	Schreiben Sie dem Entwickler von Power Explorer: Lassen Sie eine App bauen, melden Sie einen Fehler oder schicken Sie eine Idee. Der Brief ist schon halb fertig.
+Write to the developer
+	Schreiben Sie dem Entwickler
+Do you need an app of your own? Mohammad Hosein Abedini, who makes Power Explorer, builds it for you as paid work. Mistakes, ideas and questions about Power Explorer are welcome, too.
+	Brauchen Sie eine eigene App? Mohammad Hosein Abedini, von dem Power Explorer stammt, baut sie für Sie als bezahlten Auftrag. Auch Fehler, Ideen und Fragen zu Power Explorer sind willkommen.
+mhaabedini@gmail.com
+	=
+Copy the address
+	Adresse kopieren
+Copy
+	Kopieren
+What is it about?
+	Worum geht es?
+New app
+	Neue App
+Mistake
+	Fehler
+Idea
+	Idee
+Question
+	Frage
+A new app
+	Eine neue App
+What the app should do
+	Was die App können soll
+in a few words
+	in ein paar Worten
+Who will use it
+	Wer sie benutzen wird
+me, my company, everybody
+	ich, meine Firma, alle
+Where it should run
+	Wo sie laufen soll
+for example on Windows, or in the browser
+	zum Beispiel unter Windows oder im Browser
+When I need it
+	Wann ich sie brauche
+What I can spend
+	Was ich ausgeben kann
+a rough sum is enough
+	eine ungefähre Summe genügt
+Hello,
+	Hallo,
+What the app should do:
+	Was die App können soll:
+Who will use it:
+	Wer sie benutzen wird:
+Where it should run:
+	Wo sie laufen soll:
+When I need it:
+	Wann ich sie brauche:
+What I can spend:
+	Was ich ausgeben kann:
+Write this email
+	Diese E-Mail schreiben
+Copy the text
+	Text kopieren
+It opens in your mail program, where you fill in the rest. This page sends nothing itself.
+	Sie öffnet sich in Ihrem Mailprogramm, wo Sie den Rest ausfüllen. Diese Seite selbst sendet nichts.
+Power Explorer: a mistake
+	Power Explorer: ein Fehler
+Which app
+	Welche App
+for example Video player
+	zum Beispiel der Videoplayer
+What I did
+	Was ich getan habe
+step by step
+	Schritt für Schritt
+What happened
+	Was passiert ist
+with the words of the message, if there was one
+	mit dem Wortlaut der Meldung, falls es eine gab
+What should have happened
+	Was hätte passieren sollen
+Version of Power Explorer
+	Version von Power Explorer
+it stands in Settings, under About
+	sie steht in den Einstellungen unter Über
+Windows
+	=
+10 or 11
+	10 oder 11
+Which app:
+	Welche App:
+What I did:
+	Was ich getan habe:
+What happened:
+	Was passiert ist:
+What should have happened:
+	Was hätte passieren sollen:
+Version of Power Explorer (in Settings, under About):
+	Version von Power Explorer (in den Einstellungen unter Über):
+Windows:
+	=
+Power Explorer: an idea
+	Power Explorer: eine Idee
+or one that is still missing
+	oder eine, die noch fehlt
+What I would like to do
+	Was ich gern tun würde
+How I do it today
+	Wie ich es heute mache
+What I would like to do:
+	Was ich gern tun würde:
+How I do it today:
+	Wie ich es heute mache:
+Power Explorer: a question
+	Power Explorer: eine Frage
+if it is about one
+	falls es um eine geht
+My question
+	Meine Frage
+My question:
+	Meine Frage:
+Have your own app built
+	Lassen Sie Ihre eigene App bauen
+A program for Windows, a website, or an extension for the browser. Something else? Just ask. Power Explorer shows what to expect: a whole set of apps, over 100,000 lines of code and over 600 tests. <1>How it is built</1>
+	Ein Programm für Windows, eine Website oder eine Erweiterung für den Browser. Etwas anderes? Fragen Sie einfach. Power Explorer zeigt, was Sie erwarten können: eine ganze Sammlung von Apps, über 100.000 Zeilen Code und über 600 Tests. <1>Wie es gebaut ist</1>
+You write
+	Sie schreiben
+What it should do, who will use it, by when, and what you can spend
+	Was sie können soll, wer sie benutzt, bis wann, und was Sie ausgeben können
+You agree
+	Sie sind einverstanden
+On what is built, the price and the day, before any work begins
+	Mit dem, was gebaut wird, dem Preis und dem Termin, bevor die Arbeit beginnt
+You get it
+	Sie bekommen sie
+The finished app, made for what you need and nothing else
+	Die fertige App, gemacht für das, was Sie brauchen, und nichts anderes
+Write about your app
+	Schreiben Sie über Ihre App
+Power Explorer costs nothing. If you like it, you can buy the developer a Claude, the way others buy a coffee.
+	Power Explorer kostet nichts. Wenn es Ihnen gefällt, können Sie dem Entwickler einen Claude spendieren, so wie andere einen Kaffee.
+Claude and its logo belong to Anthropic. This page has no connection to Anthropic.
+	Claude und sein Logo gehören Anthropic. Diese Seite hat mit Anthropic nichts zu tun.
+A Claude for the developer
+	Ein Claude für den Entwickler
+I like Power Explorer and would like to buy you a Claude. How can I pay?
+	Mir gefällt Power Explorer, und ich möchte Ihnen gern einen Claude spendieren. Wie kann ich bezahlen?
+It opens an email. In the answer you read how to pay.
+	Es öffnet sich eine E-Mail. In der Antwort lesen Sie, wie Sie bezahlen können.
+Before you send it
+	Bevor Sie sie abschicken
+Leave out what is private
+	Lassen Sie Privates weg
+A picture of your screen may show the names of your files. The report of <1>PC check</1> has the serial number of the computer in it, unless it was made for a buyer.
+	Auf einem Bild Ihres Bildschirms sind vielleicht die Namen Ihrer Dateien zu sehen. Im Bericht der <1>PC-Prüfung</1> steht die Seriennummer des Computers, außer er wurde für einen Käufer erstellt.
+Or ask where others can read it
+	Oder fragen Sie dort, wo andere mitlesen
+On GitHub, everybody sees the question and the answer. <1>Open an issue on GitHub</1>
+	Auf GitHub sehen alle die Frage und die Antwort. <1>Einen Eintrag auf GitHub anlegen</1>
+A hole in the safety of the app?
+	Eine Sicherheitslücke in der App?
+Please write an email and no public issue, so that it can be closed before others know of it.
+	Schreiben Sie bitte eine E-Mail und keinen öffentlichen Eintrag, damit die Lücke geschlossen werden kann, bevor andere davon wissen.
+
+[daily-wallpapers]
+Daily wallpaper changer for Windows | Power Explorer
+	Täglich neue Hintergrundbilder für Windows | Power Explorer
+Free wallpapers for Windows from Bing, Wikimedia Commons, NASA and the Cleveland Museum of Art, with a new one on your desktop every hour or every day.
+	Kostenlose Hintergrundbilder für Windows von Bing, Wikimedia Commons, der NASA und dem Cleveland Museum of Art, jede Stunde oder jeden Tag ein neues.
+A new view on your desktop, every day
+	Jeden Tag eine neue Aussicht auf dem Desktop
+Free wallpapers from the internet: photos, space and paintings. Choose one, or let a new one come by itself. This page changes with it, too.
+	Kostenlose Hintergrundbilder aus dem Internet: Fotos, Weltraum und Gemälde. Wählen Sie eines, oder lassen Sie von selbst ein neues kommen. Auch diese Seite wechselt mit.
+Choose the wallpaper of this page
+	Hintergrundbild dieser Seite wählen
+My own one back
+	Mein eigenes zurück
+Wallpapers for this page
+	Hintergrundbilder für diese Seite
+From four places, all free
+	Aus vier Quellen, alle kostenlos
+Below each picture you read who made it. Nothing is shown that you may not have on your desktop.
+	Unter jedem Bild lesen Sie, von wem es ist. Es erscheint nur, was Sie auch auf Ihren Desktop legen dürfen.
+Bing
+	=
+The pictures of the day
+	Die Bilder des Tages
+Wikimedia
+	=
+The best photos of Wikimedia Commons: nature and cities
+	Die besten Fotos von Wikimedia Commons: Natur und Städte
+NASA
+	=
+Nebulas, galaxies, planets, the Moon, Mars and the Earth
+	Nebel, Galaxien, Planeten, der Mond, der Mars und die Erde
+Cleveland
+	=
+Paintings from the Cleveland Museum of Art
+	Gemälde aus dem Cleveland Museum of Art
+The Wallpapers page of the program with twelve pictures of space, buttons for nebulas, galaxies and planets, and a switch for a new picture every hour or every day
+	Die Seite Hintergrundbilder im Programm mit zwölf Bildern aus dem Weltraum, Tasten für Nebel, Galaxien und Planeten und einem Schalter für ein neues Bild jede Stunde oder jeden Tag
+A new one every hour, every six hours or every day. It stops when you choose another wallpaper in Windows.
+	Jede Stunde, alle sechs Stunden oder jeden Tag ein neues. Es hört auf, wenn Sie in Windows ein anderes Hintergrundbild wählen.
+The heart
+	Das Herz
+Keeps a picture in a list of your own.
+	Hebt ein Bild in Ihrer eigenen Liste auf.
+The wallpaper that you had before is not lost. One press brings it back.
+	Ihr früheres Hintergrundbild geht nicht verloren. Ein Klick bringt es zurück.
+Type what you would like to see, in English.
+	Tippen Sie auf Englisch, was Sie sehen möchten.
+The pictures in the Wallpapers window are by NASA and its partners. The eight landscapes at the top were made for this page. Claude and its logo belong to Anthropic, which has no connection to this website.
+	Die Bilder im Fenster der Hintergrundbilder sind von der NASA und ihren Partnern. Die acht Landschaften oben wurden für diese Seite gemacht. Claude und sein Logo gehören Anthropic, das mit dieser Website nichts zu tun hat.
+
+[desktop-island]
+Desktop island for Windows: music and timer | Power Explorer
+	Insel für den Windows-Desktop: Musik und Timer | Power Explorer
+A small island at the top of your Windows screen with the song that plays, downloads, a timer and the battery. It grows when something happens.
+	Eine kleine Insel am oberen Rand des Windows-Bildschirms mit dem laufenden Lied, Downloads, Timer und Akku. Sie wächst, wenn etwas passiert.
+The Island of this page
+	Die Insel dieser Seite
+Clear
+	Leeren
+One minute more
+	Eine Minute mehr
+1 min
+	1 Min.
+5 min
+	5 Min.
+15 min
+	15 Min.
+From the Island
+	Von der Insel
+Music
+	Musik
+What goes on, at the top of your screen
+	Was gerade läuft, oben auf Ihrem Bildschirm
+A song, a download, a timer, the battery: the Island shows them at the top of your Windows desktop, and grows for a moment when something happens. This page has one. Point at it, or scroll and watch it.
+	Ein Lied, ein Download, ein Timer, der Akku: Die Insel zeigt sie oben auf Ihrem Windows-Desktop und wächst kurz, wenn etwas passiert. Diese Seite hat auch eine. Zeigen Sie darauf, oder scrollen Sie und schauen Sie zu.
+The song of any program
+	Das Lied aus jedem Programm
+It shows what plays, also in your browser or another player. Pause and skip from wherever you are.
+	Sie zeigt, was läuft, auch in Ihrem Browser oder einem anderen Player. Pausieren und springen Sie, wo immer Sie gerade sind.
+A film in the <1>Video player</1> even moves in it, while its window is minimized.
+	Ein Film im <1>Videoplayer</1> bewegt sich sogar in ihr, während sein Fenster minimiert ist.
+The open Island with a song, its time bar, buttons to pause and skip, and below them Search, Timer, Downloads and Explorer
+	Die offene Insel mit einem Lied, seiner Zeitleiste, Tasten für Pause und Weiter, darunter Suchen, Timer, Downloads und Explorer
+The open Island with three downloads, how far they are and their speed
+	Die offene Insel mit drei Downloads, ihrem Fortschritt und ihrem Tempo
+A circle for each download
+	Ein Kreis für jeden Download
+You see how far each one is without opening a window. Archives that are packed or unpacked show there, too.
+	Sie sehen, wie weit jeder ist, ohne ein Fenster zu öffnen. Auch Archive, die gerade gepackt oder entpackt werden, erscheinen dort.
+The small Island with a song, and three circles beside it for three downloads
+	Die kleine Insel mit einem Lied und daneben drei Kreise für drei Downloads
+The Island says that a download is finished
+	Die Insel meldet, dass ein Download fertig ist
+A timer that stays in sight
+	Ein Timer, der im Blick bleibt
+For the tea, or for a break from the screen. Start one here, and it runs at the top of this page.
+	Für den Tee oder eine Pause vom Bildschirm. Starten Sie hier einen, und er läuft oben auf dieser Seite.
+1 minute
+	1 Minute
+5 minutes
+	5 Minuten
+15 minutes
+	15 Minuten
+The open Island with the time, the battery, and timers from 1 to 45 minutes
+	Die offene Insel mit der Uhrzeit, dem Akku und Timern von 1 bis 45 Minuten
+The Island while a file is dragged onto it, with the two places Play and Keep here
+	Die Insel, während eine Datei darauf gezogen wird, mit den beiden Plätzen Abspielen und Hier behalten
+A place to put files down
+	Ein Platz, um Dateien abzulegen
+Drag files onto it, open the folder where they should go, and drag them out again. Links that you drop on it are played or downloaded.
+	Ziehen Sie Dateien darauf, öffnen Sie den Ordner, in den sie sollen, und ziehen Sie sie wieder heraus. Links, die Sie darauf ablegen, werden abgespielt oder heruntergeladen.
+Drop some on the Island of this page. It keeps only their names, until you leave.
+	Legen Sie ein paar auf der Insel dieser Seite ab. Sie behält nur die Namen, bis Sie die Seite verlassen.
+Put three on it for me
+	Drei für mich ablegen
+Says it before it is dark
+	Sagt es, bevor es dunkel wird
+When the charger goes in or out, and when the battery is almost empty, the Island grows for a moment and tells you.
+	Wenn das Ladekabel ein- oder ausgesteckt wird und wenn der Akku fast leer ist, wächst die Insel kurz und sagt es Ihnen.
+The Island says: charging, 76% charged
+	Die Insel meldet: lädt, zu 76 % geladen
+The Island says: the battery is almost empty, 14% charged
+	Die Insel meldet: Der Akku ist fast leer, noch 14 %
+And it knows when to be quiet
+	Und sie weiß, wann sie still sein muss
+The Island is off until you turn it on, and one switch takes it away again.
+	Die Insel ist aus, bis Sie sie einschalten, und ein Schalter nimmt sie wieder weg.
+Over a window
+	Über einem Fenster
+When a window lies under it at the edge of the screen, the Island is only a thin line.
+	Liegt am Bildschirmrand ein Fenster unter ihr, ist die Insel nur eine dünne Linie.
+In full screen
+	Im Vollbild
+Over a film it is a thin line at the edge, which only a click opens. Over a game it is gone.
+	Über einem Film ist sie eine dünne Linie am Rand, die nur ein Klick öffnet. Über einem Spiel ist sie weg.
+Where you want it
+	Wo Sie sie haben möchten
+Pull it to any place on any of your monitors, and it stays there. The one here can be pulled, too.
+	Ziehen Sie sie an eine beliebige Stelle auf einem Ihrer Monitore, und sie bleibt dort. Auch die hier lässt sich ziehen.
+Several at once
+	Mehreres zugleich
+It shows what you started last, and a button goes to the others.
+	Sie zeigt, was Sie zuletzt gestartet haben, und eine Taste führt zum Rest.
+The songs, films and files in the pictures on this page were made up for it. Claude and its logo belong to Anthropic, which has no connection to this website.
+	Die Lieder, Filme und Dateien in den Bildern auf dieser Seite sind erfunden. Claude und sein Logo gehören Anthropic, das mit dieser Website nichts zu tun hat.
+
+[download-manager]
+Download manager with torrents for Windows | Power Explorer
+	Download-Manager mit Torrents für Windows | Power Explorer
+A download manager for Windows that takes links, magnet links and torrents over several connections, and goes on after a pause, a lost connection or a restart.
+	Ein Download-Manager für Windows, der Links, Magnet-Links und Torrents über mehrere Verbindungen lädt und nach Pause, Abbruch oder Neustart weitermacht.
+Comes in many pieces, and never starts over
+	Kommt in vielen Stücken und beginnt nie von vorn
+A download manager for links, magnet links and torrents. After a pause, a lost connection or a restart, a download goes on where it was.
+	Ein Download-Manager für Links, Magnet-Links und Torrents. Nach einer Pause, einer verlorenen Verbindung oder einem Neustart geht ein Download dort weiter, wo er war.
+Northern lights in 4K.mp4
+	Nordlichter in 4K.mp4
+0 MB of 420 MB
+	0 MB von 420 MB
+A map of the 480 pieces of the file. The pieces that are here are yellow.
+	Eine Karte der 480 Stücke der Datei. Die Stücke, die schon da sind, sind gelb.
+Here
+	Schon da
+Coming now
+	Kommt gerade
+Not here yet
+	Noch nicht da
+Cut the connection
+	Verbindung trennen
+Once more
+	Noch einmal
+This is only drawn, nothing is downloaded. Click on the map: that place comes next, as when you jump in a film that is still on its way.
+	Das ist nur gezeichnet, nichts wird heruntergeladen. Klicken Sie auf die Karte: Diese Stelle kommt als nächste, so wie wenn Sie in einem Film springen, der noch unterwegs ist.
+One list for everything that comes
+	Eine Liste für alles, was kommt
+The list is also the queue: drag to change the order. What the players fetch is in it as well, and below you see each connection at work.
+	Die Liste ist auch die Warteschlange: Ziehen ändert die Reihenfolge. Was die Player holen, steht ebenfalls darin, und darunter sehen Sie jede Verbindung bei der Arbeit.
+The list of downloads with their size, progress, speed and time left, and below it the map of the pieces and eight connections
+	Die Liste der Downloads mit Größe, Fortschritt, Tempo und Restzeit, darunter die Karte der Stücke und acht Verbindungen
+Easy to add
+	Schnell hinzugefügt
+Drop links on the page or paste many at once. Copy a link anywhere, and it asks.
+	Legen Sie Links auf der Seite ab, oder fügen Sie viele auf einmal ein. Kopieren Sie irgendwo einen Link, fragt er nach.
+What belongs together stays together, in a folder of its own if you like. A group shows how far all of it is.
+	Was zusammengehört, bleibt zusammen, auf Wunsch in einem eigenen Ordner. Eine Gruppe zeigt, wie weit alles zusammen ist.
+Really the same file
+	Wirklich dieselbe Datei
+Compare it with the checksum that the website gives.
+	Vergleichen Sie sie mit der Prüfsumme, die die Website angibt.
+Closed is not stopped
+	Geschlossen heißt nicht beendet
+Close the window, and it goes on. The icon near the clock brings it back.
+	Schließen Sie das Fenster, und es geht weiter. Das Symbol neben der Uhr holt es zurück.
+The same list with a curve of the speed below it
+	Dieselbe Liste, darunter eine Kurve des Tempos
+As fast as you allow
+	So schnell, wie Sie erlauben
+Set a limit, and another one for the hours when you need the line yourself. The queue can have its own hours, for example only at night.
+	Setzen Sie eine Grenze, und eine zweite für die Stunden, in denen Sie die Leitung selbst brauchen. Die Warteschlange kann eigene Zeiten haben, zum Beispiel nur nachts.
+Each kind of file has its folder. A proxy is possible, and you choose what happens when all is done.
+	Jede Art von Datei hat ihren Ordner. Ein Proxy ist möglich, und Sie bestimmen, was geschieht, wenn alles fertig ist.
+From your browser
+	Aus Ihrem Browser
+An extension for <b>Chrome, Edge, Brave and Firefox</b> hands over what you download there, also from sites where you are signed in. <b>Download with Power Explorer</b> is then in the menu of the right mouse button.
+	Eine Erweiterung für <b>Chrome, Edge, Brave und Firefox</b> übergibt, was Sie dort herunterladen, auch von Seiten, auf denen Sie angemeldet sind. Im Rechtsklickmenü steht dann <b>Mit Power Explorer herunterladen</b>.
+It is not in the stores of the browsers. You add it once by hand, and the settings show the steps. Firefox forgets it when it closes.
+	In den Stores der Browser gibt es sie nicht. Sie fügen sie einmal von Hand hinzu, die Einstellungen zeigen die Schritte. Firefox vergisst sie, wenn es geschlossen wird.
+Films with copy protection, as those of Netflix, cannot be downloaded.
+	Filme mit Kopierschutz, wie die von Netflix, lassen sich nicht herunterladen.
+Torrents
+	=
+Choose
+	Auswählen
+Take only the files you want.
+	Nehmen Sie nur die Dateien, die Sie möchten.
+Watch at once
+	Sofort ansehen
+A film plays while it comes, the part that you are watching first.
+	Ein Film läuft schon, während er kommt, der Teil zuerst, den Sie gerade sehen.
+Nobody there
+	Niemand da
+It waits in the list, and begins when somebody has it.
+	Er wartet in der Liste und beginnt, sobald jemand die Datei hat.
+Give back
+	Zurückgeben
+When it is finished, it is sent to others until as much was sent as it is large, or for 24 hours.
+	Ist er fertig, wird er an andere gesendet, bis so viel gesendet wurde, wie er groß ist, oder 24 Stunden lang.
+Torrents come through librqbit (Apache 2.0). The files in the pictures on this page were made up for it. Claude and its logo belong to Anthropic, which has no connection to this website.
+	Torrents kommen über librqbit (Apache 2.0). Die Dateien in den Bildern auf dieser Seite sind erfunden. Claude und sein Logo gehören Anthropic, das mit dieser Website nichts zu tun hat.
+
+[file-explorer]
+File explorer with tabs for Windows | Power Explorer
+	Dateimanager mit Tabs für Windows | Power Explorer
+A file explorer for Windows with tabs, a preview beside the list, a quick look with Space, and undo for a delete. It can take the place of File Explorer.
+	Ein Dateimanager für Windows mit Tabs, Vorschau neben der Liste, schnellem Blick per Leertaste und Rückgängig beim Löschen. Kann den Datei-Explorer ersetzen.
+Your folders, now with tabs
+	Ihre Ordner, jetzt mit Tabs
+A file explorer for Windows with tabs. Copy, drag, rename and delete work as you are used to. Beside the list you see what is in a file, and undo takes back a delete, too.
+	Ein Dateimanager für Windows mit Tabs. Kopieren, Ziehen, Umbenennen und Löschen funktionieren wie gewohnt. Neben der Liste sehen Sie, was in einer Datei ist, und Rückgängig nimmt auch das Löschen zurück.
+This folder works. Click a file, or use the arrow keys, <kbd>Space</kbd>, <kbd>Del</kbd> and <kbd>Ctrl</kbd> <kbd>Z</kbd>.
+	Dieser Ordner funktioniert. Klicken Sie auf eine Datei, oder nehmen Sie die Pfeiltasten, <kbd>Leertaste</kbd>, <kbd>Entf</kbd> und <kbd>Strg</kbd> <kbd>Z</kbd>.
+Look, without opening
+	Ansehen, ohne zu öffnen
+Press <kbd>Space</kbd>, and the chosen file shows large over the window. The arrow keys go on to the next one, and <kbd>Space</kbd> closes it again.
+	Drücken Sie die <kbd>Leertaste</kbd>, und die gewählte Datei erscheint groß über dem Fenster. Die Pfeiltasten führen zur nächsten, und die <kbd>Leertaste</kbd> schließt sie wieder.
+Films and music play right there. A film stays silent until you press play, and begins where you left it. An archive shows what is in it, and nothing is unpacked.
+	Filme und Musik laufen gleich dort. Ein Film bleibt stumm, bis Sie auf Abspielen drücken, und beginnt, wo Sie aufgehört haben. Ein Archiv zeigt seinen Inhalt, ohne dass etwas entpackt wird.
+<kbd>Alt</kbd> <kbd>P</kbd> keeps the preview beside the list.
+	<kbd>Alt</kbd> <kbd>P</kbd> hält die Vorschau neben der Liste offen.
+A picture of northern lights, shown large over the folder it lies in
+	Ein Bild von Nordlichtern, groß über dem Ordner gezeigt, in dem es liegt
+Every folder keeps its view
+	Jeder Ordner behält seine Ansicht
+Details, a list, or pictures in four sizes, sorted and in groups as you like. <kbd>Ctrl</kbd> and the wheel go from one size to the next.
+	Details, eine Liste oder Bilder in vier Größen, sortiert und gruppiert, wie Sie möchten. <kbd>Strg</kbd> und das Mausrad führen von einer Größe zur nächsten.
+Ways to see a folder
+	Ansichten eines Ordners
+A folder as a list with details, and a 3D model of a lighthouse shown beside it
+	Ein Ordner als Liste mit Details, daneben das 3D-Modell eines Leuchtturms
+Details
+	Details
+The same folder as large pictures, with one name being changed
+	Derselbe Ordner mit großen Bildern, ein Name wird gerade geändert
+Pictures
+	Bilder
+The same folder in groups by the kind of file
+	Derselbe Ordner, gruppiert nach der Art der Datei
+The same folder as a short list in four columns
+	Derselbe Ordner als kurze Liste in vier Spalten
+List
+	Liste
+Columns of your own
+	Eigene Spalten
+Add the length of a film, the points of a picture, when it was taken, title, artist or album.
+	Fügen Sie die Länge eines Films hinzu, die Pixel eines Bildes, das Aufnahmedatum, Titel, Interpret oder Album.
+Many names at once
+	Viele Namen auf einmal
+Rename several files together, and they get numbers.
+	Benennen Sie mehrere Dateien zusammen um, und sie bekommen Nummern.
+Find in a folder
+	In einem Ordner suchen
+Type in the field at the top. It looks in the folder and all below it.
+	Tippen Sie in das Feld oben. Gesucht wird in dem Ordner und in allem darunter.
+Hold over a tab
+	Über einem Tab halten
+Drag files onto a tab, wait a moment, and let them go in that folder.
+	Ziehen Sie Dateien auf einen Tab, warten Sie kurz, und lassen Sie sie in diesem Ordner los.
+The menu of the right mouse button over two chosen files, with entries of Windows and of other programs
+	Das Rechtsklickmenü über zwei gewählten Dateien, mit Einträgen von Windows und von anderen Programmen
+The right-click menu you already have
+	Das Rechtsklickmenü, das Sie schon haben
+The entries of all your programs are in it. <kbd>Shift</kbd> <kbd>F10</kbd> shows the one that Windows draws itself.
+	Die Einträge all Ihrer Programme stehen darin. <kbd>Umschalt</kbd> <kbd>F10</kbd> zeigt das Menü, das Windows selbst zeichnet.
+Windows also does the work when you copy or move, with its own windows for progress and questions. So files, the Recycle Bin and other programs fit together as before.
+	Auch beim Kopieren und Verschieben macht Windows die Arbeit, mit seinen eigenen Fenstern für Fortschritt und Fragen. So passen Dateien, Papierkorb und andere Programme zusammen wie bisher.
+In the place of File Explorer
+	An der Stelle des Datei-Explorers
+One switch in the settings, and folders and drives open here, also from the desktop and with <kbd>Windows</kbd> <kbd>E</kbd>. It counts only for your own user. Turn it off or remove the program, and everything is as it was.
+	Ein Schalter in den Einstellungen, und Ordner und Laufwerke öffnen sich hier, auch vom Desktop und mit <kbd>Windows</kbd> <kbd>E</kbd>. Er gilt nur für Ihr Benutzerkonto. Schalten Sie ihn aus oder entfernen Sie das Programm, ist alles wie vorher.
+Another switch shows Office files, Markdown, books, 3D models and more in the preview pane of File Explorer itself.
+	Ein weiterer Schalter zeigt Office-Dateien, Markdown, Bücher, 3D-Modelle und mehr in der Vorschau des Datei-Explorers selbst.
+What stays with File Explorer
+	Was beim Datei-Explorer bleibt
+Windows lets no program take these over:
+	Diese Dinge lässt Windows kein Programm übernehmen:
+The desktop and the taskbar
+	Den Desktop und die Taskleiste
+The windows in which other programs open or save a file
+	Die Fenster, in denen andere Programme eine Datei öffnen oder speichern
+Programs that ask for File Explorer by its name, such as “Show in folder” in some browsers
+	Programme, die den Datei-Explorer beim Namen rufen, etwa „Im Ordner anzeigen“ in manchen Browsern
+And one thing is not there: two folders side by side in one tab.
+	Und eines fehlt: zwei Ordner nebeneinander in einem Tab.
+Keys you may know already
+	Tasten, die Sie vielleicht schon kennen
+A new tab
+	Ein neuer Tab
+W
+	=
+Close the tab, with <b>Shift</b> and <b>T</b> it comes back
+	Tab schließen, mit <b>Umschalt</b> und <b>T</b> kommt er zurück
+Tab
+	=
+The next tab
+	Der nächste Tab
+Show the file large
+	Datei groß zeigen
+Open it, with <b>Ctrl</b> in a new tab
+	Öffnen, mit <b>Strg</b> in einem neuen Tab
+Z
+	=
+Take back the last thing
+	Den letzten Schritt zurücknehmen
+F2
+	=
+Rename
+	Umbenennen
+Del
+	Entf
+To the Recycle Bin, with <b>Shift</b> for good
+	In den Papierkorb, mit <b>Umschalt</b> endgültig
+One folder up
+	Einen Ordner hinauf
+Type an address
+	Eine Adresse eintippen
+Search in this folder
+	In diesem Ordner suchen
+Look again
+	Neu einlesen
+The pictures and files on this page were made for it. Claude and its logo belong to Anthropic, which has no connection to this website.
+	Die Bilder und Dateien auf dieser Seite wurden für sie gemacht. Claude und sein Logo gehören Anthropic, das mit dieser Website nichts zu tun hat.
+
+[file-search]
+File search for Windows with Alt+Space | Power Explorer
+	Dateisuche für Windows mit Alt+Leertaste | Power Explorer
+Find any file, folder or app on Windows by a part of its name. Alt+Space opens the search over any window. It also does sums and changes units.
+	Finden Sie jede Datei, jeden Ordner und jede App in Windows über einen Teil des Namens. Alt+Leertaste öffnet die Suche über jedem Fenster. Sie rechnet auch.
+Any file or app, from a part of its name
+	Jede Datei und App, aus einem Teil ihres Namens
+<kbd>Alt</kbd> <kbd>Space</kbd> opens the file search over whatever you do in Windows. Type a few letters, press Enter, and you are there.
+	<kbd>Alt</kbd> <kbd>Leertaste</kbd> öffnet die Dateisuche über allem, was Sie gerade in Windows tun. Ein paar Buchstaben tippen, Eingabetaste drücken, und Sie sind da.
+Try the search on this website
+	Die Suche auf dieser Website ausprobieren
+Try it here
+	Hier ausprobieren
+What was found
+	Was gefunden wurde
+<kbd>Enter</kbd> Open
+	<kbd>Eingabe</kbd> Öffnen
+<kbd>↑</kbd><kbd>↓</kbd> Choose
+	<kbd>↑</kbd><kbd>↓</kbd> Auswählen
+<kbd>Esc</kbd> Clear
+	<kbd>Esc</kbd> Leeren
+This one searches the website. Try:
+	Diese hier durchsucht die Website. Probieren Sie:
+pl vid
+	=
+1250 * 12%
+	=
+25 km to mi
+	25 km in mi
+100 f
+	=
+موزیک
+	=
+What it finds
+	Was sie findet
+The words may come in any order, and a part of each is enough. What you open often comes first.
+	Die Wörter dürfen in beliebiger Reihenfolge stehen, und von jedem genügt ein Teil. Was Sie oft öffnen, steht meist oben.
+Files, folders and apps
+	Dateien, Ordner und Apps
+On all fixed drives of the computer, and all at once.
+	Auf allen festen Laufwerken des Computers, und alles auf einmal.
+Sums
+	Rechnen
+With brackets, powers and percent. <kbd>Enter</kbd> copies the answer.
+	Mit Klammern, Potenzen und Prozent. <kbd>Eingabe</kbd> kopiert das Ergebnis.
+Units
+	Einheiten
+Length, weight, volume, speed, time, temperature and file sizes.
+	Länge, Gewicht, Volumen, Geschwindigkeit, Zeit, Temperatur und Dateigrößen.
+Shut down, restart, sleep, lock, take a screenshot, switch between light and dark. What cannot be taken back is asked once more.
+	Herunterfahren, neu starten, Energie sparen, sperren, ein Bildschirmfoto machen, zwischen hell und dunkel wechseln. Was sich nicht zurücknehmen lässt, wird noch einmal gefragt.
+Farsi, too
+	Auch Farsi
+File names, units and numbers may be in Farsi.
+	Dateinamen, Einheiten und Zahlen dürfen auf Farsi sein.
+Another key, if you like
+	Eine andere Taste, wenn Sie möchten
+<kbd>Ctrl</kbd> <kbd>Space</kbd> or <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>Space</kbd> can open it as well.
+	Auch <kbd>Strg</kbd> <kbd>Leertaste</kbd> oder <kbd>Strg</kbd> <kbd>Umschalt</kbd> <kbd>Leertaste</kbd> kann sie öffnen.
+In the app it looks like this
+	In der App sieht es so aus
+It lies over every window, and goes away with <kbd>Esc</kbd> or a click beside it.
+	Sie liegt über jedem Fenster und verschwindet mit <kbd>Esc</kbd> oder einem Klick daneben.
+It knows the names, and nothing else
+	Sie kennt die Namen und sonst nichts
+The search is off until you turn it on. Then a service reads the names on your drives once, and afterwards only what changes. It never opens a file.
+	Die Suche ist aus, bis Sie sie einschalten. Dann liest ein Dienst einmal die Namen auf Ihren Laufwerken und danach nur noch, was sich ändert. Er öffnet nie eine Datei.
+They stay here
+	Sie bleiben hier
+The names lie on this computer, in a folder that only Windows and administrators can open.
+	Die Namen liegen auf diesem Computer, in einem Ordner, den nur Windows und Administratoren öffnen können.
+Each to their own
+	Jedem das Seine
+Everyone at the computer finds only what they may open themselves.
+	Alle am Computer finden nur, was sie selbst öffnen dürfen.
+Why a service
+	Warum ein Dienst
+Windows gives the names of a drive only to itself. So this part runs with the rights of Windows, and the rest of the program does not.
+	Windows gibt die Namen eines Laufwerks nur sich selbst. Deshalb läuft dieser Teil mit den Rechten von Windows, der Rest des Programms nicht.
+Off means gone
+	Aus heißt weg
+Turning the search off deletes the names, for everyone at the computer.
+	Schalten Sie die Suche aus, werden die Namen gelöscht, für alle am Computer.
+Keys in the bar
+	Tasten in der Leiste
+Open the bar, from anywhere
+	Die Leiste öffnen, von überall
+Open what is chosen
+	Das Gewählte öffnen
+Show the file in its folder
+	Die Datei in ihrem Ordner zeigen
+C
+	=
+Copy its path
+	Ihren Pfad kopieren
+K
+	=
+More to do with it
+	Was sich noch damit tun lässt
+Esc
+	=
+Close the bar
+	Die Leiste schließen
+The files in the pictures on this page were made up for it. Claude and its logo belong to Anthropic, which has no connection to this website.
+	Die Dateien in den Bildern auf dieser Seite sind erfunden. Claude und sein Logo gehören Anthropic, das mit dieser Website nichts zu tun hat.
+
+[file-viewer]
+File viewer for PDF, Office, HEIC and 3D | Power Explorer
+	Dateibetrachter für PDF, Office, HEIC und 3D | Power Explorer
+Open photos, PDFs, Word and Excel files, e-books, comics, mails, fonts and 3D models on Windows without Office. The viewer only looks and changes nothing.
+	Fotos, PDFs, Word- und Excel-Dateien, E-Books, Comics, Mails, Schriften und 3D-Modelle unter Windows ohne Office öffnen. Der Betrachter ändert nichts.
+Shows nearly every file, and changes none
+	Zeigt fast jede Datei und ändert keine
+A file viewer for photos, PDFs, Office files, books, comics, fonts, mails and 3D models like this one. You need no other program for them.
+	Ein Betrachter für Fotos, PDFs, Office-Dateien, Bücher, Comics, Schriften, Mails und 3D-Modelle wie dieses hier. Sie brauchen kein anderes Programm dafür.
+A 3D model of a red and white lighthouse on a rock. The arrow keys turn it.
+	Das 3D-Modell eines rot-weißen Leuchtturms auf einem Felsen. Die Pfeiltasten drehen es.
+Front
+	Vorn
+Left
+	Links
+Above
+	Oben
+Edges
+	Kanten
+All of it
+	Alles
+Drag to turn it, as in the Viewer.
+	Ziehen Sie, um es zu drehen, wie im Betrachter.
+Can it open my file?
+	Kann er meine Datei öffnen?
+Type an ending, or drop a file here. Only its name is read, on this page.
+	Tippen Sie eine Endung ein, oder legen Sie hier eine Datei ab. Nur ihr Name wird gelesen, auf dieser Seite.
+.heic
+	=
+Look it up
+	Nachsehen
+For example <1>.heic</1><2>.docx</2><3>.psd</3><4>.epub</4><5>.stl</5><6>.msg</6>
+	Zum Beispiel <1>.heic</1><2>.docx</2><3>.psd</3><4>.epub</4><5>.stl</5><6>.msg</6>
+Every kind in its own way
+	Jede Art auf ihre Weise
+A letter is a page to read, a table can be sorted, a model can be turned, and a strip of a comic is rolled down.
+	Ein Brief ist eine Seite zum Lesen, eine Tabelle lässt sich sortieren, ein Modell drehen und ein Comicstreifen abrollen.
+A photo
+	Ein Foto
+A PDF
+	Ein PDF
+A letter
+	Ein Brief
+A table
+	Eine Tabelle
+Markdown
+	=
+A 3D model
+	Ein 3D-Modell
+It only looks
+	Er sieht nur hin
+Open what a stranger sent you, and nothing happens but that you see it.
+	Öffnen Sie, was Ihnen Fremde geschickt haben, und es geschieht nichts, außer dass Sie es sehen.
+Nothing runs
+	Nichts wird ausgeführt
+No macro in a document, no script in a web page, no program behind a link.
+	Kein Makro in einem Dokument, kein Skript in einer Webseite, kein Programm hinter einem Link.
+Nothing changes
+	Nichts ändert sich
+Turning and mirroring a photo is only for your eyes. The file stays as it is.
+	Drehen und Spiegeln eines Fotos ist nur für Ihre Augen. Die Datei bleibt, wie sie ist.
+Nothing is fetched
+	Nichts wird geholt
+Pictures from the web wait for a button, so nobody learns that you read the mail.
+	Bilder aus dem Netz warten auf einen Tastendruck, damit niemand erfährt, dass Sie die Mail lesen.
+Bad files stay apart
+	Schlechte Dateien bleiben für sich
+Each file is read in a separate process with few rights. A damaged one cannot stop the program.
+	Jede Datei wird in einem eigenen Prozess mit wenigen Rechten gelesen. Eine beschädigte kann das Programm nicht anhalten.
+For long evenings, too
+	Auch für lange Abende
+Books
+	Bücher
+Letters in your size, on paper that is light, sepia or dark. The bar tells how much you have read.
+	Buchstaben in Ihrer Größe, auf hellem, sepiafarbenem oder dunklem Papier. Die Leiste sagt, wie viel Sie gelesen haben.
+Your page
+	Ihre Seite
+PDFs and books open where you stopped.
+	PDFs und Bücher öffnen sich dort, wo Sie aufgehört haben.
+Huge texts
+	Riesige Texte
+A file of several GB opens at once, as only the part in view is read.
+	Eine Datei von mehreren GB öffnet sich sofort, weil nur der sichtbare Teil gelesen wird.
+Code
+	=
+About 200 languages in colour, with parts that fold.
+	Etwa 200 Sprachen in Farbe, mit Teilen, die sich einklappen lassen.
+Fonts
+	Schriften
+A text in seven sizes, and all signs below. A click copies one.
+	Ein Text in sieben Größen und darunter alle Zeichen. Ein Klick kopiert eines.
+What it does not do
+	Was er nicht kann
+Office files are for reading. The exact places and line breaks are not those of Office, and a button opens the real program.
+	Office-Dateien sind zum Lesen da. Die genauen Positionen und Zeilenumbrüche sind nicht die von Office, und eine Taste öffnet das richtige Programm.
+Old DOC and PPT files show only their text.
+	Alte DOC- und PPT-Dateien zeigen nur ihren Text.
+Books with copy protection, and Office files with a password, stay closed.
+	Bücher mit Kopierschutz und Office-Dateien mit Passwort bleiben geschlossen.
+HEIC photos and some RAW files need the codecs of Windows.
+	HEIC-Fotos und manche RAW-Dateien brauchen die Codecs von Windows.
+Books and 3D models are not printed.
+	Bücher und 3D-Modelle werden nicht gedruckt.
+Keys for looking
+	Tasten zum Ansehen
+The next file of the folder, the one before
+	Die nächste Datei im Ordner, die vorige
+Larger, smaller, also with the wheel
+	Größer, kleiner, auch mit dem Mausrad
+In its own size, as large as fits
+	In Originalgröße, so groß wie es passt
+R
+	=
+Turn right, with <b>Shift</b> left
+	Nach rechts drehen, mit <b>Umschalt</b> nach links
+M
+	=
+Change left and right
+	Links und rechts vertauschen
+Slide show
+	Diashow
+F11
+	=
+I
+	=
+About this file
+	Über diese Datei
+Find words
+	Wörter finden
+PDFs are drawn with PDFium. The lighthouse and the files on this page were made for it. Claude and its logo belong to Anthropic, which has no connection to this website.
+	PDFs werden mit PDFium gezeichnet. Der Leuchtturm und die Dateien auf dieser Seite wurden für sie gemacht. Claude und sein Logo gehören Anthropic, das mit dieser Website nichts zu tun hat.
+
+[free-up-space]
+Free up space: find large and duplicate files | Power Explorer
+	Große und doppelte Dateien finden: Platz schaffen | Power Explorer
+Free up disk space on Windows. Find the largest files on a drive and files that are there twice, and move what you choose to the Recycle Bin. One copy always stays.
+	Speicherplatz unter Windows freigeben: die größten Dateien eines Laufwerks und doppelte Dateien finden und in den Papierkorb verschieben. Eine Kopie bleibt immer.
+Make room on a full drive
+	Platz schaffen auf einem vollen Laufwerk
+Finds the largest files on a drive, and <1>files that are there twice</1>. Here each name is as large as its file. Tick what you would throw away.
+	Findet die größten Dateien auf einem Laufwerk und <1>Dateien, die doppelt vorhanden sind</1>. Hier ist jeder Name so groß wie seine Datei. Haken Sie an, was Sie wegwerfen würden.
+9 GB free of 200 GB
+	9 GB von 200 GB frei
+The real one, at work
+	Die echte App bei der Arbeit
+Open <b>Free up space</b> and press <b>Search</b> beside a drive. Every file is listed with its folder, and the button at its end shows it there.
+	Öffnen Sie <b>Platz schaffen</b>, und drücken Sie neben einem Laufwerk auf <b>Suchen</b>. Jede Datei steht mit ihrem Ordner in der Liste, und die Taste am Ende zeigt sie dort.
+You see how much the chosen ones take before you decide.
+	Sie sehen, wie viel die gewählten ausmachen, bevor Sie entscheiden.
+Big files in the program: the largest files of a drive with their folders, three of them chosen, and a button to move 74 GB to the Recycle Bin
+	Große Dateien im Programm: die größten Dateien eines Laufwerks mit ihren Ordnern, drei davon gewählt, und eine Taste, um 74 GB in den Papierkorb zu verschieben
+And what is there twice
+	Und was doppelt da ist
+Photos saved two times, or a film in two folders. You choose how closely it looks before it calls two files the same.
+	Fotos, die zweimal gespeichert sind, oder ein Film in zwei Ordnern. Sie bestimmen, wie genau verglichen wird, bevor zwei Dateien als gleich gelten.
+Are these two the same?
+	Sind diese beiden gleich?
+Each square is a piece of a film. In the second one, a single piece is different. Which way of looking finds it?
+	Jedes Quadrat ist ein Stück eines Films. Im zweiten ist ein einziges Stück anders. Welcher Weg findet es?
+How to compare
+	Wie verglichen wird
+<b>Name and size</b>Seconds
+	<b>Name und Größe</b>Sekunden
+<b>Start and end</b>Minutes
+	<b>Anfang und Ende</b>Minuten
+<b>Spot checks</b>A little longer
+	<b>Stichproben</b>Etwas länger
+<b>Every byte</b>Up to an hour
+	<b>Jedes Byte</b>Bis zu einer Stunde
+Not compared yet
+	Noch nicht verglichen
+Choose one of the four above.
+	Wählen Sie einen der vier Wege oben.
+Aurora timelapse.mp4
+	Nordlicht im Zeitraffer.mp4
+D:\Pictures\2024, 1.5 GB
+	D:\Bilder\2024, 1,5 GB
+The first file as 480 squares
+	Die erste Datei als 480 Quadrate
+D:\Backups\Old phone, 1.5 GB
+	D:\Sicherungen\Altes Handy, 1,5 GB
+The second file. One of its 480 squares is different
+	Die zweite Datei. Eines ihrer 480 Quadrate ist anders
+Click on a square of the second film to change that one instead.
+	Klicken Sie auf ein Quadrat des zweiten Films, um stattdessen dieses zu ändern.
+As sure as you need it
+	So sicher, wie Sie es brauchen
+<b>Name and size</b> reads no file at all. <b>Every byte</b> is proof, and may take an hour on a big hard disk.
+	<b>Name und Größe</b> liest gar keine Datei. <b>Jedes Byte</b> ist der Beweis und kann auf einer großen Festplatte eine Stunde dauern.
+Or go <b>step by step</b>: it begins with the quick way, shows what it found, and you decide whether to look closer.
+	Oder Sie gehen <b>Schritt für Schritt</b> vor: Es beginnt mit dem schnellen Weg, zeigt, was gefunden wurde, und Sie entscheiden, ob genauer verglichen wird.
+Small files can be left out: below 100 KB, 1 MB or 10 MB.
+	Kleine Dateien lassen sich auslassen: unter 100 KB, 1 MB oder 10 MB.
+The four ways to find repeated files and the choice Step by step, the smallest file to compare, and the drives
+	Die vier Wege, doppelte Dateien zu finden, und die Wahl Schritt für Schritt, die kleinste zu vergleichende Datei und die Laufwerke
+Two copies of a film were found. One is ticked, and the other one has a lock, since one copy is always kept
+	Zwei Kopien eines Films wurden gefunden. Eine ist angehakt, die andere hat ein Schloss, weil immer eine Kopie bleibt
+One of each always stays
+	Von jeder bleibt immer eine
+Tick all copies but one, and the last one gets a lock. You cannot delete them all by mistake.
+	Haken Sie alle Kopien bis auf eine an, und die letzte bekommt ein Schloss. Aus Versehen alle zu löschen, geht nicht.
+<b>Choose extra copies</b> ticks them for you, and keeps the one with the shortest path. Everything goes to the Recycle Bin in one go.
+	<b>Überzählige Kopien wählen</b> hakt sie für Sie an und behält die mit dem kürzesten Pfad. Alles kommt in einem Zug in den Papierkorb.
+It cannot do much harm
+	Viel Schaden kann es nicht anrichten
+A tool that deletes should be careful. This one is.
+	Ein Werkzeug, das löscht, sollte vorsichtig sein. Dieses ist es.
+It only reads
+	Es liest nur
+To list large files, only names and sizes are read. Comparing copies reads them, and nothing is ever written to the drive.
+	Für die Liste der großen Dateien werden nur Namen und Größen gelesen. Beim Vergleichen werden die Kopien gelesen, und auf das Laufwerk wird nie etwas geschrieben.
+Others go first
+	Andere gehen vor
+It works at low priority, so your other programs stay quick.
+	Es arbeitet mit niedriger Priorität, damit Ihre anderen Programme schnell bleiben.
+Windows is locked
+	Windows ist gesperrt
+Files of Windows and of programs are shown with a lock. They cannot be deleted here.
+	Dateien von Windows und von Programmen erscheinen mit einem Schloss. Hier lassen sie sich nicht löschen.
+There is a way back
+	Es gibt einen Weg zurück
+What you choose goes to the Recycle Bin. The room is free when you empty it.
+	Was Sie wählen, kommt in den Papierkorb. Der Platz ist frei, wenn Sie ihn leeren.
+The files on this page and in its pictures were made up for it. Claude and its logo belong to Anthropic, which has no connection to this website.
+	Die Dateien auf dieser Seite und in ihren Bildern sind erfunden. Claude und sein Logo gehören Anthropic, das mit dieser Website nichts zu tun hat.
+
+[install]
+Download and install on Windows 10 and 11 | Power Explorer
+	Download und Installation für Windows 10 und 11 | Power Explorer
+Download Power Explorer for Windows 10 and 11 (95 MB) and install it in three steps. How to update it, remove it, or try it without installing.
+	Power Explorer für Windows 10 und 11 herunterladen (95 MB) und in drei Schritten installieren. Mit Aktualisieren, Entfernen und Ausprobieren ohne Installation.
+Install Power Explorer on Windows
+	Power Explorer unter Windows installieren
+One setup brings all the apps, for everyone at the computer. You need Windows 10 or 11, and the permission of an administrator.
+	Ein Setup bringt alle Apps, für alle am Computer. Sie brauchen Windows 10 oder 11 und die Erlaubnis eines Administrators.
+PowerExplorerSetup.exe<br>95 MB to download, about 180 MB installed<br>In 14 languages
+	PowerExplorerSetup.exe<br>95 MB zum Herunterladen, installiert etwa 180 MB<br>In 14 Sprachen
+Run the file you downloaded
+	Die heruntergeladene Datei starten
+It is not signed yet, so Windows may stop it with a blue window. Choose <b>More info</b>, then <b>Run anyway</b>.
+	Sie ist noch nicht signiert, deshalb hält Windows sie vielleicht mit einem blauen Fenster auf. Wählen Sie <b>Weitere Informationen</b> und dann <b>Trotzdem ausführen</b>.
+Press Install
+	Auf Installieren klicken
+Accept the terms first: the free GPL 3 licence, without any warranty. Windows then asks for the permission of an administrator.
+	Stimmen Sie zuerst den Bedingungen zu: der freien Lizenz GPL 3, ohne jede Garantie. Danach fragt Windows nach der Erlaubnis eines Administrators.
+Open it from the Start menu
+	Im Startmenü öffnen
+Search, the Island and the other extras stay off until you turn them on.
+	Die Suche, die Insel und die anderen Extras bleiben aus, bis Sie sie einschalten.
+What the setup adds
+	Was das Setup hinzufügt
+What opens your files stays your choice, in the settings of Windows.
+	Womit sich Ihre Dateien öffnen, bestimmen weiterhin Sie, in den Einstellungen von Windows.
+The program
+	Das Programm
+In C:\Program Files\Windows Toolbox, its former name
+	In C:\Program Files\Windows Toolbox, so hieß es früher
+Open with
+	Öffnen mit
+The music and the video player, and the Viewer and Archives when you turn that on
+	Der Musik- und der Videoplayer sowie Betrachter und Archive, wenn Sie das einschalten
+Links
+	Links
+Power Download Manager is offered for magnet links and torrent files
+	Power Download Manager wird für Magnet-Links und Torrent-Dateien angeboten
+In the background
+	Im Hintergrund
+A small service. It keeps the names of files once the search is on, and only waits otherwise
+	Ein kleiner Dienst. Er führt die Liste der Dateinamen, sobald die Suche eingeschaltet ist, und wartet sonst nur
+Update, remove, or only try it
+	Aktualisieren, entfernen oder nur ausprobieren
+Update
+	Aktualisieren
+Power Explorer tells you when there is a new version and what is new in it. Press Update now, and it does the rest. Your settings, playlists and choices stay.
+	Power Explorer sagt Ihnen, wenn es eine neue Version gibt und was darin neu ist. Drücken Sie auf Jetzt aktualisieren, und der Rest geht von allein. Einstellungen, Playlists und Auswahl bleiben erhalten.
+Remove
+	Entfernen
+Use Installed apps in the settings of Windows. It asks whether your settings and history should go, too.
+	Nehmen Sie Installierte Apps in den Einstellungen von Windows. Sie werden gefragt, ob auch Ihre Einstellungen und Ihr Verlauf gelöscht werden sollen.
+Try it without installing
+	Ohne Installation ausprobieren
+Start the setup as <kbd>PowerExplorerSetup.exe --run</kbd> and the program just opens. This is also how you <1>check a computer</1> that is not yours.
+	Starten Sie das Setup als <kbd>PowerExplorerSetup.exe --run</kbd>, und das Programm öffnet sich einfach. So <1>prüfen Sie auch einen Computer</1>, der Ihnen nicht gehört.
+
+[music-player]
+Music player for Windows, MP3 and FLAC | Power Explorer
+	Musikplayer für Windows, MP3 und FLAC | Power Explorer
+A music player for Windows that plays MP3, FLAC and nearly every other song, with covers, a queue and playlists. Try it on the page with three albums.
+	Ein Musikplayer für Windows, der MP3, FLAC und fast jedes andere Lied spielt, mit Covern, Warteschlange und Playlists. Gleich hier mit drei Alben ausprobieren.
+Plays every song you have
+	Spielt jedes Lied, das Sie haben
+A music player for MP3, FLAC and nearly everything else, with covers, a queue and playlists. Press play: this page has three albums of its own.
+	Ein Musikplayer für MP3, FLAC und fast alles andere, mit Covern, einer Warteschlange und Playlists. Drücken Sie auf Abspielen: Diese Seite hat drei eigene Alben.
+A small music player
+	Ein kleiner Musikplayer
+Cover of the album Evening by the Sea
+	Cover des Albums Evening by the Sea
+Albums
+	Alben
+Evening by the Sea
+	=
+Winter Radio
+	=
+Ridge Songs
+	=
+The Lighthouse Trio, 2025
+	=
+0:00 of 4:07
+	0:00 von 4:07
+Place in the song
+	Stelle im Lied
+Shuffle
+	Zufallswiedergabe
+The song before
+	Das vorige Lied
+The next song
+	Das nächste Lied
+Repeat this song
+	Dieses Lied wiederholen
+Volume
+	Lautstärke
+The queue beside the cover
+	Die Warteschlange neben dem Cover
+Drop files or a whole folder on the window, or open a song from Explorer. The queue can be shuffled and repeated, and kept as a playlist. <b>M3U</b> lists of other programs open here, too.
+	Legen Sie Dateien oder einen ganzen Ordner auf dem Fenster ab, oder öffnen Sie ein Lied im Explorer. Die Warteschlange lässt sich mischen, wiederholen und als Playlist behalten. Auch <b>M3U</b>-Listen anderer Programme öffnen sich hier.
+The music goes on while you work in other tabs. The pin keeps the window above the others.
+	Die Musik läuft weiter, während Sie in anderen Tabs arbeiten. Die Stecknadel hält das Fenster über den anderen.
+The Music player with the cover of the album at the left, eleven songs in the queue, and the controls below
+	Der Musikplayer mit dem Cover des Albums links, elf Liedern in der Warteschlange und den Bedientasten darunter
+What you would otherwise look for
+	Was Sie sonst suchen müssten
+It knows where you stopped
+	Er weiß, wo Sie aufgehört haben
+For each file, also after you moved or renamed it. Good for long recordings and spoken books.
+	Bei jeder Datei, auch wenn Sie sie verschoben oder umbenannt haben. Gut für lange Aufnahmen und Hörbücher.
+Up to 200% loud
+	Bis zu 200 % laut
+And quiet sound is made louder by itself. A switch under the three dots turns that off.
+	Und leiser Ton wird von selbst lauter gemacht. Ein Schalter unter den drei Punkten stellt das ab.
+Paste the link of a song or a stream. It plays while it downloads, and in the end you have the file.
+	Fügen Sie den Link eines Liedes oder Streams ein. Es spielt schon beim Herunterladen, und am Ende haben Sie die Datei.
+A part again and again
+	Eine Stelle immer wieder
+Mark where it begins and where it ends, for practising a hard passage.
+	Markieren Sie Anfang und Ende, um eine schwierige Passage zu üben.
+One at a time
+	Immer nur eines
+When a film starts in the Video player, the music stops, and the other way round.
+	Beginnt im Videoplayer ein Film, hält die Musik an, und umgekehrt.
+Forgets when you say so
+	Vergisst, wenn Sie es sagen
+<b>Clear history</b> is under the three dots. The memory lies on your computer only.
+	<b>Verlauf löschen</b> steht unter den drei Punkten. Gemerkt wird alles nur auf Ihrem Computer.
+The Island at the top of the screen, with the song Evening by the Sea, its time bar and the buttons to pause and skip
+	Die Insel am oberen Bildschirmrand, mit dem Lied Evening by the Sea, seiner Zeitleiste und den Tasten für Pause und Weiter
+The song at the top of the screen
+	Das Lied oben auf dem Bildschirm
+With the <1>Island</1> turned on, you pause and skip from any program. It also shows the songs of other players.
+	Mit eingeschalteter <1>Insel</1> pausieren und springen Sie aus jedem Programm. Sie zeigt auch die Lieder anderer Player.
+Every kind of sound
+	Jede Art von Klang
+All it needs comes with it, and nothing from the Microsoft Store.
+	Alles, was er braucht, bringt er mit, und nichts davon kommt aus dem Microsoft Store.
+MP3
+	=
+AAC
+	=
+FLAC
+	=
+Opus
+	=
+Ogg
+	=
+WMA
+	=
+ALAC
+	=
+WavPack
+	=
+Dolby
+	=
+DTS
+	=
+WAV
+	=
+and more
+	und mehr
+Keys for the music
+	Tasten für die Musik
+Play the link that you copied
+	Den kopierten Link abspielen
+Music plays through FFmpeg (LGPL 3), and torrents come through librqbit (Apache 2.0). The albums, covers and tunes on this page were made for it. Claude and its logo belong to Anthropic, which has no connection to this website.
+	Musik läuft mit FFmpeg (LGPL 3), und Torrents kommen über librqbit (Apache 2.0). Die Alben, Cover und Melodien auf dieser Seite wurden für sie gemacht. Claude und sein Logo gehören Anthropic, das mit dieser Website nichts zu tun hat.
+
+[privacy]
+Privacy: what stays on your computer | Power Explorer
+	Datenschutz: Was auf Ihrem Computer bleibt | Power Explorer
+What each app in Power Explorer keeps on your computer and what goes over the internet. No account, and the search never opens a file.
+	Was jede App in Power Explorer auf Ihrem Computer behält und was über das Internet geht. Kein Konto, und die Suche öffnet nie eine Datei.
+What stays with you, and what goes out
+	Was bei Ihnen bleibt und was hinausgeht
+Power Explorer has no account and no server of its own. Your files stay on your computer. Some apps need the internet for what they do, and here you see which, when and for what.
+	Power Explorer hat kein Konto und keinen eigenen Server. Ihre Dateien bleiben auf Ihrem Computer. Manche Apps brauchen für ihre Aufgabe das Internet, und hier sehen Sie, welche, wann und wofür.
+Stays on your computer
+	Bleibt auf Ihrem Computer
+Goes over the internet
+	Geht über das Internet
+<b>Stays here</b>The names of your files, in a folder that only Windows and administrators can open. It never opens a file. Turning the search off deletes the names.
+	<b>Bleibt hier</b>Die Namen Ihrer Dateien, in einem Ordner, den nur Windows und Administratoren öffnen können. Die Suche öffnet nie eine Datei. Schalten Sie sie aus, werden die Namen gelöscht.
+<b>Goes out</b>Nothing, unless you choose to look for your words on the web. Then your browser opens Google with them.
+	<b>Geht hinaus</b>Nichts, außer Sie wählen, Ihre Wörter im Web zu suchen. Dann öffnet Ihr Browser Google damit.
+<b>Stays here</b>Every file you look at.
+	<b>Bleibt hier</b>Jede Datei, die Sie ansehen.
+<b>Goes out</b>Nothing by itself. Pictures from the web, as in a mail, wait until you press the button for them.
+	<b>Geht hinaus</b>Von selbst nichts. Bilder aus dem Netz, etwa in einer Mail, warten, bis Sie auf die Taste dafür drücken.
+<1>Video</1> and <2>music</2>
+	<1>Video</1> und <2>Musik</2>
+<b>Stays here</b>Where you stopped, your playlists and what you played. You can turn this off or clear it.
+	<b>Bleibt hier</b>Wo Sie aufgehört haben, Ihre Playlists und was Sie gespielt haben. Sie können das ausschalten oder löschen.
+<b>Goes out</b>Only what a link or torrent needs that you open. While a torrent is open, a part of it is sent to others.
+	<b>Geht hinaus</b>Nur was ein Link oder Torrent braucht, den Sie öffnen. Solange ein Torrent offen ist, wird ein Teil davon an andere gesendet.
+Watch together
+	Zusammen ansehen
+<b>Stays here</b>The film. It is not sent, unless you pass it to devices in your own home.
+	<b>Bleibt hier</b>Der Film. Er wird nicht gesendet, außer Sie geben ihn an Geräte bei sich zu Hause weiter.
+<b>Goes out</b>Nothing. Play and pause, the chat, and your voice and face if you turn them on go only to your friends in the same network, encrypted.
+	<b>Geht hinaus</b>Nichts. Abspielen und Pause, der Chat und, wenn Sie sie einschalten, Ihre Stimme und Ihr Gesicht gehen nur an Ihre Freunde im selben Netzwerk, verschlüsselt.
+<b>Stays here</b>The list of what you downloaded.
+	<b>Bleibt hier</b>Die Liste dessen, was Sie heruntergeladen haben.
+<b>Goes out</b>The request to the site you download from. A torrent is also sent on to others, until as much was sent as it is large, or for 24 hours. The others can see your internet address.
+	<b>Geht hinaus</b>Die Anfrage an die Website, von der Sie herunterladen. Ein Torrent wird auch an andere weitergesendet, bis so viel gesendet wurde, wie er groß ist, oder 24 Stunden lang. Die anderen können Ihre Internetadresse sehen.
+<b>Stays here</b>The pictures you kept.
+	<b>Bleibt hier</b>Die Bilder, die Sie behalten haben.
+<b>Goes out</b>What you search for, and which pictures it fetches, to Bing, Wikimedia Commons, NASA or the Cleveland Museum of Art.
+	<b>Geht hinaus</b>Wonach Sie suchen und welche Bilder geholt werden, an Bing, Wikimedia Commons, die NASA oder das Cleveland Museum of Art.
+<b>Stays here</b>The report, in your Documents. It has the serial number of the computer, so share it with care. A report for a buyer leaves it out. Nothing of the camera is saved.
+	<b>Bleibt hier</b>Der Bericht, in Ihren Dokumenten. Darin steht die Seriennummer des Computers, geben Sie ihn also mit Bedacht weiter. Ein Bericht für Käufer lässt sie weg. Von der Kamera wird nichts gespeichert.
+<b>Goes out</b>Nothing.
+	<b>Geht hinaus</b>Nichts.
+<1>Files</1>, <2>Archives</2>, <3>Island</3>, <4>Free up space</4>
+	<1>Dateien</1>, <2>Archive</2>, <3>Insel</3>, <4>Platz schaffen</4>
+<b>Stays here</b>Everything.
+	<b>Bleibt hier</b>Alles.
+Updates
+	Aktualisierungen
+<b>Stays here</b>Which version you have, and everything else about you and the computer.
+	<b>Bleibt hier</b>Welche Version Sie haben und alles andere über Sie und den Computer.
+<b>Goes out</b>Once a day the question which versions there are, to GitHub, which sees your internet address. One switch in the settings turns this off.
+	<b>Geht hinaus</b>Einmal am Tag die Frage, welche Versionen es gibt, an GitHub, das Ihre Internetadresse sieht. Ein Schalter in den Einstellungen stellt das ab.
+And your safety
+	Und Ihre Sicherheit
+What is on your computer should also stay whole.
+	Was auf Ihrem Computer ist, soll auch heil bleiben.
+The Viewer reads each file in a separate process with few rights, so a damaged one cannot change your files.
+	Der Betrachter liest jede Datei in einem eigenen Prozess mit wenigen Rechten, eine beschädigte kann Ihre Dateien also nicht ändern.
+Deleting has a way back
+	Löschen hat einen Weg zurück
+What you delete goes to the Recycle Bin, and undo brings it back.
+	Was Sie löschen, kommt in den Papierkorb, und Rückgängig holt es zurück.
+You can take it all away
+	Sie können alles wieder entfernen
+When you remove the program, it asks whether your settings and history should go, too.
+	Wenn Sie das Programm entfernen, fragt es, ob auch Ihre Einstellungen und Ihr Verlauf gelöscht werden sollen.
+This website
+	Diese Website
+It sets no cookies and does not count its visitors. What you type or drop into its examples stays on the page. Its letters come from Google Fonts, so Google sees your internet address when you open a page.
+	Sie setzt keine Cookies und zählt ihre Besucher nicht. Was Sie in ihre Beispiele tippen oder ablegen, bleibt auf der Seite. Ihre Schrift kommt von Google Fonts, Google sieht also Ihre Internetadresse, wenn Sie eine Seite öffnen.
+
+[used-laptop-check]
+Check a used laptop before you buy | Power Explorer
+	Gebrauchten Laptop vor dem Kauf prüfen | Power Explorer
+Test a used Windows laptop in 18 steps, from battery and drive health to screen, keyboard and ports, and get a plain verdict. Try three checks on this page.
+	Prüfen Sie einen gebrauchten Windows-Laptop in 18 Schritten, vom Akku über Laufwerk und Bildschirm bis zu den Anschlüssen, mit klarem Urteil am Ende.
+Check a used laptop before you pay
+	Einen gebrauchten Laptop prüfen, bevor Sie zahlen
+Eighteen checks for a used Windows laptop, step by step, and a plain answer at the end. Three of them work right here, on the one in front of you.
+	Achtzehn Prüfungen für einen gebrauchten Windows-Laptop, Schritt für Schritt, und am Ende eine klare Antwort. Drei davon funktionieren gleich hier, an dem Gerät vor Ihnen.
+3 checks to go.
+	Noch 3 Prüfungen.
+Nine colours and patterns, to find dead pixels
+	Neun Farben und Muster, um tote Pixel zu finden
+Show them
+	Zeigen
+Keyboard. Press every key once. The Tab key leads out of it
+	Tastatur. Drücken Sie jede Taste einmal. Die Tabulatortaste führt wieder hinaus
+Touchpad. Draw over all of it
+	Touchpad. Fahren Sie über die ganze Fläche
+Screen test
+	Bildschirmtest
+From the battery to the last screw
+	Vom Akku bis zur letzten Schraube
+The first four are done as soon as you open it. For the rest, the guide takes you by the hand.
+	Die ersten vier sind erledigt, sobald Sie das Programm öffnen. Durch den Rest führt Sie die geführte Prüfung an der Hand.
+Specs, battery wear, drive health, company locks
+	Technische Daten, Akkuverschleiß, Laufwerkszustand, Firmensperren
+One click
+	Ein Klick
+Wi-Fi and Bluetooth, speakers, microphone, camera
+	WLAN und Bluetooth, Lautsprecher, Mikrofon, Kamera
+Processor, graphics, memory, drive speed
+	Prozessor, Grafik, Arbeitsspeicher, Laufwerkstempo
+By hand
+	Von Hand
+Screen, keyboard, touchpad, touchscreen, ports, body
+	Bildschirm, Tastatur, Touchpad, Touchscreen, Anschlüsse, Gehäuse
+It tells you what to bring
+	Sie erfahren, was Sie mitbringen sollten
+A USB stick, headphones, and an HDMI cable if there is a screen to plug into.
+	Einen USB-Stick, Kopfhörer und ein HDMI-Kabel, falls es einen Bildschirm zum Anschließen gibt.
+Then it goes through everything in thirteen steps. You can leave the guide and open any check from the list whenever you like.
+	Dann geht es in dreizehn Schritten durch alles. Sie können die geführte Prüfung jederzeit verlassen und jede Prüfung aus der Liste öffnen.
+The step Get ready of the guided check: plug in the charger, unplug headphones, close other programs, wipe the screen, have a USB stick at hand
+	Der Schritt zur Vorbereitung in der geführten Prüfung: Ladekabel anschließen, Kopfhörer abziehen, andere Programme schließen, Bildschirm abwischen, USB-Stick bereithalten
+The check of the body: flat case, hinges, cracks, screws, charger, fan and liquid, each with the buttons Good and Problem
+	Die Prüfung des Gehäuses: ebene Unterseite, Scharniere, Risse, Schrauben, Ladegerät, Lüfter und Flüssigkeit, jeweils mit den Tasten Gut und Problem
+What no software can see
+	Was keine Software sehen kann
+Does it rock on the table? Do the hinges hold? Are the heads of the screws chewed up?
+	Wackelt er auf dem Tisch? Halten die Scharniere? Sind die Schraubenköpfe vermurkst?
+It reminds you to look, and counts what you found.
+	Die Prüfung erinnert Sie daran, nachzusehen, und rechnet ein, was Sie gefunden haben.
+Made for the seller's kitchen table
+	Gemacht für den Küchentisch des Verkäufers
+No need to install
+	Ohne Installation
+Is there no administrator password? Start the setup as <kbd>PowerExplorerSetup.exe --run</kbd> and the program just opens.
+	Sie haben kein Administratorpasswort? Starten Sie das Setup als <kbd>PowerExplorerSetup.exe --run</kbd>, und das Programm öffnet sich einfach.
+A report to keep
+	Ein Bericht zum Aufheben
+One file with every result. It can be read on any phone.
+	Eine Datei mit allen Ergebnissen. Sie lässt sich auf jedem Handy lesen.
+Leaves it as it was
+	Lässt alles, wie es war
+The camera is watched for a few seconds, and nothing of it is saved. The volume goes back to where it was.
+	Das Kamerabild ist ein paar Sekunden zu sehen, und nichts davon wird gespeichert. Die Lautstärke geht dorthin zurück, wo sie war.
+What it cannot tell you
+	Was sie Ihnen nicht sagen kann
+No program can know everything about a laptop. So look at these yourself.
+	Kein Programm kann alles über einen Laptop wissen. Sehen Sie sich das hier also selbst an.
+A lock hidden by a reinstall
+	Eine Sperre, von einer Neuinstallation verdeckt
+It shows what this Windows knows of a company lock. Ask for the invoice as well.
+	Sie sehen, was dieses Windows von einer Firmensperre weiß. Lassen Sie sich auch die Rechnung zeigen.
+Rattling and scratches
+	Klappern und Kratzer
+It hears that the speakers play and sees that the camera works. Whether they are good is for you to judge.
+	Die Prüfung hört, dass die Lautsprecher spielen, und sieht, dass die Kamera läuft. Ob sie gut sind, beurteilen Sie.
+Fans and temperature
+	Lüfter und Temperatur
+It cannot read them, but it measures how much speed the laptop loses when it gets hot.
+	Die kann sie nicht auslesen, aber sie misst, wie viel Tempo der Laptop verliert, wenn er heiß wird.
+All of the memory
+	Den ganzen Arbeitsspeicher
+Only the free part can be tested. Close other programs first. The result says how much it was.
+	Nur der freie Teil lässt sich testen. Schließen Sie vorher andere Programme. Das Ergebnis sagt, wie viel es war.
+Also for the computer you have
+	Auch für den Computer, den Sie haben
+Is mine healthy?
+	Ist meiner gesund?
+Choose <b>My computer</b>, and the checks that need nobody tell you in a few minutes, for a desktop as well.
+	Wählen Sie <b>Mein Computer</b>, und die Prüfungen, die niemanden brauchen, sagen es Ihnen in wenigen Minuten, auch bei einem Desktop-PC.
+I want to sell mine
+	Ich möchte meinen verkaufen
+The same eighteen checks, and a report for the buyer. The serial number is left out, a fault never is.
+	Dieselben achtzehn Prüfungen und ein Bericht für den Käufer. Die Seriennummer fehlt darin, ein Mangel nie.
+You can change your mind
+	Sie können es sich anders überlegen
+What was checked already stays when you choose something else.
+	Was schon geprüft wurde, bleibt erhalten, wenn Sie etwas anderes wählen.
+
+[video-player]
+Windows video player with watch together | Power Explorer
+	Videoplayer für Windows, zusammen ansehen | Power Explorer
+A video player for Windows that plays nearly every format, with subtitles. It goes on where you stopped, and up to eight friends in one network can watch the same film in step.
+	Ein Videoplayer für Windows, der fast jedes Format mit Untertiteln spielt und weiß, wo Sie aufgehört haben. Bis zu acht Freunde in einem Netzwerk sehen mit.
+Plays nearly everything, and knows where you stopped
+	Spielt fast alles und weiß, wo Sie aufgehört haben
+A video player for films from your drive, from a link or from a torrent. Alone, or in step with friends in the same network.
+	Ein Videoplayer für Filme von Ihrem Laufwerk, von einem Link oder aus einem Torrent. Allein oder im Gleichtakt mit Freunden im selben Netzwerk.
+The Video player with a film, a subtitle and its buttons. A note says: Taken up again at 26:44
+	Der Videoplayer mit einem Film, einem Untertitel und seinen Tasten. Ein Hinweis sagt: Fortgesetzt bei 26:44
+Paste a link, and watch while it comes
+	Link einfügen und ansehen, während er lädt
+A film, a live stream, a magnet link or a torrent file. The part you are watching comes first. When you jump, that part is next. In the end you have the whole file.
+	Ein Film, ein Livestream, ein Magnet-Link oder eine Torrent-Datei. Zuerst kommt der Teil, den Sie gerade sehen. Springen Sie, ist jener Teil der nächste. Am Ende haben Sie die ganze Datei.
+The time bar of a film that is still downloading: blue up to 26:46, then solid grey, then dashed
+	Die Zeitleiste eines Films, der noch lädt: blau bis 26:46, dann durchgehend grau, dann gestrichelt
+What you have watched
+	Was Sie gesehen haben
+Here already, jump as you like
+	Schon da, springen Sie nach Belieben
+Still to come
+	Kommt noch
+Stop half way
+	Mittendrin aufhören
+It goes on from there the next time, and nothing is downloaded twice.
+	Beim nächsten Mal geht es dort weiter, und nichts wird zweimal heruntergeladen.
+Look before you jump
+	Erst sehen, dann springen
+A small picture shows above the time bar where you point, for every part that is here.
+	Über der Zeitleiste erscheint ein kleines Bild der Stelle, auf die Sie zeigen, für jeden Teil, der schon da ist.
+What a torrent sends
+	Was ein Torrent sendet
+Up to 100 KB a second goes to others while the film is open. It stops when you close it.
+	Bis zu 100 KB pro Sekunde gehen an andere, solange der Film offen ist. Schließen Sie ihn, hört es auf.
+Friends
+	Freunde
+Invite friends to the film
+	Laden Sie Freunde zum Film ein
+Press <kbd>W</kbd>, open a room and send the link to friends in the same network, such as your Wi-Fi. Up to eight people see the same film at the same moment. Play, pause, jumps and speed go to everyone.
+	Drücken Sie <kbd>W</kbd>, öffnen Sie einen Raum, und schicken Sie den Link an Freunde im selben Netzwerk, etwa in Ihrem WLAN. Bis zu acht Personen sehen denselben Film im selben Moment. Abspielen, Pause, Sprünge und Tempo gelten für alle.
+How a room looks
+	Wie ein Raum aussieht
+A film in a room: two faces over the film, and at the side the friends and the chat
+	Ein Film in einem Raum: zwei Gesichter über dem Film und an der Seite die Freunde und der Chat
+Friends and chat
+	Freunde und Chat
+The film over the whole window, with two small faces and the last messages over it
+	Der Film über dem ganzen Fenster, darüber zwei kleine Gesichter und die letzten Nachrichten
+Mostly film
+	Vor allem Film
+The film at the left, and two large faces beside it
+	Der Film links und zwei große Gesichter daneben
+Faces beside it
+	Gesichter daneben
+One face over the whole window, with the film as a small picture in the corner
+	Ein Gesicht über dem ganzen Fenster, der Film als kleines Bild in der Ecke
+One face in large
+	Ein Gesicht groß
+It waits
+	Er wartet
+If someone’s download is behind, the film waits for them, or you go on without them.
+	Ist der Download bei jemandem noch nicht so weit, wartet der Film, oder Sie machen ohne diese Person weiter.
+Everyone has the film
+	Alle haben den Film
+For a file, each person needs a copy. A link is opened by each, and a torrent comes to all.
+	Bei einer Datei braucht jede Person eine Kopie. Einen Link öffnet jeder selbst, und ein Torrent kommt zu allen.
+Without a copy
+	Ohne eigene Kopie
+Send the film to the other devices in your network. They need no copy and no internet.
+	Senden Sie den Film an die anderen Geräte in Ihrem Netzwerk. Sie brauchen keine Kopie und kein Internet.
+Stays in your network
+	Bleibt in Ihrem Netzwerk
+There is no server and no account. The computers speak directly, encrypted. It does not work over the internet.
+	Es gibt keinen Server und kein Konto. Die Computer sprechen direkt miteinander, verschlüsselt. Über das Internet geht es nicht.
+Continue watching
+	Weiter ansehen
+Back to the very second
+	Zurück auf die Sekunde genau
+For each film, the player keeps the place, the audio track, the subtitles and the speed. It still knows them after you move or rename the file.
+	Zu jedem Film merkt sich der Player die Stelle, die Tonspur, die Untertitel und das Tempo. Er weiß sie auch noch, wenn Sie die Datei verschieben oder umbenennen.
+What you stopped half way waits under <b>Continue watching</b>.
+	Was Sie mittendrin angehalten haben, wartet unter <b>Weiter ansehen</b>.
+You can turn this off, or clear the history, under the three dots.
+	Unter den drei Punkten können Sie das ausschalten oder den Verlauf löschen.
+The start page of the Video player, with a film to continue and two more that were stopped half way
+	Die Startseite des Videoplayers mit einem Film zum Weitersehen und zwei weiteren, die mittendrin angehalten wurden
+Picture and sound
+	Bild und Ton
+Looks and sounds right by itself
+	Sieht von selbst gut aus und klingt auch so
+Quiet voices
+	Leise Stimmen
+Quiet sound is made louder, and loud scenes are not cut off. The volume goes up to 200%.
+	Leiser Ton wird lauter gemacht, und laute Szenen werden nicht abgeschnitten. Die Lautstärke reicht bis 200 %.
+HDR films
+	HDR-Filme
+Fitted to an ordinary screen.
+	An einen gewöhnlichen Bildschirm angepasst.
+Films from a phone
+	Filme vom Handy
+They stand upright.
+	Sie stehen aufrecht.
+Old recordings
+	Alte Aufnahmen
+Interlaced pictures are smoothed.
+	Zeilensprungbilder werden geglättet.
+Large films
+	Große Filme
+The graphics card does the work where it can.
+	Wo sie kann, übernimmt die Grafikkarte die Arbeit.
+The menu for subtitles: off, a file beside the film, choose a file, and half a second earlier or later
+	Das Menü für Untertitel: aus, eine Datei neben dem Film, Datei wählen, eine halbe Sekunde früher oder später
+Subtitles that fit
+	Untertitel, die passen
+From inside the film, or from SRT, VTT, ASS and other files beside it. If they come too early or too late, shift them with <kbd>G</kbd> and <kbd>H</kbd>.
+	Aus dem Film selbst oder aus SRT, VTT, ASS und anderen Dateien daneben. Kommen sie zu früh oder zu spät, verschieben Sie sie mit <kbd>G</kbd> und <kbd>H</kbd>.
+Formats
+	Formate
+All it needs comes with it, and nothing from the Microsoft Store. Films that a shop or a disc protects against copying do not play.
+	Alles, was er braucht, bringt er mit, und nichts davon kommt aus dem Microsoft Store. Filme, die ein Shop oder eine Disc gegen Kopieren schützt, spielt er nicht.
+MP4, MKV, WebM, MOV, AVI, WMV, FLV, TS, DVD and Blu-ray files, RealMedia
+	MP4, MKV, WebM, MOV, AVI, WMV, FLV, TS, DVD- und Blu-ray-Dateien, RealMedia
+Video
+	=
+H.264, HEVC, AV1, VP9, VP8, <1>MPEG-2</1>, <2>MPEG-4</2>, ProRes, and hundreds of older kinds
+	H.264, HEVC, AV1, VP9, VP8, <1>MPEG-2</1>, <2>MPEG-4</2>, ProRes und Hunderte ältere
+Sound
+	Ton
+AAC, MP3, FLAC, Opus, Ogg, WMA, ALAC, Dolby, DTS
+	=
+Keys
+	Tasten
+A key for everything
+	Eine Taste für alles
+Subtitles off or on
+	Untertitel aus oder an
+Slower or faster
+	Langsamer oder schneller
+B
+	=
+Repeat a part
+	Eine Stelle wiederholen
+S
+	=
+Save this picture
+	Dieses Bild speichern
+A
+	=
+Next audio track
+	Nächste Tonspur
+Queue and library
+	Warteschlange und Bibliothek
+Parts of this page
+	Teile dieser Seite
+Films and music play through FFmpeg (LGPL 3), archives open with 7-Zip (LGPL 2.1, with the unRAR restriction), and torrents come through librqbit (Apache 2.0). The films on this page were made for it, and so were the two friends: a computer drew them, and they do not exist. Claude and its logo belong to Anthropic, which has no connection to this website.
+	Filme und Musik laufen mit FFmpeg (LGPL 3), Archive öffnen sich mit 7-Zip (LGPL 2.1, mit der unRAR-Einschränkung), und Torrents kommen über librqbit (Apache 2.0). Die Filme auf dieser Seite wurden für sie gemacht, ebenso die beiden Freunde: Ein Computer hat sie gezeichnet, es gibt sie nicht. Claude und sein Logo gehören Anthropic, das mit dieser Website nichts zu tun hat.
+
+[scripts]
+Trip plan.docx
+	Reiseplan.docx
+Open
+	Offen
+{}% open
+	{} % offen
+Closed
+	Geschlossen
+Copied
+	Kopiert
+Not copied
+	Nicht kopiert
+The text is copied.
+	Der Text ist kopiert.
+The address is copied.
+	Die Adresse ist kopiert.
+Your browser did not allow it. Mark the text and copy it by hand.
+	Ihr Browser hat es nicht erlaubt. Markieren Sie den Text, und kopieren Sie ihn von Hand.
+{}%
+	{} %
+{} MB of {} MB, {} MB/s, {} s left
+	{} MB von {} MB, {} MB/s, noch {} s
+{} MB of {} MB, paused
+	{} MB von {} MB, pausiert
+{} MB of {} MB, no connection. It tries again by itself
+	{} MB von {} MB, keine Verbindung. Es wird von selbst weiter versucht
+All {} MB are here
+	Alle {} MB sind da
+Go on
+	Weiter
+{} KB
+	=
+{} file
+	{}-Datei
+North trip
+	Nordreise
+From Jonas
+	Von Jonas
+From Sara
+	Von Sara
+Aurora over the bay
+	Nordlicht über der Bucht
+Autumn ridge
+	Herbstlicher Bergkamm
+Budget
+	=
+What
+	Was
+Who paid
+	Wer bezahlt hat
+Total
+	Summe
+Cabin by the harbour
+	Hütte am Hafen
+Mina
+	=
+Ferry, both ways
+	Fähre, hin und zurück
+Jonas
+	=
+Rental car
+	Mietwagen
+Lighthouse tour
+	Führung im Leuchtturm
+Sara
+	=
+Food
+	Essen
+All
+	Alle
+Lighthouse at dusk
+	Leuchtturm in der Dämmerung
+Northern route
+	Nordroute
+Packing list
+	Packliste
+For <b>six days</b> in the north, with one bag each.
+	Für <b>sechs Tage</b> im Norden, mit je einer Tasche.
+Rain jacket and wool hat
+	Regenjacke und Wollmütze
+Head torch, for the lamp room
+	Stirnlampe, für den Lampenraum
+Binoculars
+	Fernglas
+Charger and a long cable
+	Ladegerät und ein langes Kabel
+Tower model
+	Turmmodell
+Trip plan
+	Reiseplan
+Six days in the north
+	Sechs Tage im Norden
+We take the evening ferry on Friday and reach the harbour at dawn. The cabin is the second red one, and the key is under the blue boat.
+	Wir nehmen am Freitag die Abendfähre und erreichen den Hafen im Morgengrauen. Unsere Hütte ist die zweite rote, der Schlüssel liegt unter dem blauen Boot.
+Day one: the lighthouse
+	Tag eins: der Leuchtturm
+The keeper opens the tower at ten. It is 142 steps to the lamp room.
+	Der Wärter öffnet den Turm um zehn. Bis zum Lampenraum sind es 142 Stufen.
+Last ferry
+	Letzte Fähre
+Red cabins
+	Rote Hütten
+Fog on the water
+	Nebel über dem Wasser
+Harbour at dawn
+	Hafen im Morgengrauen
+Up
+	Hinauf
+Look
+	Ansehen
+Delete
+	Löschen
+Undo
+	Rückgängig
+The files in this folder
+	Die Dateien in diesem Ordner
+Close {}
+	{} schließen
+This PC
+	Dieser PC
+File folder
+	Dateiordner
+{} pictures
+	{} Bilder
+{}, {}
+	=
+Nothing is left here. Undo brings it back.
+	Hier ist nichts mehr. Rückgängig bringt es zurück.
+{} things
+	{} Elemente
+1 chosen
+	1 gewählt
+Close
+	Schließen
+Summer by the lake, uncut.mov
+	Sommer am See, komplett.mov
+Old phone, March 2023.zip
+	Altes Handy, März 2023.zip
+Screen recording, 14 May.mov
+	Bildschirmaufnahme, 14. Mai.mov
+Test Windows.vhdx
+	Windows zum Testen.vhdx
+Old laptop, documents.7z
+	Alter Laptop, Dokumente.7z
+Northern lights, 4K.mp4
+	Nordlichter, 4K.mp4
+{} GB
+	=
+Belongs to Windows, so it is locked
+	Gehört zu Windows und ist deshalb gesperrt
+{} free of {}
+	{} von {} frei
+1 file thrown away, and the Recycle Bin is empty
+	1 Datei weggeworfen, und der Papierkorb ist leer
+{} files thrown away, and the Recycle Bin is empty
+	{} Dateien weggeworfen, und der Papierkorb ist leer
+1 file chosen, {}
+	1 Datei gewählt, {}
+{} files chosen, {}
+	{} Dateien gewählt, {}
+Bring them back
+	Zurückholen
+Move to the Recycle Bin ({})
+	In den Papierkorb verschieben ({})
+They count as the same
+	Sie gelten als gleich
+Both have the same name and size. Nothing was read to prove it.
+	Beide haben denselben Namen und dieselbe Größe. Zum Beweis wurde nichts gelesen.
+They look the same
+	Sie sehen gleich aus
+The first and the last 4 KB are alike. What lies between was not read.
+	Die ersten und die letzten 4 KB sind gleich. Was dazwischen liegt, wurde nicht gelesen.
+They still look the same
+	Sie sehen immer noch gleich aus
+16 pieces from all over the film are alike, too. The odd one lies between them.
+	Auch 16 Stücke aus dem ganzen Film sind gleich. Das abweichende liegt dazwischen.
+No, they differ
+	Nein, sie sind verschieden
+It read all of both, and here is the piece that is not the same.
+	Beide wurden ganz gelesen, und hier ist das Stück, das nicht gleich ist.
+It is looking …
+	Es wird verglichen …
+The bright squares were read.
+	Die hellen Quadrate wurden gelesen.
+The odd piece lies just where this way looks. That is luck.
+	Das abweichende Stück liegt genau dort, wo dieser Weg hinsieht. Das ist Glück.
+Your screen begins here
+	Hier beginnt Ihr Bildschirm
+Holiday film 2160p.mkv
+	Urlaubsfilm 2160p.mkv
+Point here to start one
+	Zeigen Sie hierher, um einen zu starten
+Drop files here
+	Dateien hier ablegen
+Only their names are kept
+	Nur ihre Namen werden behalten
+The battery is almost empty
+	Der Akku ist fast leer
+Good night
+	Gute Nacht
+Timer, paused
+	Timer, pausiert
+1 file
+	1 Datei
+{} files
+	{} Dateien
+Kept at hand
+	Griffbereit
+Time is up
+	Die Zeit ist um
+Click to stop
+	Zum Beenden klicken
+Lighthouse at dusk.jpg
+	Leuchtturm in der Dämmerung.jpg
+The Island keeps {}
+	Die Insel behält {}
+Keep here
+	Hier behalten
+Let go to put them down
+	Loslassen, um sie abzulegen
+It works
+	Es funktioniert
+Problem
+	Problem
+1 point
+	1 Punkt
+{} points
+	{} Punkte
+Do not buy it as it is
+	So nicht kaufen
+It has a fault that is costly or impossible to repair.
+	Er hat einen Mangel, der teuer oder gar nicht zu reparieren ist.
+1 check to go.
+	Noch 1 Prüfung.
+{} checks to go.
+	Noch {} Prüfungen.
+{} to discuss so far.
+	Bisher {} zum Besprechen.
+Agree on the price first
+	Erst über den Preis einig werden
+It works, with {} to discuss.
+	Er funktioniert, mit Gesprächsbedarf: {}.
+Nothing wrong was found in these three. In the program, fifteen more follow.
+	Bei diesen dreien wurde nichts gefunden. Im Programm folgen fünfzehn weitere.
+All {} keys work
+	Alle {} Tasten funktionieren
+{} of {} keys. Press each one once
+	{} von {} Tasten. Drücken Sie jede einmal
+Press every key once, all {} of them
+	Drücken Sie jede Taste einmal, alle {}
+It feels every spot
+	Es spürt jede Stelle
+{}% coloured
+	Zu {} % ausgemalt
+Colour in the pad with your finger or the mouse
+	Malen Sie das Pad mit dem Finger oder der Maus aus
+Black: look for bright dots, and light leaking in at the edges. Click for the next one, Esc to stop
+	Schwarz: Achten Sie auf helle Punkte und auf Licht, das an den Rändern durchscheint. Klick für das nächste, Esc zum Beenden
+White: look for dark dots, stains and dim corners
+	Weiß: Achten Sie auf dunkle Punkte, Flecken und trübe Ecken
+Red: look for dots of another colour
+	Rot: Achten Sie auf Punkte in einer anderen Farbe
+Green: look for dots of another colour
+	Grün: Achten Sie auf Punkte in einer anderen Farbe
+Blue: look for dots of another colour
+	Blau: Achten Sie auf Punkte in einer anderen Farbe
+Grey: look for burnt-in shapes and blotches
+	Grau: Achten Sie auf eingebrannte Formen und Flecken
+Gradients: each should be smooth, without steps or tint
+	Verläufe: Jeder soll weich sein, ohne Stufen oder Farbstich
+Grid: lines should be straight, sharp and complete to every edge
+	Gitter: Die Linien sollen gerade, scharf und bis zu jedem Rand vollständig sein
+Text: should be sharp in the middle and in all corners
+	Text: Er soll in der Mitte und in allen Ecken scharf sein
+The quick brown fox 0123
+	Franz jagt im Taxi quer 0123
+The quick brown fox jumps over the lazy dog 0123456789
+	Franz jagt im komplett verwahrlosten Taxi quer durch Bayern 0123456789
+You saw all nine. Were they clean?
+	Sie haben alle neun gesehen. Waren sie sauber?
+Show again
+	Noch einmal zeigen
+{} of {}
+	{} von {}
+Cover of the album {}
+	Cover des Albums {}
+On this website
+	Auf dieser Website
+Folders in tabs, with previews and undo
+	Ordner in Tabs, mit Vorschau und Rückgängig
+explorer folders drives tabs undo فایل پوشه
+	explorer dateimanager ordner laufwerke tabs rückgängig folders files
+You are here
+	Sie sind hier
+find names جستجو
+	suche finden namen search
+Photos, documents, books and 3D models
+	Fotos, Dokumente, Bücher und 3D-Modelle
+pdf photo picture heic office word excel book epub comic font mail 3d model نمایش عکس
+	pdf foto bild heic office word excel buch epub comic schrift mail 3d modell viewer
+Films, subtitles, and rooms with friends
+	Filme, Untertitel und Räume mit Freunden
+films movies subtitles watch together friends mkv فیلم ویدیو
+	filme untertitel zusammen ansehen freunde mkv video player
+Songs, albums and playlists
+	Lieder, Alben und Playlists
+songs audio albums mp3 flac موزیک آهنگ
+	lieder audio alben mp3 flac musik music player
+What goes on, always in sight
+	Was gerade läuft, immer im Blick
+timer battery bar جزیره
+	timer akku leiste island
+Links and torrents, also played while they come
+	Links und Torrents, auch schon beim Laden abspielbar
+torrent magnet downloads دانلود
+	torrent magnet downloads herunterladen
+Opens and packs RAR, 7z, ZIP and more
+	Öffnet und packt RAR, 7z, ZIP und mehr
+zip rar 7z unpack winrar فشرده
+	zip rar 7z entpacken packen winrar archives
+A new picture on your desktop every day
+	Jeden Tag ein neues Bild auf dem Desktop
+background desktop picture nasa bing پس‌زمینه
+	wallpaper desktop bild nasa bing hintergrund
+Big files, and files that are there twice
+	Große Dateien und solche, die doppelt sind
+big large space drive full clean حجیم
+	groß speicherplatz laufwerk voll aufräumen löschen
+Is yours healthy? Is a used one worth its price?
+	Ist Ihrer gesund? Ist ein gebrauchter seinen Preis wert?
+laptop computer hardware battery health test used buy sell لپتاپ
+	laptop computer hardware akku zustand test gebraucht kaufen verkaufen
+Download Power Explorer
+	Power Explorer herunterladen
+setup install get
+	setup installieren download holen
+How to install it
+	So wird es installiert
+Three steps, and how to update or remove it
+	Drei Schritte, und wie Sie es aktualisieren oder entfernen
+setup windows protected
+	setup installieren windows geschützt
+What stays on your computer, and what goes out
+	Was auf Ihrem Computer bleibt und was hinausgeht
+private account data safe
+	privat konto daten sicher privacy
+Find duplicate files
+	Doppelte Dateien finden
+A part of Free up space
+	Ein Teil von Platz schaffen
+repeated copies twice same تکراری
+	kopien duplikate zweimal gleich
+On the home page
+	Auf der Startseite
+list
+	liste
+What the search finds
+	Was die Suche findet
+On this page
+	Auf dieser Seite
+files folders sums units
+	dateien ordner rechnen einheiten
+Shut down the computer
+	Den Computer herunterfahren
+Asks once more first
+	Fragt erst noch einmal nach
+turn power off خاموش
+	ausschalten strom aus shut down
+Answer
+	Antwort
+All apps
+	Alle Apps
+Best match
+	Bester Treffer
+This page cannot do that. In the app, the second Enter would.
+	Das kann diese Seite nicht. In der App würde es die zweite Eingabe tun.
+Nothing here has that name. On your computer it would look through all your drives.
+	Nichts hier heißt so. Auf Ihrem Computer würden alle Laufwerke durchsucht.
+files
+	dateien
+Play the film
+	Film abspielen
+a photo or picture
+	ein Foto oder Bild
+a photo of a phone
+	ein Handyfoto
+It needs the codecs of Windows for it.
+	Dafür braucht er die Codecs von Windows.
+a RAW photo of a camera
+	ein RAW-Foto einer Kamera
+Most of them hold a JPG that the camera made, and that one is shown when Windows lacks the codec.
+	Die meisten enthalten ein JPG, das die Kamera gemacht hat, und dieses wird gezeigt, wenn Windows der Codec fehlt.
+a drawing
+	eine Zeichnung
+a PDF
+	ein PDF
+With small pages, chapters and search. It opens where you stopped.
+	Mit kleinen Seiten, Kapiteln und Suche. Es öffnet sich, wo Sie aufgehört haben.
+a drawing of Illustrator
+	eine Zeichnung aus Illustrator
+Unless it is very old.
+	Außer sie ist sehr alt.
+a letter of Word or LibreOffice
+	ein Brief aus Word oder LibreOffice
+For reading. A button opens the real program.
+	Zum Lesen. Eine Taste öffnet das richtige Programm.
+a table of Excel or LibreOffice
+	eine Tabelle aus Excel oder LibreOffice
+With all its sheets. You can sort, search and copy.
+	Mit allen Blättern. Sie können sortieren, suchen und kopieren.
+slides
+	eine Präsentation
+As one long page with headings, pictures and notes.
+	Als eine lange Seite mit Überschriften, Bildern und Notizen.
+an old Office file
+	eine alte Office-Datei
+Only its text is shown.
+	Nur ihr Text wird gezeigt.
+a book
+	ein Buch
+Unless it is protected against copying.
+	Außer es ist gegen Kopieren geschützt.
+a comic
+	ein Comic
+Page by page, and strips are rolled down.
+	Seite für Seite, und Streifen werden abgerollt.
+a web page
+	eine Webseite
+No script in it runs.
+	Kein Skript darin wird ausgeführt.
+a mail
+	eine Mail
+Nothing in it is fetched, so nobody learns that you read it.
+	Nichts darin wird aus dem Netz geholt, niemand erfährt also, dass Sie sie lesen.
+a font
+	eine Schrift
+With all its signs. You can also install it.
+	Mit all ihren Zeichen. Sie können sie auch installieren.
+a 3D model
+	ein 3D-Modell
+You can turn it like the lighthouse above.
+	Sie können es drehen wie den Leuchtturm oben.
+a database of SQLite
+	eine Datenbank von SQLite
+Its tables open for reading only.
+	Ihre Tabellen öffnen sich nur zum Lesen.
+a table
+	eine Tabelle
+A click on the name of a column sorts it.
+	Ein Klick auf den Namen einer Spalte sortiert sie.
+a text to read
+	ein Text zum Lesen
+a text or code
+	ein Text oder Code
+Yes. .{} is {}.
+	Ja. .{} ist {}.
+It belongs to the app {}, which comes with it.
+	Diese Datei gehört zur App {}, die gleich mitkommt.
+Yes, .{} opens in another tab.
+	Ja, .{} öffnet sich in einem anderen Tab.
+I do not know .{} on this page.
+	.{} kenne ich auf dieser Seite nicht.
+If it is a text, the Viewer shows it anyway.
+	Ist es ein Text, zeigt ihn der Betrachter trotzdem.
+The last ferry
+	Die letzte Fähre
+Set as wallpaper of this page
+	Als Hintergrund dieser Seite gewählt
+The one that you had before
+	Das Bild von vorher
+Here every 5 seconds. In the program every hour, 6 hours or day
+	Hier alle 5 Sekunden. Im Programm jede Stunde, alle 6 Stunden oder jeden Tag
+It is {} now, and this one fits the hour
+	Es ist jetzt {}, und dieses Bild passt zur Stunde

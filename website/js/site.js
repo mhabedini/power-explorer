@@ -2,6 +2,14 @@
 
 // The website, seen from any of its pages: the scripts lie in `js/` below it.
 const SITE = new URL('..', document.currentScript.src).href;
+// Texts of the scripts: in the other languages, texts.js beside the pages has them. `{}` stands for a value, `{0}` for the first one.
+const { home: HOME = '', digits: DIGITS = '', marks: MARKS = '', texts: SAID = {} } = typeof TEXTS === 'undefined' ? {} : TEXTS;
+/** A figure, with the digits and the signs of the language. */
+const N = figure => String(figure).replace(/(\d)([.,])(?=\d)/g, (all, d, sign) => MARKS ? d + MARKS[+(sign === ',')] : all).replace(/\d/g, d => DIGITS[d] ?? d);
+function T(text, ...values) {
+  let at = 0;
+  return (SAID[text] ?? text).replace(/\{(\d?)\}/g, (_, which) => { const value = values[which === '' ? at++ : which]; return typeof value === 'number' || /^[\d.,:%]+$/.test(value) ? N(value) : value; });
+}
 const file = name => `${SITE}img/${name}.webp`;
 
 // Opened from a folder on the computer, an address that ends with / would only list its files.
@@ -84,10 +92,10 @@ if (rocket) {
 }
 
 // The film. Its colours light the page around it, and the apps beside it lead to their part. It is only loaded when somebody wants to see it.
-const film = document.getElementById('film');
-if (film) {
-  const video = film.querySelector('video'), play = film.querySelector('.play'), light = film.querySelector('canvas').getContext('2d');
-  const scenes = [...film.querySelectorAll('.scenes button')], starts = scenes.map(b => Number(b.dataset.at));
+const intro = document.getElementById('film');
+if (intro) {
+  const video = intro.querySelector('video'), play = intro.querySelector('.play'), light = intro.querySelector('canvas').getContext('2d');
+  const scenes = [...intro.querySelectorAll('.scenes button')], starts = scenes.map(b => Number(b.dataset.at));
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let wanted = false, seen = false, last = 0;
 
@@ -105,7 +113,7 @@ if (film) {
     video.controls = true;
     if (had) video.focus({ preventScroll: true });
   });
-  film.querySelector('.screen').addEventListener('click', () => play.hidden || start());
+  intro.querySelector('.screen').addEventListener('click', () => play.hidden || start());
   scenes.forEach((button, i) => button.addEventListener('click', () => from(starts[i])));
 
   const shine = (picture, share) => { light.globalAlpha = share; light.drawImage(picture, 0, 0, 32, 18); };

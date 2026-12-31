@@ -28,8 +28,8 @@ document.querySelectorAll('[data-copy]').forEach(button => {
     // The text of a letter is the one in the link beside it.
     const link = button.closest('.send')?.querySelector('a');
     const done = await copy(link ? new URL(link.href).searchParams.get('body') : button.dataset.copy);
-    button.textContent = done ? 'Copied' : 'Not copied';
-    said.textContent = done ? (link ? 'The text is copied.' : 'The address is copied.') : 'Your browser did not allow it. Mark the text and copy it by hand.';
+    button.textContent = done ? T('Copied') : T('Not copied');
+    said.textContent = done ? (link ? T('The text is copied.') : T('The address is copied.')) : T('Your browser did not allow it. Mark the text and copy it by hand.');
     if (done) fly();
     clearTimeout(back);
     back = setTimeout(() => { button.textContent = name; said.textContent = ''; }, 2200);

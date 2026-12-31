@@ -29,8 +29,21 @@ git push origin main v0.2.0
 
 ## The website and the film
 
-The website is the folder `website/`. Each push to `main` that changes it puts it online (`.github/workflows/website.yml`). After adding a page or changing a
-title, `perl website-address.pl https://mhabedini.github.io/power-explorer/` in Git Bash brings the sitemap and the previews up to date.
+The website is the folder `website/`. Each push to `main` that changes it puts it online (`.github/workflows/website.yml`). The English pages are
+edited by hand. After any change to them, to a script or to a translation, run this from the root of the repository in Git Bash. It needs nothing but the Perl that comes with Git:
+
+```bash
+perl tools/website/make.pl
+```
+
+It makes the pages of the other languages (`website/de/`, `website/fa/`) from the English ones and the tables in `tools/website/texts/`, so nothing is edited in those
+folders. It also brings the links between the languages, the previews and the sitemap up to date. If a translation is missing, it says so and writes nothing.
+
+- **To correct a translation,** edit `tools/website/texts/<code>.txt`: a line of English, and below it, behind a tab, its translation. `=` leaves the text as it is.
+- **After a change of English texts,** `perl tools/website/make.pl --lacks de` lists what is missing, with numbers. Write lines such as `12 Datei` into a file, and
+  `perl tools/website/make.pl --fill de file.txt` puts them into the table.
+- **To add a language,** make `tools/website/texts/<code>.txt` with the first lines `name: Italiano` and `locale: it_IT` (also `dir: rtl` for one that runs from right to left), and fill it in the same way.
+- **To move to another address,** `perl tools/website/make.pl https://www.example.org/`.
 
 The film is drawn and scored by code in `video/source/`; the first lines of `make.js` tell how to make it again. The website has it in `website/film/`; the full one of 48 MB is not kept here.
 

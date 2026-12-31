@@ -49,3 +49,7 @@
   .find-list { height: 21rem; }
   .find-foot span:nth-child(2) { display: none; }
 }
+
+/* From right to left. Letters of another weight would no longer join with their neighbours. */
+[dir="rtl"] .find-list [aria-selected="true"] { box-shadow: inset -4px 0 0 var(--engine); }
+[dir="rtl"] .find-list mark { font-weight: inherit; }
