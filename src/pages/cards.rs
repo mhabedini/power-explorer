@@ -1,17 +1,19 @@
 //! Two cards in the corner of the window, each once and only while the program is being used. The first helps to turn on what many
-//! people want and few find: folders that open here in place of File Explorer, and the Island. The second asks for a star on
-//! GitHub. A card comes back only to somebody who chose "Later".
+//! people want and few find: folders that open here in place of File Explorer, the search, archives in the right-click menu, and
+//! the Island. The second asks for a star on GitHub. A card comes back only to somebody who chose "Later".
 
-use super::explorer::settings;
 use super::{contact, update};
+use crate::archives::shell;
 use crate::explorer::stand_in;
 use crate::icons::Icon;
 use crate::job::Later;
 use crate::model::Status;
+use crate::search::bar::{self, Keys};
 use crate::{fluent, island, places, ui, win};
 use eframe::egui::{self, Ui, vec2};
 use serde::{Deserialize, Serialize};
 use std::path::PathBuf;
+use std::sync::mpsc::{Receiver, channel};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 /// So many seconds the program was used before each card comes, all times together.
@@ -112,8 +114,53 @@ impl Use {
     }
 }
 
-/// What the first card can turn on: folders that open here, and the Island.
-type Two = [bool; 2];
+/// What the first card can turn on, by its place in the card.
+type Four = [bool; 4];
+const FILES: usize = 0;
+const SEARCH: usize = 1;
+const ARCHIVES: usize = 2;
+const ISLAND: usize = 3;
+
+fn look() -> Four {
+    [stand_in::is_on(), bar::Settings::load().on, shell::menu() != shell::Menu::Off, island::Settings::load().on]
+}
+
+/// Turns one of them on or off, which may take a while. Whether it is on now, and what there is to say about it.
+fn turn(which: usize, on: bool) -> (bool, Option<String>) {
+    // A program that is kept apart for a test leaves Windows alone.
+    if places::is_apart() {
+        return (on, None);
+    }
+    match which {
+        FILES => match stand_in::turn(on) {
+            Ok(()) => (on, None),
+            Err(why) => (stand_in::is_on(), Some(why)),
+        },
+        SEARCH => {
+            let served = bar::turn(on);
+            if !on {
+                return (false, None);
+            }
+            // It takes its keys when it is there.
+            std::thread::sleep(Duration::from_millis(600));
+            let why = match () {
+                _ if bar::keys_work() == Some(false) => "Another program already uses these keys. You can choose others on the Search page.",
+                _ if !served => "The background service does not run, so files cannot be found yet. Run the setup again to repair it. Apps, sums and actions work without it.",
+                _ => return (true, None),
+            };
+            (true, Some(why.into()))
+        }
+        ARCHIVES => {
+            let done = win::with_shell(|| if on { shell::add_menu() } else { shell::remove_menu() });
+            (shell::menu() != shell::Menu::Off, done.err())
+        }
+        ISLAND => {
+            island::turn(on);
+            (on, None)
+        }
+        _ => (false, None),
+    }
+}
 
 #[derive(Default)]
 pub struct Page {
@@ -123,9 +170,12 @@ pub struct Page {
     rest: Option<Duration>,
     open: Option<Which>,
     /// What was on when it was looked up for the first card. Only the rest is offered.
-    found: Later<Option<Two>>,
-    on: Two,
-    trouble: Option<String>,
+    found: Later<Option<Four>>,
+    on: Four,
+    keys: Keys,
+    /// What is being turned on or off just now.
+    asked: [Option<Receiver<(bool, Option<String>)>>; 4],
+    trouble: [Option<String>; 4],
     tour: usize,
 }
 
@@ -189,11 +239,11 @@ impl Page {
         let which = kept.next(now())?;
         if which == Which::Help {
             let Some(found) = *self.found.get() else {
-                self.found.look(ctx, || Some([stand_in::is_on(), island::Settings::load().on]));
+                self.found.look(ctx, || Some(look()));
                 return None;
             };
-            self.on = found;
-            if found == [true; 2] || !crate::update::is_installed() {
+            (self.on, self.keys) = (found, bar::Settings::load().keys);
+            if found == [true; 4] || !crate::update::is_installed() {
                 // Nothing to offer: a copy that was not installed must not take the place of anything.
                 kept.help.done = true;
                 kept.save();
@@ -225,34 +275,37 @@ impl Page {
         update::head(ui, 40.0, "Make Power Explorer yours", 16.0, "You can change this at any time.");
         ui.add_space(6.0);
         let mut turned = false;
-        if !before[0] {
-            let title = "Use this in place of File Explorer";
-            let note = "Folders and drives open here, also with Windows+E.";
-            if ui::setting(ui, Some(Icon::AppFiles), title, note, 60.0, |ui| fluent::switch(ui, &mut self.on[0], title)) {
-                let on = self.on[0];
-                // A program that is kept apart for a test leaves Windows alone.
-                self.trouble = if places::is_apart() { None } else { settings::done(move || stand_in::turn(on)) };
-                self.on[0] = on && self.trouble.is_none();
-                turned = true;
+        let search = format!("Search with {}", self.keys.name());
+        let rows = [
+            (Icon::AppFiles, "Use this in place of File Explorer", "Folders and drives open here, also with Windows+E."),
+            (Icon::AppSearch, search.as_str(), "Finds files and apps while you type. It reads only their names, and they stay on this computer."),
+            (Icon::AppArchives, "Archives in the right-click menu", "Unpack here, unpack to a folder and pack. Windows asks once for your permission."),
+            (Icon::AppIsland, "Show the Island", "A small live bar on your screen. It grows when something happens."),
+        ];
+        for (n, (icon, title, note)) in rows.into_iter().enumerate().filter(|(n, _)| !before[*n]) {
+            if let Some((on, trouble)) = self.asked[n].as_ref().and_then(|a| a.try_recv().ok()) {
+                (self.on[n], self.trouble[n], self.asked[n]) = (on, trouble, None);
+                turned |= n == FILES;
             }
-        }
-        if !before[1] {
-            let title = "Show the Island";
-            let note = "A small live bar on your screen. It grows when something happens.";
-            if ui::setting(ui, Some(Icon::AppIsland), title, note, 60.0, |ui| fluent::switch(ui, &mut self.on[1], title)) {
-                let on = self.on[1];
-                if !places::is_apart() {
-                    std::thread::spawn(move || island::turn(on));
-                }
+            let on = &mut self.on[n];
+            let pressed = ui.add_enabled_ui(self.asked[n].is_none(), |ui| ui::setting(ui, Some(icon), title, note, 60.0, |ui| fluent::switch(ui, on, title))).inner;
+            if pressed {
+                let (on, ctx) = (*on, ui.ctx().clone());
+                let (tell, news) = channel();
+                (self.asked[n], self.trouble[n]) = (Some(news), None);
+                std::thread::spawn(move || {
+                    let _ = tell.send(turn(n, on));
+                    ctx.request_repaint();
+                });
             }
-        }
-        if let Some(why) = &self.trouble {
-            ui::notice(ui, Status::Warn, why);
+            if let Some(why) = &self.trouble[n] {
+                ui::notice(ui, Status::Warn, why);
+            }
         }
         ui.add_space(8.0);
         ui.allocate_ui_with_layout(vec2(ui.available_width(), 32.0), ui::from_far(), |ui| {
             ui.spacing_mut().item_spacing.x = 8.0;
-            if self.on != before {
+            if self.on != before || self.asked.iter().any(Option::is_some) {
                 if ui::primary(ui, "Done").clicked() {
                     self.close();
                 }
@@ -289,10 +342,11 @@ impl Page {
         });
     }
 
-    /// For the picture tour: the first card, the same with one thing turned on, and the second one. Nothing is remembered.
+    /// For the picture tour: the first card, the same with two things turned on and one thing to say, and the second one. Nothing is remembered.
     pub fn tour_step(&mut self) {
         self.tour += 1;
-        self.on = [self.tour == 2, false];
+        self.on = [self.tour == 2, self.tour == 2, false, false];
+        self.trouble[SEARCH] = (self.tour == 2).then(|| "Another program already uses these keys. You can choose others on the Search page.".into());
         self.open = Some(if self.tour < 3 { Which::Help } else { Which::Star });
     }
 }
