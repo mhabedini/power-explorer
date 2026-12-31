@@ -1,0 +1,113 @@
+/* The Island: the page is one sky from noon to night, and a small Island of its own hangs at its top. */
+
+.app { --tab: #0b0b10; --strong: #0b0b10; }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* --- The Island of this page --- */
+
+.isle { --x: 0px; --y: 0px; position: fixed; z-index: 30; inset-block-start: calc(var(--bar) - 4px); left: 50%; translate: calc(-50% + var(--x)) var(--y); color: #fff; user-select: none; }
+.isle.low { translate: calc(-50% + var(--x)) calc(var(--y) + 38px - 100%); }
+.shape { position: relative; width: 120px; height: 38px; overflow: hidden; border-radius: 0 0 19px 19px; background: #0b0b10; box-shadow: 0 12px 30px -10px rgb(5 5 20 / .55); transition: width 420ms cubic-bezier(.3, 1.35, .5, 1), height 420ms cubic-bezier(.3, 1.35, .5, 1), border-radius 300ms; }
+.isle::before, .isle::after { content: ""; position: absolute; inset-block-start: 4px; width: 14px; height: 14px; }
+.isle::before { right: 100%; background: radial-gradient(circle at 0 100%, transparent 13.5px, #0b0b10 14px); }
+.isle::after { left: 100%; background: radial-gradient(circle at 100% 100%, transparent 13.5px, #0b0b10 14px); }
+.isle.free .shape { border-radius: 19px; }
+.isle.free::before, .isle.free::after { display: none; }
+.glance { position: absolute; inset: 0; touch-action: none; cursor: grab; border-radius: inherit; }
+.isle.pulled .glance { cursor: grabbing; }
+.glance:focus-visible { outline: 3px solid var(--folder); outline-offset: -4px; }
+.say { position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: flex; align-items: center; gap: .7rem; width: max-content; padding-inline: 1rem; font-size: 1rem; font-weight: 600; line-height: 1.2; text-align: start; transition: opacity 160ms; }
+.say.out { opacity: 0; }
+.say small { display: none; font-size: .9rem; font-weight: 400; color: #b9b9c6; }
+.grown .say { padding: .7rem 1.5rem; }
+.grown .say small { display: block; }
+.say img { width: 24px; height: 24px; border-radius: 7px; }
+.say svg { width: 24px; height: 24px; fill: none; stroke-width: 2; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+.grown .say img, .grown .say svg { width: 36px; height: 36px; }
+.say svg.ring { rotate: -90deg; stroke-width: 3; }
+.say svg.ring circle:first-child { opacity: .28; }
+.bars { display: flex; align-items: center; gap: 3px; height: 16px; margin-inline-start: .3rem; }
+.bars u { width: 3px; height: 40%; border-radius: 2px; background: #ff8f6b; animation: jump .6s ease-in-out infinite alternate; }
+.bars u:nth-child(2) { animation-delay: -.35s; } .bars u:nth-child(3) { animation-delay: -.15s; }
+@keyframes jump { to { height: 100%; } }
+
+.inside { position: absolute; left: 50%; top: 0; translate: -50% 0; width: min(380px, 94vw); padding: 1.3rem 1.4rem 1.1rem; opacity: 0; transition: opacity 140ms; }
+.inside { pointer-events: none; }
+.inside > :not(.hour) { pointer-events: auto; }
+.open .inside { opacity: 1; transition-delay: 120ms; }
+.open .say { opacity: 0; }
+.open .glance { inset-block-end: auto; height: 62px; }
+.open .shape { border-radius: 0 0 28px 28px; }
+.isle.free.open .shape { border-radius: 28px; }
+.hour { display: flex; justify-content: space-between; align-items: baseline; pointer-events: none; }
+.hour b { font-size: 2rem; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.hour span { color: #b9b9c6; }
+.inside button, .inside a { transition: background var(--quick); }
+.minutes, .count, .kept { display: flex; align-items: center; gap: 8px; margin-block-start: .9rem; padding-block-start: .9rem; border-block-start: 1px solid #2a2a34; }
+.minutes span { flex: 1; font-weight: 500; }
+.kept > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.count b { flex: 1; font-size: 1.6rem; font-weight: 600; line-height: 1; color: #ffb648; font-variant-numeric: tabular-nums; }
+.inside button { min-height: 44px; padding-inline: .9rem; border-radius: 22px; background: #262630; font-weight: 500; }
+.minutes button { color: #ffc368; }
+.inside button:hover { background: #3a3a48; }
+.inside nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-block-start: .9rem; padding-block-start: .8rem; border-block-start: 1px solid #2a2a34; }
+.inside nav a { display: grid; justify-items: center; gap: .3rem; padding-block: .6rem; border-radius: 14px; font-size: .92rem; text-decoration: none; }
+.inside nav a:hover { background: #262630; }
+.inside nav svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.inside :focus-visible { outline-color: var(--folder); }
+.rings .shape { animation: ring .5s ease-in-out infinite alternate; }
+@keyframes ring { to { background: #8a4b00; } }
+.wants .shape { box-shadow: 0 0 0 3px #5bd989, 0 12px 30px -10px rgb(5 5 20 / .55); }
+
+/* --- The sky. Each part begins in the colour in which the one above it ends --- */
+
+.sky { position: relative; padding-block: clamp(5rem, 11vw, 10rem); background: linear-gradient(var(--from), var(--to)); }
+.sky p { max-width: 34rem; }
+.show { --from: #58ade6; --to: #c2e8fb; padding-block: clamp(8rem, 15vw, 13rem) clamp(6rem, 14vw, 13rem); color: var(--ink); text-align: center; overflow: clip; }
+.show .wrap { position: relative; }
+.show h1 { max-width: 15ch; margin-inline: auto; font-size: clamp(2.7rem, 1rem + 6.4vw, 6.6rem); }
+.show .lead { margin: 1.6rem auto 0; color: #17224d; }
+.show .get { justify-content: center; text-align: start; }
+.show .get p { color: #17224d; }
+.sun { position: absolute; inset-block-start: 12%; inset-inline-end: 9%; width: clamp(110px, 15vw, 230px); aspect-ratio: 1; border-radius: 50%; background: #fff6cf; box-shadow: 0 0 70px 30px rgb(255 250 220 / .65); }
+.morning { --from: #c2e8fb; --to: #ffe6c2; }
+.noon { --from: #ffe6c2; --to: #ffb283; }
+.evening { background: linear-gradient(#ffb283, #f29483 60%, #a9497b); }
+.dusk { --from: #a9497b; --to: #4c2a78; color: #fff; }
+.late { --from: #4c2a78; --to: #1d1145; color: #fff; }
+.leaf { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 3rem clamp(2rem, 7vw, 7rem); }
+.leaf p { margin-block-start: 1.2rem; font-size: 1.2rem; line-height: 1.5; }
+.leaf a { font-weight: 600; }
+.leaf > img { justify-self: center; }
+.leaf .small { width: auto; height: 46px; margin-block-start: 1.6rem; }
+.leaf .small + .small { height: 78px; margin-block-start: .6rem; }
+.pills { display: grid; justify-items: start; gap: 1.2rem; }
+.pills img:last-child { margin-inline-start: 12%; max-width: 88%; }
+.starts { display: flex; flex-wrap: wrap; gap: 8px; }
+.go.light { background: #fff; color: var(--ink); }
+.go.light:hover { background: var(--folder); }
+
+.night { --hills: clamp(190px, 25vw, 460px); padding-block-end: calc(var(--hills) * 1.05); color: #fff;
+  background: url(../img/hills.svg) 50% 100% / 100% var(--hills) no-repeat,
+    linear-gradient(var(--ink) calc(100% - 4px), var(--white) 0); }
+.night::before { content: ""; position: absolute; inset-inline: 0; inset-block: -9rem auto; height: calc(9rem + clamp(3.6rem, 9vw, 8.6rem)); background: radial-gradient(circle, #fff 1px, transparent 1.6px) 0 0 / 190px 170px, radial-gradient(circle, rgb(255 255 255 / .7) 1px, transparent 1.4px) 70px 60px / 130px 210px, radial-gradient(circle, #ffe39a 1.2px, transparent 1.9px) 30px 110px / 310px 270px; mask: linear-gradient(transparent, #000 60%); pointer-events: none; }
+.night dd, .night .side p { color: #dcd6f2; }
+
+@media (max-width: 1000px) {
+  .leaf { grid-template-columns: minmax(0, 1fr); }
+  .leaf.turned > img { order: 1; }
+  .leaf > img { justify-self: start; }
+  .leaf > *, .pills { min-width: 0; }
+  .pills img:last-child { margin-inline-start: 0; max-width: 100%; }
+}
+@media (max-width: 760px) {
+  .sky { padding-block: 4rem; }
+  .show { padding-block: 6.5rem 13rem; text-align: start; }
+  .show .get { justify-content: start; }
+  .sun { inset-block-start: auto; inset-block-end: 4.5rem; box-shadow: 0 0 40px 18px rgb(255 250 220 / .65); }
+  .night { padding-block-end: calc(var(--hills) * 1.05); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shape { transition: none; }
+  .bars u, .rings .shape { animation: none; }
+}

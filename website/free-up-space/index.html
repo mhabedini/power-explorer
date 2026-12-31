@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free up space: find large and duplicate files | Power Explorer</title>
+<meta name="description" content="Free up disk space on Windows. Find the largest files on a drive and files that are there twice, and move what you choose to the Recycle Bin. One copy always stays.">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://mhabedini.github.io/power-explorer/free-up-space/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Power Explorer">
+<meta property="og:title" content="Free up space: find large and duplicate files | Power Explorer">
+<meta property="og:description" content="Free up disk space on Windows. Find the largest files on a drive and files that are there twice, and move what you choose to the Recycle Bin. One copy always stays.">
+<meta property="og:url" content="https://mhabedini.github.io/power-explorer/free-up-space/">
+<meta property="og:image" content="https://mhabedini.github.io/power-explorer/img/preview-free-up-space.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../icons/app-space.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..800&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/app.css">
+<link rel="stylesheet" href="../css/free-up-space.css">
+<script src="../js/site.js" defer></script>
+<script src="../js/app.js" defer></script>
+<script src="../js/free-up-space.js" defer></script>
+<script type="application/ld+json">
+{
+ "@context" : "https://schema.org",
+ "@graph" : [
+  {
+   "@id" : "https://mhabedini.github.io/power-explorer/free-up-space/",
+   "@type" : "WebPage",
+   "about" : {
+    "@id" : "https://mhabedini.github.io/power-explorer/#app"
+   },
+   "description" : "Free up disk space on Windows. Find the largest files on a drive and files that are there twice, and move what you choose to the Recycle Bin. One copy always stays.",
+   "inLanguage" : "en",
+   "isPartOf" : {
+    "@id" : "https://mhabedini.github.io/power-explorer/#website"
+   },
+   "name" : "Free up space: find large and duplicate files | Power Explorer",
+   "primaryImageOfPage" : {
+    "@type" : "ImageObject",
+    "url" : "https://mhabedini.github.io/power-explorer/img/preview-free-up-space.jpg"
+   },
+   "url" : "https://mhabedini.github.io/power-explorer/free-up-space/"
+  },
+  {
+   "@type" : "BreadcrumbList",
+   "itemListElement" : [
+    {
+     "@type" : "ListItem",
+     "item" : "https://mhabedini.github.io/power-explorer/",
+     "name" : "Power Explorer",
+     "position" : 1
+    },
+    {
+     "@type" : "ListItem",
+     "item" : "https://mhabedini.github.io/power-explorer/free-up-space/",
+     "name" : "Free up space",
+     "position" : 2
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body class="app">
+<a class="skip" href="#main">Skip to the content</a>
+
+<header class="bar" id="top">
+  <div class="bar-in">
+    <a class="name home" href="../"><img src="../icons/logo.svg" width="34" height="34" alt=""><span>Power Explorer</span></a>
+    <a class="name here" href="./" aria-current="page"><img src="../icons/app-space.svg" width="30" height="30" alt="">Free up space</a>
+    <nav aria-label="Pages">
+      <button class="apps-open" popovertarget="apps-menu">Apps<svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4.2 4 4 4-4"/></svg></button>
+      <a href="../privacy/">Privacy</a>
+      <a href="../install/">Install</a>
+      <a href="../contact/">Contact</a>
+      <a class="yours" href="../contact/#your-app">Have an app built</a>
+      <a class="treat-me" href="../contact/#buy-me-a-claude"><img src="../icons/cup.svg" width="30" height="30" alt=""><span>Buy me a Claude</span></a>
+    </nav>
+    <div class="apps-menu" id="apps-menu" popover><div class="apps-in">
+      <section><p>Find</p><ul>
+        <li><a href="../file-explorer/"><img src="../icons/app-files.svg" width="34" height="34" alt="">Files</a></li>
+        <li><a href="../file-search/"><img src="../icons/app-search.svg" width="34" height="34" alt="">Search</a></li>
+        <li><a href="../file-viewer/"><img src="../icons/app-viewer.svg" width="34" height="34" alt="">Viewer</a></li>
+      </ul></section>
+      <section><p>Play</p><ul>
+        <li><a href="../video-player/"><img src="../icons/app-video.svg" width="34" height="34" alt="">Video player</a></li>
+        <li><a href="../music-player/"><img src="../icons/app-music.svg" width="34" height="34" alt="">Music player</a></li>
+        <li><a href="../desktop-island/"><img src="../icons/app-island.svg" width="34" height="34" alt="">Island</a></li>
+      </ul></section>
+      <section><p>Get</p><ul>
+        <li><a href="../download-manager/"><img src="../icons/app-downloads.svg" width="34" height="34" alt="">Download manager</a></li>
+        <li><a href="../archive-manager/"><img src="../icons/app-archives.svg" width="34" height="34" alt="">Archives</a></li>
+        <li><a href="../daily-wallpapers/"><img src="../icons/app-wallpaper.svg" width="34" height="34" alt="">Wallpapers</a></li>
+      </ul></section>
+      <section><p>Tidy up</p><ul>
+        <li><a href="./" aria-current="page"><img src="../icons/app-space.svg" width="34" height="34" alt="">Free up space</a></li>
+        <li><a href="../used-laptop-check/"><img src="../icons/app-check.svg" width="34" height="34" alt="">PC check</a></li>
+      </ul></section>
+      <a class="menu-yours" href="../contact/#your-app"><img src="../icons/page-contact.svg" width="34" height="34" alt=""><span><b>Have your own app built</b> Write what it should do</span></a>
+      <a class="menu-yours menu-treat" href="../contact/#buy-me-a-claude"><img src="../icons/cup.svg" width="34" height="34" alt=""><span><b>Buy me a Claude</b> If you like Power Explorer</span></a>
+    </div></div>
+    <a class="button small" href="https://github.com/mhabedini/power-explorer/releases/latest/download/PowerExplorerSetup.exe">Download</a>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="show">
+  <div class="wrap show-top">
+    <h1>Make room on a full drive</h1>
+    <div>
+      <p class="lead">Finds the largest files on a drive, and <a href="#twice">files that are there twice</a>. Here each name is as large as its file. Tick what you would throw away.</p>
+      <div class="get">
+        <a class="button" href="https://github.com/mhabedini/power-explorer/releases/latest/download/PowerExplorerSetup.exe">Download for Windows</a>
+        <p>Comes with Power Explorer, a 95 MB download<br>Windows 10 and 11</p>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <ul class="heavy" id="heavy"></ul>
+    <div class="drive" id="drive">
+      <div class="full" id="full" aria-hidden="true"></div>
+      <div class="drive-foot">
+        <p role="status"><b id="room">9 GB free of 200 GB</b><span id="told">Nothing chosen yet</span></p>
+        <button class="go" id="bin" disabled>Move to the Recycle Bin</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="part wrap pair">
+  <div class="pair-text">
+    <h2>The real one, at work</h2>
+    <p>Open <b>Free up space</b> and press <b>Search</b> beside a drive. Every file is listed with its folder, and the button at its end shows it there.</p>
+    <p>You see how much the chosen ones take before you decide.</p>
+  </div>
+  <img class="pair-shot" loading="lazy" width="1350" height="1080" src="../img/big-found-960.webp" srcset="../img/big-found-960.webp 960w, ../img/big-found.webp 1350w" sizes="(min-width: 1000px) 820px, 95vw" alt="Big files in the program: the largest files of a drive with their folders, three of them chosen, and a button to move 74 GB to the Recycle Bin">
+</section>
+
+<section class="twice" id="twice">
+  <div class="wrap">
+    <div class="side">
+      <h2>And what is there twice</h2>
+      <p>Photos saved two times, or a film in two folders. You choose how closely it looks before it calls two files the same.</p>
+    </div>
+    <h3>Are these two the same?</h3>
+    <p class="same-lead">Each square is a piece of a film. In the second one, a single piece is different. Which way of looking finds it?</p>
+    <div class="ways" id="ways" role="group" aria-label="How to compare">
+      <button data-way="0" aria-pressed="false"><b>Name and size</b>Seconds</button>
+      <button data-way="1" aria-pressed="false"><b>Start and end</b>Minutes</button>
+      <button data-way="2" aria-pressed="false"><b>Spot checks</b>A little longer</button>
+      <button data-way="3" aria-pressed="false"><b>Every byte</b>Up to an hour</button>
+    </div>
+    <p class="verdict" id="verdict" role="status"><b>Not compared yet</b><span>Choose one of the four above.</span></p>
+    <div class="two">
+      <figure><figcaption><b>Aurora timelapse.mp4</b><span>D:\Pictures\2024, 1.5 GB</span></figcaption><canvas id="one" role="img" aria-label="The first file as 480 squares"></canvas></figure>
+      <figure><figcaption><b>Aurora timelapse.mp4</b><span>D:\Backups\Old phone, 1.5 GB</span></figcaption><canvas id="other" role="img" aria-label="The second file. One of its 480 squares is different"></canvas></figure>
+    </div>
+    <p class="same-foot">Click on a square of the second film to change that one instead.</p>
+  </div>
+</section>
+
+<section class="part wrap pair">
+  <div class="pair-text">
+    <h2>As sure as you need it</h2>
+    <p><b>Name and size</b> reads no file at all. <b>Every byte</b> is proof, and may take an hour on a big hard disk.</p>
+    <p>Or go <b>step by step</b>: it begins with the quick way, shows what it found, and you decide whether to look closer.</p>
+    <p>Small files can be left out: below 100 KB, 1 MB or 10 MB.</p>
+  </div>
+  <img class="pair-shot" loading="lazy" width="1350" height="1080" src="../img/copies-ways-960.webp" srcset="../img/copies-ways-960.webp 960w, ../img/copies-ways.webp 1350w" sizes="(min-width: 1000px) 820px, 95vw" alt="The four ways to find repeated files and the choice Step by step, the smallest file to compare, and the drives">
+</section>
+
+<section class="part low wrap pair turned">
+  <img class="pair-shot" loading="lazy" width="1350" height="1080" src="../img/copies-found-960.webp" srcset="../img/copies-found-960.webp 960w, ../img/copies-found.webp 1350w" sizes="(min-width: 1000px) 820px, 95vw" alt="Two copies of a film were found. One is ticked, and the other one has a lock, since one copy is always kept">
+  <div class="pair-text">
+    <h2>One of each always stays</h2>
+    <p>Tick all copies but one, and the last one gets a lock. You cannot delete them all by mistake.</p>
+    <p><b>Choose extra copies</b> ticks them for you, and keeps the one with the shortest path. Everything goes to the Recycle Bin in one go.</p>
+  </div>
+</section>
+
+<section class="calm">
+  <div class="wrap">
+    <div class="side">
+      <h2>It cannot do much harm</h2>
+      <p>A tool that deletes should be careful. This one is.</p>
+    </div>
+    <dl class="facts four">
+      <div><dt>It only reads</dt><dd>To list large files, only names and sizes are read. Comparing copies reads them, and nothing is ever written to the drive.</dd></div>
+      <div><dt>Others go first</dt><dd>It works at low priority, so your other programs stay quick.</dd></div>
+      <div><dt>Windows is locked</dt><dd>Files of Windows and of programs are shown with a lock. They cannot be deleted here.</dd></div>
+      <div><dt>There is a way back</dt><dd>What you choose goes to the Recycle Bin. The room is free when you empty it.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="install others">
+  <div class="wrap">
+    <div class="others-top">
+      <h2>It comes with more apps</h2>
+      <div class="install-get">
+        <a class="button" href="https://github.com/mhabedini/power-explorer/releases/latest/download/PowerExplorerSetup.exe">Download for Windows</a>
+        <p>PowerExplorerSetup.exe, 95 MB</p>
+      </div>
+    </div>
+    <ul>
+      <li><a href="../file-explorer/"><img src="../icons/app-files.svg" width="48" height="48" alt="" loading="lazy">Files</a></li>
+      <li><a href="../file-search/"><img src="../icons/app-search.svg" width="48" height="48" alt="" loading="lazy">Search</a></li>
+      <li><a href="../file-viewer/"><img src="../icons/app-viewer.svg" width="48" height="48" alt="" loading="lazy">Viewer</a></li>
+      <li><a href="../video-player/"><img src="../icons/app-video.svg" width="48" height="48" alt="" loading="lazy">Video player</a></li>
+      <li><a href="../music-player/"><img src="../icons/app-music.svg" width="48" height="48" alt="" loading="lazy">Music player</a></li>
+      <li><a href="../desktop-island/"><img src="../icons/app-island.svg" width="48" height="48" alt="" loading="lazy">Island</a></li>
+      <li><a href="../download-manager/"><img src="../icons/app-downloads.svg" width="48" height="48" alt="" loading="lazy">Download manager</a></li>
+      <li><a href="../archive-manager/"><img src="../icons/app-archives.svg" width="48" height="48" alt="" loading="lazy">Archives</a></li>
+      <li><a href="../daily-wallpapers/"><img src="../icons/app-wallpaper.svg" width="48" height="48" alt="" loading="lazy">Wallpapers</a></li>
+      <li><a href="../used-laptop-check/"><img src="../icons/app-check.svg" width="48" height="48" alt="" loading="lazy">PC check</a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-about">
+        <a class="foot-name" href="../"><img src="../icons/logo.svg" width="40" height="40" alt="">Power Explorer</a>
+        <p>A file explorer for Windows, with more apps in its tabs. Open source, under the <a href="https://github.com/mhabedini/power-explorer/blob/main/LICENSE">GPL 3</a>.</p>
+        <a class="button" href="https://github.com/mhabedini/power-explorer/releases/latest/download/PowerExplorerSetup.exe">Download for Windows</a>
+      </div>
+      <nav aria-label="All pages">
+      <section><p>Find</p><ul><li><a href="../file-explorer/">Files</a></li><li><a href="../file-search/">Search</a></li><li><a href="../file-viewer/">Viewer</a></li></ul></section>
+      <section><p>Play</p><ul><li><a href="../video-player/">Video player</a></li><li><a href="../music-player/">Music player</a></li><li><a href="../desktop-island/">Island</a></li></ul></section>
+      <section><p>Get</p><ul><li><a href="../download-manager/">Download manager</a></li><li><a href="../archive-manager/">Archives</a></li><li><a href="../daily-wallpapers/">Wallpapers</a></li></ul></section>
+      <section><p>Tidy up</p><ul><li><a href="./" aria-current="page">Free up space</a></li><li><a href="../used-laptop-check/">PC check</a></li></ul></section>
+      <section><p>More</p><ul><li><a href="../">Home</a></li><li><a href="../privacy/">Privacy</a></li><li><a href="../install/">Install</a></li><li><a href="../contact/">Contact</a></li><li><a href="../contact/#your-app">Have an app built</a></li><li><a href="../contact/#buy-me-a-claude">Buy me a Claude</a></li></ul></section>
+      </nav>
+    </div>
+    <p class="foot-note">The files on this page and in its pictures were made up for it. Claude and its logo belong to Anthropic, which has no connection to this website.</p>
+  </div>
+</footer>
+</body>
+</html>

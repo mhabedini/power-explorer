@@ -1,0 +1,51 @@
+/* Search: a bar over a night sky. */
+
+.app { --tab: #0d1838; --dim: #ccd8f5; }
+
+.show { padding-block-end: clamp(5rem, 14vw, 13rem); background:
+  linear-gradient(var(--tab) 14rem, rgb(13 24 56 / 0) 34rem),
+  linear-gradient(rgb(255 255 255 / 0) calc(100% - 15rem), rgb(255 255 255 / .55) calc(100% - 6rem), var(--white)),
+  url(../img/photo-aurora-bay.webp) 50% 100% / cover no-repeat var(--tab); }
+.show :focus-visible { outline-color: var(--folder); }
+.show .lead kbd { color: var(--ink); }
+
+.find { max-width: 860px; margin: clamp(2.4rem, 1rem + 4vw, 4.4rem) auto 0; overflow: hidden; border-radius: 14px; background: #f6f6f9; color: #1b1b1f; box-shadow: 0 40px 90px -20px rgb(4 8 28 / .85), 0 0 0 1px rgb(255 255 255 / .2); }
+.find-top { display: flex; align-items: center; gap: 1rem; padding-inline: 1.4rem; border-block-end: 1px solid #dfdfe6; }
+.find-top svg { flex: none; width: 26px; height: 26px; color: #5b5b66; }
+.find input { flex: 1; min-width: 0; height: 76px; padding: 0; border: 0; background: none; color: inherit; font: 400 clamp(1.25rem, 1rem + 1vw, 1.6rem)/1.3 Rubik, Vazirmatn, "Segoe UI", sans-serif; }
+.find input:focus { outline: 0; }
+.find:focus-within { box-shadow: 0 40px 90px -20px rgb(4 8 28 / .85), 0 0 0 3px var(--folder); }
+.find input::placeholder { color: #6a6a76; }
+.find-list { height: 23rem; padding: 6px 8px; overflow-y: auto; }
+.find-list h4 { margin: 0; padding: .7rem .8rem .3rem; font-size: .95rem; font-weight: 500; color: #5b5b66; }
+.find-list [role="option"] { display: flex; align-items: center; gap: 1rem; min-height: 60px; padding: .4rem .8rem; border-radius: 9px; text-decoration: none; line-height: 1.3; cursor: pointer; scroll-margin: 8px; }
+.find-list [aria-selected="true"] { background: #dfe2ee; box-shadow: inset 4px 0 0 var(--engine); }
+.find-list img, .find-list i { flex: none; width: 34px; height: 34px; }
+.find-list i { display: grid; place-items: center; border-radius: 9px; background: var(--engine); color: #fff; font: 700 1.15rem/1 Rubik, sans-serif; }
+.find-list small { display: block; font-size: .95rem; color: #5b5b66; }
+.find-list mark { background: none; color: var(--engine); font-weight: 600; }
+.find-list .big { font-size: 1.7rem; font-weight: 600; letter-spacing: -.01em; }
+.find-foot { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; padding: .7rem 1.4rem; border-block-start: 1px solid #dfdfe6; font-size: .95rem; color: #4b4b57; }
+.find-foot span { display: flex; align-items: center; gap: .4rem; }
+.find-foot kbd { color: #1b1b1f; }
+
+.tries { max-width: 860px; margin: 1.6rem auto 0; display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1.2rem; font-weight: 500; text-shadow: 0 1px 10px rgb(6 12 38 / .8); }
+.tries .chips { margin: 0; }
+.tries .chips button { background: rgb(255 255 255 / .92); color: var(--ink); text-shadow: none; }
+.tries .chips button:hover { background: var(--folder); }
+
+.facts dd kbd { font-size: .85em; }
+#finds .facts { row-gap: 2.4rem; }
+.real .chips { margin-block-start: 1.4rem; }
+
+.names { --hills: clamp(190px, 25vw, 460px); padding-block: 0 calc(var(--hills) * 1.02); color: #fff;
+  background: url(../img/hills.svg) 50% 100% / 100% var(--hills) no-repeat, linear-gradient(var(--white), #c9cde6 6rem, #5d5c97 13rem, #2f2566 19rem, var(--ink) 25rem calc(100% - 4px), var(--white) 0); }
+.names > .wrap { padding-block-start: 24rem; }
+.names .side p, .names dd { color: #d9d3f0; }
+.keys { --caps: 9.4rem; padding-block-start: clamp(2rem, 4vw, 4rem); }
+
+@media (max-width: 760px) {
+  .find input { height: 64px; }
+  .find-list { height: 21rem; }
+  .find-foot span:nth-child(2) { display: none; }
+}

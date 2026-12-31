@@ -1,0 +1,56 @@
+/* The Viewer: a light table on which a model stands. */
+
+.app { --tab: #0b6e6a; --dim: #d3f1ec; --strong: #0b6e6a; }
+
+.show { padding-block-end: clamp(5rem, 9vw, 9rem); background: linear-gradient(var(--tab), #107a76 66%, #8fd8cf 84%, var(--white)); }
+.show :focus-visible { outline-color: var(--folder); }
+.stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: 1rem clamp(1rem, 3vw, 3rem); }
+.stage .lead { margin-block-start: 1.5rem; }
+.model { position: relative; text-align: center; }
+.model canvas { display: block; width: 100%; height: clamp(420px, 52vw, 700px); cursor: grab; touch-action: pan-y; border-radius: 26px; }
+.model canvas:active { cursor: grabbing; }
+.model-tools { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.model-tools button { min-height: 44px; padding-inline: 1rem; border-radius: 12px; background: rgb(255 255 255 / .8); color: var(--ink); font-weight: 500; transition: background var(--quick); }
+.model-tools button:hover { background: #fff; }
+.model-tools [aria-pressed="true"] { background: var(--ink); color: #fff; }
+.model p { margin-block-start: .8rem; font-weight: 500; color: var(--ink); }
+
+.ask { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 1.4rem clamp(2rem, 5vw, 5rem); align-items: start; }
+.ask h2 { grid-row: span 2; }
+.ask label { display: block; color: var(--ink-soft); }
+.ask-in > div { display: flex; gap: 10px; margin-block-start: .8rem; }
+.ask input { flex: 1; min-width: 0; height: 68px; padding-inline: 1.3rem; border: 2px solid #9ccfc9; border-radius: 16px; background: var(--white); color: var(--ink); font: 600 1.6rem/1 Rubik, sans-serif; }
+.ask input::placeholder { color: #75808f; font-weight: 500; }
+.ask input:focus { outline: 3px solid var(--tab); outline-offset: 1px; border-color: transparent; }
+.ask .go { min-height: 68px; padding-inline: 1.6rem; border-radius: 16px; background: var(--tab); }
+.ask .go:hover { background: #095652; }
+.ask-in.over input { background: #e2f6f3; }
+.ask-out { min-height: 6.2rem; font-size: 1.25rem; line-height: 1.5; color: var(--ink-soft); }
+.ask-out b { display: block; font-size: clamp(1.5rem, 1.2rem + 1.1vw, 2.1rem); font-weight: 700; line-height: 1.25; letter-spacing: -.015em; color: var(--tab); }
+.ask-out b.no { color: var(--talk); }
+.ask-out button { min-height: 44px; padding-inline: .9rem; margin: 0 6px 6px 0; border-radius: 12px; background: #e2f6f3; color: var(--ink); font-size: 1.05rem; font-weight: 500; }
+.ask-out button:first-of-type { margin-inline-start: .5rem; }
+.ask-out button:hover { background: #c9ece7; }
+
+.opens-in .chips { margin-block: clamp(1.8rem, 3vw, 2.6rem) 1.2rem; }
+.opens-in .chips button { background: #e2f1ef; }
+.opens-in .chips button:hover { background: #cde6e2; }
+.opens-in .chips [aria-selected="true"], .opens-in .chips [aria-selected="true"]:hover { background: var(--tab); }
+
+.only { padding-block: clamp(6rem, 12vw, 11rem); background: linear-gradient(var(--white), #d5efec 9rem, #d5efec calc(100% - 9rem), var(--white)); }
+.only .side p { font-size: 1.2rem; line-height: 1.5; color: #1f4a4b; }
+.only dt { color: #085551; }
+
+.limits { padding: clamp(1.4rem, 3vw, 2.2rem); border-radius: 26px; background: #e9f5f3; }
+.limits ul { margin-block-start: .6rem; }
+.limits li { padding-block: .85rem; border-block-start: 1px solid #c3e0dc; line-height: 1.45; color: var(--ink-soft); }
+.limits li:first-child { border: 0; }
+
+@media (max-width: 1000px) {
+  .stage, .ask { grid-template-columns: minmax(0, 1fr); }
+  .ask h2 { grid-row: auto; }
+}
+@media (max-width: 500px) {
+  .ask-in > div { flex-direction: column; }
+  .ask input { flex: none; }
+}

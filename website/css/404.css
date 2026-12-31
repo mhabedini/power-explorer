@@ -1,0 +1,14 @@
+/* A wrong address: the way back, and all the apps. */
+
+.app { --tab: #0d1838; --dim: #c3cdee; }
+
+.show { padding-block-end: clamp(2rem, 5vw, 5rem); background: linear-gradient(var(--tab) 50%, #7f90cf 80%, var(--white)); }
+.show h1 { max-width: 11ch; }
+
+.lost { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .4rem; margin-block-start: clamp(2.4rem, 5vw, 4.4rem); padding: clamp(.8rem, 2vw, 1.6rem); border-radius: 28px; list-style: none; background: var(--white); color: var(--ink); box-shadow: 0 40px 90px -40px rgb(29 17 69 / .6); }
+.lost a { display: grid; justify-items: center; gap: .7rem; padding: 1.2rem .5rem; border-radius: 18px; font-weight: 600; text-decoration: none; }
+.lost a:hover { background: var(--mist); }
+
+@media (max-width: 860px) { .lost { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .lost { grid-template-columns: repeat(3, minmax(0, 1fr)); } .lost a { font-size: .925rem; text-align: center; } }
+@media (max-width: 360px) { .lost { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

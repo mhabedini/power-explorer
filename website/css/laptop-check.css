@@ -1,0 +1,51 @@
+/* PC check: a laptop whose keys, touchpad and screen are those of the visitor. */
+
+.app { --tab: #6ad2ff; --on-tab: var(--ink); --dim: #123a52; --strong: #0b5e88; }
+
+.show { padding-block-end: clamp(4rem, 8vw, 7rem); background: linear-gradient(var(--tab) 45%, #bfeaff 78%, var(--white)); }
+
+.laptop { max-width: 1060px; margin: clamp(2.4rem, 5vw, 4.4rem) auto 0; filter: drop-shadow(0 34px 40px rgb(8 52 84 / .28)); }
+.lid { margin-inline: 6.5%; padding: clamp(8px, 1.4vw, 16px); padding-block-end: clamp(14px, 2vw, 24px); border-radius: 24px 24px 0 0; background: var(--ink); }
+.glass { padding: clamp(1.1rem, 2.6vw, 2rem); border-radius: 12px; background: var(--white); }
+.answer { font-size: 1.1rem; color: var(--ink-soft); }
+.answer b { display: block; font-size: clamp(1.6rem, 1.1rem + 2vw, 2.7rem); font-weight: 800; line-height: 1.12; letter-spacing: -.022em; color: var(--ink); }
+.answer.is-good b { color: #0b6b40; }
+.answer.is-fair b { color: #8a4a00; }
+.answer.is-bad b { color: #a3170c; }
+.tries { margin-block-start: 1.2rem; }
+.tries li { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .6rem; min-height: 68px; padding-block: .6rem; border-block-start: 1px solid var(--mist-line); }
+.tries li > div { flex: 1 1 15rem; line-height: 1.4; }
+.tries li b { display: block; font-size: 1.15rem; font-weight: 700; }
+.tries li span { color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.tries .go { min-height: 44px; padding-inline: 1.1rem; }
+.tries [data-say][aria-pressed="true"] { background: #0b6b40; color: #fff; }
+.tries [data-say="no"][aria-pressed="true"] { background: #a3170c; }
+
+.deck { padding: clamp(10px, 2vw, 24px) clamp(8px, 3vw, 40px) clamp(12px, 2vw, 22px); border-radius: 6px 6px 30px 30px; background: linear-gradient(#e9eef6, #d3dce9); border-block-start: 6px solid #b9c5d6; }
+.board { display: grid; gap: clamp(2px, .5vw, 6px); border-radius: 10px; outline-offset: 8px; }
+.board > div { display: flex; gap: inherit; }
+.board kbd { flex: var(--wide, 1) 1 0; display: grid; place-items: center; min-width: 0; height: clamp(26px, 4.3vw, 46px); padding: 0; overflow: hidden; border: 0; border-radius: clamp(4px, .7vw, 8px); background: #fff; box-shadow: 0 2px 0 #aebbcd; color: var(--ink); font: 600 clamp(.72rem, 1.2vw, .95rem)/1 var(--sans, inherit); font-family: inherit; user-select: none; cursor: pointer; transition: translate 90ms, box-shadow 90ms, background 160ms; }
+.board > :first-child kbd { height: clamp(22px, 3.1vw, 34px); font-size: clamp(.62rem, 1vw, .8rem); }
+.board .seen { background: var(--folder); box-shadow: 0 2px 0 #c98f12; }
+.board .down { translate: 0 2px; box-shadow: none; background: #ff9d2e; }
+.pad { position: relative; display: grid; grid-template-columns: repeat(14, 1fr); gap: 2px; width: min(46%, 400px); aspect-ratio: 14 / 7; margin: clamp(12px, 2vw, 22px) auto 0; overflow: hidden; border-radius: 12px; background: #d5deea; box-shadow: 0 0 0 1px #aebbcd; cursor: crosshair; touch-action: none; }
+.pad i { background: #f4f7fb; transition: background 200ms; }
+.pad .on { background: var(--folder); }
+
+.colours { position: fixed; inset: 0; z-index: 100; outline: 0; cursor: pointer; background: #000; }
+.colours canvas { display: block; width: 100%; height: 100%; }
+.colours p { position: absolute; inset-inline: 1rem; inset-block-end: 3rem; width: fit-content; max-width: 46rem; margin-inline: auto; padding: .8rem 1.3rem; border-radius: 14px; background: rgb(20 14 45 / .92); color: #fff; line-height: 1.45; text-align: center; animation: leave 4s forwards; }
+@keyframes leave { 0%, 80% { opacity: 1; } 100% { opacity: 0; } }
+
+.facts kbd { font-size: .92em; }
+.body { padding-block: clamp(6rem, 11vw, 10rem); background: linear-gradient(var(--white), #e2f5ff 11rem calc(100% - 11rem), var(--white)); }
+.honest { padding-block: 0 clamp(5rem, 9vw, 8rem); }
+.honest .side p { font-size: 1.2rem; line-height: 1.5; }
+
+@media (max-width: 700px) {
+  .lid { margin-inline: 3%; }
+  .board > div .long { font-size: 0; }
+  .pad { width: 62%; }
+  .tries li > div { flex-basis: 100%; }
+  .tries .go { flex: 1 1 0; white-space: nowrap; padding-inline: .5rem; }
+}

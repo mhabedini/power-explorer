@@ -1,0 +1,80 @@
+/* The Video player: a dark room that the film lights, then the night with friends, then the morning. */
+
+.app { --tab: #35228a; --dim: #d9d3f0; --lit: #60cdff; --seen: #60cdff; }
+
+.show { background: linear-gradient(var(--tab), var(--ink) 62%); }
+.show :focus-visible, .links :focus-visible, .room :focus-visible { outline-color: var(--folder); }
+
+.player { position: relative; margin-block-start: clamp(2.2rem, 1rem + 3vw, 3.6rem); aspect-ratio: 1920 / 1200; border-radius: 14px; background: #000; isolation: isolate; }
+.player::before { content: ""; position: absolute; z-index: -1; inset: -2% -3% -5%; background: url(../img/video-film.webp) 50% 50% / cover; filter: blur(70px) saturate(1.25); opacity: .6; }
+.player::after { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: #000; }
+/* The film fills 1080 of the 1200 lines, from line 93 on. */
+.player video { position: absolute; inset-inline: 0; inset-block-start: 7.75%; width: 100%; height: 90%; object-fit: cover; }
+.player img { position: relative; width: 100%; border-radius: inherit; box-shadow: 0 0 0 1px rgb(255 255 255 / .14); }
+.pause { position: absolute; inset-inline-start: 50%; inset-block-start: 95.5%; width: 3.7%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; transition: scale var(--quick); }
+.pause:focus-visible { border-radius: 50%; }
+.pause:hover { scale: 1.12; }
+.pause::after { content: ""; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; width: 44px; height: 44px; translate: -50% -50%; }
+.pause::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--lit); opacity: 0; }
+.pause svg { position: absolute; inset: 27%; width: 46%; height: 46%; opacity: 0; }
+.pause:hover::before, .pause:hover svg, .pause.still::before, .pause.still svg { opacity: 1; }
+
+.links { padding-block: clamp(5rem, 3rem + 6vw, 9rem) var(--gap); background: var(--ink); color: #fff; }
+.links .side p, .room .side p, .links dd, .room dd { color: var(--dim); }
+.strip { margin: clamp(2rem, 4vw, 3.4rem) 0 0; }
+.strip img { width: 100%; border-radius: var(--round); box-shadow: 0 0 0 1px #45377a; }
+.strip figcaption { display: flex; flex-wrap: wrap; gap: .6rem 2.4rem; margin-block-start: 1.1rem; font-weight: 500; }
+.strip span { display: flex; align-items: center; gap: .7rem; }
+.strip span::before { content: ""; width: 38px; height: 4px; border-radius: 2px; background: var(--lit); }
+.strip .here-now::before { background: #a9a3bd; }
+.strip .to-come::before { height: 0; border-radius: 0; background: none; border-block-start: 2px dashed #a9a3bd; }
+
+.room { --hills: clamp(190px, 25vw, 460px); padding-block-end: calc(var(--hills) * 1.02); color: #fff;
+  background: url(../img/hills.svg) 50% 100% / 100% var(--hills) no-repeat, linear-gradient(var(--ink) calc(100% - 4px), var(--white) 0); }
+.room kbd { color: var(--ink); }
+.room .chips { margin-block: clamp(1.8rem, 3vw, 2.6rem) 1.2rem; }
+.room .chips button { background: #33255f; color: #fff; }
+.room .chips button:hover { background: #45377a; }
+.room .chips [aria-selected="true"], .room .chips [aria-selected="true"]:hover { background: var(--folder); color: var(--ink); }
+.room-shot, .room-shot .shot { border-radius: var(--round); }
+.room-shot .shot { width: 100%; box-shadow: 0 0 0 1px #45377a, 0 34px 80px -30px rgb(0 0 0 / .8); }
+
+.memory { padding-block: clamp(2.5rem, 1.5rem + 3vw, 4.5rem) var(--gap); }
+
+.right-in { padding-block-end: var(--gap); }
+.titles { margin: 0; padding: 12px 12px 1.6rem; border-radius: 26px; background: var(--mist); }
+.titles img { width: 100%; border-radius: 16px; }
+.titles figcaption { padding: 1.3rem .9rem 0; }
+.titles p { margin-block-start: .5rem; color: var(--ink-soft); }
+
+/* The time bar of the page: its parts are the chapters. */
+.timeline {
+  position: fixed; z-index: 30; inset-block-end: max(14px, env(safe-area-inset-bottom)); inset-inline: 14px; display: flex; align-items: center; gap: .4rem 1.1rem;
+  max-width: 760px; margin-inline: auto; padding: 0 1.2rem; border-radius: 16px; background: var(--ink); color: #fff;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / .16), 0 16px 40px -14px rgb(18 10 50 / .6); transition: translate 260ms var(--out), visibility 260ms;
+}
+.timeline.off { translate: 0 calc(100% + 30px); visibility: hidden; }
+.timeline > b { flex: none; min-width: 10.4rem; font-size: .95rem; font-weight: 600; }
+.timeline ol { position: relative; display: flex; flex: 1; gap: 4px; }
+.timeline li { position: relative; flex: var(--long, 1) 1 0; min-width: 26px; }
+.timeline a { display: flex; align-items: center; height: 48px; }
+.timeline i { display: block; overflow: hidden; width: 100%; height: 4px; border-radius: 2px; background: #6a5e93; transition: height var(--quick); }
+.timeline i::before { content: ""; display: block; height: 100%; background: var(--seen); transform: scaleX(var(--at, 0)); transform-origin: 0 50%; }
+.timeline a:hover i { height: 9px; border-radius: 4px; }
+.timeline a span {
+  position: absolute; inset-block-end: calc(100% + 8px); inset-inline-start: 50%; translate: -50% 0; padding: .3rem .7rem; border-radius: 8px;
+  background: var(--ink); font-size: .9rem; font-weight: 500; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity var(--quick);
+}
+.timeline a:hover span, .timeline a:focus-visible span { opacity: 1; }
+.timeline :focus-visible { outline-color: var(--folder); outline-offset: -4px; }
+.timeline li:first-child a span { inset-inline-start: 0; translate: 0; }
+.timeline li:last-child a span { inset-inline: auto 0; translate: 0; }
+.app footer { padding-block-end: 7rem; }
+
+@media (max-width: 760px) {
+  .strip img { height: 120px; object-fit: cover; object-position: 22% 50%; }
+  .strip figcaption { flex-direction: column; }
+  .timeline > b { min-width: 8.6rem; font-size: .85rem; }
+  .timeline { padding-inline: .9rem; gap: .7rem; }
+  .timeline li { flex: 1; min-width: 24px; }
+}

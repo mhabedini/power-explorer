@@ -1,0 +1,39 @@
+/* Wallpapers: the top of the page is a desktop, and takes the picture that is chosen. */
+
+@property --tab { syntax: "<color>"; inherits: true; initial-value: #1466b3; }
+
+.app { --tab: #1466b3; --dim: #e4f1ff; --strong: #5a2aa8; transition: --tab .9s; }
+.app.pale { --on-tab: var(--ink); --dim: #1f2147; }
+
+.show { --pad: clamp(2.2rem, 1rem + 3.6vw, 4.2rem); display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(calc(min(43vw, 41rem) - var(--pad)), auto) auto; background: linear-gradient(var(--tab), var(--white) 30rem); }
+.show-top { align-self: start; }
+.wall { position: absolute; inset: 0 0 auto; height: min(54vw, 52rem); mask: linear-gradient(#000 calc(100% - 11rem), transparent); }
+.wall img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--see, 50%) 100%; opacity: 0; transition: opacity .9s; }
+.wall .on { opacity: 1; }
+/* The colour of the tab runs on into the sky, so that the words can always be read. */
+.wall::after { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--tab), color-mix(in srgb, var(--tab) var(--veil, 88%), transparent) 5rem 17rem, transparent 28rem); }
+.show > .wrap { position: relative; }
+.show :focus-visible { outline-color: var(--engine); }
+
+.choose { margin-block-end: clamp(1rem, 3vw, 3rem); padding: 1.1rem clamp(1rem, 2vw, 1.5rem) 1.3rem; border-radius: 26px; background: rgb(255 255 255 / .94); color: var(--ink); box-shadow: 0 30px 70px -30px rgb(20 14 60 / .7); }
+.choose-top { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+.choose-top p { flex: 1 1 14rem; line-height: 1.35; }
+.choose-top b { display: block; font-size: 1.35rem; font-weight: 700; letter-spacing: -.012em; }
+.choose-top span { color: var(--ink-soft); }
+#self[aria-pressed="true"] { background: var(--strong); }
+.thumbs { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px; margin-block-start: 1rem; }
+.thumbs button { overflow: hidden; border-radius: 12px; transition: transform var(--quick), box-shadow var(--quick); }
+.thumbs button:hover { transform: translateY(-3px); }
+.thumbs img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.thumbs [aria-pressed="true"] { box-shadow: 0 0 0 3px #fff, 0 0 0 7px var(--strong); }
+
+.space { padding-block: clamp(5rem, 10vw, 9rem); background: linear-gradient(var(--white), #ece5fa 12rem calc(100% - 12rem), var(--white)); }
+
+@media (max-width: 760px) {
+  .show { grid-template-rows: minmax(39rem, auto) auto; }
+  .wall { height: 46rem; }
+  .wall::after { background: linear-gradient(var(--tab), color-mix(in srgb, var(--tab) var(--veil, 88%), transparent) 5rem 25rem, transparent 34rem); }
+  .thumbs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .choose-top .go { flex: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .app, .wall img { transition: none; } }

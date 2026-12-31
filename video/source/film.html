@@ -1,0 +1,22 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>The film of Power Explorer</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&family=Vazirmatn:wght@800&display=block" rel="stylesheet">
+<style>body { margin: 0; background: #222; } canvas { display: block; }</style>
+<script src="landscapes.js"></script>
+<script src="film.js"></script>
+<script src="music.js"></script>
+<script src="make.js"></script>
+<script>
+const ask = new URLSearchParams(location.search);
+(async () => {
+  await load(); if (ask.has('music')) return sound(); if (ask.has('part')) return part(ask.get('part').split('/').map(Number)); if (ask.has('join')) return join(Number(ask.get('join'))); if (ask.has('hear')) bands = listen(await score());
+
+  // ?sheet=0,6,12 draws twelve moments from second 0 to 6 beside each other.
+  if (ask.has('sheet')) { const [a, b, n, cols = 4, w = 480] = ask.get('sheet').split(',').map(Number), h = w * 9 / 16, one = sheet(W, H, () => {}).getContext('2d'); document.body.append(sheet(cols * w, Math.ceil(n / cols) * h, x => { for (let i = 0; i < n; i++) { const t = a + (b - a) * i / Math.max(1, n - 1); one.clearRect(0, 0, W, H); frame(one, t); x.drawImage(one.canvas, i % cols * w, Math.floor(i / cols) * h, w - 4, h - 4); x.font = '15px sans-serif'; x.fillStyle = '#000a'; x.fillRect(i % cols * w, Math.floor(i / cols) * h, 52, 20); x.fillStyle = '#fff'; x.fillText(t.toFixed(2), i % cols * w + 6, Math.floor(i / cols) * h + 15); } })); }
+  // ?at=12.5 draws one moment.
+  if (ask.has('at')) document.body.append(sheet(W, H, x => frame(x, Number(ask.get('at')))));
+  document.title = 'ready';
+})();
+</script>

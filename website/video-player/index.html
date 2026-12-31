@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows video player with watch together | Power Explorer</title>
+<meta name="description" content="A video player for Windows that plays nearly every format, with subtitles. It goes on where you stopped, and up to eight friends in one network can watch the same film in step.">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://mhabedini.github.io/power-explorer/video-player/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Power Explorer">
+<meta property="og:title" content="Windows video player with watch together | Power Explorer">
+<meta property="og:description" content="A video player for Windows that plays nearly every format, with subtitles. It goes on where you stopped, and up to eight friends in one network can watch the same film in step.">
+<meta property="og:url" content="https://mhabedini.github.io/power-explorer/video-player/">
+<meta property="og:image" content="https://mhabedini.github.io/power-explorer/img/preview-video-player.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../icons/app-video.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..800&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/app.css">
+<link rel="stylesheet" href="../css/video-player.css">
+<script src="../js/site.js" defer></script>
+<script src="../js/app.js" defer></script>
+<script src="../js/video-player.js" defer></script>
+<script type="application/ld+json">
+{
+ "@context" : "https://schema.org",
+ "@graph" : [
+  {
+   "@id" : "https://mhabedini.github.io/power-explorer/video-player/",
+   "@type" : "WebPage",
+   "about" : {
+    "@id" : "https://mhabedini.github.io/power-explorer/#app"
+   },
+   "description" : "A video player for Windows that plays nearly every format, with subtitles. It goes on where you stopped, and up to eight friends in one network can watch the same film in step.",
+   "inLanguage" : "en",
+   "isPartOf" : {
+    "@id" : "https://mhabedini.github.io/power-explorer/#website"
+   },
+   "name" : "Windows video player with watch together | Power Explorer",
+   "primaryImageOfPage" : {
+    "@type" : "ImageObject",
+    "url" : "https://mhabedini.github.io/power-explorer/img/preview-video-player.jpg"
+   },
+   "url" : "https://mhabedini.github.io/power-explorer/video-player/"
+  },
+  {
+   "@type" : "BreadcrumbList",
+   "itemListElement" : [
+    {
+     "@type" : "ListItem",
+     "item" : "https://mhabedini.github.io/power-explorer/",
+     "name" : "Power Explorer",
+     "position" : 1
+    },
+    {
+     "@type" : "ListItem",
+     "item" : "https://mhabedini.github.io/power-explorer/video-player/",
+     "name" : "Video player",
+     "position" : 2
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body class="app">
+<a class="skip" href="#main">Skip to the content</a>
+
+<header class="bar" id="top">
+  <div class="bar-in">
+    <a class="name home" href="../"><img src="../icons/logo.svg" width="34" height="34" alt=""><span>Power Explorer</span></a>
+    <a class="name here" href="./" aria-current="page"><img src="../icons/app-video.svg" width="30" height="30" alt="">Video player</a>
+    <nav aria-label="Pages">
+      <button class="apps-open" popovertarget="apps-menu">Apps<svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4.2 4 4 4-4"/></svg></button>
+      <a href="../privacy/">Privacy</a>
+      <a href="../install/">Install</a>
+      <a href="../contact/">Contact</a>
+      <a class="yours" href="../contact/#your-app">Have an app built</a>
+      <a class="treat-me" href="../contact/#buy-me-a-claude"><img src="../icons/cup.svg" width="30" height="30" alt=""><span>Buy me a Claude</span></a>
+    </nav>
+    <div class="apps-menu" id="apps-menu" popover><div class="apps-in">
+      <section><p>Find</p><ul>
+        <li><a href="../file-explorer/"><img src="../icons/app-files.svg" width="34" height="34" alt="">Files</a></li>
+        <li><a href="../file-search/"><img src="../icons/app-search.svg" width="34" height="34" alt="">Search</a></li>
+        <li><a href="../file-viewer/"><img src="../icons/app-viewer.svg" width="34" height="34" alt="">Viewer</a></li>
+      </ul></section>
+      <section><p>Play</p><ul>
+        <li><a href="./" aria-current="page"><img src="../icons/app-video.svg" width="34" height="34" alt="">Video player</a></li>
+        <li><a href="../music-player/"><img src="../icons/app-music.svg" width="34" height="34" alt="">Music player</a></li>
+        <li><a href="../desktop-island/"><img src="../icons/app-island.svg" width="34" height="34" alt="">Island</a></li>
+      </ul></section>
+      <section><p>Get</p><ul>
+        <li><a href="../download-manager/"><img src="../icons/app-downloads.svg" width="34" height="34" alt="">Download manager</a></li>
+        <li><a href="../archive-manager/"><img src="../icons/app-archives.svg" width="34" height="34" alt="">Archives</a></li>
+        <li><a href="../daily-wallpapers/"><img src="../icons/app-wallpaper.svg" width="34" height="34" alt="">Wallpapers</a></li>
+      </ul></section>
+      <section><p>Tidy up</p><ul>
+        <li><a href="../free-up-space/"><img src="../icons/app-space.svg" width="34" height="34" alt="">Free up space</a></li>
+        <li><a href="../used-laptop-check/"><img src="../icons/app-check.svg" width="34" height="34" alt="">PC check</a></li>
+      </ul></section>
+      <a class="menu-yours" href="../contact/#your-app"><img src="../icons/page-contact.svg" width="34" height="34" alt=""><span><b>Have your own app built</b> Write what it should do</span></a>
+      <a class="menu-yours menu-treat" href="../contact/#buy-me-a-claude"><img src="../icons/cup.svg" width="34" height="34" alt=""><span><b>Buy me a Claude</b> If you like Power Explorer</span></a>
+    </div></div>
+    <a class="button small" href="https://github.com/mhabedini/power-explorer/releases/latest/download/PowerExplorerSetup.exe">Download</a>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="show" id="play" data-chapter="Play">
+  <div class="wrap show-top">
+    <h1>Plays nearly everything, and knows where you stopped</h1>
+    <div>
+      <p class="lead">A video player for films from your drive, from a link or from a torrent. Alone, or in step with friends in the same network.</p>
+      <div class="get">
+        <a class="button light" href="https://github.com/mhabedini/power-explorer/releases/latest/download/PowerExplorerSetup.exe">Download for Windows</a>
+        <p>Comes with Power Explorer, a 95 MB download<br>Windows 10 and 11</p>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="player">
+      <video muted loop playsinline preload="metadata" poster="../img/video-film.webp" width="1280" height="720" aria-hidden="true" tabindex="-1"><source src="../img/video-film-av1.webm" type='video/webm; codecs="av01.0.05M.08"'><source src="../img/video-film.webm" type='video/webm; codecs="vp8"'></video>
+      <img width="1920" height="1200" src="../img/player-ui.webp" srcset="../img/player-ui-960.webp 960w, ../img/player-ui.webp 1920w" sizes="(min-width: 1320px) 1240px, 94vw" alt="The Video player with a film, a subtitle and its buttons. A note says: Taken up again at 26:44">
+      <button class="pause" aria-label="Pause the film"></button>
+    </div>
+  </div>
+</section>
+
+<section class="links" id="links" data-chapter="Links and torrents">
+  <div class="wrap">
+    <div class="side">
+      <h2>Paste a link, and watch while it comes</h2>
+      <p>A film, a live stream, a magnet link or a torrent file. The part you are watching comes first. When you jump, that part is next. In the end you have the whole file.</p>
+    </div>
+    <figure class="strip">
+      <img loading="lazy" width="1920" height="212" src="../img/link-bar.webp" alt="The time bar of a film that is still downloading: blue up to 26:46, then solid grey, then dashed">
+      <figcaption>
+        <span class="seen">What you have watched</span>
+        <span class="here-now">Here already, jump as you like</span>
+        <span class="to-come">Still to come</span>
+      </figcaption>
+    </figure>
+    <dl class="facts three">
+      <div><dt>Stop half way</dt><dd>It goes on from there the next time, and nothing is downloaded twice.</dd></div>
+      <div><dt>Look before you jump</dt><dd>A small picture shows above the time bar where you point, for every part that is here.</dd></div>
+      <div><dt>What a torrent sends</dt><dd>Up to 100 KB a second goes to others while the film is open. It stops when you close it.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="room" id="together" data-chapter="Friends">
+  <div class="wrap" data-tabs>
+    <div class="side">
+      <h2>Invite friends to the film</h2>
+      <p>Press <kbd>W</kbd>, open a room and send the link to friends in the same network, such as your Wi-Fi. Up to eight people see the same film at the same moment. Play, pause, jumps and speed go to everyone.</p>
+    </div>
+    <div class="chips" role="tablist" aria-label="How a room looks">
+      <button role="tab" id="r-panel" aria-selected="true" data-img="room-panel" data-alt="A film in a room: two faces over the film, and at the side the friends and the chat">Friends and chat</button>
+      <button role="tab" id="r-film" data-img="room-film" data-alt="The film over the whole window, with two small faces and the last messages over it">Mostly film</button>
+      <button role="tab" id="r-beside" data-img="room-beside" data-alt="The film at the left, and two large faces beside it">Faces beside it</button>
+      <button role="tab" id="r-face" data-img="room-face" data-alt="One face over the whole window, with the film as a small picture in the corner">One face in large</button>
+    </div>
+    <div class="room-shot" role="tabpanel" aria-labelledby="r-panel" tabindex="0">
+      <img class="shot" loading="lazy" width="1920" height="1200" src="../img/room-panel-960.webp" srcset="../img/room-panel-960.webp 960w, ../img/room-panel.webp 1920w" sizes="(min-width: 1320px) 1240px, 94vw" alt="A film in a room: two faces over the film, and at the side the friends and the chat">
+    </div>
+    <dl class="facts four">
+      <div><dt>It waits</dt><dd>If someone’s download is behind, the film waits for them, or you go on without them.</dd></div>
+      <div><dt>Everyone has the film</dt><dd>For a file, each person needs a copy. A link is opened by each, and a torrent comes to all.</dd></div>
+      <div><dt>Without a copy</dt><dd>Send the film to the other devices in your network. They need no copy and no internet.</dd></div>
+      <div><dt>Stays in your network</dt><dd>There is no server and no account. The computers speak directly, encrypted. It does not work over the internet.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="memory pair wrap" id="memory" data-chapter="Continue watching">
+  <div class="pair-text">
+    <h2>Back to the very second</h2>
+    <p>For each film, the player keeps the place, the audio track, the subtitles and the speed. It still knows them after you move or rename the file.</p>
+    <p>What you stopped half way waits under <b>Continue watching</b>.</p>
+    <p class="quiet">You can turn this off, or clear the history, under the three dots.</p>
+  </div>
+  <img class="pair-shot" loading="lazy" width="1920" height="1200" src="../img/video-start-960.webp" srcset="../img/video-start-960.webp 960w, ../img/video-start.webp 1920w" sizes="(min-width: 1000px) 820px, 95vw" alt="The start page of the Video player, with a film to continue and two more that were stopped half way">
+</section>
+
+<section class="right" id="right" data-chapter="Picture and sound">
+  <div class="wrap half right-in">
+    <div>
+      <h2>Looks and sounds right by itself</h2>
+      <dl class="rows">
+        <div><dt>Quiet voices</dt><dd>Quiet sound is made louder, and loud scenes are not cut off. The volume goes up to 200%.</dd></div>
+        <div><dt>HDR films</dt><dd>Fitted to an ordinary screen.</dd></div>
+        <div><dt>Films from a phone</dt><dd>They stand upright.</dd></div>
+        <div><dt>Old recordings</dt><dd>Interlaced pictures are smoothed.</dd></div>
+        <div><dt>Large films</dt><dd>The graphics card does the work where it can.</dd></div>
+      </dl>
+    </div>
+    <figure class="titles">
+      <img loading="lazy" width="770" height="376" src="../img/subtitles.webp" alt="The menu for subtitles: off, a file beside the film, choose a file, and half a second earlier or later">
+      <figcaption>
+        <h3>Subtitles that fit</h3>
+        <p>From inside the film, or from SRT, VTT, ASS and other files beside it. If they come too early or too late, shift them with <kbd>G</kbd> and <kbd>H</kbd>.</p>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="part band" id="formats" data-chapter="Formats">
+  <div class="wrap">
+    <div class="side">
+      <h2>Nothing else to install</h2>
+      <p class="soft">All it needs comes with it, and nothing from the Microsoft Store. Films that a shop or a disc protects against copying do not play.</p>
+    </div>
+    <dl class="kinds">
+      <div><dt>Files</dt><dd>MP4, MKV, WebM, MOV, AVI, WMV, FLV, TS, DVD and Blu-ray files, RealMedia</dd></div>
+      <div><dt>Video</dt><dd>H.264, HEVC, AV1, VP9, VP8, <span class="one">MPEG-2</span>, <span class="one">MPEG-4</span>, ProRes, and hundreds of older kinds</dd></div>
+      <div><dt>Sound</dt><dd>AAC, MP3, FLAC, Opus, Ogg, WMA, ALAC, Dolby, DTS</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="keys part low wrap" id="keys" data-chapter="Keys">
+  <h2>A key for everything</h2>
+  <ul>
+    <li><span><kbd>Space</kbd></span><p>Play or pause</p></li>
+    <li><span><kbd>←</kbd><kbd>→</kbd></span><p>5 seconds back or on, with <b>Ctrl</b> 30, with <b>Shift</b> a minute</p></li>
+    <li><span><kbd>↑</kbd><kbd>↓</kbd></span><p>Louder or quieter</p></li>
+    <li><span><kbd>Enter</kbd></span><p>Full screen</p></li>
+    <li><span><kbd>T</kbd></span><p>Keep the window above the others</p></li>
+    <li><span><kbd>V</kbd></span><p>Subtitles off or on</p></li>
+    <li><span><kbd>[</kbd><kbd>]</kbd></span><p>Slower or faster</p></li>
+    <li><span><kbd>B</kbd></span><p>Repeat a part</p></li>
+    <li><span><kbd>S</kbd></span><p>Save this picture</p></li>
+    <li><span><kbd>A</kbd></span><p>Next audio track</p></li>
+    <li><span><kbd>L</kbd></span><p>Queue and library</p></li>
+    <li><span><kbd>F1</kbd></span><p>All the others</p></li>
+  </ul>
+</section>
+
+<section class="install others">
+  <div class="wrap">
+    <div class="others-top">
+      <h2>It comes with more apps</h2>
+      <div class="install-get">
+        <a class="button" href="https://github.com/mhabedini/power-explorer/releases/latest/download/PowerExplorerSetup.exe">Download for Windows</a>
+        <p>PowerExplorerSetup.exe, 95 MB</p>
+      </div>
+    </div>
+    <ul>
+      <li><a href="../file-explorer/"><img src="../icons/app-files.svg" width="48" height="48" alt="" loading="lazy">Files</a></li>
+      <li><a href="../file-search/"><img src="../icons/app-search.svg" width="48" height="48" alt="" loading="lazy">Search</a></li>
+      <li><a href="../file-viewer/"><img src="../icons/app-viewer.svg" width="48" height="48" alt="" loading="lazy">Viewer</a></li>
+      <li><a href="../music-player/"><img src="../icons/app-music.svg" width="48" height="48" alt="" loading="lazy">Music player</a></li>
+      <li><a href="../desktop-island/"><img src="../icons/app-island.svg" width="48" height="48" alt="" loading="lazy">Island</a></li>
+      <li><a href="../download-manager/"><img src="../icons/app-downloads.svg" width="48" height="48" alt="" loading="lazy">Download manager</a></li>
+      <li><a href="../archive-manager/"><img src="../icons/app-archives.svg" width="48" height="48" alt="" loading="lazy">Archives</a></li>
+      <li><a href="../daily-wallpapers/"><img src="../icons/app-wallpaper.svg" width="48" height="48" alt="" loading="lazy">Wallpapers</a></li>
+      <li><a href="../free-up-space/"><img src="../icons/app-space.svg" width="48" height="48" alt="" loading="lazy">Free up space</a></li>
+      <li><a href="../used-laptop-check/"><img src="../icons/app-check.svg" width="48" height="48" alt="" loading="lazy">PC check</a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<nav class="timeline" aria-label="Parts of this page"><b aria-hidden="true"></b><ol></ol></nav>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-about">
+        <a class="foot-name" href="../"><img src="../icons/logo.svg" width="40" height="40" alt="">Power Explorer</a>
+        <p>A file explorer for Windows, with more apps in its tabs. Open source, under the <a href="https://github.com/mhabedini/power-explorer/blob/main/LICENSE">GPL 3</a>.</p>
+        <a class="button" href="https://github.com/mhabedini/power-explorer/releases/latest/download/PowerExplorerSetup.exe">Download for Windows</a>
+      </div>
+      <nav aria-label="All pages">
+      <section><p>Find</p><ul><li><a href="../file-explorer/">Files</a></li><li><a href="../file-search/">Search</a></li><li><a href="../file-viewer/">Viewer</a></li></ul></section>
+      <section><p>Play</p><ul><li><a href="./" aria-current="page">Video player</a></li><li><a href="../music-player/">Music player</a></li><li><a href="../desktop-island/">Island</a></li></ul></section>
+      <section><p>Get</p><ul><li><a href="../download-manager/">Download manager</a></li><li><a href="../archive-manager/">Archives</a></li><li><a href="../daily-wallpapers/">Wallpapers</a></li></ul></section>
+      <section><p>Tidy up</p><ul><li><a href="../free-up-space/">Free up space</a></li><li><a href="../used-laptop-check/">PC check</a></li></ul></section>
+      <section><p>More</p><ul><li><a href="../">Home</a></li><li><a href="../privacy/">Privacy</a></li><li><a href="../install/">Install</a></li><li><a href="../contact/">Contact</a></li><li><a href="../contact/#your-app">Have an app built</a></li><li><a href="../contact/#buy-me-a-claude">Buy me a Claude</a></li></ul></section>
+      </nav>
+    </div>
+    <p class="foot-note">Films and music play through FFmpeg (LGPL 3), archives open with 7-Zip (LGPL 2.1, with the unRAR restriction), and torrents come through librqbit (Apache 2.0). The films on this page were made for it, and so were the two friends: a computer drew them, and they do not exist. Claude and its logo belong to Anthropic, which has no connection to this website.</p>
+  </div>
+</footer>
+</body>
+</html>

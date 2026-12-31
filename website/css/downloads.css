@@ -1,0 +1,34 @@
+/* Downloads: a file that comes in pieces, on a green ground. */
+
+.app { --tab: #0b6b40; --dim: #d2f2df; --strong: #0b6b40; }
+
+.show { padding-block-end: clamp(7rem, 12vw, 11rem); background: linear-gradient(var(--tab) 82%, #58b885 93%, var(--white)); }
+.show h1 { max-width: 13ch; }
+.show :focus-visible { outline-color: var(--folder); }
+
+.load { margin-block-start: clamp(2.4rem, 5vw, 4.2rem); }
+.load-top { display: flex; align-items: end; justify-content: space-between; gap: 1.5rem; }
+.load-top b { display: block; font-size: clamp(1.2rem, 1rem + .9vw, 1.7rem); font-weight: 700; line-height: 1.25; letter-spacing: -.012em; }
+.load-top span { color: var(--dim); font-variant-numeric: tabular-nums; }
+.percent { font-size: clamp(3rem, 1.6rem + 5vw, 6rem); font-weight: 800; line-height: .82; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+#map { display: block; width: 100%; margin-block: 1.4rem 1rem; cursor: pointer; touch-action: manipulation; }
+.load-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; }
+.legend { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; }
+.legend li { display: flex; align-items: center; gap: .55rem; }
+.legend li::before { content: ""; width: 16px; height: 16px; border-radius: 4px; background: rgb(255 255 255 / .2); }
+.legend .is-here::before { background: var(--folder); }
+.legend .is-coming::before { background: #fff; }
+.load-do { display: flex; flex-wrap: wrap; gap: 8px; }
+.go.light { background: rgb(255 255 255 / .93); color: var(--ink); }
+.go.light:hover { background: var(--folder); }
+.hint { max-width: 46rem; margin-block-start: 1.1rem; }
+
+.list-shot { margin-block-start: clamp(2rem, 4vw, 3.4rem); }
+.allow { padding-block: clamp(6rem, 11vw, 10rem); background: linear-gradient(var(--white), #dcf3e5 11rem calc(100% - 11rem), var(--white)); }
+.allow p { color: #28493a; }
+.tale { margin-block-start: 1.1rem; }
+.tale b { color: var(--ink); font-weight: 600; }
+
+@media (max-width: 560px) {
+  .load-do, .load-do .go { width: 100%; }
+}

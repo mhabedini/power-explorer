@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>File viewer for PDF, Office, HEIC and 3D | Power Explorer</title>
+<meta name="description" content="Open photos, PDFs, Word and Excel files, e-books, comics, mails, fonts and 3D models on Windows without Office. The viewer only looks and changes nothing.">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://mhabedini.github.io/power-explorer/file-viewer/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Power Explorer">
+<meta property="og:title" content="File viewer for PDF, Office, HEIC and 3D | Power Explorer">
+<meta property="og:description" content="Open photos, PDFs, Word and Excel files, e-books, comics, mails, fonts and 3D models on Windows without Office. The viewer only looks and changes nothing.">
+<meta property="og:url" content="https://mhabedini.github.io/power-explorer/file-viewer/">
+<meta property="og:image" content="https://mhabedini.github.io/power-explorer/img/preview-file-viewer.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../icons/app-viewer.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..800&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/app.css">
+<link rel="stylesheet" href="../css/viewer.css">
+<script src="../js/site.js" defer></script>
+<script src="../js/app.js" defer></script>
+<script src="../js/tower.js" defer></script>
+<script src="../js/viewer.js" defer></script>
+<script type="application/ld+json">
+{
+ "@context" : "https://schema.org",
+ "@graph" : [
+  {
+   "@id" : "https://mhabedini.github.io/power-explorer/file-viewer/",
+   "@type" : "WebPage",
+   "about" : {
+    "@id" : "https://mhabedini.github.io/power-explorer/#app"
+   },
+   "description" : "Open photos, PDFs, Word and Excel files, e-books, comics, mails, fonts and 3D models on Windows without Office. The viewer only looks and changes nothing.",
+   "inLanguage" : "en",
+   "isPartOf" : {
+    "@id" : "https://mhabedini.github.io/power-explorer/#website"
+   },
+   "name" : "File viewer for PDF, Office, HEIC and 3D | Power Explorer",
+   "primaryImageOfPage" : {
+    "@type" : "ImageObject",
+    "url" : "https://mhabedini.github.io/power-explorer/img/preview-file-viewer.jpg"
+   },
+   "url" : "https://mhabedini.github.io/power-explorer/file-viewer/"
+  },
+  {
+   "@type" : "BreadcrumbList",
+   "itemListElement" : [
+    {
+     "@type" : "ListItem",
+     "item" : "https://mhabedini.github.io/power-explorer/",
+     "name" : "Power Explorer",
+     "position" : 1
+    },
+    {
+     "@type" : "ListItem",
+     "item" : "https://mhabedini.github.io/power-explorer/file-viewer/",
+     "name" : "Viewer",
+     "position" : 2
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body class="app">
+<a class="skip" href="#main">Skip to the content</a>
+
+<header class="bar" id="top">
+  <div class="bar-in">
+    <a class="name home" href="../"><img src="../icons/logo.svg" width="34" height="34" alt=""><span>Power Explorer</span></a>
+    <a class="name here" href="./" aria-current="page"><img src="../icons/app-viewer.svg" width="30" height="30" alt="">Viewer</a>
+    <nav aria-label="Pages">
+      <button class="apps-open" popovertarget="apps-menu">Apps<svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4.2 4 4 4-4"/></svg></button>
+      <a href="../privacy/">Privacy</a>
+      <a href="../install/">Install</a>
+      <a href="../contact/">Contact</a>
+      <a class="yours" href="../contact/#your-app">Have an app built</a>
+      <a class="treat-me" href="../contact/#buy-me-a-claude"><img src="../icons/cup.svg" width="30" height="30" alt=""><span>Buy me a Claude</span></a>
+    </nav>
+    <div class="apps-menu" id="apps-menu" popover><div class="apps-in">
+      <section><p>Find</p><ul>
+        <li><a href="../file-explorer/"><img src="../icons/app-files.svg" width="34" height="34" alt="">Files</a></li>
+        <li><a href="../file-search/"><img src="../icons/app-search.svg" width="34" height="34" alt="">Search</a></li>
+        <li><a href="./" aria-current="page"><img src="../icons/app-viewer.svg" width="34" height="34" alt="">Viewer</a></li>
+      </ul></section>
+      <section><p>Play</p><ul>
+        <li><a href="../video-player/"><img src="../icons/app-video.svg" width="34" height="34" alt="">Video player</a></li>
+        <li><a href="../music-player/"><img src="../icons/app-music.svg" width="34" height="34" alt="">Music player</a></li>
+        <li><a href="../desktop-island/"><img src="../icons/app-island.svg" width="34" height="34" alt="">Island</a></li>
+      </ul></section>
+      <section><p>Get</p><ul>
+        <li><a href="../download-manager/"><img src="../icons/app-downloads.svg" width="34" height="34" alt="">Download manager</a></li>
+        <li><a href="../archive-manager/"><img src="../icons/app-archives.svg" width="34" height="34" alt="">Archives</a></li>
+        <li><a href="../daily-wallpapers/"><img src="../icons/app-wallpaper.svg" width="34" height="34" alt="">Wallpapers</a></li>
+      </ul></section>
+      <section><p>Tidy up</p><ul>
+        <li><a href="../free-up-space/"><img src="../icons/app-space.svg" width="34" height="34" alt="">Free up space</a></li>
+        <li><a href="../used-laptop-check/"><img src="../icons/app-check.svg" width="34" height="34" alt="">PC check</a></li>
+      </ul></section>
+      <a class="menu-yours" href="../contact/#your-app"><img src="../icons/page-contact.svg" width="34" height="34" alt=""><span><b>Have your own app built</b> Write what it should do</span></a>
+      <a class="menu-yours menu-treat" href="../contact/#buy-me-a-claude"><img src="../icons/cup.svg" width="34" height="34" alt=""><span><b>Buy me a Claude</b> If you like Power Explorer</span></a>
+    </div></div>
+    <a class="button small" href="https://github.com/mhabedini/power-explorer/releases/latest/download/PowerExplorerSetup.exe">Download</a>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="show">
+  <div class="wrap stage">
+    <div class="stage-words">
+      <h1>Shows nearly every file, and changes none</h1>
+      <p class="lead">A file viewer for photos, PDFs, Office files, books, comics, fonts, mails and 3D models like this one. You need no other program for them.</p>
+      <div class="get">
+        <a class="button light" href="https://github.com/mhabedini/power-explorer/releases/latest/download/PowerExplorerSetup.exe">Download for Windows</a>
+        <p>Comes with Power Explorer, a 95 MB download<br>Windows 10 and 11</p>
+      </div>
+    </div>
+    <div class="model">
+      <canvas id="model" tabindex="0" role="img" aria-label="A 3D model of a red and white lighthouse on a rock. The arrow keys turn it."></canvas>
+      <div class="model-tools">
+        <button data-view="1">Front</button><button data-view="3">Left</button><button data-view="5">Above</button><button data-act="e" aria-pressed="false">Edges</button><button data-act="0">All of it</button>
+      </div>
+      <p>Drag to turn it, as in the Viewer.</p>
+    </div>
+  </div>
+</section>
+
+<section class="part wrap ask">
+  <h2>Can it open my file?</h2>
+  <form class="ask-in" id="ask">
+    <label for="ending">Type an ending, or drop a file here. Only its name is read, on this page.</label>
+    <div><input id="ending" type="text" placeholder=".heic" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80"><button class="go" type="submit">Look it up</button></div>
+  </form>
+  <p class="ask-out" id="answer" role="status">For example <button type="button">.heic</button><button type="button">.docx</button><button type="button">.psd</button><button type="button">.epub</button><button type="button">.stl</button><button type="button">.msg</button></p>
+</section>
+
+<section class="part low wrap opens-in" data-tabs>
+  <div class="side">
+    <h2>Every kind in its own way</h2>
+    <p class="soft">A letter is a page to read, a table can be sorted, a model can be turned, and a strip of a comic is rolled down.</p>
+  </div>
+  <div class="chips" role="tablist" aria-label="Files to look at">
+    <button role="tab" id="f-photo" aria-selected="true" data-img="view-photo" data-alt="A picture of northern lights over a bay in the Viewer">A photo</button>
+    <button role="tab" id="f-pdf" data-img="view-pdf" data-alt="A PDF with small pages at the side">A PDF</button>
+    <button role="tab" id="f-letter" data-img="view-letter" data-alt="A Word letter with headings, shown as one long page">A letter</button>
+    <button role="tab" id="f-sheet" data-img="view-sheet" data-alt="An Excel table with the costs of a trip">A table</button>
+    <button role="tab" id="f-list" data-img="view-list" data-alt="A Markdown file shown as a page, with a list and a table">Markdown</button>
+    <button role="tab" id="f-model" data-img="app-viewer" data-alt="A 3D model of a lighthouse that can be turned">A 3D model</button>
+  </div>
+  <div role="tabpanel" aria-labelledby="f-photo" tabindex="0">
+    <img class="shot pair-shot" loading="lazy" width="1920" height="1200" src="../img/view-photo-960.webp" srcset="../img/view-photo-960.webp 960w, ../img/view-photo.webp 1920w" sizes="(min-width: 1320px) 1240px, 94vw" alt="A picture of northern lights over a bay in the Viewer">
+  </div>
+</section>
+
+<section class="only">
+  <div class="wrap">
+    <div class="side">
+      <h2>It only looks</h2>
+      <p>Open what a stranger sent you, and nothing happens but that you see it.</p>
+    </div>
+    <dl class="facts four">
+      <div><dt>Nothing runs</dt><dd>No macro in a document, no script in a web page, no program behind a link.</dd></div>
+      <div><dt>Nothing changes</dt><dd>Turning and mirroring a photo is only for your eyes. The file stays as it is.</dd></div>
+      <div><dt>Nothing is fetched</dt><dd>Pictures from the web wait for a button, so nobody learns that you read the mail.</dd></div>
+      <div><dt>Bad files stay apart</dt><dd>Each file is read in a separate process with few rights. A damaged one cannot stop the program.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="part wrap half top">
+  <div>
+    <h2>For long evenings, too</h2>
+    <dl class="rows">
+      <div><dt>Books</dt><dd>Letters in your size, on paper that is light, sepia or dark. The bar tells how much you have read.</dd></div>
+      <div><dt>Your page</dt><dd>PDFs and books open where you stopped.</dd></div>
+      <div><dt>Huge texts</dt><dd>A file of several GB opens at once, as only the part in view is read.</dd></div>
+      <div><dt>Code</dt><dd>About 200 languages in colour, with parts that fold.</dd></div>
+      <div><dt>Fonts</dt><dd>A text in seven sizes, and all signs below. A click copies one.</dd></div>
+    </dl>
+  </div>
+  <div class="limits">
+    <h3>What it does not do</h3>
+    <ul>
+      <li>Office files are for reading. The exact places and line breaks are not those of Office, and a button opens the real program.</li>
+      <li>Old DOC and PPT files show only their text.</li>
+      <li>Books with copy protection, and Office files with a password, stay closed.</li>
+      <li>HEIC photos and some RAW files need the codecs of Windows.</li>
+      <li>Books and 3D models are not printed.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="keys part low wrap">
+  <h2>Keys for looking</h2>
+  <ul>
+    <li><span><kbd>←</kbd><kbd>→</kbd></span><p>The next file of the folder, the one before</p></li>
+    <li><span><kbd>+</kbd><kbd>-</kbd></span><p>Larger, smaller, also with the wheel</p></li>
+    <li><span><kbd>1</kbd><kbd>0</kbd></span><p>In its own size, as large as fits</p></li>
+    <li><span><kbd>R</kbd></span><p>Turn right, with <b>Shift</b> left</p></li>
+    <li><span><kbd>M</kbd></span><p>Change left and right</p></li>
+    <li><span><kbd>F5</kbd></span><p>Slide show</p></li>
+    <li><span><kbd>F11</kbd></span><p>Full screen</p></li>
+    <li><span><kbd>I</kbd></span><p>About this file</p></li>
+    <li><span><kbd>Ctrl</kbd><kbd>F</kbd></span><p>Find words</p></li>
+  </ul>
+</section>
+
+<section class="install others">
+  <div class="wrap">
+    <div class="others-top">
+      <h2>It comes with more apps</h2>
+      <div class="install-get">
+        <a class="button" href="https://github.com/mhabedini/power-explorer/releases/latest/download/PowerExplorerSetup.exe">Download for Windows</a>
+        <p>PowerExplorerSetup.exe, 95 MB</p>
+      </div>
+    </div>
+    <ul>
+      <li><a href="../file-explorer/"><img src="../icons/app-files.svg" width="48" height="48" alt="" loading="lazy">Files</a></li>
+      <li><a href="../file-search/"><img src="../icons/app-search.svg" width="48" height="48" alt="" loading="lazy">Search</a></li>
+      <li><a href="../video-player/"><img src="../icons/app-video.svg" width="48" height="48" alt="" loading="lazy">Video player</a></li>
+      <li><a href="../music-player/"><img src="../icons/app-music.svg" width="48" height="48" alt="" loading="lazy">Music player</a></li>
+      <li><a href="../desktop-island/"><img src="../icons/app-island.svg" width="48" height="48" alt="" loading="lazy">Island</a></li>
+      <li><a href="../download-manager/"><img src="../icons/app-downloads.svg" width="48" height="48" alt="" loading="lazy">Download manager</a></li>
+      <li><a href="../archive-manager/"><img src="../icons/app-archives.svg" width="48" height="48" alt="" loading="lazy">Archives</a></li>
+      <li><a href="../daily-wallpapers/"><img src="../icons/app-wallpaper.svg" width="48" height="48" alt="" loading="lazy">Wallpapers</a></li>
+      <li><a href="../free-up-space/"><img src="../icons/app-space.svg" width="48" height="48" alt="" loading="lazy">Free up space</a></li>
+      <li><a href="../used-laptop-check/"><img src="../icons/app-check.svg" width="48" height="48" alt="" loading="lazy">PC check</a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-about">
+        <a class="foot-name" href="../"><img src="../icons/logo.svg" width="40" height="40" alt="">Power Explorer</a>
+        <p>A file explorer for Windows, with more apps in its tabs. Open source, under the <a href="https://github.com/mhabedini/power-explorer/blob/main/LICENSE">GPL 3</a>.</p>
+        <a class="button" href="https://github.com/mhabedini/power-explorer/releases/latest/download/PowerExplorerSetup.exe">Download for Windows</a>
+      </div>
+      <nav aria-label="All pages">
+      <section><p>Find</p><ul><li><a href="../file-explorer/">Files</a></li><li><a href="../file-search/">Search</a></li><li><a href="./" aria-current="page">Viewer</a></li></ul></section>
+      <section><p>Play</p><ul><li><a href="../video-player/">Video player</a></li><li><a href="../music-player/">Music player</a></li><li><a href="../desktop-island/">Island</a></li></ul></section>
+      <section><p>Get</p><ul><li><a href="../download-manager/">Download manager</a></li><li><a href="../archive-manager/">Archives</a></li><li><a href="../daily-wallpapers/">Wallpapers</a></li></ul></section>
+      <section><p>Tidy up</p><ul><li><a href="../free-up-space/">Free up space</a></li><li><a href="../used-laptop-check/">PC check</a></li></ul></section>
+      <section><p>More</p><ul><li><a href="../">Home</a></li><li><a href="../privacy/">Privacy</a></li><li><a href="../install/">Install</a></li><li><a href="../contact/">Contact</a></li><li><a href="../contact/#your-app">Have an app built</a></li><li><a href="../contact/#buy-me-a-claude">Buy me a Claude</a></li></ul></section>
+      </nav>
+    </div>
+    <p class="foot-note">PDFs are drawn with PDFium. The lighthouse and the files on this page were made for it. Claude and its logo belong to Anthropic, which has no connection to this website.</p>
+  </div>
+</footer>
+</body>
+</html>

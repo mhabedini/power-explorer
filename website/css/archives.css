@@ -1,0 +1,38 @@
+/* Archives: the top of the page is a bag with a zip. */
+
+.app { --tab: #c2410c; --dim: #ffe9df; --strong: #b0390a; }
+
+.show { background: var(--tab); }
+.show h1 { max-width: 14ch; }
+.show :focus-visible { outline-color: var(--folder); }
+
+.bag { position: relative; margin-block-start: clamp(1rem, 2vw, 2rem); padding-block: clamp(3rem, 7vw, 6rem) clamp(5rem, 10vw, 9rem); overflow: clip; background: linear-gradient(var(--tab), #8a2c06 16%, #a23608 66%, #f0a884 88%, var(--white)); }
+.bag .shot { box-shadow: 0 30px 70px -24px rgb(50 12 0 / .8); }
+.bag svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; pointer-events: none; }
+.cloth { fill: url(#cloth); }
+#upper .cloth { fill: var(--tab); }
+.seam { fill: none; stroke: #ffc9ad; stroke-width: 2; stroke-dasharray: 9 7; opacity: .8; }
+.teeth { fill: none; stroke: #ffd9a0; stroke-width: 15; stroke-dasharray: 8 8; }
+#lower .teeth { stroke-dashoffset: 8; stroke: #ffc53d; }
+#pull { fill: #ffc53d; filter: drop-shadow(0 8px 10px rgb(50 12 0 / .45)); }
+#pull rect { fill: #ffe39a; }
+#pull circle { fill: var(--tab); }
+#zip { position: absolute; inset-inline: 0; inset-block-start: calc(var(--middle, 50%) - 44px); width: 100%; height: 88px; margin: 0; opacity: 0; cursor: grab; touch-action: pan-y; }
+#zip:active { cursor: grabbing; }
+.bag:has(#zip:focus-visible) #pull { stroke: #fff; stroke-width: 4; }
+.bag.open #zip { pointer-events: none; }
+.bag.open #zip:focus-visible { pointer-events: auto; }
+
+.rar { max-width: 46rem; margin-block-start: 1.6rem; }
+.rar b, .tale b { color: var(--ink); font-weight: 600; }
+.form { width: 100%; max-width: 560px; justify-self: end; border-radius: 22px; box-shadow: 0 0 0 1px rgb(29 17 69 / .1), 0 30px 70px -34px rgb(110 38 4 / .6); }
+.work { padding-block: clamp(6rem, 11vw, 10rem); background: linear-gradient(var(--white), #ffe7da 11rem calc(100% - 11rem), var(--white)); }
+.work p { color: #5b2f1c; }
+.tale { margin-block-start: 1.1rem; font-size: 1.15rem; }
+.off { padding: clamp(1.4rem, 3vw, 2.2rem); border-radius: 26px; background: #fff0e7; }
+.off ul { margin-block-start: .6rem; }
+.off li { padding-block: .85rem; border-block-start: 1px solid #f4cfba; line-height: 1.5; color: var(--ink-soft); }
+.off li:first-child { border: 0; }
+.off b { color: var(--ink); font-weight: 600; }
+
+@media (max-width: 1000px) { .form { justify-self: start; } }

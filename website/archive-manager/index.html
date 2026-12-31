@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open RAR, 7z and ZIP files on Windows | Power Explorer</title>
+<meta name="description" content="An archive manager for Windows that opens RAR, 7z, ZIP, TAR, ISO and more like a folder, and packs 7z, ZIP, TAR and others. Take out just the file you need.">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://mhabedini.github.io/power-explorer/archive-manager/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Power Explorer">
+<meta property="og:title" content="Open RAR, 7z and ZIP files on Windows | Power Explorer">
+<meta property="og:description" content="An archive manager for Windows that opens RAR, 7z, ZIP, TAR, ISO and more like a folder, and packs 7z, ZIP, TAR and others. Take out just the file you need.">
+<meta property="og:url" content="https://mhabedini.github.io/power-explorer/archive-manager/">
+<meta property="og:image" content="https://mhabedini.github.io/power-explorer/img/preview-archive-manager.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../icons/app-archives.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..800&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/app.css">
+<link rel="stylesheet" href="../css/archives.css">
+<script src="../js/site.js" defer></script>
+<script src="../js/app.js" defer></script>
+<script src="../js/archives.js" defer></script>
+<script type="application/ld+json">
+{
+ "@context" : "https://schema.org",
+ "@graph" : [
+  {
+   "@id" : "https://mhabedini.github.io/power-explorer/archive-manager/",
+   "@type" : "WebPage",
+   "about" : {
+    "@id" : "https://mhabedini.github.io/power-explorer/#app"
+   },
+   "description" : "An archive manager for Windows that opens RAR, 7z, ZIP, TAR, ISO and more like a folder, and packs 7z, ZIP, TAR and others. Take out just the file you need.",
+   "inLanguage" : "en",
+   "isPartOf" : {
+    "@id" : "https://mhabedini.github.io/power-explorer/#website"
+   },
+   "name" : "Open RAR, 7z and ZIP files on Windows | Power Explorer",
+   "primaryImageOfPage" : {
+    "@type" : "ImageObject",
+    "url" : "https://mhabedini.github.io/power-explorer/img/preview-archive-manager.jpg"
+   },
+   "url" : "https://mhabedini.github.io/power-explorer/archive-manager/"
+  },
+  {
+   "@type" : "BreadcrumbList",
+   "itemListElement" : [
+    {
+     "@type" : "ListItem",
+     "item" : "https://mhabedini.github.io/power-explorer/",
+     "name" : "Power Explorer",
+     "position" : 1
+    },
+    {
+     "@type" : "ListItem",
+     "item" : "https://mhabedini.github.io/power-explorer/archive-manager/",
+     "name" : "Archives",
+     "position" : 2
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body class="app">
+<a class="skip" href="#main">Skip to the content</a>
+
+<header class="bar" id="top">
+  <div class="bar-in">
+    <a class="name home" href="../"><img src="../icons/logo.svg" width="34" height="34" alt=""><span>Power Explorer</span></a>
+    <a class="name here" href="./" aria-current="page"><img src="../icons/app-archives.svg" width="30" height="30" alt="">Archives</a>
+    <nav aria-label="Pages">
+      <button class="apps-open" popovertarget="apps-menu">Apps<svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4.2 4 4 4-4"/></svg></button>
+      <a href="../privacy/">Privacy</a>
+      <a href="../install/">Install</a>
+      <a href="../contact/">Contact</a>
+      <a class="yours" href="../contact/#your-app">Have an app built</a>
+      <a class="treat-me" href="../contact/#buy-me-a-claude"><img src="../icons/cup.svg" width="30" height="30" alt=""><span>Buy me a Claude</span></a>
+    </nav>
+    <div class="apps-menu" id="apps-menu" popover><div class="apps-in">
+      <section><p>Find</p><ul>
+        <li><a href="../file-explorer/"><img src="../icons/app-files.svg" width="34" height="34" alt="">Files</a></li>
+        <li><a href="../file-search/"><img src="../icons/app-search.svg" width="34" height="34" alt="">Search</a></li>
+        <li><a href="../file-viewer/"><img src="../icons/app-viewer.svg" width="34" height="34" alt="">Viewer</a></li>
+      </ul></section>
+      <section><p>Play</p><ul>
+        <li><a href="../video-player/"><img src="../icons/app-video.svg" width="34" height="34" alt="">Video player</a></li>
+        <li><a href="../music-player/"><img src="../icons/app-music.svg" width="34" height="34" alt="">Music player</a></li>
+        <li><a href="../desktop-island/"><img src="../icons/app-island.svg" width="34" height="34" alt="">Island</a></li>
+      </ul></section>
+      <section><p>Get</p><ul>
+        <li><a href="../download-manager/"><img src="../icons/app-downloads.svg" width="34" height="34" alt="">Download manager</a></li>
+        <li><a href="./" aria-current="page"><img src="../icons/app-archives.svg" width="34" height="34" alt="">Archives</a></li>
+        <li><a href="../daily-wallpapers/"><img src="../icons/app-wallpaper.svg" width="34" height="34" alt="">Wallpapers</a></li>
+      </ul></section>
+      <section><p>Tidy up</p><ul>
+        <li><a href="../free-up-space/"><img src="../icons/app-space.svg" width="34" height="34" alt="">Free up space</a></li>
+        <li><a href="../used-laptop-check/"><img src="../icons/app-check.svg" width="34" height="34" alt="">PC check</a></li>
+      </ul></section>
+      <a class="menu-yours" href="../contact/#your-app"><img src="../icons/page-contact.svg" width="34" height="34" alt=""><span><b>Have your own app built</b> Write what it should do</span></a>
+      <a class="menu-yours menu-treat" href="../contact/#buy-me-a-claude"><img src="../icons/cup.svg" width="34" height="34" alt=""><span><b>Buy me a Claude</b> If you like Power Explorer</span></a>
+    </div></div>
+    <a class="button small" href="https://github.com/mhabedini/power-explorer/releases/latest/download/PowerExplorerSetup.exe">Download</a>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="show">
+  <div class="wrap show-top">
+    <h1>Opens RAR, 7z, ZIP and nearly every other</h1>
+    <div>
+      <p class="lead">An archive manager that shows a RAR, 7z or ZIP file like a folder: look into it, search, and take out the one file you need. Pull the zip.</p>
+      <div class="get">
+        <a class="button light" href="https://github.com/mhabedini/power-explorer/releases/latest/download/PowerExplorerSetup.exe">Download for Windows</a>
+        <p>Comes with Power Explorer, a 95 MB download<br>Windows 10 and 11</p>
+      </div>
+    </div>
+  </div>
+  <div class="bag" id="bag">
+    <div class="wrap"><img class="shot pair-shot" loading="lazy" width="1920" height="1200" src="../img/app-archives-960.webp" srcset="../img/app-archives-960.webp 960w, ../img/app-archives.webp 1920w" sizes="(min-width: 1320px) 1240px, 94vw" alt="An opened ZIP file in the program: its folders and pictures in a list, and the chosen picture beside it"></div>
+    <svg aria-hidden="true">
+      <defs><linearGradient id="cloth" x2="0" y2="1"><stop offset=".62" stop-color="#c2410c"/><stop offset=".8" stop-color="#f0a884"/><stop offset=".9" stop-color="#fff"/></linearGradient></defs>
+      <g id="upper"><path class="cloth"/><path class="seam"/><path class="teeth"/></g>
+      <g id="lower"><path class="cloth"/><path class="seam"/><path class="teeth"/></g>
+      <g id="pull"><path d="M-26-19h40q14 0 14 19t-14 19h-40q8-19 0-38z"/><rect x="6" y="-9" width="66" height="18" rx="9"/><circle cx="60" cy="0" r="4"/></g>
+    </svg>
+    <input type="range" id="zip" min="0" max="100" step="0.5" value="0" aria-label="The zip of the bag">
+  </div>
+</section>
+
+<section class="part wrap">
+  <h2>What goes in and out</h2>
+  <dl class="kinds">
+    <div><dt>Opens</dt><dd>RAR, 7z, ZIP, ZIPX, TAR, GZ, BZ2, XZ, ZST, LZ4, BR, LZMA, CAB, ISO, WIM, ARJ, LZH, CPIO, DEB, RPM, DMG, VHD, JAR, APK, comic books</dd></div>
+    <div><dt>Packs</dt><dd>7z, ZIP, TAR, GZ, BZ2, XZ, ZST, WIM</dd></div>
+    <div><dt>Changes</dt><dd>7z, ZIP, TAR and WIM: add, replace, rename and delete files</dd></div>
+  </dl>
+  <p class="soft rar"><b>About RAR:</b> only WinRAR may make or change these. When you have it, the choice RAR shows, and WinRAR does the work.</p>
+</section>
+
+<section class="part low wrap half">
+  <div>
+    <h2>Pack it your way</h2>
+    <dl class="rows">
+      <div><dt>Strength</dt><dd>From only storing to as small as possible.</dd></div>
+      <div><dt>Password</dt><dd>In a 7z it can hide the names of the files, too.</dd></div>
+      <div><dt>In parts</dt><dd>For mails and sticks that take only so much.</dd></div>
+      <div><dt>By itself</dt><dd>As a program that unpacks itself, for people without one.</dd></div>
+      <div><dt>Presets</dt><dd>Options that you use often get a name.</dd></div>
+    </dl>
+  </div>
+  <img class="form" loading="lazy" src="../img/archives-pack.webp" width="995" height="1043" alt="The form to pack files, with preset, name, folder, format, strength, password and more options">
+</section>
+
+<section class="work">
+  <div class="wrap pair turned">
+    <img class="pair-shot" loading="lazy" width="1920" height="1200" src="../img/archives-work-960.webp" srcset="../img/archives-work-960.webp 960w, ../img/archives-work.webp 1920w" sizes="(min-width: 1000px) 820px, 95vw" alt="A list of work in progress: one archive is packed, one is paused, one waits, one has two damaged files, one lacks a part, and one is unpacked">
+    <div class="pair-text">
+      <h2>Several at once, and plain words</h2>
+      <p>Each one shows its speed and the time left, and can be paused. If something is damaged or a part is missing, you read which file it is.</p>
+      <p>Passwords that you saved are tried by themselves, and no others.</p>
+    </div>
+  </div>
+</section>
+
+<section class="part wrap">
+  <div class="side">
+    <h2>Careful with your files</h2>
+    <p class="soft">Archives often come from strangers. The program does not trust them more than it must.</p>
+  </div>
+  <dl class="facts four">
+    <div><dt>Stays in the folder</dt><dd>What you unpack lands inside the folder you chose, whatever the archive says.</dd></div>
+    <div><dt>Asks about giants</dt><dd>A small archive that becomes very large asks first.</dd></div>
+    <div><dt>Keeps the mark</dt><dd>Files from the internet stay marked, so that Windows still warns you.</dd></div>
+    <div><dt>Changes at the end</dt><dd>A changed archive takes its place only when it is whole. The old one goes to the Recycle Bin.</dd></div>
+  </dl>
+</section>
+
+<section class="part low wrap half top">
+  <div>
+    <h2>With a right click</h2>
+    <p class="soft tale">In Windows Explorer, the menu of the right mouse button packs and unpacks. One small window asks how, shows how far it is, and closes by itself. What is done in a moment needs no window at all.</p>
+  </div>
+  <div class="off">
+    <h3>Off until you turn it on</h3>
+    <ul>
+      <li><b>Entries in the right-click menu.</b> For the first part of the menu of Windows 11, Windows asks an administrator. Without it, they are under “Show more options”.</li>
+      <li><b>This program for archives.</b> Windows then asks you which program opens them.</li>
+      <li><b>Unpack finished downloads.</b></li>
+    </ul>
+  </div>
+</section>
+
+<section class="install others">
+  <div class="wrap">
+    <div class="others-top">
+      <h2>It comes with more apps</h2>
+      <div class="install-get">
+        <a class="button" href="https://github.com/mhabedini/power-explorer/releases/latest/download/PowerExplorerSetup.exe">Download for Windows</a>
+        <p>PowerExplorerSetup.exe, 95 MB</p>
+      </div>
+    </div>
+    <ul>
+      <li><a href="../file-explorer/"><img src="../icons/app-files.svg" width="48" height="48" alt="" loading="lazy">Files</a></li>
+      <li><a href="../file-search/"><img src="../icons/app-search.svg" width="48" height="48" alt="" loading="lazy">Search</a></li>
+      <li><a href="../file-viewer/"><img src="../icons/app-viewer.svg" width="48" height="48" alt="" loading="lazy">Viewer</a></li>
+      <li><a href="../video-player/"><img src="../icons/app-video.svg" width="48" height="48" alt="" loading="lazy">Video player</a></li>
+      <li><a href="../music-player/"><img src="../icons/app-music.svg" width="48" height="48" alt="" loading="lazy">Music player</a></li>
+      <li><a href="../desktop-island/"><img src="../icons/app-island.svg" width="48" height="48" alt="" loading="lazy">Island</a></li>
+      <li><a href="../download-manager/"><img src="../icons/app-downloads.svg" width="48" height="48" alt="" loading="lazy">Download manager</a></li>
+      <li><a href="../daily-wallpapers/"><img src="../icons/app-wallpaper.svg" width="48" height="48" alt="" loading="lazy">Wallpapers</a></li>
+      <li><a href="../free-up-space/"><img src="../icons/app-space.svg" width="48" height="48" alt="" loading="lazy">Free up space</a></li>
+      <li><a href="../used-laptop-check/"><img src="../icons/app-check.svg" width="48" height="48" alt="" loading="lazy">PC check</a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-about">
+        <a class="foot-name" href="../"><img src="../icons/logo.svg" width="40" height="40" alt="">Power Explorer</a>
+        <p>A file explorer for Windows, with more apps in its tabs. Open source, under the <a href="https://github.com/mhabedini/power-explorer/blob/main/LICENSE">GPL 3</a>.</p>
+        <a class="button" href="https://github.com/mhabedini/power-explorer/releases/latest/download/PowerExplorerSetup.exe">Download for Windows</a>
+      </div>
+      <nav aria-label="All pages">
+      <section><p>Find</p><ul><li><a href="../file-explorer/">Files</a></li><li><a href="../file-search/">Search</a></li><li><a href="../file-viewer/">Viewer</a></li></ul></section>
+      <section><p>Play</p><ul><li><a href="../video-player/">Video player</a></li><li><a href="../music-player/">Music player</a></li><li><a href="../desktop-island/">Island</a></li></ul></section>
+      <section><p>Get</p><ul><li><a href="../download-manager/">Download manager</a></li><li><a href="./" aria-current="page">Archives</a></li><li><a href="../daily-wallpapers/">Wallpapers</a></li></ul></section>
+      <section><p>Tidy up</p><ul><li><a href="../free-up-space/">Free up space</a></li><li><a href="../used-laptop-check/">PC check</a></li></ul></section>
+      <section><p>More</p><ul><li><a href="../">Home</a></li><li><a href="../privacy/">Privacy</a></li><li><a href="../install/">Install</a></li><li><a href="../contact/">Contact</a></li><li><a href="../contact/#your-app">Have an app built</a></li><li><a href="../contact/#buy-me-a-claude">Buy me a Claude</a></li></ul></section>
+      </nav>
+    </div>
+    <p class="foot-note">Archives open with 7-Zip (LGPL 2.1, with the unRAR restriction). The files in the pictures on this page were made up for it. Claude and its logo belong to Anthropic, which has no connection to this website.</p>
+  </div>
+</footer>
+</body>
+</html>

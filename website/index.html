@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power Explorer: a file explorer for Windows with apps in its tabs</title>
+<meta name="description" content="A file explorer with tabs for Windows 10 and 11, written in Rust, with more apps inside: file viewer, video and music player, downloads, archives and search.">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://mhabedini.github.io/power-explorer/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Power Explorer">
+<meta property="og:title" content="Power Explorer: a file explorer for Windows with apps in its tabs">
+<meta property="og:description" content="A file explorer with tabs for Windows 10 and 11, written in Rust, with more apps inside: file viewer, video and music player, downloads, archives and search.">
+<meta property="og:url" content="https://mhabedini.github.io/power-explorer/">
+<meta property="og:image" content="https://mhabedini.github.io/power-explorer/img/preview-home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="icons/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..800&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<script src="js/site.js" defer></script>
+<script type="application/ld+json">
+{
+ "@context" : "https://schema.org",
+ "@graph" : [
+  {
+   "@id" : "https://mhabedini.github.io/power-explorer/#website",
+   "@type" : "WebSite",
+   "inLanguage" : "en",
+   "name" : "Power Explorer",
+   "url" : "https://mhabedini.github.io/power-explorer/"
+  },
+  {
+   "@id" : "https://mhabedini.github.io/power-explorer/#app",
+   "@type" : "SoftwareApplication",
+   "applicationCategory" : "UtilitiesApplication",
+   "author" : {
+    "@type" : "Person",
+    "name" : "Mohammad Hosein Abedini"
+   },
+   "description" : "A file explorer with tabs for Windows 10 and 11, written in Rust, with more apps inside: file viewer, video and music player, downloads, archives and search.",
+   "downloadUrl" : "https://github.com/mhabedini/power-explorer/releases/latest/download/PowerExplorerSetup.exe",
+   "featureList" : [
+    "Archives",
+    "Wallpapers",
+    "Island",
+    "Download manager",
+    "Files",
+    "Search",
+    "Viewer",
+    "Free up space",
+    "Music player",
+    "PC check",
+    "Video player"
+   ],
+   "image" : "https://mhabedini.github.io/power-explorer/img/preview-home.jpg",
+   "license" : "https://www.gnu.org/licenses/gpl-3.0.html",
+   "name" : "Power Explorer",
+   "operatingSystem" : "Windows 10, Windows 11",
+   "url" : "https://mhabedini.github.io/power-explorer/"
+  },
+  {
+   "@id" : "https://mhabedini.github.io/power-explorer/#film",
+   "@type" : "VideoObject",
+   "contentUrl" : "https://mhabedini.github.io/power-explorer/film/power-explorer.mp4",
+   "description" : "All the apps of Power Explorer for Windows in about a minute, with music.",
+   "duration" : "PT1M6S",
+   "name" : "Power Explorer: a file explorer for Windows with apps in its tabs",
+   "thumbnailUrl" : "https://mhabedini.github.io/power-explorer/img/film.webp",
+   "uploadDate" : "2026-12-30"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+
+<header class="bar" id="top">
+  <div class="bar-in">
+    <a class="name" href="./"><img src="icons/logo.svg" width="34" height="34" alt="">Power Explorer</a>
+    <nav aria-label="Pages">
+      <button class="apps-open" popovertarget="apps-menu">Apps<svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4.2 4 4 4-4"/></svg></button>
+      <a href="privacy/">Privacy</a>
+      <a href="install/">Install</a>
+      <a href="contact/">Contact</a>
+      <a class="yours" href="contact/#your-app">Have an app built</a>
+      <a class="treat-me" href="contact/#buy-me-a-claude"><img src="icons/cup.svg" width="30" height="30" alt=""><span>Buy me a Claude</span></a>
+    </nav>
+    <div class="apps-menu" id="apps-menu" popover><div class="apps-in">
+      <section><p>Find</p><ul>
+        <li><a href="file-explorer/"><img src="icons/app-files.svg" width="34" height="34" alt="">Files</a></li>
+        <li><a href="file-search/"><img src="icons/app-search.svg" width="34" height="34" alt="">Search</a></li>
+        <li><a href="file-viewer/"><img src="icons/app-viewer.svg" width="34" height="34" alt="">Viewer</a></li>
+      </ul></section>
+      <section><p>Play</p><ul>
+        <li><a href="video-player/"><img src="icons/app-video.svg" width="34" height="34" alt="">Video player</a></li>
+        <li><a href="music-player/"><img src="icons/app-music.svg" width="34" height="34" alt="">Music player</a></li>
+        <li><a href="desktop-island/"><img src="icons/app-island.svg" width="34" height="34" alt="">Island</a></li>
+      </ul></section>
+      <section><p>Get</p><ul>
+        <li><a href="download-manager/"><img src="icons/app-downloads.svg" width="34" height="34" alt="">Download manager</a></li>
+        <li><a href="archive-manager/"><img src="icons/app-archives.svg" width="34" height="34" alt="">Archives</a></li>
+        <li><a href="daily-wallpapers/"><img src="icons/app-wallpaper.svg" width="34" height="34" alt="">Wallpapers</a></li>
+      </ul></section>
+      <section><p>Tidy up</p><ul>
+        <li><a href="free-up-space/"><img src="icons/app-space.svg" width="34" height="34" alt="">Free up space</a></li>
+        <li><a href="used-laptop-check/"><img src="icons/app-check.svg" width="34" height="34" alt="">PC check</a></li>
+      </ul></section>
+      <a class="menu-yours" href="contact/#your-app"><img src="icons/page-contact.svg" width="34" height="34" alt=""><span><b>Have your own app built</b> Write what it should do</span></a>
+      <a class="menu-yours menu-treat" href="contact/#buy-me-a-claude"><img src="icons/cup.svg" width="34" height="34" alt=""><span><b>Buy me a Claude</b> If you like Power Explorer</span></a>
+    </div></div>
+    <a class="button small" href="https://github.com/mhabedini/power-explorer/releases/latest/download/PowerExplorerSetup.exe" data-launch>Download</a>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero">
+  <div class="wrap hero-top">
+    <div>
+      <h1>Your files, and everything they open with</h1>
+      <p class="lead">Power Explorer is a file explorer for Windows with tabs. More apps open in those tabs, right beside your folders: a viewer, two players, downloads, archives, search and others.</p>
+      <div class="get">
+        <a class="button" href="https://github.com/mhabedini/power-explorer/releases/latest/download/PowerExplorerSetup.exe" data-launch>Download for Windows</a>
+        <a class="button watch" href="#film"><svg viewBox="0 0 20 22" width="20" height="22" aria-hidden="true"><path d="M3 3.5 16.5 11 3 18.5Z"/></svg>Watch the film</a>
+        <p>Windows 10 and 11, a 95 MB download<br>In 14 languages, light and dark<br>Written in <a href="#rust">Rust</a></p>
+      </div>
+    </div>
+    <div class="rocket" aria-hidden="true">
+      <svg viewBox="4 6 56 64" width="300" height="343">
+        <defs>
+          <linearGradient id="r0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7C66FF"/><stop offset="1" stop-color="#3A1FC0"/></linearGradient>
+          <linearGradient id="r1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8A2E"/><stop offset="1" stop-color="#FF4B4B"/></linearGradient>
+          <linearGradient id="r2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0800F"/><stop offset="1" stop-color="#C95F06"/></linearGradient>
+          <linearGradient id="r3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF0B8"/><stop offset="1" stop-color="#FFD25E"/></linearGradient>
+        </defs>
+        <g class="flame"><path d="M14 43 H27 C28 51 24 54 20.5 61.5 C17 54 13 51 14 43Z" fill="url(#r1)"/><path d="M17 43 H24 C24.5 48 22.5 50 20.5 54 C18.5 50 16.5 48 17 43Z" fill="#FFF0A8"/></g>
+        <g class="flame late"><path d="M37 43 H50 C51 51 47 54 43.5 61.5 C40 54 36 51 37 43Z" fill="url(#r1)"/><path d="M40 43 H47 C47.5 48 45.5 50 43.5 54 C41.5 50 39.5 48 40 43Z" fill="#FFF0A8"/></g>
+        <rect x="13" y="38" width="15" height="7.5" rx="2.5" fill="url(#r0)"/><rect x="36" y="38" width="15" height="7.5" rx="2.5" fill="url(#r0)"/>
+        <path d="M9 13 a6 6 0 0 1 6 -6 H24 a5 5 0 0 1 3.6 1.5 L30.5 11.5 H49 a6 6 0 0 1 6 6 V34 H9Z" fill="url(#r2)"/>
+        <rect x="6.5" y="16.5" width="51" height="24.5" rx="6.5" fill="url(#r3)"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="wrap window" id="window" data-tabs>
+    <div class="dock" role="tablist" aria-label="The apps">
+      <button role="tab" id="t-files" aria-selected="true" data-img="app-files" data-alt="A folder in Power Explorer, with a 3D model of a lighthouse shown beside the list" data-text="Folders in tabs, a preview beside the list, undo, and the right-click menu of Windows. It can take the place of File Explorer." data-page="file-explorer/" data-more="More about Files"><img src="icons/app-files.svg" width="44" height="44" alt=""><span>Files</span></button>
+      <button role="tab" id="t-search" data-img="app-search" data-alt="The search bar over the desktop, with files found for the word holiday" data-text="Press Alt+Space anywhere and type part of a name. Enter opens the file or app. It also does sums and changes units." data-page="file-search/" data-more="More about the Search"><img src="icons/app-search.svg" width="44" height="44" alt=""><span>Search</span></button>
+      <button role="tab" id="t-viewer" data-img="app-viewer" data-alt="A 3D model of a lighthouse in the Viewer" data-text="Photos, PDFs, Office files, books, comics, 3D models, fonts, mails and databases. It only looks, and changes nothing." data-page="file-viewer/" data-more="More about the Viewer"><img src="icons/app-viewer.svg" width="44" height="44" alt=""><span>Viewer</span></button>
+      <button role="tab" id="t-video" data-img="app-video" data-alt="A film with subtitles in the Video player, taken up again where it was stopped" data-text="Plays nearly every format, with subtitles. It goes on where you stopped, even after the file was moved or renamed." data-page="video-player/" data-more="More about the Video player"><img src="icons/app-video.svg" width="44" height="44" alt=""><span>Video player</span></button>
+      <button role="tab" id="t-music" data-img="app-music" data-alt="A song with its cover and the queue in the Music player" data-text="Songs with their covers, a queue and playlists. The music keeps playing while you use the other tabs." data-page="music-player/" data-more="More about the Music player"><img src="icons/app-music.svg" width="44" height="44" alt=""><span>Music player</span></button>
+      <button role="tab" id="t-island" data-img="app-island" data-alt="The Island at the top of the screen, showing the song that plays" data-text="A small bar at the top of the screen with your song, downloads, a timer and the battery. It grows when something happens." data-page="desktop-island/" data-more="More about the Island"><img src="icons/app-island.svg" width="44" height="44" alt=""><span>Island</span></button>
+      <button role="tab" id="t-downloads" data-img="app-downloads" data-alt="Several downloads, one of them with its eight connections" data-text="Links, magnet links and torrents. A file comes over several connections, and goes on after a pause or a restart." data-page="download-manager/" data-more="More about the Download manager"><img src="icons/app-downloads.svg" width="44" height="44" alt=""><span>Download manager</span></button>
+      <button role="tab" id="t-archives" data-img="app-archives" data-alt="A ZIP file open like a folder, with a picture inside it shown at the side" data-text="Opens RAR, 7z, ZIP and many more like a folder. Look at one file without unpacking the rest, and pack your own." data-page="archive-manager/" data-more="More about Archives"><img src="icons/app-archives.svg" width="44" height="44" alt=""><span>Archives</span></button>
+      <button role="tab" id="t-wallpaper" data-img="app-wallpaper" data-alt="Pictures of space from NASA in the Wallpapers app" data-text="Free pictures from Bing, Wikimedia Commons, NASA and the Cleveland Museum of Art. A new one every hour or every day, if you like." data-page="daily-wallpapers/" data-more="More about Wallpapers"><img src="icons/app-wallpaper.svg" width="44" height="44" alt=""><span>Wallpapers</span></button>
+      <button role="tab" id="t-space" data-img="app-space" data-alt="The Free up space app, with how full the drive is and what to look for" data-text="Finds the biggest files on a drive, and files that are on it twice. One copy of each always stays, and the rest goes to the Recycle Bin." data-page="free-up-space/" data-more="More about Free up space"><img src="icons/app-space.svg" width="44" height="44" alt=""><span>Free up space</span></button>
+      <button role="tab" id="t-check" data-img="app-check" data-alt="The PC check, asking whether it is your computer, one to buy or one to sell" data-text="Is your computer healthy? Up to eighteen checks tell, also for one you want to buy or sell." data-page="used-laptop-check/" data-more="More about the PC check"><img src="icons/app-check.svg" width="44" height="44" alt=""><span>PC check</span></button>
+    </div>
+    <div class="frame" role="tabpanel" aria-labelledby="t-files" tabindex="0">
+      <img class="shot" width="1920" height="1200" src="img/app-files-960.webp" srcset="img/app-files-960.webp 960w, img/app-files.webp 1920w" sizes="(min-width: 1300px) 1220px, 95vw" alt="A folder in Power Explorer, with a 3D model of a lighthouse shown beside the list" fetchpriority="high">
+      <p class="cap">Folders in tabs, a preview beside the list, undo, and the right-click menu of Windows. It can take the place of File Explorer. <a href="file-explorer/">More about Files</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="film wrap">
+  <div class="film-head">
+    <h2>All the apps in one short film</h2>
+    <p>It takes about a minute and has music. Press the name of an app to jump to it.</p>
+  </div>
+  <div class="cinema" id="film">
+  <div class="screen">
+    <canvas width="32" height="18" aria-hidden="true"></canvas>
+    <video src="film/power-explorer.mp4" controls playsinline preload="none" width="1280" height="720" poster="img/film.webp" aria-label="Power Explorer in about a minute, a film with music"></video>
+    <button class="play" type="button" hidden><svg viewBox="0 0 20 22" width="40" height="44" aria-hidden="true"><path d="M3 3.5 16.5 11 3 18.5Z"/></svg><span>Play the film<small>1:06, with music</small></span></button>
+  </div>
+  <div class="scenes" role="group" aria-label="Jump to an app in the film">
+    <button type="button" data-at="10"><img src="icons/app-files.svg" width="32" height="32" alt=""><span>Files</span></button>
+    <button type="button" data-at="16"><img src="icons/app-video.svg" width="32" height="32" alt=""><span>Video player</span></button>
+    <button type="button" data-at="22"><img src="icons/app-music.svg" width="32" height="32" alt=""><span>Music player</span></button>
+    <button type="button" data-at="26"><img src="icons/app-island.svg" width="32" height="32" alt=""><span>Island</span></button>
+    <button type="button" data-at="30"><img src="icons/app-search.svg" width="32" height="32" alt=""><span>Search</span></button>
+    <button type="button" data-at="34"><img src="icons/app-downloads.svg" width="32" height="32" alt=""><span>Download manager</span></button>
+    <button type="button" data-at="38"><img src="icons/app-archives.svg" width="32" height="32" alt=""><span>Archives</span></button>
+    <button type="button" data-at="41"><img src="icons/app-viewer.svg" width="32" height="32" alt=""><span>Viewer</span></button>
+    <button type="button" data-at="44"><img src="icons/app-wallpaper.svg" width="32" height="32" alt=""><span>Wallpapers</span></button>
+    <button type="button" data-at="46"><img src="icons/app-space.svg" width="32" height="32" alt=""><span>Free up space</span></button>
+    <button type="button" data-at="49" data-to="51"><img src="icons/app-check.svg" width="32" height="32" alt=""><span>PC check</span></button>
+  </div>
+  </div>
+</section>
+
+<section class="opens wrap" data-tabs data-base="view">
+  <div class="opens-text">
+    <h2>Opens the file you have no program for</h2>
+    <p>Someone sends you a 3D model, a photo from an iPhone or a spreadsheet, and you just want to see it. The Viewer shows them all, without Office. Nothing in a file is changed, and nothing in it is run.</p>
+    <div class="files" role="tablist" aria-label="Files to look at" aria-orientation="vertical">
+      <button role="tab" id="f-photo" aria-selected="true" style="--kind:#0f8f80" data-img="view-photo" data-alt="A picture of northern lights over a bay in the Viewer"><svg aria-hidden="true"><use href="#page"/></svg>Aurora over the bay.jpg</button>
+      <button role="tab" id="f-pdf" style="--kind:#d9341f" data-img="view-pdf" data-alt="A PDF with small pages at the side"><svg aria-hidden="true"><use href="#page"/></svg>Northern route.pdf</button>
+      <button role="tab" id="f-model" style="--kind:#5b3fe0" data-img="app-viewer" data-alt="A 3D model of a lighthouse that can be turned"><svg aria-hidden="true"><use href="#page"/></svg>Tower model.ply</button>
+      <button role="tab" id="f-sheet" style="--kind:#2c8a1f" data-img="view-sheet" data-alt="An Excel table with the costs of a trip"><svg aria-hidden="true"><use href="#page"/></svg>Budget.xlsx</button>
+      <button role="tab" id="f-letter" style="--kind:#1a62ee" data-img="view-letter" data-alt="A Word letter with headings, shown as one long page"><svg aria-hidden="true"><use href="#page"/></svg>Trip plan.docx</button>
+      <button role="tab" id="f-list" style="--kind:#6b6380" data-img="view-list" data-alt="A Markdown file shown as a page, with a list and a table"><svg aria-hidden="true"><use href="#page"/></svg>Packing list.md</button>
+    </div>
+    <p class="quiet">Also books, comics, mails, fonts, databases, and code in about 200 languages. In a folder, press <kbd>Space</kbd> to look at a file without opening it.</p>
+  </div>
+  <div class="opens-shot" role="tabpanel" aria-labelledby="f-photo" tabindex="0">
+    <img class="shot" loading="lazy" width="1920" height="1200" src="img/view-photo-960.webp" srcset="img/view-photo-960.webp 960w, img/view-photo.webp 1920w" sizes="(min-width: 1000px) 820px, 95vw" alt="A picture of northern lights over a bay in the Viewer">
+  </div>
+</section>
+
+<section class="reach" aria-labelledby="reach-h">
+  <h2 class="wrap" id="reach-h">Within reach, whatever window is open</h2>
+  <div class="reach-two">
+    <article data-tabs>
+      <div class="reach-text">
+        <h3>The Island</h3>
+        <p>A small live bar on your screen, at the top or wherever you pull it. It shows the song from any program, your downloads, a timer and the battery. Drag files onto it to keep them at hand until you need them.</p>
+        <div class="chips" role="tablist" aria-label="What the Island shows">
+          <button role="tab" id="i-song" aria-selected="true" data-img="island-song" data-size="780x509" data-alt="The Island with a song, its cover and its buttons">A song</button>
+          <button role="tab" id="i-loads" data-img="island-downloads" data-size="780x629" data-alt="The Island with three downloads and their speed">Downloads</button>
+          <button role="tab" id="i-timer" data-img="island-timer" data-size="780x368" data-alt="The Island with buttons for a timer of 1 to 45 minutes">A timer</button>
+          <button role="tab" id="i-battery" data-img="island-battery" data-size="414x152" data-alt="The Island telling that the battery is charging, at 76 percent">The battery</button>
+        </div>
+      </div>
+      <div class="scene left" role="tabpanel" aria-labelledby="i-song" tabindex="0">
+        <img class="shot island" loading="lazy" width="780" height="509" src="img/island-song.webp" alt="The Island with a song, its cover and its buttons">
+      </div>
+    </article>
+    <article data-tabs>
+      <div class="reach-text">
+        <h3>Search with <kbd>Alt</kbd><kbd>Space</kbd></h3>
+        <p>Type part of a name, in any order of words, and press Enter. It finds apps, files and folders on all fixed drives, and what you open often comes first. Sums, units and shutting down work in the same place.</p>
+        <div class="chips" role="tablist" aria-label="What to type in the search">
+          <button role="tab" id="s-file" aria-selected="true" data-img="search-file" data-size="1080x732" data-alt="The search bar with files found for the word holiday">holiday</button>
+          <button role="tab" id="s-sum" data-img="search-sum" data-size="1080x732" data-alt="The search bar with 150 as the answer of a sum">1250 * 12%</button>
+          <button role="tab" id="s-shut" data-img="search-shut" data-size="1080x732" data-alt="The search bar asking once more before the computer is shut down">shut down</button>
+          <button role="tab" id="s-farsi" lang="fa" data-img="search-farsi" data-size="1080x732" data-alt="The search bar with files found for a Farsi word">گزارش</button>
+        </div>
+      </div>
+      <div class="scene right" role="tabpanel" aria-labelledby="s-file" tabindex="0">
+        <img class="shot search" loading="lazy" width="1080" height="732" src="img/search-file.webp" alt="The search bar with files found for the word holiday">
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="together">
+  <div class="together-in wrap">
+    <div class="together-text">
+      <h2>Watch the same film at the same moment</h2>
+      <p>For friends in the same network, each on their own device. Open a room in the Video player and send them the link. Play, pause and jumps go to everyone. Turn on a camera, and the faces sit at the bottom of the film.</p>
+      <ul>
+        <li>Up to eight people in a room</li>
+        <li>No server and no account: it stays in your network, encrypted</li>
+        <li>If someone’s download is behind, the film waits for them</li>
+        <li>Microphone and camera are off until you turn them on</li>
+      </ul>
+    </div>
+    <img class="together-shot" loading="lazy" width="1920" height="1200" src="img/together-960.webp" srcset="img/together-960.webp 960w, img/together.webp 1920w" sizes="(min-width: 1000px) 900px, 95vw" alt="A film in a room with three friends: two faces over the film, and the chat at the side">
+  </div>
+</section>
+
+<section class="check wrap">
+  <div class="check-head">
+    <h2>Before you pay for a used laptop</h2>
+    <div>
+      <p>Put Power Explorer on the laptop you want to buy and start the guided check. Twelve of its eighteen checks run by themselves. For the other six it tells you what to look at, press or plug in.</p>
+      <p>At the end there is a verdict, and a report to keep. It also looks after your own computer, or one that you want to <a href="used-laptop-check/#yours">sell</a>.</p>
+      <ul class="verdicts" aria-label="The verdicts">
+        <li class="good">Good to buy</li>
+        <li class="talk">Negotiate</li>
+        <li class="leave">Walk away</li>
+      </ul>
+    </div>
+  </div>
+  <dl class="checks">
+    <div><dt>At the start</dt><dd><span><img src="icons/check-specs.svg" alt="" width="32" height="32" loading="lazy">Specs</span><span><img src="icons/check-battery.svg" alt="" width="32" height="32" loading="lazy">Battery wear</span><span><img src="icons/check-storage.svg" alt="" width="32" height="32" loading="lazy">Drive health</span><span><img src="icons/check-ownership.svg" alt="" width="32" height="32" loading="lazy">Ownership locks</span></dd></div>
+    <div><dt>After a click</dt><dd><span><img src="icons/check-wireless.svg" alt="" width="32" height="32" loading="lazy">Wi-Fi and Bluetooth</span><span><img src="icons/check-speakers.svg" alt="" width="32" height="32" loading="lazy">Speakers</span><span><img src="icons/check-microphone.svg" alt="" width="32" height="32" loading="lazy">Microphone</span><span><img src="icons/check-camera.svg" alt="" width="32" height="32" loading="lazy">Camera</span></dd></div>
+    <div><dt>Under load</dt><dd><span><img src="icons/check-processor.svg" alt="" width="32" height="32" loading="lazy">Processor</span><span><img src="icons/check-graphics.svg" alt="" width="32" height="32" loading="lazy">Graphics</span><span><img src="icons/check-memory.svg" alt="" width="32" height="32" loading="lazy">Memory</span><span><img src="icons/check-drivespeed.svg" alt="" width="32" height="32" loading="lazy">Drive speed</span></dd></div>
+    <div><dt>With your help</dt><dd><span><img src="icons/check-screen.svg" alt="" width="32" height="32" loading="lazy">Screen</span><span><img src="icons/check-keyboard.svg" alt="" width="32" height="32" loading="lazy">Keyboard</span><span><img src="icons/check-touchpad.svg" alt="" width="32" height="32" loading="lazy">Touchpad</span><span><img src="icons/check-touchscreen.svg" alt="" width="32" height="32" loading="lazy">Touchscreen</span><span><img src="icons/check-ports.svg" alt="" width="32" height="32" loading="lazy">Ports</span><span><img src="icons/check-body.svg" alt="" width="32" height="32" loading="lazy">Body</span></dd></div>
+  </dl>
+</section>
+
+<section class="all" id="apps">
+  <div class="wrap">
+    <div class="all-head">
+      <h2>All the apps</h2>
+      <p>Each one keeps its place while you use another. A search goes on, a download comes in, and the music keeps playing.</p>
+    </div>
+    <div class="folders">
+      <section class="folder"><h3>Find</h3><ul>
+        <li><a href="file-explorer/"><img src="icons/app-files.svg" width="48" height="48" alt="" loading="lazy"><span><b>Files</b> Folders in tabs, with previews and undo</span></a></li>
+        <li><a href="file-search/"><img src="icons/app-search.svg" width="48" height="48" alt="" loading="lazy"><span><b>Search</b> Any file or app by a part of its name</span></a></li>
+        <li><a href="file-viewer/"><img src="icons/app-viewer.svg" width="48" height="48" alt="" loading="lazy"><span><b>Viewer</b> Photos, documents, books and 3D models</span></a></li>
+      </ul></section>
+      <section class="folder"><h3>Play</h3><ul>
+        <li><a href="video-player/"><img src="icons/app-video.svg" width="48" height="48" alt="" loading="lazy"><span><b>Video player</b> Films, subtitles, and rooms with friends</span></a></li>
+        <li><a href="music-player/"><img src="icons/app-music.svg" width="48" height="48" alt="" loading="lazy"><span><b>Music player</b> Songs, albums and playlists</span></a></li>
+        <li><a href="desktop-island/"><img src="icons/app-island.svg" width="48" height="48" alt="" loading="lazy"><span><b>Island</b> What goes on, always in sight</span></a></li>
+      </ul></section>
+      <section class="folder"><h3>Get</h3><ul>
+        <li><a href="download-manager/"><img src="icons/app-downloads.svg" width="48" height="48" alt="" loading="lazy"><span><b>Download manager</b> Links and torrents, also played while they come</span></a></li>
+        <li><a href="archive-manager/"><img src="icons/app-archives.svg" width="48" height="48" alt="" loading="lazy"><span><b>Archives</b> Opens and packs RAR, 7z, ZIP and more</span></a></li>
+        <li><a href="daily-wallpapers/"><img src="icons/app-wallpaper.svg" width="48" height="48" alt="" loading="lazy"><span><b>Wallpapers</b> A new picture on your desktop every day</span></a></li>
+      </ul></section>
+      <section class="folder"><h3>Tidy up</h3><ul>
+        <li><a href="free-up-space/"><img src="icons/app-space.svg" width="48" height="48" alt="" loading="lazy"><span><b>Free up space</b> Big files, and files that are there twice</span></a></li>
+        <li><a href="used-laptop-check/"><img src="icons/app-check.svg" width="48" height="48" alt="" loading="lazy"><span><b>PC check</b> Is yours healthy? Is a used one worth its price?</span></a></li>
+      </ul></section>
+    </div>
+  </div>
+</section>
+
+<section class="rust" id="rust" aria-labelledby="rust-h">
+  <div class="wrap">
+    <div class="rust-top">
+      <div>
+        <h2 id="rust-h">Written<br>in <b>Rust</b></h2>
+        <p class="rust-lead">All the apps, the setup and the service in the background are one program, made of over 100,000 lines of Rust. FFmpeg and 7-Zip stand beside it for films, songs and archives. The code is open under the GPL 3: you may read it, change it and pass it on. <a href="https://github.com/mhabedini/power-explorer">Read the code on GitHub</a></p>
+      </div>
+      <svg class="ferris" viewBox="2 -16 106 98" role="img" aria-label="Ferris, the crab of Rust, climbs out of the logo of Power Explorer, walks along its edge, slips and dangles from it by one claw">
+        <defs><linearGradient id="r4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a1c"/><stop offset="1" stop-color="#f03c00"/></linearGradient></defs>
+        <g class="fly">
+        <g class="flame"><path d="M14 43 H27 C28 51 24 54 20.5 61.5 C17 54 13 51 14 43Z" fill="url(#r1)"/><path d="M17 43 H24 C24.5 48 22.5 50 20.5 54 C18.5 50 16.5 48 17 43Z" fill="#FFF0A8"/></g>
+        <g class="flame late"><path d="M37 43 H50 C51 51 47 54 43.5 61.5 C40 54 36 51 37 43Z" fill="url(#r1)"/><path d="M40 43 H47 C47.5 48 45.5 50 43.5 54 C41.5 50 39.5 48 40 43Z" fill="#FFF0A8"/></g>
+        <rect x="13" y="38" width="15" height="7.5" rx="2.5" fill="url(#r0)"/><rect x="36" y="38" width="15" height="7.5" rx="2.5" fill="url(#r0)"/>
+        <path d="M9 13 a6 6 0 0 1 6 -6 H24 a5 5 0 0 1 3.6 1.5 L30.5 11.5 H49 a6 6 0 0 1 6 6 V34 H9Z" fill="url(#r2)"/>
+        <g class="swing"><path class="shell grip" transform="translate(61.5 34) rotate(-78) scale(.4)" d="M1 3C15 -2 19 -18 8 -31C8 -23 4 -17 -2 -13L-3 3Z"/></g>
+        <rect x="6.5" y="16.5" width="51" height="24.5" rx="6.5" fill="url(#r3)"/>
+        <g class="walk"><g class="step"><g class="swing">
+          <path class="arm hold grip" d="M61.5 34Q69.5 37 67 50.5"/>
+          <g transform="translate(67 49.5)"><g class="body"><g transform="scale(.34) translate(35 9)">
+            <g transform="scale(-1 1)"><path class="kick dark" d="M26 8L45 13Q48 15 47 18L41 40L38 21L22 17Z"/></g><path class="kick dark late" d="M26 8L45 13Q48 15 47 18L41 40L38 21L22 17Z"/>
+            <g class="left" transform="scale(-1 1)"><g class="wave"><path d="M34 -4Q50 -4 53 -20" class="arm"/><g transform="translate(53.5 -20) rotate(14)"><path class="shell snap" d="M-1 3C-15 -1 -20 -20 -7 -35C-8 -24 -4 -17 2 -13L3 3Z"/><path class="shell snap other" d="M1 3C15 -2 19 -18 8 -31C8 -23 4 -17 -2 -13L-3 3Z"/></g></g></g>
+            <g class="wave"><path d="M34 -4Q50 -4 53 -20" class="arm"/><g transform="translate(53.5 -20) rotate(14)"><path class="shell snap" d="M-1 3C-15 -1 -20 -20 -7 -35C-8 -24 -4 -17 2 -13L3 3Z"/><path class="shell snap other" d="M1 3C15 -2 19 -18 8 -31C8 -23 4 -17 -2 -13L-3 3Z"/></g></g>
+            <path d="M-41 4Q0 34 41 4Z" class="dark"/>
+            <g transform="scale(-1 1)"><path class="kick shell late" d="M30 0L57 5Q61 7 60 11L51 38L50 17L32 14Z"/></g><path class="kick shell" d="M30 0L57 5Q61 7 60 11L51 38L50 17L32 14Z"/>
+            <path class="shell tooth" d="M-43 4L-50 -0.3 L-42.1 -3.3L-47.8 -8.7 L-39.3 -10.2L-43.6 -16.5 L-34.8 -16.6L-37.4 -23.4 L-28.8 -22L-29.6 -29.1 L-21.5 -26.3L-20.5 -33.4 L-13.3 -29.3L-10.5 -36.1 L-4.5 -30.8L0 -36.9 L4.5 -30.8L10.5 -36.1 L13.3 -29.3L20.5 -33.4 L21.5 -26.3L29.6 -29.1 L28.8 -22L37.4 -23.4 L34.8 -16.6L43.6 -16.5 L39.3 -10.2L47.8 -8.7 L42.1 -3.3L50 -0.3 L43 4Q26 17 0 17Q-26 17 -43 4Z"/>
+            <g class="eyes"><ellipse cx="-10" cy="-3" rx="6.4" ry="8"/><ellipse cx="10" cy="-3" rx="6.4" ry="8"/><ellipse class="light" cx="-12.2" cy="-6.5" rx="2.5" ry="3.5"/><ellipse class="light" cx="7.8" cy="-6.5" rx="2.5" ry="3.5"/></g>
+            <path d="M-5.5 8.5H5.5C5 13.5 -5 13.5 -5.5 8.5Z" fill="#1d0a05"/>
+          </g></g></g>
+          <path class="shell grip" transform="translate(61.5 34) rotate(-78) scale(.4)" d="M-1 3C-15 -1 -20 -20 -7 -35C-8 -24 -4 -17 2 -13L3 3Z"/>
+        </g></g></g>
+        <rect class="lid" x="6.5" y="16.5" width="51" height="24.5" rx="6.5" fill="url(#r3)"/>
+        </g>
+      </svg>
+    </div>
+    <dl>
+      <div><dt>No browser in disguise</dt><dd>Many programs today are a web page with a whole browser around it. This one draws its own window, straight on the graphics card.</dd></div>
+      <div><dt>Nothing else to install</dt><dd>No .NET, no Java, no other helper. It also starts on a Windows that was set up a minute ago.</dd></div>
+      <div><dt>Careful with memory</dt><dd>Rust refuses most of the mistakes with memory that are behind many security holes. That counts when a file comes from a stranger.</dd></div>
+      <div><dt>Over 600 tests</dt><dd>They come with the code, and try broken archives, odd file names, lost connections and much more.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="private wrap" id="private">
+  <h2>What is yours stays on your computer</h2>
+  <dl>
+    <div><dt>No account</dt><dd>There is nothing to sign up for, and nothing to sign in to. <a href="privacy/">What each app keeps and sends</a></dd></div>
+    <div><dt>The search only knows names</dt><dd>It never opens a file. The list of names stays on this computer, and turning the search off deletes it.</dd></div>
+    <div><dt>Nobody learns that you read a mail</dt><dd>The Viewer fetches nothing from the internet by itself. Pictures from the web wait until you press the button for them.</dd></div>
+    <div><dt>A bad file stays harmless</dt><dd>Each file is read in a separate process with few rights, so a damaged one cannot change your files or stop the program.</dd></div>
+    <div><dt>Nothing is lost by mistake</dt><dd>Undo takes back the last thing you did with your files, also a delete. Of repeated files, one copy is always kept.</dd></div>
+  </dl>
+</section>
+
+<section class="install" id="install">
+  <div class="wrap install-in">
+    <div class="install-get">
+      <img src="icons/logo.svg" width="112" height="112" alt="" loading="lazy">
+      <h2>Install it once, for everyone at the computer</h2>
+      <a class="button" href="https://github.com/mhabedini/power-explorer/releases/latest/download/PowerExplorerSetup.exe">Download for Windows</a>
+      <p>PowerExplorerSetup.exe, 95 MB. <a href="install/">Update, remove, or try it without installing</a></p>
+    </div>
+    <ol>
+      <li><b>Run the file you downloaded</b> It is not signed yet, so Windows may say “Windows protected your PC”. Choose More info, then Run anyway.</li>
+      <li><b>Press Install</b> Windows asks for the permission of an administrator.</li>
+      <li><b>Open Power Explorer from the Start menu</b> Search, the Island and the other extras stay off until you turn them on.</li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-about">
+        <a class="foot-name" href="./"><img src="icons/logo.svg" width="40" height="40" alt="">Power Explorer</a>
+        <p>A file explorer for Windows, with more apps in its tabs. Open source, under the <a href="https://github.com/mhabedini/power-explorer/blob/main/LICENSE">GPL 3</a>.</p>
+        <a class="button" href="https://github.com/mhabedini/power-explorer/releases/latest/download/PowerExplorerSetup.exe">Download for Windows</a>
+      </div>
+      <nav aria-label="All pages">
+      <section><p>Find</p><ul><li><a href="file-explorer/">Files</a></li><li><a href="file-search/">Search</a></li><li><a href="file-viewer/">Viewer</a></li></ul></section>
+      <section><p>Play</p><ul><li><a href="video-player/">Video player</a></li><li><a href="music-player/">Music player</a></li><li><a href="desktop-island/">Island</a></li></ul></section>
+      <section><p>Get</p><ul><li><a href="download-manager/">Download manager</a></li><li><a href="archive-manager/">Archives</a></li><li><a href="daily-wallpapers/">Wallpapers</a></li></ul></section>
+      <section><p>Tidy up</p><ul><li><a href="free-up-space/">Free up space</a></li><li><a href="used-laptop-check/">PC check</a></li></ul></section>
+      <section><p>More</p><ul><li><a href="./" aria-current="page">Home</a></li><li><a href="privacy/">Privacy</a></li><li><a href="install/">Install</a></li><li><a href="contact/">Contact</a></li><li><a href="contact/#your-app">Have an app built</a></li><li><a href="contact/#buy-me-a-claude">Buy me a Claude</a></li></ul></section>
+      </nav>
+    </div>
+    <p class="foot-note">Films and music play through FFmpeg (LGPL 3), archives open with 7-Zip (LGPL 2.1, with the unRAR restriction), and torrents come through librqbit (Apache 2.0). The space pictures in the Wallpapers window are by NASA. The other pictures, films and songs on this page were made for it. The two friends in the room were drawn by a computer, and do not exist. Ferris, the crab of Rust, is an idea of Karen Rustad Tölva, free for everyone. Claude and its logo belong to Anthropic, which has no connection to this website.</p>
+  </div>
+</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="page" viewBox="0 0 20 24"><path d="M3 0h9l8 8v13a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3V3a3 3 0 0 1 3-3Z" fill="var(--kind)"/><path d="M12 0l8 8h-5a3 3 0 0 1-3-3Z" fill="#fff" fill-opacity=".55"/></symbol></svg>
+</body>
+</html>
