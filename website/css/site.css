@@ -456,8 +456,11 @@ footer :focus-visible, .apps-menu :focus-visible { outline-color: var(--folder);
 
 /* --- Smaller windows --- */
 
-@media (max-width: 1000px) {
+@media (max-width: 1200px) {
   .foot-top { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 1000px) {
   .dock { grid-template-columns: repeat(6, minmax(0, 1fr)); padding: 0 0 14px; gap: 4px; }
   .dock button, .dock :focus-visible { border-radius: 18px; }
   .dock button::before, .dock button::after { display: none; }
